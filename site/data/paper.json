@@ -2,13 +2,13 @@
  "schema": 2,
  "opened": "2026-11-11",
  "start_cash": 100000.0,
- "equity": 95630.78,
- "cash": 54381.66,
- "marks_asof": "2026-11-25",
+ "equity": 96712.16,
+ "cash": 53533.2,
+ "marks_asof": "2026-11-27",
  "positions": [
   {
    "symbol": "AMZN",
-   "quantity": 23.0
+   "quantity": 24.0
   },
   {
    "symbol": "AVGO",
@@ -16,11 +16,11 @@
   },
   {
    "symbol": "GOOGL",
-   "quantity": 21.0
+   "quantity": 22.0
   },
   {
    "symbol": "META",
-   "quantity": 9.0
+   "quantity": 8.0
   },
   {
    "symbol": "MSFT",
@@ -28,15 +28,15 @@
   },
   {
    "symbol": "NVDA",
-   "quantity": 36.0
+   "quantity": 40.0
   },
   {
    "symbol": "ORCL",
-   "quantity": 23.0
+   "quantity": 25.0
   },
   {
    "symbol": "SPCX",
-   "quantity": 26.0
+   "quantity": 27.0
   },
   {
    "symbol": "TSLA",
@@ -87,6 +87,10 @@
   [
    "2026-11-25",
    95630.78
+  ],
+  [
+   "2026-11-27",
+   96712.16
   ]
  ],
  "corrections": [
@@ -240,12 +244,16 @@
   [
    "2026-11-25",
    95630.78
+  ],
+  [
+   "2026-11-27",
+   96712.16
   ]
  ],
  "reconcile": {
   "ok": true,
-  "cash": 54381.66,
-  "cash_from_log": 54381.66,
+  "cash": 53533.2,
+  "cash_from_log": 53533.2,
   "positions_match": true,
   "corrections": 1
  },
@@ -255,51 +263,8 @@
    100000.0
   ]
  ],
- "tickets_filled": 4,
- "resting": [
-  {
-   "symbol": "META",
-   "side": "sell",
-   "quantity": 1.0,
-   "ordered": "2026-11-26T20:30:27+00:00",
-   "fills_in_session": "2026-11-27"
-  },
-  {
-   "symbol": "NVDA",
-   "side": "buy",
-   "quantity": 4.0,
-   "ordered": "2026-11-26T20:30:27+00:00",
-   "fills_in_session": "2026-11-27"
-  },
-  {
-   "symbol": "GOOGL",
-   "side": "buy",
-   "quantity": 1.0,
-   "ordered": "2026-11-26T20:30:27+00:00",
-   "fills_in_session": "2026-11-27"
-  },
-  {
-   "symbol": "AMZN",
-   "side": "buy",
-   "quantity": 1.0,
-   "ordered": "2026-11-26T20:30:27+00:00",
-   "fills_in_session": "2026-11-27"
-  },
-  {
-   "symbol": "ORCL",
-   "side": "buy",
-   "quantity": 2.0,
-   "ordered": "2026-11-26T20:30:27+00:00",
-   "fills_in_session": "2026-11-27"
-  },
-  {
-   "symbol": "SPCX",
-   "side": "buy",
-   "quantity": 1.0,
-   "ordered": "2026-11-26T20:30:27+00:00",
-   "fills_in_session": "2026-11-27"
-  }
- ],
+ "tickets_filled": 5,
+ "resting": [],
  "timeline": [
   {
    "ticket": "tkt-5c12ef101db360fd",
@@ -358,39 +323,35 @@
    "outside_limit": 8,
    "convention": "close of the order's session",
    "causal": true
+  },
+  {
+   "ticket": "tkt-4fe6b45eb855632b",
+   "fills": 6,
+   "status": "filled",
+   "decision_id": "18-d93bc2ec",
+   "decision_ts": "2026-11-26T20:30:24Z",
+   "ordered": "2026-11-26T20:30:27+00:00",
+   "fill_session": "2026-11-27",
+   "filled_at": "2026-11-27T18:00:00+00:00",
+   "recorded": "2026-11-28T19:12:49Z",
+   "outside_limit": 5,
+   "convention": "close of the order's session",
+   "causal": true
   }
  ],
  "non_causal_fills": 9,
  "fills_chain": {
   "ok": true,
-  "entries": 5
+  "entries": 6
  },
- "passes": 23,
+ "passes": 25,
  "last": {
   "broker": "paper",
   "event": "pass",
-  "outcome": "orders resting until the close",
-  "reasons": [
-   "6 order(s) fill at the close of 2026-11-27"
-  ],
-  "ts_utc": "2026-11-27T20:15:44Z"
+  "outcome": "nothing to trade: holdings are within the drift band",
+  "ts_utc": "2026-11-28T19:12:50Z"
  },
  "recent": [
-  {
-   "broker": "paper",
-   "event": "pass",
-   "outcome": "nothing to trade: holdings are within the drift band",
-   "ts_utc": "2026-11-18T19:35:27Z"
-  },
-  {
-   "broker": "paper",
-   "cash_delta": -379.9,
-   "event": "correction",
-   "id": "corr-2026-11-11-stale-close",
-   "outcome": "cash -379.90: the first ticket repriced at the 2026-11-11 close",
-   "ticket": "tkt-5c12ef101db360fd",
-   "ts_utc": "2026-11-19T19:45:13Z"
-  },
   {
    "approval": "autonomous",
    "broker": "paper",
@@ -534,6 +495,32 @@
     "6 order(s) fill at the close of 2026-11-27"
    ],
    "ts_utc": "2026-11-27T20:15:44Z"
+  },
+  {
+   "approval": "autonomous",
+   "broker": "paper",
+   "decision_id": "18-d93bc2ec",
+   "decision_ts": "2026-11-26T20:30:24Z",
+   "equity_after": 96332.38,
+   "event": "executed",
+   "failures": 0,
+   "fill_session": "2026-11-27",
+   "filled_at": "2026-11-27T18:00:00+00:00",
+   "fills": 6,
+   "mandate_hash": "b2d64f2e31dfd9af",
+   "marks_asof": "2026-11-27",
+   "mode": "autonomous",
+   "ordered": "2026-11-26T20:30:27+00:00",
+   "outside_limit": 5,
+   "status": "filled",
+   "ticket": "tkt-4fe6b45eb855632b",
+   "ts_utc": "2026-11-28T19:12:50Z"
+  },
+  {
+   "broker": "paper",
+   "event": "pass",
+   "outcome": "nothing to trade: holdings are within the drift band",
+   "ts_utc": "2026-11-28T19:12:50Z"
   }
  ],
  "mode": "paper, autonomous, unhedged, no VIX sleeve (PSQ and VIXY are not in the price mirror)",
