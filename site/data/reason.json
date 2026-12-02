@@ -17,8 +17,8 @@
   "y30": 0.0485,
   "rf": 0.042,
   "borrow_spread": 0.01,
-  "vix": 26.8,
-  "index_vol": 38.53,
+  "vix": 21.96,
+  "index_vol": 30.46,
   "skew_pts": 3.0,
   "horizon": 0.25,
   "max_loss": 0.15,
@@ -259,26 +259,26 @@
  "alternatives": {
   "keep": {
    "port": [
-    0.425521,
+    0.441253,
     0.0,
     0.0,
     0.0
    ],
    "rets": [
-    0.043903,
-    0.053052,
-    0.107306,
-    -0.058647,
-    -0.103752,
-    -0.092902,
-    -0.135666
+    0.045138,
+    0.054625,
+    0.110885,
+    -0.061204,
+    -0.107976,
+    -0.096724,
+    -0.14107
    ],
-   "elog": -0.002247,
-   "ce": -0.002244,
-   "worst": -0.135666,
-   "mean": 0.000657,
+   "elog": -0.002835,
+   "ce": -0.002831,
+   "worst": -0.14107,
+   "mean": 0.000293,
    "feasible": true,
-   "max_regret": 0.141116
+   "max_regret": 0.14652
   },
   "reduce": {
    "port": [
@@ -382,28 +382,8 @@
   ]
  },
  "value_of_info": {
-  "evpi_bp": 389.049463,
+  "evpi_bp": 416.136779,
   "signals": [
-   {
-    "id": "hy",
-    "name": "High-yield spread at or above 4.5%",
-    "p_on": 0.326074,
-    "evsi_bp": 39.487563,
-    "observed": false,
-    "flip_changes_choice": true,
-    "choice_if_on": [
-     0.0,
-     0.0,
-     0.02,
-     0.1
-    ],
-    "choice_if_off": [
-     0.0,
-     0.0,
-     0.0,
-     0.1
-    ]
-   },
    {
     "id": "vix",
     "name": "VIX at or above 20",
@@ -425,32 +405,12 @@
     ]
    },
    {
-    "id": "capex",
-    "name": "Builders' capex above 80% of operating cash flow",
-    "p_on": 0.546659,
-    "evsi_bp": 4.154757,
-    "observed": true,
+    "id": "hy",
+    "name": "High-yield spread at or above 4.5%",
+    "p_on": 0.326074,
+    "evsi_bp": 26.02736,
+    "observed": false,
     "flip_changes_choice": true,
-    "choice_if_on": [
-     0.0,
-     0.0,
-     0.0,
-     0.1
-    ],
-    "choice_if_off": [
-     0.25,
-     0.0,
-     0.0,
-     0.1
-    ]
-   },
-   {
-    "id": "oil",
-    "name": "Brent at or above 1.3x its 5-year average",
-    "p_on": 0.20721,
-    "evsi_bp": 1.735197,
-    "observed": null,
-    "flip_changes_choice": null,
     "choice_if_on": [
      0.0,
      0.0,
@@ -468,7 +428,7 @@
     "id": "curve",
     "name": "2s10s curve inverted",
     "p_on": 0.306291,
-    "evsi_bp": 1.206725,
+    "evsi_bp": 11.461006,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
@@ -479,6 +439,46 @@
     ],
     "choice_if_off": [
      0.0,
+     0.0,
+     0.0,
+     0.1
+    ]
+   },
+   {
+    "id": "oil",
+    "name": "Brent at or above 1.3x its 5-year average",
+    "p_on": 0.20721,
+    "evsi_bp": 8.806874,
+    "observed": null,
+    "flip_changes_choice": null,
+    "choice_if_on": [
+     0.0,
+     0.0,
+     0.02,
+     0.1
+    ],
+    "choice_if_off": [
+     0.0,
+     0.0,
+     0.0,
+     0.1
+    ]
+   },
+   {
+    "id": "capex",
+    "name": "Builders' capex above 80% of operating cash flow",
+    "p_on": 0.546659,
+    "evsi_bp": 4.154757,
+    "observed": true,
+    "flip_changes_choice": true,
+    "choice_if_on": [
+     0.0,
+     0.0,
+     0.0,
+     0.1
+    ],
+    "choice_if_off": [
+     0.25,
      0.0,
      0.0,
      0.1
@@ -508,13 +508,13 @@
     "id": "corr",
     "name": "Stocks and bonds moving together (correlation above 0)",
     "p_on": 0.542235,
-    "evsi_bp": -2.211555,
+    "evsi_bp": -7.740017,
     "observed": false,
-    "flip_changes_choice": false,
+    "flip_changes_choice": true,
     "choice_if_on": [
      0.0,
      0.0,
-     0.0,
+     0.02,
      0.1
     ],
     "choice_if_off": [
@@ -529,27 +529,27 @@
  "reverse_stress": {
   "low_inflation": {
    "shock": [
-    -0.076629,
-    -0.264386,
-    -0.000728,
-    -0.045164,
-    0.006791
+    -0.073897,
+    -0.25496,
+    -0.000702,
+    -0.043554,
+    0.006549
    ],
-   "sigmas": 2.442274,
-   "p_normal": 0.007298,
-   "port_sd": 0.061418
+   "sigmas": 2.355199,
+   "p_normal": 0.009256,
+   "port_sd": 0.063689
   },
   "inflation": {
    "shock": [
-    -0.072559,
-    -0.269066,
-    0.001527,
-    0.035468,
-    -0.011902
+    -0.067093,
+    -0.262784,
+    0.00141,
+    0.035839,
+    -0.011237
    ],
-   "sigmas": 2.463795,
-   "p_normal": 0.006874,
-   "port_sd": 0.060882
+   "sigmas": 2.391062,
+   "p_normal": 0.0084,
+   "port_sd": 0.062734
   }
  },
  "factor_cov": {
@@ -603,14 +603,14 @@
     ]
    },
    "inflation": {
-    "months": 57,
+    "months": 58,
     "cov": [
      [
-      0.003664,
+      0.003469,
       0.0,
-      -7.713e-05,
-      -0.001791,
-      0.000601
+      -7.292e-05,
+      -0.001853,
+      0.000581
      ],
      [
       0.0,
@@ -620,25 +620,25 @@
       0.0
      ],
      [
-      -7.713e-05,
+      -7.292e-05,
       0.0,
-      1.515e-05,
+      1.492e-05,
       0.000168,
-      -8.124e-05
+      -8.249e-05
      ],
      [
-      -0.001791,
+      -0.001853,
       0.0,
       0.000168,
-      0.028896,
-      0.000468
+      0.028676,
+      0.000204
      ],
      [
-      0.000601,
+      0.000581,
       0.0,
-      -8.124e-05,
-      0.000468,
-      0.004765
+      -8.249e-05,
+      0.000204,
+      0.004909
      ]
     ]
    }

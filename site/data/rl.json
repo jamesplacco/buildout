@@ -9,28 +9,28 @@
  "cost": 0.001,
  "borrow_annual": 0.02,
  "start": "1940-01",
- "months": 1041,
+ "months": 1043,
  "configs": {
   "kelly": {
    "gamma": 0.9,
    "penalty": 0.0,
    "prior": 24,
    "perf": {
-    "cagr": 0.08157,
-    "vol": 0.163279,
-    "sharpe": 0.565286,
+    "cagr": 0.081009,
+    "vol": 0.162705,
+    "sharpe": 0.563486,
     "maxdd": -0.709941,
-    "months": 1041
+    "months": 1043
    },
-   "avg_exposure": 1.306436,
-   "time_out": 0.043228,
-   "time_levered": 0.732949,
-   "switches_per_year": 1.073077,
+   "avg_exposure": 1.305369,
+   "time_out": 0.043145,
+   "time_levered": 0.730585,
+   "switches_per_year": 1.082534,
    "sharpe_vs_hold": {
-    "est": -0.076791,
-    "lo": -0.157933,
-    "hi": 0.008122,
-    "p_le0": 0.931667
+    "est": -0.075785,
+    "lo": -0.153423,
+    "hi": -0.001809,
+    "p_le0": 0.955
    }
   },
   "kelly_cautious_prior": {
@@ -38,20 +38,20 @@
    "penalty": 0.0,
    "prior": 120,
    "perf": {
-    "cagr": 0.092468,
-    "vol": 0.182954,
-    "sharpe": 0.579434,
+    "cagr": 0.091767,
+    "vol": 0.182653,
+    "sharpe": 0.576528,
     "maxdd": -0.715868,
-    "months": 1041
+    "months": 1043
    },
-   "avg_exposure": 1.481268,
+   "avg_exposure": 1.481304,
    "time_out": 0.0,
-   "time_levered": 0.962536,
-   "switches_per_year": 0.196154,
+   "time_levered": 0.962608,
+   "switches_per_year": 0.195777,
    "sharpe_vs_hold": {
-    "est": -0.062643,
-    "lo": -0.076191,
-    "hi": -0.048904,
+    "est": -0.062744,
+    "lo": -0.074521,
+    "hi": -0.05048,
     "p_le0": 1.0
    }
   },
@@ -60,21 +60,21 @@
    "penalty": 4.0,
    "prior": 24,
    "perf": {
-    "cagr": 0.052275,
-    "vol": 0.097674,
-    "sharpe": 0.57224,
+    "cagr": 0.05229,
+    "vol": 0.097378,
+    "sharpe": 0.573817,
     "maxdd": -0.521045,
-    "months": 1041
+    "months": 1043
    },
-   "avg_exposure": 0.754563,
-   "time_out": 0.105668,
-   "time_levered": 0.089337,
-   "switches_per_year": 1.961538,
+   "avg_exposure": 0.754075,
+   "time_out": 0.105465,
+   "time_levered": 0.088207,
+   "switches_per_year": 1.946257,
    "sharpe_vs_hold": {
-    "est": -0.069837,
-    "lo": -0.201147,
-    "hi": 0.052457,
-    "p_le0": 0.84
+    "est": -0.065455,
+    "lo": -0.177872,
+    "hi": 0.050152,
+    "p_le0": 0.838333
    }
   },
   "risk_averse_cautious_prior": {
@@ -82,21 +82,21 @@
    "penalty": 4.0,
    "prior": 120,
    "perf": {
-    "cagr": 0.052642,
-    "vol": 0.09183,
-    "sharpe": 0.606351,
+    "cagr": 0.051968,
+    "vol": 0.091347,
+    "sharpe": 0.60203,
     "maxdd": -0.437539,
-    "months": 1041
+    "months": 1043
    },
-   "avg_exposure": 0.722863,
+   "avg_exposure": 0.721956,
    "time_out": 0.0,
    "time_levered": 0.0,
-   "switches_per_year": 0.657692,
+   "switches_per_year": 0.65643,
    "sharpe_vs_hold": {
-    "est": -0.035726,
-    "lo": -0.120579,
-    "hi": 0.046631,
-    "p_le0": 0.76
+    "est": -0.037242,
+    "lo": -0.114423,
+    "hi": 0.0432,
+    "p_le0": 0.765
    }
   },
   "risk_averse_cautious_prior_pooled": {
@@ -105,21 +105,21 @@
    "prior": 120,
    "states": "trend_dd",
    "perf": {
-    "cagr": 0.067179,
-    "vol": 0.094927,
-    "sharpe": 0.734718,
+    "cagr": 0.067079,
+    "vol": 0.094664,
+    "sharpe": 0.735482,
     "maxdd": -0.329664,
-    "months": 1041
+    "months": 1043
    },
-   "avg_exposure": 0.807877,
+   "avg_exposure": 0.807766,
    "time_out": 0.0,
    "time_levered": 0.0,
-   "switches_per_year": 0.819231,
+   "switches_per_year": 0.794626,
    "sharpe_vs_hold": {
-    "est": 0.092641,
-    "lo": 0.01597,
-    "hi": 0.167745,
-    "p_le0": 0.028333
+    "est": 0.09621,
+    "lo": 0.02529,
+    "hi": 0.168993,
+    "p_le0": 0.015
    }
   }
  },
@@ -127,45 +127,45 @@
   {
    "variant": "risk_averse_cautious_prior_pooled",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.734718,
-   "t": 2.584693,
-   "lo": 0.047074,
-   "hi": 0.213206,
+   "before": 0.60203,
+   "after": 0.735482,
+   "t": 2.694055,
+   "lo": 0.049072,
+   "hi": 0.209758,
    "passes": true,
    "adopted": true
   },
   {
    "variant": "risk_averse_cautious_prior_pooled",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.058055,
-   "t": 2.882846,
-   "lo": 0.005907,
-   "hi": 0.021601,
+   "before": 0.044121,
+   "after": 0.058001,
+   "t": 3.001497,
+   "lo": 0.006059,
+   "hi": 0.021459,
    "passes": true,
    "adopted": true,
-   "vs_hold": -0.001052
+   "vs_hold": -0.0007
   },
   {
    "variant": "hold_unless_significant",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.642077,
-   "t": 0.691744,
-   "lo": -0.046631,
-   "hi": 0.120579,
+   "before": 0.60203,
+   "after": 0.639272,
+   "t": 0.77274,
+   "lo": -0.0432,
+   "hi": 0.114423,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "hold_unless_significant",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.059107,
-   "t": 2.079754,
-   "lo": 0.002723,
-   "hi": 0.025129,
+   "before": 0.044121,
+   "after": 0.058702,
+   "t": 2.121403,
+   "lo": 0.003175,
+   "hi": 0.024974,
    "passes": true,
    "adopted": false,
    "vs_hold": 0.0
@@ -173,68 +173,68 @@
   {
    "variant": "pooled_trend_vol",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.619862,
-   "t": 0.279461,
-   "lo": -0.062195,
-   "hi": 0.09474,
+   "before": 0.60203,
+   "after": 0.611793,
+   "t": 0.200285,
+   "lo": -0.069124,
+   "hi": 0.094968,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "pooled_trend_vol",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.049512,
-   "t": 0.958216,
-   "lo": -0.003186,
-   "hi": 0.013285,
+   "before": 0.044121,
+   "after": 0.048705,
+   "t": 0.895024,
+   "lo": -0.003448,
+   "hi": 0.013689,
    "passes": false,
    "adopted": false,
-   "vs_hold": -0.009595
+   "vs_hold": -0.009997
   },
   {
    "variant": "crra_utility",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.648254,
-   "t": 0.962863,
-   "lo": -0.027236,
-   "hi": 0.114122,
+   "before": 0.60203,
+   "after": 0.646655,
+   "t": 1.044613,
+   "lo": -0.026768,
+   "hi": 0.110019,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "crra_utility",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.057949,
-   "t": 2.322553,
-   "lo": 0.003756,
-   "hi": 0.022986,
+   "before": 0.044121,
+   "after": 0.057693,
+   "t": 2.349977,
+   "lo": 0.004323,
+   "hi": 0.022734,
    "passes": true,
    "adopted": false,
-   "vs_hold": -0.001159
+   "vs_hold": -0.001008
   },
   {
    "variant": "crra_hold_unless_significant",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.642077,
-   "t": 0.691744,
-   "lo": -0.046631,
-   "hi": 0.120579,
+   "before": 0.60203,
+   "after": 0.639272,
+   "t": 0.77274,
+   "lo": -0.0432,
+   "hi": 0.114423,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "crra_hold_unless_significant",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.059107,
-   "t": 2.079754,
-   "lo": 0.002723,
-   "hi": 0.025129,
+   "before": 0.044121,
+   "after": 0.058702,
+   "t": 2.121403,
+   "lo": 0.003175,
+   "hi": 0.024974,
    "passes": true,
    "adopted": false,
    "vs_hold": 0.0
@@ -242,166 +242,166 @@
   {
    "variant": "pooled_trend_vol_hold_unless_significant",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.634386,
-   "t": 0.532452,
-   "lo": -0.053597,
-   "hi": 0.11542,
+   "before": 0.60203,
+   "after": 0.631576,
+   "t": 0.603084,
+   "lo": -0.050592,
+   "hi": 0.110355,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "pooled_trend_vol_hold_unless_significant",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.057954,
-   "t": 1.873023,
-   "lo": 0.000955,
-   "hi": 0.024226,
+   "before": 0.044121,
+   "after": 0.057551,
+   "t": 1.920899,
+   "lo": 0.001788,
+   "hi": 0.024407,
    "passes": true,
    "adopted": false,
-   "vs_hold": -0.001153
+   "vs_hold": -0.001151
   },
   {
    "variant": "pooled_trend_dd_kelly",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.632089,
-   "t": 0.656029,
-   "lo": -0.039283,
-   "hi": 0.088841,
+   "before": 0.60203,
+   "after": 0.628967,
+   "t": 0.690614,
+   "lo": -0.039293,
+   "hi": 0.08941,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "pooled_trend_dd_kelly",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.067528,
-   "t": 1.924581,
-   "lo": 0.003205,
-   "hi": 0.042172,
+   "before": 0.044121,
+   "after": 0.066969,
+   "t": 1.859938,
+   "lo": 0.003503,
+   "hi": 0.042779,
    "passes": true,
    "adopted": false,
-   "vs_hold": 0.00842
+   "vs_hold": 0.008268
   },
   {
    "variant": "pooled_trend_dd_kelly_cautious_prior",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.601439,
-   "t": -0.105362,
-   "lo": -0.076488,
-   "hi": 0.07398,
+   "before": 0.60203,
+   "after": 0.598414,
+   "t": -0.080076,
+   "lo": -0.077244,
+   "hi": 0.072777,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "pooled_trend_dd_kelly_cautious_prior",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.06381,
-   "t": 1.356336,
-   "lo": -0.004211,
-   "hi": 0.041434,
+   "before": 0.044121,
+   "after": 0.063257,
+   "t": 1.347773,
+   "lo": -0.004467,
+   "hi": 0.042868,
    "passes": false,
    "adopted": false,
-   "vs_hold": 0.004702
+   "vs_hold": 0.004555
   },
   {
    "variant": "pooled_trend_dd_risk_averse",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.619711,
-   "t": 0.251826,
-   "lo": -0.070558,
-   "hi": 0.100597,
+   "before": 0.60203,
+   "after": 0.620074,
+   "t": 0.357276,
+   "lo": -0.065583,
+   "hi": 0.099424,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "pooled_trend_dd_risk_averse",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.052014,
-   "t": 1.33431,
-   "lo": -0.001435,
-   "hi": 0.016652,
+   "before": 0.044121,
+   "after": 0.051972,
+   "t": 1.445975,
+   "lo": -0.000723,
+   "hi": 0.016732,
    "passes": false,
    "adopted": false,
-   "vs_hold": -0.007093
+   "vs_hold": -0.00673
   },
   {
    "variant": "pooled_trend_dd_crra",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.626183,
-   "t": 0.436102,
-   "lo": -0.0508,
-   "hi": 0.094211,
+   "before": 0.60203,
+   "after": 0.623698,
+   "t": 0.487193,
+   "lo": -0.054685,
+   "hi": 0.094235,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "pooled_trend_dd_crra",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.058437,
-   "t": 1.89152,
-   "lo": 0.002093,
-   "hi": 0.026025,
+   "before": 0.044121,
+   "after": 0.058314,
+   "t": 1.888155,
+   "lo": 0.002417,
+   "hi": 0.027446,
    "passes": true,
    "adopted": false,
-   "vs_hold": -0.00067
+   "vs_hold": -0.000387
   },
   {
    "variant": "pooled_trend_only",
    "metric": "Sharpe",
-   "before": 0.606351,
-   "after": 0.68985,
-   "t": 1.476151,
-   "lo": -0.009135,
-   "hi": 0.177103,
+   "before": 0.60203,
+   "after": 0.686686,
+   "t": 1.448482,
+   "lo": -0.016273,
+   "hi": 0.179216,
    "passes": false,
    "adopted": false
   },
   {
    "variant": "pooled_trend_only",
    "metric": "CRRA certainty equivalent, annual",
-   "before": 0.044695,
-   "after": 0.054304,
-   "t": 1.895908,
-   "lo": 0.001394,
-   "hi": 0.017943,
+   "before": 0.044121,
+   "after": 0.053914,
+   "t": 1.847983,
+   "lo": 0.000882,
+   "hi": 0.018078,
    "passes": true,
    "adopted": false,
-   "vs_hold": -0.004803
+   "vs_hold": -0.004787
   }
  ],
  "v25_gamma_rra": 2.534361,
  "best": "risk_averse_cautious_prior_pooled",
  "n_tried": 15,
  "deflated_excess": {
-  "sr0": 0.162593,
-  "dsr": 2.159e-12,
-  "z": -6.926354
+  "sr0": 0.161917,
+  "dsr": 3.633e-12,
+  "z": -6.85233
  },
  "hold": {
-  "cagr": 0.073716,
-  "vol": 0.123104,
-  "sharpe": 0.642077,
+  "cagr": 0.073238,
+  "vol": 0.122903,
+  "sharpe": 0.639272,
   "maxdd": -0.517588,
-  "months": 1041
+  "months": 1043
  },
  "trend": {
-  "cagr": 0.066157,
-  "vol": 0.091144,
-  "sharpe": 0.75085,
+  "cagr": 0.065709,
+  "vol": 0.090942,
+  "sharpe": 0.747668,
   "maxdd": -0.328845,
-  "months": 1041
+  "months": 1043
  },
  "now": {
-  "date": "2026-09",
+  "date": "2026-11",
   "state": {
    "trend_on": true,
    "vol_tercile": 0,
@@ -410,10 +410,10 @@
   },
   "states": "trend_dd",
   "q": [
-   0.036289,
-   0.039996,
-   0.04262,
-   0.042147
+   0.036529,
+   0.040254,
+   0.042903,
+   0.042465
   ],
   "action": 1.0
  },
@@ -424,7 +424,7 @@
    "cape": 0,
    "dd": 0,
    "action": 1.0,
-   "months": 14
+   "months": 13
   },
   {
    "trend_on": false,
@@ -464,7 +464,7 @@
    "cape": 2,
    "dd": 0,
    "action": 1.0,
-   "months": 15
+   "months": 14
   },
   {
    "trend_on": false,
@@ -480,7 +480,7 @@
    "cape": 0,
    "dd": 0,
    "action": 1.0,
-   "months": 18
+   "months": 19
   },
   {
    "trend_on": false,
@@ -520,7 +520,7 @@
    "cape": 2,
    "dd": 0,
    "action": 1.0,
-   "months": 14
+   "months": 15
   },
   {
    "trend_on": false,
@@ -632,7 +632,7 @@
    "cape": 2,
    "dd": 0,
    "action": 1.0,
-   "months": 199
+   "months": 202
   },
   {
    "trend_on": true,
@@ -680,7 +680,7 @@
    "cape": 1,
    "dd": 0,
    "action": 1.0,
-   "months": 98
+   "months": 99
   },
   {
    "trend_on": true,
@@ -688,7 +688,7 @@
    "cape": 1,
    "dd": 1,
    "action": 0.5,
-   "months": 19
+   "months": 20
   },
   {
    "trend_on": true,
@@ -696,7 +696,7 @@
    "cape": 2,
    "dd": 0,
    "action": 1.0,
-   "months": 111
+   "months": 108
   },
   {
    "trend_on": true,
@@ -704,7 +704,7 @@
    "cape": 2,
    "dd": 1,
    "action": 0.5,
-   "months": 11
+   "months": 12
   },
   {
    "trend_on": true,
@@ -776,7 +776,7 @@
    "cape": 2,
    "dd": 2,
    "action": 1.0,
-   "months": 14
+   "months": 15
   }
  ],
  "curve": {
@@ -1125,12 +1125,12 @@
    5.1822,
    5.1895,
    5.2483,
-   5.2583,
-   5.3887,
-   5.4634,
-   5.4668,
-   5.5637,
-   5.622
+   5.2844,
+   5.4113,
+   5.4845,
+   5.4867,
+   5.5815,
+   5.6375
   ],
   "hold": [
    0.0057,
@@ -1300,13 +1300,13 @@
    5.7546,
    5.5534,
    5.5645,
-   5.6807,
-   5.7488,
-   5.8791,
-   5.9538,
-   5.9966,
-   6.0934,
-   6.1517
+   5.6806,
+   5.7454,
+   5.8724,
+   5.9456,
+   5.987,
+   6.0818,
+   6.1378
   ],
   "trend": [
    0.0057,
@@ -1476,19 +1476,19 @@
    5.122,
    5.0613,
    5.0613,
-   5.1809,
-   5.249,
-   5.3793,
-   5.454,
-   5.3836,
-   5.4805,
-   5.5388
+   5.1814,
+   5.2462,
+   5.3732,
+   5.4464,
+   5.3751,
+   5.4699,
+   5.5259
   ]
  },
  "findings": [
-  "A reinforcement-learning sizing agent (risk averse cautious prior pooled, the best of 5 configurations), retrained every year and judged out of sample since 1940: Sharpe 0.73 against 0.64 for holding and 0.75 for the trend rule; worst drawdown -33% against -52%; real growth 6.7% a year against 7.4%.",
-  "Its Sharpe gain over holding is +0.09 with a 90% bootstrap range of +0.02 to +0.17; after deflating for the 15 configurations and variants tried, the chance its edge over holding is real is 0%.",
+  "A reinforcement-learning sizing agent (risk averse cautious prior pooled, the best of 5 configurations), retrained every year and judged out of sample since 1940: Sharpe 0.74 against 0.64 for holding and 0.75 for the trend rule; worst drawdown -33% against -52%; real growth 6.7% a year against 7.3%.",
+  "Its Sharpe gain over holding is +0.10 with a 90% bootstrap range of +0.03 to +0.17; after deflating for the 15 configurations and variants tried, the chance its edge over holding is real is 0%.",
   "It averaged 0.81x exposure, sat out 0% of months and levered 0%. Today's state calls for 1.0x.",
-  "Version 0.25 walked forward 11 variants against the v0.24 agent (Sharpe 0.61): risk averse cautious prior pooled raised Sharpe with a 90% bootstrap range above zero. On CRRA utility (risk aversion 2.5, the level at which holding is optimal before 1940) 8 beat the v0.24 agent with a range above zero, mostly by holding more stock, and 2 beat holding itself."
+  "Version 0.25 walked forward 11 variants against the v0.24 agent (Sharpe 0.60): risk averse cautious prior pooled raised Sharpe with a 90% bootstrap range above zero. On CRRA utility (risk aversion 2.5, the level at which holding is optimal before 1940) 8 beat the v0.24 agent with a range above zero, mostly by holding more stock, and 2 beat holding itself."
  ]
 }

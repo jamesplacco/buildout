@@ -3,8 +3,8 @@
  "source": "Shiller S&P 500 data, BLS CPI-U, 10-year Treasury, EIA Brent, CBOE VIX, monthly gold (GitHub mirrors of public datasets)",
  "panel": {
   "start": "1871-02",
-  "end": "2026-09",
-  "months": 1868
+  "end": "2026-11",
+  "months": 1870
  },
  "hedge": {
   "rows": [
@@ -25,21 +25,21 @@
    {
     "bucket": "2 to 3%",
     "months": 359,
-    "mean_corr": -0.037078,
+    "mean_corr": -0.037425,
     "median_corr": -0.080087,
     "share_hedging": 0.571031
    },
    {
     "bucket": "3 to 4%",
-    "months": 182,
-    "mean_corr": 0.129448,
-    "median_corr": 0.161663,
-    "share_hedging": 0.269231
+    "months": 184,
+    "mean_corr": 0.127165,
+    "median_corr": 0.160968,
+    "share_hedging": 0.271739
    },
    {
     "bucket": "4 to 6%",
     "months": 232,
-    "mean_corr": 0.263832,
+    "mean_corr": 0.263795,
     "median_corr": 0.309989,
     "share_hedging": 0.125
    },
@@ -61,7 +61,7 @@
    0.0275,
    0.0425
   ],
-  "trained_through": "2016-09",
+  "trained_through": "2016-11",
   "walk_forward": [
    {
     "from": "1904-01",
@@ -100,9 +100,9 @@
    },
    {
     "from": "2004-01",
-    "to": "2016-09",
+    "to": "2016-11",
     "cut": 0.0275,
-    "oos_gap": 0.504,
+    "oos_gap": 0.5042,
     "held": true
    }
   ],
@@ -111,77 +111,77 @@
    "block_months": 36,
    "cut_p05": 0.0275,
    "cut_p95": 0.0425,
-   "gap_p05": 0.3449,
-   "gap_p95": 0.5517,
+   "gap_p05": 0.3465,
+   "gap_p95": 0.549,
    "independent_windows": 47
   },
   "holdout": {
-   "from": "2016-10",
+   "from": "2016-12",
    "months": 120,
-   "gap": 0.4302,
+   "gap": 0.419,
    "agrees": true
   },
   "experiment": {
    "from": "1901-01",
-   "to": "2026-09",
-   "months": 1509,
+   "to": "2026-11",
+   "months": 1511,
    "hedge": 0.3,
    "best_tail_rule": "correlation_only",
    "inflation_adds_value": false,
    "note": "Information-timed and out of sample; 36-month windows overlap, so treat differences under ~0.2 points a month as noise.",
    "rules": {
     "never": {
-     "mean": 0.00888,
-     "vol": 0.14653,
+     "mean": 0.00886,
+     "vol": 0.14638,
      "worst5": -0.09602,
      "cvar5": -0.09654,
      "share_on": 0.0,
-     "growth": 0.10024,
-     "per_unit_vol_tail": -0.65524
+     "growth": 0.09998,
+     "per_unit_vol_tail": -0.65594
     },
     "always": {
-     "mean": 0.00885,
-     "vol": 0.14779,
-     "worst5": -0.09546,
-     "cvar5": -0.0965,
+     "mean": 0.00883,
+     "vol": 0.14763,
+     "worst5": -0.09547,
+     "cvar5": -0.09642,
      "share_on": 1.0,
-     "growth": 0.09971,
-     "per_unit_vol_tail": -0.64594
+     "growth": 0.09947,
+     "per_unit_vol_tail": -0.64668
     },
     "correlation_only": {
-     "mean": 0.00889,
-     "vol": 0.14595,
+     "mean": 0.00887,
+     "vol": 0.1458,
      "worst5": -0.09519,
      "cvar5": -0.09586,
-     "share_on": 0.31345,
-     "growth": 0.1005,
-     "per_unit_vol_tail": -0.65221
+     "share_on": 0.31304,
+     "growth": 0.10023,
+     "per_unit_vol_tail": -0.65291
     },
     "correlation_and_inflation": {
-     "mean": 0.00887,
-     "vol": 0.14597,
+     "mean": 0.00885,
+     "vol": 0.14582,
      "worst5": -0.09526,
      "cvar5": -0.09593,
-     "share_on": 0.27634,
-     "growth": 0.10016,
-     "per_unit_vol_tail": -0.65259
+     "share_on": 0.27598,
+     "growth": 0.0999,
+     "per_unit_vol_tail": -0.65328
     },
     "less_equity": {
-     "mean": 0.00896,
-     "vol": 0.14779,
-     "worst5": -0.09684,
-     "cvar5": -0.09737,
+     "mean": 0.00893,
+     "vol": 0.14763,
+     "worst5": -0.09683,
+     "cvar5": -0.09736,
      "share_on": 0.0,
-     "growth": 0.10104,
-     "equity_scale": 1.00858,
-     "per_unit_vol_tail": -0.65524
+     "growth": 0.10076,
+     "equity_scale": 1.00851,
+     "per_unit_vol_tail": -0.65594
     }
    }
   },
   "latest": {
-   "month": "2026-09",
-   "corr": 0.151917,
-   "infl_avg": 0.030623
+   "month": "2026-11",
+   "corr": -0.054855,
+   "infl_avg": 0.033962
   },
   "decades": {
    "1870": 0.039,
@@ -199,9 +199,9 @@
    "1990": 0.376,
    "2000": -0.163,
    "2010": -0.402,
-   "2020": -0.02
+   "2020": -0.023
   },
-  "n": 1833,
+  "n": 1835,
   "start": "1874-01",
   "line60": 0.0275,
   "zone60": [
@@ -210,13 +210,13 @@
   ],
   "split": {
    "cut": 0.0425,
-   "below": 0.511048,
+   "below": 0.511032,
    "above": 0.067442
   }
  },
  "tails": {
-  "months": 1868,
-  "sigma": 0.040243,
+  "months": 1870,
+  "sigma": 0.040207,
   "alpha": 2.15,
   "rows": [
    {
@@ -234,7 +234,7 @@
    {
     "k": 5,
     "obs": 5,
-    "exp": 0.000535,
+    "exp": 0.000536,
     "every": 291000.0
    },
    {
@@ -274,34 +274,34 @@
  },
  "roc": {
   "since": "1880",
-  "until": "2023-06",
-  "uncond": 0.084207,
+  "until": "2025-11",
+  "uncond": 0.085632,
   "rows": [
    {
     "state": "Growth up, accelerating",
-    "n": 588,
-    "mean": 0.061893,
-    "median": 0.067427,
-    "up": 0.617
+    "n": 609,
+    "mean": 0.065684,
+    "median": 0.071289,
+    "up": 0.631
    },
    {
     "state": "Growth up, decelerating",
-    "n": 463,
-    "mean": 0.070202,
-    "median": 0.064075,
-    "up": 0.657
+    "n": 468,
+    "mean": 0.070823,
+    "median": 0.065106,
+    "up": 0.66
    },
    {
     "state": "Growth down, accelerating",
-    "n": 209,
-    "mean": 0.108806,
-    "median": 0.08586,
-    "up": 0.722
+    "n": 212,
+    "mean": 0.110514,
+    "median": 0.086272,
+    "up": 0.726
    },
    {
     "state": "Growth down, decelerating",
     "n": 462,
-    "mean": 0.115512,
+    "mean": 0.11551,
     "median": 0.125188,
     "up": 0.766
    }
@@ -495,9 +495,9 @@
   ]
  },
  "vix": {
-  "half_life": 33.7,
-  "median": 17.57,
-  "above30": 0.078919,
+  "half_life": 33.6,
+  "median": 17.58,
+  "above30": 0.078911,
   "s30": {
    "n": 16,
    "mean": 0.05174,
@@ -592,7 +592,7 @@
   },
   "s40": {
    "n": 9,
-   "mean": 0.11758,
+   "mean": 0.117581,
    "up": 0.778,
    "events": [
     {
@@ -645,8 +645,8 @@
  },
  "spells": {
   "median": 29.0,
-  "latest": 0.037377,
-  "month": "2026-09",
+  "latest": 0.040221,
+  "month": "2026-10",
   "eps": [
    {
     "from": "1916-03",
@@ -719,14 +719,14 @@
  "gold": {
   "since": "1972",
   "high_infl": {
-   "months": 212,
-   "gold": 0.085533,
-   "stocks": 0.007997
+   "months": 214,
+   "gold": 0.084414,
+   "stocks": 0.008864
   },
   "low_infl": {
    "months": 445,
    "gold": 0.066931,
-   "stocks": 0.118116
+   "stocks": 0.117897
   },
   "stocks_down15": {
    "months": 62,
@@ -739,91 +739,91 @@
    {
     "d": 1,
     "lo": 4.78,
-    "hi": 9.13,
-    "f": 0.118443,
+    "hi": 9.14,
+    "f": 0.118249,
     "w": 0.018087,
     "b": 0.199585,
-    "n": 163
+    "n": 164
    },
    {
     "d": 2,
-    "lo": 9.14,
-    "hi": 11.11,
-    "f": 0.098354,
+    "lo": 9.15,
+    "hi": 11.13,
+    "f": 0.098994,
     "w": 0.012468,
     "b": 0.184399,
-    "n": 163
+    "n": 164
    },
    {
     "d": 3,
-    "lo": 11.13,
-    "hi": 12.63,
-    "f": 0.085903,
+    "lo": 11.14,
+    "hi": 12.67,
+    "f": 0.085357,
     "w": -0.023184,
     "b": 0.153954,
-    "n": 163
+    "n": 162
    },
    {
     "d": 4,
-    "lo": 12.67,
-    "hi": 14.59,
-    "f": 0.056986,
+    "lo": 12.68,
+    "hi": 14.61,
+    "f": 0.057206,
     "w": -0.041508,
     "b": 0.151919,
     "n": 163
    },
    {
     "d": 5,
-    "lo": 14.61,
-    "hi": 16.06,
-    "f": 0.065174,
+    "lo": 14.62,
+    "hi": 16.07,
+    "f": 0.06473,
     "w": -0.046339,
     "b": 0.161303,
     "n": 163
    },
    {
     "d": 6,
-    "lo": 16.07,
-    "hi": 17.55,
-    "f": 0.063418,
+    "lo": 16.08,
+    "hi": 17.56,
+    "f": 0.06278,
     "w": -0.036904,
     "b": 0.157056,
-    "n": 163
+    "n": 164
    },
    {
     "d": 7,
-    "lo": 17.56,
-    "hi": 19.17,
-    "f": 0.054247,
+    "lo": 17.57,
+    "hi": 19.2,
+    "f": 0.054648,
     "w": -0.039682,
     "b": 0.146314,
     "n": 162
    },
    {
     "d": 8,
-    "lo": 19.2,
-    "hi": 21.4,
-    "f": 0.056059,
+    "lo": 19.21,
+    "hi": 21.41,
+    "f": 0.056604,
     "w": -0.032878,
     "b": 0.142901,
     "n": 164
    },
    {
     "d": 9,
-    "lo": 21.41,
-    "hi": 25.05,
-    "f": 0.039846,
+    "lo": 21.44,
+    "hi": 25.16,
+    "f": 0.03938,
     "w": -0.039681,
     "b": 0.127718,
     "n": 162
    },
    {
     "d": 10,
-    "lo": 25.12,
+    "lo": 25.17,
     "hi": 44.2,
-    "f": 0.034239,
+    "f": 0.03483,
     "w": -0.059239,
-    "b": 0.118442,
+    "b": 0.117538,
     "n": 163
    }
   ],
@@ -832,6 +832,6 @@
    "mean": -0.010196,
    "max": 0.044874
   },
-  "n": 1629
+  "n": 1631
  }
 }

@@ -3,17 +3,17 @@
  "checks": {
   "tails_month": {
    "series": "S&P 500 real total return, monthly since 1871",
-   "n": 1868,
-   "kurtosis": 20.924007,
+   "n": 1870,
+   "kurtosis": 20.968861,
    "jb_p": 0.0,
    "hill_alpha": 3.111506,
    "threshold_sd": 3.0,
    "observed_beyond": 23,
-   "gaussian_expects": 5.043219,
-   "ratio": 4.560579,
-   "var99_empirical": -0.114862,
-   "var99_normal": -0.088198,
-   "var_understatement": 0.302314,
+   "gaussian_expects": 5.048619,
+   "ratio": 4.555702,
+   "var99_empirical": -0.114827,
+   "var99_normal": -0.088143,
+   "var_understatement": 0.302739,
    "status": "broken"
   },
   "tails_day": {
@@ -33,25 +33,25 @@
   },
   "dependence": {
    "returns": {
-    "Q": 152.687448,
-    "p": 1.614e-26,
-    "rho1": 0.25956
+    "Q": 153.845061,
+    "p": 9.394e-27,
+    "rho1": 0.260576
    },
    "squared": {
-    "Q": 278.426085,
-    "p": 1.569e-52,
-    "rho1": 0.091735
+    "Q": 279.008721,
+    "p": 1.184e-52,
+    "rho1": 0.09181
    },
-   "n": 1868,
-   "n_effective": 1144.677364,
+   "n": 1870,
+   "n_effective": 1145.915458,
    "working_rho1": 0.25,
    "status": "broken"
   },
   "stability": {
    "sup_f": {
-    "F": 1.536436,
+    "F": 1.498631,
     "at": 599,
-    "p": 0.875
+    "p": 0.905
    },
    "break_date": "1921-01",
    "sharpe30_min": 0.202561,
@@ -63,54 +63,54 @@
    "status": "strained"
   },
   "correlation": {
-   "full": 0.142673,
-   "share_windows_positive": 0.732332,
+   "full": 0.142288,
+   "share_windows_positive": 0.737875,
    "low_inflation": 0.012672,
-   "high_inflation": 0.299339,
-   "months_high": 697,
+   "high_inflation": 0.293796,
+   "months_high": 735,
    "window_min": -0.770241,
    "window_max": 0.696218,
    "status": "broken"
   },
   "trend": {
    "sharpe_gain_by_delay": {
-    "1": 0.237224,
-    "2": 0.082119,
-    "3": 0.030009,
-    "4": -0.005084,
-    "6": -0.084823
+    "1": 0.236846,
+    "2": 0.081777,
+    "3": 0.029659,
+    "4": -0.005386,
+    "6": -0.085012
    },
-   "breakeven_cost": 0.005592,
-   "switches_per_year": 1.342612,
-   "hold_sharpe": 0.558453,
+   "breakeven_cost": 0.005569,
+   "switches_per_year": 1.341176,
+   "hold_sharpe": 0.55704,
    "status": "holds"
   },
   "kelly": {
-   "full": 3.957408,
+   "full": 3.950623,
    "window_years": 30,
    "min": 1.360444,
    "max": 8.007138,
    "share_over_2x": 0.007937,
-   "share_below_half": 0.142857,
-   "last_window": 4.962022,
+   "share_below_half": 0.134921,
+   "last_window": 4.775441,
    "last_window_ci90": [
-    2.049081,
-    7.874964
+    1.877598,
+    7.673284
    ],
    "status": "strained"
   },
   "hedge": {
    "weight": 0.3,
-   "sigma_bond": 0.102699,
+   "sigma_bond": 0.102953,
    "sigma_book": 0.18,
-   "rho_star": -0.085582,
+   "rho_star": -0.085794,
    "now": null,
    "status": null
   },
   "testing": {
    "n": 34,
-   "p05": 15,
-   "t3": 8,
+   "p05": 13,
+   "t3": 9,
    "holm": 8
   },
   "garch": {
@@ -120,9 +120,9 @@
   "kappa": {
    "series": {
     "S&P 500, monthly": {
-     "kappa": 0.128954,
+     "kappa": 0.134181,
      "n": 30,
-     "n_equivalent_30": 38.588814
+     "n_equivalent_30": 39.046365
     },
     "Brent, daily": {
      "kappa": 0.212066,
@@ -130,14 +130,14 @@
      "n_equivalent_30": 47.413113
     },
     "Henry Hub gas, daily": {
-     "kappa": 0.382009,
+     "kappa": 0.34174,
      "n": 30,
-     "n_equivalent_30": 85.834204
+     "n_equivalent_30": 72.535294
     },
     "VIX, daily change": {
-     "kappa": 0.155739,
+     "kappa": 0.141173,
      "n": 30,
-     "n_equivalent_30": 41.054621
+     "n_equivalent_30": 39.675707
     },
     "Gaussian (check)": {
      "kappa": 0.0,
@@ -148,9 +148,9 @@
    "status": "strained"
   },
   "ml": {
-   "skill": 0.039837,
+   "skill": 0.039513,
    "pbo": 0.821429,
-   "novelty_pct": 0.288889,
+   "novelty_pct": 0.17344,
    "status": "holds"
   },
   "fragility": {
@@ -353,19 +353,19 @@
    "months": 600,
    "cost": 0.001,
    "all": {
-    "trend_sharpe": 0.5475,
-    "trend_dd": 0.9175,
-    "mix_sharpe": 0.8775,
-    "corr_median": 0.143446,
+    "trend_sharpe": 0.5375,
+    "trend_dd": 0.8625,
+    "mix_sharpe": 0.8825,
+    "corr_median": 0.145405,
     "mix_dd": 1.0
    },
    "inflation": {
-    "trend_sharpe": 0.75,
+    "trend_sharpe": 0.7425,
     "trend_dd": 0.965,
     "mix_sharpe": 0.0375,
-    "corr_median": 0.355627,
-    "mix_dd": 0.8125,
-    "pool_months": 443
+    "corr_median": 0.353615,
+    "mix_dd": 0.845,
+    "pool_months": 459
    }
   }
  },
