@@ -48,7 +48,7 @@
     "quality_grade": "low"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 1.87,
     "erp": 0.045,
     "inflation": 0.025,
@@ -58,7 +58,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 5190.897,
-   "discount_rate": 0.132922,
+   "discount_rate": 0.13422,
    "m0": 0.395303,
    "m_star": 0.407407,
    "pe": 27.063459,
@@ -66,12 +66,12 @@
    "ev_ebit": 26.272514,
    "fcf_yield": 0.024331,
    "owner_fcf_yield": 0.022943,
-   "implied_growth": 0.241965,
-   "implied_real_pct": 21.696533,
-   "terminal_share": 0.596502,
+   "implied_growth": 0.244482,
+   "implied_real_pct": 21.948219,
+   "terminal_share": 0.59427,
    "base_rate_bucket": "over_50b",
-   "p_achieve": 0.00282,
-   "p_at_or_below": 0.99718,
+   "p_achieve": 0.002795,
+   "p_at_or_below": 0.997205,
    "own_growth": 0.8338,
    "verdict": {
     "code": "extreme",
@@ -80,12 +80,12 @@
    "why": [
     {
      "driver": "base_rate",
-     "points": 20.50275,
+     "points": 20.754436,
      "text": "Outside view: only 0.3% of companies with sales above $50 billion grew at least 22% a year in real terms for a decade."
     },
     {
      "driver": "margin",
-     "points": 5.071593,
+     "points": 5.081495,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (27% instead of 41%), the growth required rises 5.1 points."
     },
     {
@@ -102,22 +102,22 @@
    "why_right": [
     {
      "driver": "momentum",
-     "points": 59.183467,
+     "points": 58.931781,
      "text": "Momentum: revenue grew 83% last year; the price only needs it to average 24%. It already assumes a slowdown."
     },
     {
      "driver": "margin_expansion",
-     "points": 4.791565,
+     "points": 4.801679,
      "text": "Margins: if the steady-state free cash flow margin rose to 60% from 41% (mix shift, operating leverage), the growth required falls 4.8 points."
     },
     {
      "driver": "discount_rate",
-     "points": 1.987414,
-     "text": "Rates: 60% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.0 points. A buyer here is partly betting on rates or the risk premium falling."
+     "points": 1.975761,
+     "text": "Rates: 59% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.0 points. A buyer here is partly betting on rates or the risk premium falling."
     }
    ],
-   "value_at_p90_growth": 2097.737655,
-   "price_to_p90_value": 2.488395
+   "value_at_p90_growth": 2067.706637,
+   "price_to_p90_value": 2.524536
   },
   "MSFT": {
    "ticker": "MSFT",
@@ -161,7 +161,7 @@
     "quality_grade": "mixed"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 1.0,
     "erp": 0.045,
     "inflation": 0.025,
@@ -171,7 +171,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 3908.638,
-   "discount_rate": 0.093908,
+   "discount_rate": 0.095206,
    "m0": 0.136821,
    "m_star": 0.386256,
    "pe": 27.693839,
@@ -179,53 +179,53 @@
    "ev_ebit": 23.951309,
    "fcf_yield": 0.015179,
    "owner_fcf_yield": 0.012,
-   "implied_growth": 0.122461,
-   "implied_real_pct": 9.746148,
-   "terminal_share": 0.713959,
+   "implied_growth": 0.125587,
+   "implied_real_pct": 10.058737,
+   "terminal_share": 0.710999,
    "base_rate_bucket": "over_50b",
-   "p_achieve": 0.050556,
-   "p_at_or_below": 0.949444,
+   "p_achieve": 0.041502,
+   "p_at_or_below": 0.958498,
    "own_growth": 0.1779,
    "verdict": {
-    "code": "within",
-    "text": "The price implies about 12% a year (10% real), inside the range companies this size have achieved (5% did at least that)."
+    "code": "exuberant",
+    "text": "The price needs about 13% a year for ten years (10% real), achieved by about 4.2% of companies this size."
    },
    "why": [
     {
      "driver": "depreciation",
-     "points": 11.003339,
+     "points": 11.036667,
      "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 11.0 points higher. The price may be capitalizing earnings the build will absorb."
     },
     {
      "driver": "base_rate",
-     "points": 8.552365,
-     "text": "Outside view: only 5.1% of companies with sales above $50 billion grew at least 10% a year in real terms for a decade."
+     "points": 8.864954,
+     "text": "Outside view: only 4.2% of companies with sales above $50 billion grew at least 10% a year in real terms for a decade."
     },
     {
      "driver": "margin",
-     "points": 4.819571,
+     "points": 4.834602,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (26% instead of 39%), the growth required rises 4.8 points."
     }
    ],
    "why_right": [
     {
      "driver": "momentum",
-     "points": 5.543852,
-     "text": "Momentum: revenue grew 18% last year; the price only needs it to average 12%. It already assumes a slowdown."
+     "points": 5.231263,
+     "text": "Momentum: revenue grew 18% last year; the price only needs it to average 13%. It already assumes a slowdown."
     },
     {
      "driver": "margin_expansion",
-     "points": 4.706128,
+     "points": 4.721405,
      "text": "Margins: if the steady-state free cash flow margin rose to 58% from 39% (mix shift, operating leverage), the growth required falls 4.7 points."
     },
     {
      "driver": "discount_rate",
-     "points": 2.540418,
+     "points": 2.508529,
      "text": "Rates: 71% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.5 points. A buyer here is partly betting on rates or the risk premium falling."
     }
    ],
-   "value_at_p90_growth": 3522.656916,
-   "price_to_p90_value": 1.121313
+   "value_at_p90_growth": 3437.805558,
+   "price_to_p90_value": 1.148989
   },
   "GOOGL": {
    "ticker": "GOOGL",
@@ -279,7 +279,7 @@
     "quality_grade": "low"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 1.21,
     "erp": 0.045,
     "inflation": 0.025,
@@ -289,7 +289,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 3752.628,
-   "discount_rate": 0.102075,
+   "discount_rate": 0.103368,
    "m0": -0.022632,
    "m_star": 0.257159,
    "pe": 16.419595,
@@ -297,31 +297,31 @@
    "ev_ebit": 23.905744,
    "fcf_yield": 0.005103,
    "owner_fcf_yield": -0.002755,
-   "implied_growth": 0.158703,
-   "implied_real_pct": 13.370338,
-   "terminal_share": 0.761446,
+   "implied_growth": 0.161731,
+   "implied_real_pct": 13.673071,
+   "terminal_share": 0.758857,
    "base_rate_bucket": "over_50b",
-   "p_achieve": 0.021702,
-   "p_at_or_below": 0.978298,
+   "p_achieve": 0.019892,
+   "p_at_or_below": 0.980108,
    "own_growth": 0.2005,
    "verdict": {
     "code": "exuberant",
-    "text": "The price needs about 16% a year for ten years (13% real), achieved by about 2.2% of companies this size."
+    "text": "The price needs about 16% a year for ten years (14% real), achieved by about 2.0% of companies this size."
    },
    "why": [
     {
      "driver": "depreciation",
-     "points": 23.959241,
+     "points": 24.035358,
      "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 24.0 points higher. The price may be capitalizing earnings the build will absorb."
     },
     {
      "driver": "base_rate",
-     "points": 12.176555,
-     "text": "Outside view: only 2.2% of companies with sales above $50 billion grew at least 13% a year in real terms for a decade."
+     "points": 12.479288,
+     "text": "Outside view: only 2.0% of companies with sales above $50 billion grew at least 14% a year in real terms for a decade."
     },
     {
      "driver": "margin",
-     "points": 5.157029,
+     "points": 5.173505,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (17% instead of 26%), the growth required rises 5.2 points."
     },
     {
@@ -338,22 +338,22 @@
    "why_right": [
     {
      "driver": "margin_expansion",
-     "points": 4.994002,
+     "points": 5.01013,
      "text": "Margins: if the steady-state free cash flow margin rose to 39% from 26% (mix shift, operating leverage), the growth required falls 5.0 points."
     },
     {
      "driver": "momentum",
-     "points": 4.179662,
+     "points": 3.876929,
      "text": "Momentum: revenue grew 20% last year; the price only needs it to average 16%. It already assumes a slowdown."
     },
     {
      "driver": "discount_rate",
-     "points": 2.447521,
+     "points": 2.422261,
      "text": "Rates: 76% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.4 points. A buyer here is partly betting on rates or the risk premium falling."
     }
    ],
-   "value_at_p90_growth": 2587.694935,
-   "price_to_p90_value": 1.49554
+   "value_at_p90_growth": 2529.1136,
+   "price_to_p90_value": 1.53018
   },
   "AMZN": {
    "ticker": "AMZN",
@@ -402,7 +402,7 @@
     "quality_grade": "low"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 1.4,
     "erp": 0.045,
     "inflation": 0.025,
@@ -412,7 +412,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 2747.899,
-   "discount_rate": 0.108391,
+   "discount_rate": 0.109677,
    "m0": -0.083723,
    "m_star": 0.086618,
    "pe": 19.958599,
@@ -420,16 +420,16 @@
    "ev_ebit": 26.329446,
    "fcf_yield": -0.017432,
    "owner_fcf_yield": -0.02482,
-   "implied_growth": 0.22231,
-   "implied_real_pct": 19.731005,
-   "terminal_share": 0.878547,
+   "implied_growth": 0.225434,
+   "implied_real_pct": 20.043367,
+   "terminal_share": 0.876503,
    "base_rate_bucket": "over_50b",
-   "p_achieve": 0.003472,
-   "p_at_or_below": 0.996528,
+   "p_achieve": 0.002985,
+   "p_at_or_below": 0.997015,
    "own_growth": 0.1577,
    "verdict": {
     "code": "extreme",
-    "text": "The price needs about 22% a year of revenue growth for ten years (20% real). Only 0.3% of companies this size ever did that."
+    "text": "The price needs about 23% a year of revenue growth for ten years (20% real). Only 0.3% of companies this size ever did that."
    },
    "why": [
     {
@@ -439,17 +439,17 @@
     },
     {
      "driver": "base_rate",
-     "points": 18.537222,
+     "points": 18.849584,
      "text": "Outside view: only 0.3% of companies with sales above $50 billion grew at least 20% a year in real terms for a decade."
     },
     {
      "driver": "expectations",
-     "points": 6.461005,
-     "text": "Expectations: the price needs 22% a year for a decade, faster than the 16% the company grew last year."
+     "points": 6.773367,
+     "text": "Expectations: the price needs 23% a year for a decade, faster than the 16% the company grew last year."
     },
     {
      "driver": "margin",
-     "points": 5.758916,
+     "points": 5.779239,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (6% instead of 9%), the growth required rises 5.8 points."
     },
     {
@@ -461,17 +461,17 @@
    "why_right": [
     {
      "driver": "margin_expansion",
-     "points": 5.486464,
+     "points": 5.505245,
      "text": "Margins: if the steady-state free cash flow margin rose to 13% from 9% (mix shift, operating leverage), the growth required falls 5.5 points."
     },
     {
      "driver": "discount_rate",
-     "points": 2.524975,
+     "points": 2.502548,
      "text": "Rates: 88% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.5 points. A buyer here is partly betting on rates or the risk premium falling."
     }
    ],
-   "value_at_p90_growth": 925.754777,
-   "price_to_p90_value": 2.905737
+   "value_at_p90_growth": 899.116374,
+   "price_to_p90_value": 2.991826
   },
   "META": {
    "ticker": "META",
@@ -525,7 +525,7 @@
     "quality_grade": "low"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 1.45,
     "erp": 0.045,
     "inflation": 0.025,
@@ -535,7 +535,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 1608.473,
-   "discount_rate": 0.111474,
+   "discount_rate": 0.112762,
    "m0": -0.007521,
    "m_star": 0.269409,
    "pe": 21.395633,
@@ -543,16 +543,16 @@
    "ev_ebit": 20.263206,
    "fcf_yield": 0.015606,
    "owner_fcf_yield": -0.001129,
-   "implied_growth": 0.150371,
-   "implied_real_pct": 12.537089,
-   "terminal_share": 0.721628,
+   "implied_growth": 0.153115,
+   "implied_real_pct": 12.811524,
+   "terminal_share": 0.719139,
    "base_rate_bucket": "over_50b",
-   "p_achieve": 0.026684,
-   "p_at_or_below": 0.973316,
+   "p_achieve": 0.025043,
+   "p_at_or_below": 0.974957,
    "own_growth": 0.2752,
    "verdict": {
     "code": "exuberant",
-    "text": "The price needs about 15% a year for ten years (13% real), achieved by about 2.7% of companies this size."
+    "text": "The price needs about 15% a year for ten years (13% real), achieved by about 2.5% of companies this size."
    },
    "why": [
     {
@@ -562,12 +562,12 @@
     },
     {
      "driver": "base_rate",
-     "points": 11.343306,
-     "text": "Outside view: only 2.7% of companies with sales above $50 billion grew at least 13% a year in real terms for a decade."
+     "points": 11.617741,
+     "text": "Outside view: only 2.5% of companies with sales above $50 billion grew at least 13% a year in real terms for a decade."
     },
     {
      "driver": "margin",
-     "points": 5.154556,
+     "points": 5.169638,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 27%), the growth required rises 5.2 points."
     },
     {
@@ -579,22 +579,22 @@
    "why_right": [
     {
      "driver": "momentum",
-     "points": 12.482911,
+     "points": 12.208476,
      "text": "Momentum: revenue grew 28% last year; the price only needs it to average 15%. It already assumes a slowdown."
     },
     {
      "driver": "margin_expansion",
-     "points": 5.00588,
+     "points": 5.020745,
      "text": "Margins: if the steady-state free cash flow margin rose to 40% from 27% (mix shift, operating leverage), the growth required falls 5.0 points."
     },
     {
      "driver": "discount_rate",
-     "points": 2.208583,
+     "points": 2.189784,
      "text": "Rates: 72% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.2 points. A buyer here is partly betting on rates or the risk premium falling."
     }
    ],
-   "value_at_p90_growth": 1141.577245,
-   "price_to_p90_value": 1.410329
+   "value_at_p90_growth": 1117.317243,
+   "price_to_p90_value": 1.440952
   },
   "AVGO": {
    "ticker": "AVGO",
@@ -638,7 +638,7 @@
     "quality_grade": "mixed"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 1.98,
     "erp": 0.045,
     "inflation": 0.025,
@@ -648,7 +648,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 1605.444,
-   "discount_rate": 0.135186,
+   "discount_rate": 0.136478,
    "m0": 0.347021,
    "m_star": 0.262693,
    "pe": 41.029662,
@@ -656,26 +656,26 @@
    "ev_ebit": 36.910153,
    "fcf_yield": 0.025097,
    "owner_fcf_yield": 0.019695,
-   "implied_growth": 0.312482,
-   "implied_real_pct": 28.748154,
-   "terminal_share": 0.609384,
+   "implied_growth": 0.315108,
+   "implied_real_pct": 29.010841,
+   "terminal_share": 0.607207,
    "base_rate_bucket": "over_50b",
-   "p_achieve": 0.002118,
-   "p_at_or_below": 0.997882,
+   "p_achieve": 0.002092,
+   "p_at_or_below": 0.997908,
    "own_growth": 0.4869,
    "verdict": {
     "code": "extreme",
-    "text": "The price needs about 31% a year of revenue growth for ten years (29% real). Only 0.2% of companies this size ever did that."
+    "text": "The price needs about 32% a year of revenue growth for ten years (29% real). Only 0.2% of companies this size ever did that."
    },
    "why": [
     {
      "driver": "base_rate",
-     "points": 27.554371,
+     "points": 27.817058,
      "text": "Outside view: only 0.2% of companies with sales above $50 billion grew at least 29% a year in real terms for a decade."
     },
     {
      "driver": "margin",
-     "points": 5.240013,
+     "points": 5.249431,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 26%), the growth required rises 5.2 points."
     },
     {
@@ -687,22 +687,22 @@
    "why_right": [
     {
      "driver": "momentum",
-     "points": 17.441846,
-     "text": "Momentum: revenue grew 49% last year; the price only needs it to average 31%. It already assumes a slowdown."
+     "points": 17.179159,
+     "text": "Momentum: revenue grew 49% last year; the price only needs it to average 32%. It already assumes a slowdown."
     },
     {
      "driver": "margin_expansion",
-     "points": 5.188227,
+     "points": 5.198462,
      "text": "Margins: if the steady-state free cash flow margin rose to 39% from 26% (mix shift, operating leverage), the growth required falls 5.2 points."
     },
     {
      "driver": "discount_rate",
-     "points": 2.083693,
+     "points": 2.071982,
      "text": "Rates: 61% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.1 points. A buyer here is partly betting on rates or the risk premium falling."
     }
    ],
-   "value_at_p90_growth": 380.85819,
-   "price_to_p90_value": 4.122269
+   "value_at_p90_growth": 375.308513,
+   "price_to_p90_value": 4.183225
   },
   "TSLA": {
    "ticker": "TSLA",
@@ -746,7 +746,7 @@
     "quality_grade": "mixed"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 2.26,
     "erp": 0.045,
     "inflation": 0.025,
@@ -756,7 +756,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 1514.076,
-   "discount_rate": 0.150385,
+   "discount_rate": 0.151683,
    "m0": -0.009626,
    "m_star": 0.026697,
    "pe": 481.665631,
@@ -764,27 +764,27 @@
    "ev_ebit": 449.014235,
    "fcf_yield": 0.002131,
    "owner_fcf_yield": -0.000643,
-   "implied_growth": 0.70346,
-   "implied_real_pct": 67.845995,
-   "terminal_share": 0.791966,
+   "implied_growth": 0.706865,
+   "implied_real_pct": 68.186456,
+   "terminal_share": 0.790349,
    "base_rate_bucket": "over_50b",
    "p_achieve": 0.0,
    "p_at_or_below": 1.0,
    "own_growth": 0.083,
    "verdict": {
     "code": "extreme",
-    "text": "The price needs about 70% a year of revenue growth for ten years (68% real). Fewer than 1 in 1,000 of companies this size ever did that."
+    "text": "The price needs about 71% a year of revenue growth for ten years (68% real). Fewer than 1 in 1,000 of companies this size ever did that."
    },
    "why": [
     {
      "driver": "base_rate",
-     "points": 66.652212,
+     "points": 66.992673,
      "text": "Outside view: fewer than 1 in 1,000 of companies with sales above $50 billion grew at least 68% a year in real terms for a decade."
     },
     {
      "driver": "expectations",
-     "points": 62.045995,
-     "text": "Expectations: the price needs 70% a year for a decade, faster than the 8% the company grew last year."
+     "points": 62.386456,
+     "text": "Expectations: the price needs 71% a year for a decade, faster than the 8% the company grew last year."
     },
     {
      "driver": "depreciation",
@@ -793,24 +793,24 @@
     },
     {
      "driver": "margin",
-     "points": 7.353201,
+     "points": 7.369752,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (2% instead of 3%), the growth required rises 7.4 points."
     }
    ],
    "why_right": [
     {
      "driver": "margin_expansion",
-     "points": 7.054491,
+     "points": 7.070278,
      "text": "Margins: if the steady-state free cash flow margin rose to 4% from 3% (mix shift, operating leverage), the growth required falls 7.1 points."
     },
     {
      "driver": "discount_rate",
-     "points": 2.671942,
+     "points": 2.660119,
      "text": "Rates: 79% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.7 points. A buyer here is partly betting on rates or the risk premium falling."
     }
    ],
-   "value_at_p90_growth": 60.005691,
-   "price_to_p90_value": 25.830883
+   "value_at_p90_growth": 59.577814,
+   "price_to_p90_value": 26.016396
   },
   "ORCL": {
    "ticker": "ORCL",
@@ -874,7 +874,7 @@
     "quality_grade": "low"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 1.99,
     "erp": 0.045,
     "inflation": 0.025,
@@ -884,7 +884,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 470.41,
-   "discount_rate": 0.116972,
+   "discount_rate": 0.118214,
    "m0": -0.467204,
    "m_star": 0.28103,
    "pe": 20.198203,
@@ -892,16 +892,16 @@
    "ev_ebit": 19.123135,
    "fcf_yield": -0.075154,
    "owner_fcf_yield": -0.087751,
-   "implied_growth": 0.198661,
-   "implied_real_pct": 17.366138,
-   "terminal_share": 1.028622,
+   "implied_growth": 0.201517,
+   "implied_real_pct": 17.651696,
+   "terminal_share": 1.027078,
    "base_rate_bucket": "over_50b",
-   "p_achieve": 0.007714,
-   "p_at_or_below": 0.992286,
+   "p_achieve": 0.007202,
+   "p_at_or_below": 0.992798,
    "own_growth": 0.2162,
    "verdict": {
     "code": "extreme",
-    "text": "The price needs about 20% a year of revenue growth for ten years (17% real). Only 0.8% of companies this size ever did that."
+    "text": "The price needs about 20% a year of revenue growth for ten years (18% real). Only 0.7% of companies this size ever did that."
    },
    "why": [
     {
@@ -911,12 +911,12 @@
     },
     {
      "driver": "base_rate",
-     "points": 16.172355,
-     "text": "Outside view: only 0.8% of companies with sales above $50 billion grew at least 17% a year in real terms for a decade."
+     "points": 16.457913,
+     "text": "Outside view: only 0.7% of companies with sales above $50 billion grew at least 18% a year in real terms for a decade."
     },
     {
      "driver": "margin",
-     "points": 6.213464,
+     "points": 6.23676,
      "text": "Margins: if the steady-state free cash flow margin settled a third lower (19% instead of 28%), the growth required rises 6.2 points."
     },
     {
@@ -938,22 +938,22 @@
    "why_right": [
     {
      "driver": "margin_expansion",
-     "points": 5.831787,
-     "text": "Margins: if the steady-state free cash flow margin rose to 42% from 28% (mix shift, operating leverage), the growth required falls 5.8 points."
+     "points": 5.852432,
+     "text": "Margins: if the steady-state free cash flow margin rose to 42% from 28% (mix shift, operating leverage), the growth required falls 5.9 points."
     },
     {
      "driver": "discount_rate",
-     "points": 2.373967,
+     "points": 2.356751,
      "text": "Rates: 103% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.4 points. A buyer here is partly betting on rates or the risk premium falling."
     },
     {
      "driver": "momentum",
-     "points": 1.753862,
+     "points": 1.468304,
      "text": "Momentum: revenue grew 22% last year; the price only needs it to average 20%. It already assumes a slowdown."
     }
    ],
-   "value_at_p90_growth": 90.541418,
-   "price_to_p90_value": 4.22072
+   "value_at_p90_growth": 84.816911,
+   "price_to_p90_value": 4.505587
   },
   "SPCX": {
    "ticker": "SPCX",
@@ -1007,7 +1007,7 @@
     "quality_grade": "low"
    },
    "inputs": {
-    "rf": 0.0493,
+    "rf": 0.0506,
     "beta": 2.73,
     "erp": 0.045,
     "inflation": 0.025,
@@ -1017,7 +1017,7 @@
     "cost_of_debt_spread": 0.012
    },
    "ev": 1948.989,
-   "discount_rate": 0.169828,
+   "discount_rate": 0.171123,
    "m0": -1.376369,
    "m_star": null,
    "pe": -724.637681,
@@ -1305,7 +1305,7 @@
   "years": 10,
   "cost_of_debt_spread": 0.012
  },
- "rf": 0.0493,
+ "rf": 0.0506,
  "labels": {
   "inputs": "Observed (filings, prices)",
   "discount_rate": "Assumed (CAPM with a stated ERP)",

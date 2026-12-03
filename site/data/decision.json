@@ -34,11 +34,11 @@
   "date": "2026-11",
   "exposure": 1.0,
   "capped": false,
-  "es_1x": 0.075187,
+  "es_1x": 0.075197,
   "feasible_max": 1.5,
-  "var5": 0.053368,
-  "es5": 0.07595,
-  "ce_gain_vs_hold_annual": 0.000263,
+  "var5": 0.053378,
+  "es5": 0.07596,
+  "ce_gain_vs_hold_annual": 0.00025,
   "distribution": {
    "p_below_1": 0.4355,
    "p_above_1": 0.544,
@@ -3307,9 +3307,9 @@
   "forecasts": {
    "now": {
     "mean": 0.065361,
-    "ridge": 0.022093,
-    "combo": 0.046127,
-    "nn": -0.034554
+    "ridge": 0.021135,
+    "combo": 0.045972,
+    "nn": -0.034427
    },
    "weights": {
     "mean": 0.0,
@@ -3317,15 +3317,15 @@
     "combo": 0.897394,
     "nn": 0.102606
    },
-   "stacked": 0.037849,
-   "nn_sd": 0.205232,
-   "nn_epistemic_sd": 0.113108,
+   "stacked": 0.037723,
+   "nn_sd": 0.204601,
+   "nn_epistemic_sd": 0.111961,
    "nn_members": [
-    -0.148705,
-    0.053376,
-    -0.109615,
-    0.077778,
-    -0.050606
+    -0.147181,
+    0.053163,
+    -0.108701,
+    0.077641,
+    -0.051521
    ],
    "names": {
     "mean": "Historical mean",
@@ -3367,7 +3367,7 @@
    }
   ],
   "flip": {
-   "stacked_now": 0.037849,
+   "stacked_now": 0.037723,
    "raise_if_above": 0.04,
    "cut_if_below": 0.035,
    "curve": {
@@ -3470,7 +3470,7 @@
      1.5,
      1.5,
      1.5,
-     1.45,
+     1.4,
      1.05,
      1.0,
      0.8,
@@ -3489,7 +3489,7 @@
    }
   },
   "evpi": {
-   "ce_month": 0.007137,
+   "ce_month": 0.007138,
    "by_state": [
     {
      "state": 0,
@@ -3583,7 +3583,7 @@
     ]
    }
   },
-  "tilt": -0.002293,
+  "tilt": -0.002303,
   "gh": {
    "z": [
     -10.077423,
@@ -3750,8 +3750,8 @@
   "inputs": {
    "features": {
     "log_cape": 3.710152,
-    "ecy": 0.008927,
-    "y10": 0.0493,
+    "ecy": 0.007627,
+    "y10": 0.0506,
     "infl12": 0.04088,
     "mom12_1": 0.12982,
     "trend_gap": 0.060111,
@@ -3770,9 +3770,9 @@
      "note": "a dated reading from the knowledge base, not refreshed by the daily run"
     },
     "y10": {
-     "value": 4.93,
+     "value": 5.06,
      "source": "FRED DGS10 (macro.json)",
-     "date": "2026-11-30",
+     "date": "2026-12-01",
      "assumed": false
     }
    },
@@ -8312,8 +8312,8 @@
   "The 10-month trend rule is the strongest simple baseline: Sharpe 0.73 against 0.64 for holding and a worst drawdown of -33% against -52%, but it gives up real growth (6.4% against 7.3% a year), so a risk-averse investor is no better off in expected utility (t -0.4); its Sharpe edge is not significant (90% range -0.08 to +0.28) while its drawdown cut is (+2% to +40%). On the full record the rule would pick a factor of 0.50 (it keeps holding's expected utility, t +0.00, and cuts the worst drawdown to -36%), but the same rule walked forward, re-chosen every twelve months on the record to that point after a ten-year burn-in, costs expected utility (t -2.29; Sharpe 0.60, worst drawdown -44%; the choice changed 18 times). The engine holds itself to the walk-forward standard, so no overlay is adopted; the four scalings tried count among the 28 strategies the gate deflates for, and the trend rule stays a cross-check.",
   "Forecasts out of sample: the neural-network ensemble's skill against the historical mean is -38.5% (Diebold-Mariano t -2.8), ridge -33.5%, the restricted combination +2.4%, the stack -1.3%; the ensemble's 80% bands covered 90% of outcomes.",
   "What moves the engine's own choice most: the forecasts (stacked 12-month view) (without it, 1.50x). The optimum would rise if the stacked 12-month real return forecast topped 4%; it would fall if the stacked 12-month real return forecast dropped below 4%; it would fall if the stressed regime's probability passed 35%.",
-  "On the regime model's own numbers, knowing the regime for certain would be worth 856 basis points a year in certainty-equivalent terms, yet the gate is shut: the model's confidence in its regimes has not shown up in results, which is the gap between a model's value and its record."
+  "On the regime model's own numbers, knowing the regime for certain would be worth 857 basis points a year in certainty-equivalent terms, yet the gate is shut: the model's confidence in its regimes has not shown up in results, which is the gap between a model's value and its record."
  ],
- "content_sha256": "32c77bfacdfd814a",
- "computed_utc": "2026-12-02T09:19:27Z"
+ "content_sha256": "0a0965d31324b210",
+ "computed_utc": "2026-12-03T13:46:22Z"
 }
