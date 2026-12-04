@@ -120,9 +120,9 @@
   "short_trade_bp": 5.0
  },
  "live_rule": {
-  "months": 106,
+  "months": 107,
   "fallbacks": 2,
-  "high_end_below_full_size": 12,
+  "high_end_below_full_size": 13,
   "high_end_max_total_gross": 2.0,
   "total_gross_limit": 2.0,
   "errors": [
@@ -135,46 +135,46 @@
    "hold": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.299259,
-     "vol": 0.327444,
-     "sharpe": 0.879001,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.304974,
+     "vol": 0.327374,
+     "sharpe": 0.892419,
      "maxdd": 0.514205,
-     "hit_month": 0.613208,
-     "months": 106,
+     "hit_month": 0.616822,
+     "months": 107,
      "best_month": 0.209208,
      "worst_month": -0.176044,
      "y2022": -0.479589,
      "turnover_yr": null,
      "exposure": {
-      "market": 1.275221,
-      "semis": 0.154415,
-      "rates": -0.004007
+      "market": 1.275242,
+      "semis": 0.153118,
+      "rates": -0.004632
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.296921,
-     "vol": 0.327449,
-     "sharpe": 0.873488,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.302625,
+     "vol": 0.327379,
+     "sharpe": 0.886902,
      "maxdd": 0.515011,
-     "hit_month": 0.613208,
-     "months": 106,
+     "hit_month": 0.616822,
+     "months": 107,
      "best_month": 0.209023,
      "worst_month": -0.176148,
      "y2022": -0.480459,
-     "turnover_yr": 3.601367,
+     "turnover_yr": 3.603016,
      "exposure": {
-      "market": 1.275244,
-      "semis": 0.154396,
-      "rates": -0.003959
+      "market": 1.275265,
+      "semis": 0.153098,
+      "rates": -0.004584
      }
     },
     "meta": {
-     "turnover_yr": 3.601367,
+     "turnover_yr": 3.603016,
      "avg_gross": 1.0,
      "avg_short": 0.0,
      "turnover_method": "net per name",
@@ -286,53 +286,54 @@
      "2026-08": 0.080433,
      "2026-09": 0.054048,
      "2026-10": -0.067138,
-     "2026-11": -0.052985
+     "2026-11": -0.036488,
+     "2026-12": 0.025877
     }
    },
    "call": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.150189,
-     "vol": 0.162042,
-     "sharpe": 0.773385,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.152518,
+     "vol": 0.161982,
+     "sharpe": 0.785868,
      "maxdd": 0.231744,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.635514,
+     "months": 107,
      "best_month": 0.10681,
      "worst_month": -0.083701,
      "y2022": -0.206807,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.613263,
-      "semis": 0.081972,
-      "rates": -0.013121
+      "market": 0.613211,
+      "semis": 0.081185,
+      "rates": -0.013165
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.148858,
-     "vol": 0.162048,
-     "sharpe": 0.766212,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.151176,
+     "vol": 0.161988,
+     "sharpe": 0.778652,
      "maxdd": 0.232519,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.635514,
+     "months": 107,
      "best_month": 0.106705,
      "worst_month": -0.083853,
      "y2022": -0.20763,
-     "turnover_yr": 2.315699,
+     "turnover_yr": 2.329512,
      "exposure": {
-      "market": 0.61329,
-      "semis": 0.081969,
-      "rates": -0.013106
+      "market": 0.613235,
+      "semis": 0.08118,
+      "rates": -0.013145
      }
     },
     "meta": {
-     "turnover_yr": 2.315699,
-     "avg_gross": 0.494263,
+     "turnover_yr": 2.329512,
+     "avg_gross": 0.494156,
      "avg_short": 0.0,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
@@ -443,54 +444,55 @@
      "2026-08": 0.042774,
      "2026-09": 0.030127,
      "2026-10": -0.034939,
-     "2026-11": -0.023442
+     "2026-11": -0.014234,
+     "2026-12": 0.010652
     }
    },
    "call_short": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.158039,
-     "vol": 0.1445,
-     "sharpe": 0.895617,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.159508,
+     "vol": 0.144488,
+     "sharpe": 0.904188,
      "maxdd": 0.238094,
-     "hit_month": 0.641509,
-     "months": 106,
+     "hit_month": 0.64486,
+     "months": 107,
      "best_month": 0.091991,
      "worst_month": -0.086727,
      "y2022": -0.203244,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.383518,
-      "semis": 0.152828,
-      "rates": -0.011232
+      "market": 0.383477,
+      "semis": 0.151434,
+      "rates": -0.011633
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.154844,
-     "vol": 0.144508,
-     "sharpe": 0.876446,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.156303,
+     "vol": 0.144496,
+     "sharpe": 0.884981,
      "maxdd": 0.240599,
-     "hit_month": 0.641509,
-     "months": 106,
+     "hit_month": 0.64486,
+     "months": 107,
      "best_month": 0.091769,
      "worst_month": -0.087076,
      "y2022": -0.205773,
-     "turnover_yr": 4.352963,
+     "turnover_yr": 4.364124,
      "exposure": {
-      "market": 0.383536,
-      "semis": 0.152805,
-      "rates": -0.011147
+      "market": 0.383493,
+      "semis": 0.15141,
+      "rates": -0.011544
      }
     },
     "meta": {
-     "turnover_yr": 4.352963,
-     "avg_gross": 0.988638,
-     "avg_short": 0.865667,
+     "turnover_yr": 4.364124,
+     "avg_gross": 0.988524,
+     "avg_short": 0.865662,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
     },
@@ -600,53 +602,54 @@
      "2026-08": 0.043806,
      "2026-09": 0.025993,
      "2026-10": -0.002434,
-     "2026-11": 0.006546
+     "2026-11": 0.01446,
+     "2026-12": 0.005603
     }
    },
    "call_simple": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.165103,
-     "vol": 0.159831,
-     "sharpe": 0.862509,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.166937,
+     "vol": 0.159738,
+     "sharpe": 0.872529,
      "maxdd": 0.199513,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.635514,
+     "months": 107,
      "best_month": 0.105093,
      "worst_month": -0.094737,
      "y2022": -0.173646,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.57763,
-      "semis": 0.086883,
-      "rates": 0.009672
+      "market": 0.577477,
+      "semis": 0.085907,
+      "rates": 0.00991
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.163362,
-     "vol": 0.159833,
-     "sharpe": 0.853134,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.16518,
+     "vol": 0.15974,
+     "sharpe": 0.863082,
      "maxdd": 0.200355,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.635514,
+     "months": 107,
      "best_month": 0.10481,
      "worst_month": -0.094904,
      "y2022": -0.174494,
-     "turnover_yr": 2.992316,
+     "turnover_yr": 3.014746,
      "exposure": {
-      "market": 0.577634,
-      "semis": 0.086878,
-      "rates": 0.009672
+      "market": 0.577478,
+      "semis": 0.085897,
+      "rates": 0.009919
      }
     },
     "meta": {
-     "turnover_yr": 2.992316,
-     "avg_gross": 0.514996,
+     "turnover_yr": 3.014746,
+     "avg_gross": 0.514667,
      "avg_short": 0.0,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
@@ -757,52 +760,53 @@
      "2026-08": 0.038586,
      "2026-09": 0.02842,
      "2026-10": -0.036656,
-     "2026-11": -0.021504
+     "2026-11": -0.012852,
+     "2026-12": 0.007398
     }
    },
    "bond30": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.286792,
-     "vol": 0.326325,
-     "sharpe": 0.851218,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.291907,
+     "vol": 0.32622,
+     "sharpe": 0.863444,
      "maxdd": 0.559112,
-     "hit_month": 0.603774,
-     "months": 106,
+     "hit_month": 0.607477,
+     "months": 107,
      "best_month": 0.219271,
      "worst_month": -0.196701,
      "y2022": -0.528741,
      "turnover_yr": null,
      "exposure": {
-      "market": 1.275218,
-      "semis": 0.154426,
-      "rates": 0.296183
+      "market": 1.275238,
+      "semis": 0.153125,
+      "rates": 0.295557
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.284446,
-     "vol": 0.326332,
-     "sharpe": 0.845613,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.289552,
+     "vol": 0.326226,
+     "sharpe": 0.857835,
      "maxdd": 0.559869,
-     "hit_month": 0.603774,
-     "months": 106,
+     "hit_month": 0.607477,
+     "months": 107,
      "best_month": 0.219084,
      "worst_month": -0.196805,
      "y2022": -0.529546,
-     "turnover_yr": 3.633418,
+     "turnover_yr": 3.63499,
      "exposure": {
-      "market": 1.275243,
-      "semis": 0.154405,
-      "rates": 0.296235
+      "market": 1.275263,
+      "semis": 0.153105,
+      "rates": 0.295609
      }
     },
     "meta": {
-     "turnover_yr": 3.633418,
+     "turnover_yr": 3.63499,
      "avg_gross": 1.0,
      "avg_short": 0.0,
      "turnover_method": "net per name",
@@ -914,53 +918,54 @@
      "2026-08": 0.081993,
      "2026-09": 0.03721,
      "2026-10": -0.055088,
-     "2026-11": -0.053154
+     "2026-11": -0.036305,
+     "2026-12": 0.021542
     }
    },
    "product": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.084834,
-     "vol": 0.068246,
-     "sharpe": 0.820263,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.085268,
+     "vol": 0.068193,
+     "sharpe": 0.82615,
      "maxdd": 0.093633,
-     "hit_month": 0.669811,
-     "months": 106,
+     "hit_month": 0.672897,
+     "months": 107,
      "best_month": 0.067654,
      "worst_month": -0.049762,
      "y2022": -0.030701,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.213963,
-      "semis": 0.03814,
-      "rates": 0.002334
+      "market": 0.213846,
+      "semis": 0.037644,
+      "rates": 0.002573
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.083926,
-     "vol": 0.068247,
-     "sharpe": 0.807987,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.084354,
+     "vol": 0.068193,
+     "sharpe": 0.81379,
      "maxdd": 0.093837,
-     "hit_month": 0.660377,
-     "months": 106,
+     "hit_month": 0.663551,
+     "months": 107,
      "best_month": 0.067437,
      "worst_month": -0.049879,
      "y2022": -0.031089,
-     "turnover_yr": 1.674782,
+     "turnover_yr": 1.68513,
      "exposure": {
-      "market": 0.21396,
-      "semis": 0.038139,
-      "rates": 0.002327
+      "market": 0.213842,
+      "semis": 0.03764,
+      "rates": 0.00257
      }
     },
     "meta": {
-     "turnover_yr": 1.674782,
-     "avg_gross": 0.209762,
+     "turnover_yr": 1.68513,
+     "avg_gross": 0.209525,
      "avg_short": 0.0,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
@@ -1071,53 +1076,54 @@
      "2026-08": 0.014012,
      "2026-09": 0.011645,
      "2026-10": -0.01095,
-     "2026-11": -0.003847
+     "2026-11": -0.000746,
+     "2026-12": 0.001654
     }
    },
    "vm_rule": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.19423,
-     "vol": 0.203876,
-     "sharpe": 0.837125,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.195246,
+     "vol": 0.203706,
+     "sharpe": 0.84164,
      "maxdd": 0.300415,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.635514,
+     "months": 107,
      "best_month": 0.164154,
      "worst_month": -0.186134,
      "y2022": -0.11949,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.602949,
-      "semis": 0.113022,
-      "rates": -0.006506
+      "market": 0.602544,
+      "semis": 0.111474,
+      "rates": -0.005725
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.190512,
-     "vol": 0.203884,
-     "sharpe": 0.821794,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.19151,
+     "vol": 0.203715,
+     "sharpe": 0.826238,
      "maxdd": 0.30221,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.635514,
+     "months": 107,
      "best_month": 0.163395,
      "worst_month": -0.186646,
      "y2022": -0.120401,
-     "turnover_yr": 6.237414,
+     "turnover_yr": 6.261284,
      "exposure": {
-      "market": 0.602967,
-      "semis": 0.112975,
-      "rates": -0.006582
+      "market": 0.602558,
+      "semis": 0.111421,
+      "rates": -0.005788
      }
     },
     "meta": {
-     "turnover_yr": 6.237414,
-     "avg_gross": 0.646451,
+     "turnover_yr": 6.261284,
+     "avg_gross": 0.645613,
      "avg_short": 0.0,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
@@ -1228,20 +1234,21 @@
      "2026-08": 0.033085,
      "2026-09": 0.03167,
      "2026-10": -0.057514,
-     "2026-11": -0.016303
+     "2026-11": -0.009237,
+     "2026-12": 0.003009
     }
    }
   },
   "bench": {
    "from": "2018-02-01",
-   "to": "2026-11-27",
-   "days": 2218,
-   "cagr": 0.172661,
-   "vol": 0.241586,
-   "sharpe": 0.665438,
+   "to": "2026-12-03",
+   "days": 2222,
+   "cagr": 0.176587,
+   "vol": 0.241488,
+   "sharpe": 0.679302,
    "maxdd": 0.351225,
-   "hit_month": 0.622642,
-   "months": 106,
+   "hit_month": 0.626168,
+   "months": 107,
    "best_month": 0.156901,
    "worst_month": -0.135957,
    "y2022": -0.325786,
@@ -3155,6 +3162,24 @@
     "vm_rule": 0.399139,
     "es_size": 0.60104,
     "dd_size": 0.49649
+   },
+   {
+    "date": "2026-11-30",
+    "size": 0.402908,
+    "binding": "drawdown_cap",
+    "short": 0.85,
+    "rule": "live",
+    "short_gross": 0.9,
+    "size_simple": 0.277405,
+    "short_simple": 0.7,
+    "sigma": 0.545572,
+    "es": 0.352577,
+    "vol_target": 0.366588,
+    "kelly": 0.051151,
+    "product": 0.051151,
+    "vm_rule": 0.107516,
+    "es_size": 0.340351,
+    "dd_size": 0.277405
    }
   ],
   "curve": {
@@ -5002,6 +5027,10 @@
     [
      "2026-11-29",
      9.858677
+    ],
+    [
+     "2026-12-06",
+     10.289975
     ]
    ],
    "call": [
@@ -6848,6 +6877,10 @@
     [
      "2026-11-29",
      3.391867
+    ],
+    [
+     "2026-12-06",
+     3.460318
     ]
    ],
    "call_short": [
@@ -8694,6 +8727,10 @@
     [
      "2026-11-29",
      3.550616
+    ],
+    [
+     "2026-12-06",
+     3.598582
     ]
    ],
    "call_simple": [
@@ -10540,6 +10577,10 @@
     [
      "2026-11-29",
      3.787861
+    ],
+    [
+     "2026-12-06",
+     3.849623
     ]
    ],
    "bond30": [
@@ -12386,6 +12427,10 @@
     [
      "2026-11-29",
      9.054675
+    ],
+    [
+     "2026-12-06",
+     9.41433
     ]
    ],
    "product": [
@@ -14232,6 +14277,10 @@
     [
      "2026-11-29",
      2.032608
+    ],
+    [
+     "2026-12-06",
+     2.042308
     ]
    ],
    "vm_rule": [
@@ -16078,6 +16127,10 @@
     [
      "2026-11-29",
      4.640621
+    ],
+    [
+     "2026-12-06",
+     4.688021
     ]
    ],
    "qqq": [
@@ -17924,6 +17977,10 @@
     [
      "2026-11-29",
      4.062811
+    ],
+    [
+     "2026-12-06",
+     4.194932
     ]
    ]
   }
@@ -17933,46 +17990,46 @@
    "hold": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.300236,
-     "vol": 0.30584,
-     "sharpe": 0.921096,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.302641,
+     "vol": 0.30573,
+     "sharpe": 0.927241,
      "maxdd": 0.468869,
-     "hit_month": 0.613208,
-     "months": 106,
+     "hit_month": 0.607477,
+     "months": 107,
      "best_month": 0.205953,
      "worst_month": -0.178297,
      "y2022": -0.42391,
      "turnover_yr": null,
      "exposure": {
-      "market": 1.204419,
-      "semis": -0.074469,
-      "rates": 0.007124
+      "market": 1.204265,
+      "semis": -0.07617,
+      "rates": 0.007954
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.298181,
-     "vol": 0.305841,
-     "sharpe": 0.915918,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.300581,
+     "vol": 0.305731,
+     "sharpe": 0.922058,
      "maxdd": 0.469676,
-     "hit_month": 0.613208,
-     "months": 106,
+     "hit_month": 0.607477,
+     "months": 107,
      "best_month": 0.205765,
      "worst_month": -0.178402,
      "y2022": -0.424835,
-     "turnover_yr": 3.166124,
+     "turnover_yr": 3.167628,
      "exposure": {
-      "market": 1.204428,
-      "semis": -0.074467,
-      "rates": 0.007163
+      "market": 1.204274,
+      "semis": -0.076167,
+      "rates": 0.007993
      }
     },
     "meta": {
-     "turnover_yr": 3.166124,
+     "turnover_yr": 3.167628,
      "avg_gross": 1.0,
      "avg_short": 0.0,
      "turnover_method": "net per name",
@@ -18084,53 +18141,54 @@
      "2026-08": 0.06585,
      "2026-09": 0.026414,
      "2026-10": -0.065733,
-     "2026-11": -0.048505
+     "2026-11": -0.025107,
+     "2026-12": -0.003858
     }
    },
    "call": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.160491,
-     "vol": 0.160862,
-     "sharpe": 0.833356,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.161856,
+     "vol": 0.160789,
+     "sharpe": 0.840737,
      "maxdd": 0.20689,
-     "hit_month": 0.641509,
-     "months": 106,
+     "hit_month": 0.635514,
+     "months": 107,
      "best_month": 0.108794,
      "worst_month": -0.122185,
      "y2022": -0.16118,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.586912,
-      "semis": -0.033209,
-      "rates": 0.009677
+      "market": 0.586805,
+      "semis": -0.034046,
+      "rates": 0.01032
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.158742,
-     "vol": 0.160868,
-     "sharpe": 0.823954,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.16009,
+     "vol": 0.160794,
+     "sharpe": 0.831252,
      "maxdd": 0.207756,
-     "hit_month": 0.622642,
-     "months": 106,
+     "hit_month": 0.616822,
+     "months": 107,
      "best_month": 0.108638,
      "worst_month": -0.122393,
      "y2022": -0.162063,
-     "turnover_yr": 3.015993,
+     "turnover_yr": 3.041418,
      "exposure": {
-      "market": 0.586918,
-      "semis": -0.033216,
-      "rates": 0.009664
+      "market": 0.586808,
+      "semis": -0.034058,
+      "rates": 0.010318
      }
     },
     "meta": {
-     "turnover_yr": 3.015993,
-     "avg_gross": 0.555394,
+     "turnover_yr": 3.041418,
+     "avg_gross": 0.555049,
      "avg_short": 0.0,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
@@ -18241,54 +18299,55 @@
      "2026-08": 0.031792,
      "2026-09": 0.015599,
      "2026-10": -0.038922,
-     "2026-11": -0.022758
+     "2026-11": -0.00941,
+     "2026-12": -0.000978
     }
    },
    "call_short": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.213184,
-     "vol": 0.200662,
-     "sharpe": 0.925332,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.213001,
+     "vol": 0.200642,
+     "sharpe": 0.924463,
      "maxdd": 0.303673,
-     "hit_month": 0.660377,
-     "months": 106,
+     "hit_month": 0.663551,
+     "months": 107,
      "best_month": 0.130729,
      "worst_month": -0.112745,
      "y2022": -0.256857,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.719658,
-      "semis": -0.090263,
-      "rates": -0.032441
+      "market": 0.719414,
+      "semis": -0.092182,
+      "rates": -0.031429
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.210768,
-     "vol": 0.200664,
-     "sharpe": 0.915387,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.210585,
+     "vol": 0.200643,
+     "sharpe": 0.914514,
      "maxdd": 0.305137,
-     "hit_month": 0.660377,
-     "months": 106,
+     "hit_month": 0.663551,
+     "months": 107,
      "best_month": 0.130552,
      "worst_month": -0.112887,
      "y2022": -0.258526,
-     "turnover_yr": 3.410941,
+     "turnover_yr": 3.412699,
      "exposure": {
-      "market": 0.719662,
-      "semis": -0.090265,
-      "rates": -0.032383
+      "market": 0.719418,
+      "semis": -0.092183,
+      "rates": -0.031371
      }
     },
     "meta": {
-     "turnover_yr": 3.410941,
+     "turnover_yr": 3.412699,
      "avg_gross": 1.0,
-     "avg_short": 0.496821,
+     "avg_short": 0.497007,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
     },
@@ -18398,52 +18457,53 @@
      "2026-08": 0.042564,
      "2026-09": 0.009125,
      "2026-10": -0.02653,
-     "2026-11": -0.00929
+     "2026-11": 0.008761,
+     "2026-12": -0.016219
     }
    },
    "bond30": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.287503,
-     "vol": 0.305264,
-     "sharpe": 0.889915,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.28933,
+     "vol": 0.305144,
+     "sharpe": 0.894669,
      "maxdd": 0.523268,
-     "hit_month": 0.622642,
-     "months": 106,
+     "hit_month": 0.616822,
+     "months": 107,
      "best_month": 0.213863,
      "worst_month": -0.198896,
      "y2022": -0.478545,
      "turnover_yr": null,
      "exposure": {
-      "market": 1.204416,
-      "semis": -0.074459,
-      "rates": 0.307315
+      "market": 1.20426,
+      "semis": -0.076162,
+      "rates": 0.308144
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.285433,
-     "vol": 0.305266,
-     "sharpe": 0.884638,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.287256,
+     "vol": 0.305146,
+     "sharpe": 0.889387,
      "maxdd": 0.524006,
-     "hit_month": 0.622642,
-     "months": 106,
+     "hit_month": 0.616822,
+     "months": 107,
      "best_month": 0.213671,
      "worst_month": -0.199,
      "y2022": -0.479399,
-     "turnover_yr": 3.205059,
+     "turnover_yr": 3.206756,
      "exposure": {
-      "market": 1.204427,
-      "semis": -0.074458,
-      "rates": 0.307357
+      "market": 1.204271,
+      "semis": -0.076161,
+      "rates": 0.308186
      }
     },
     "meta": {
-     "turnover_yr": 3.205059,
+     "turnover_yr": 3.206756,
      "avg_gross": 1.0,
      "avg_short": 0.0,
      "turnover_method": "net per name",
@@ -18555,53 +18615,54 @@
      "2026-08": 0.06742,
      "2026-09": 0.009987,
      "2026-10": -0.053639,
-     "2026-11": -0.048758
+     "2026-11": -0.025011,
+     "2026-12": -0.008143
     }
    },
    "product": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.080036,
-     "vol": 0.070552,
-     "sharpe": 0.732902,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.080447,
+     "vol": 0.070503,
+     "sharpe": 0.738213,
      "maxdd": 0.104907,
-     "hit_month": 0.679245,
-     "months": 106,
+     "hit_month": 0.691589,
+     "months": 107,
      "best_month": 0.061268,
      "worst_month": -0.071746,
      "y2022": -0.029002,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.221218,
-      "semis": -0.011455,
-      "rates": 0.001621
+      "market": 0.221139,
+      "semis": -0.011811,
+      "rates": 0.001923
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.079075,
-     "vol": 0.070556,
-     "sharpe": 0.720236,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.079479,
+     "vol": 0.070507,
+     "sharpe": 0.725463,
      "maxdd": 0.105645,
-     "hit_month": 0.679245,
-     "months": 106,
+     "hit_month": 0.691589,
+     "months": 107,
      "best_month": 0.061092,
      "worst_month": -0.071928,
      "y2022": -0.029407,
-     "turnover_yr": 1.781543,
+     "turnover_yr": 1.79219,
      "exposure": {
-      "market": 0.221217,
-      "semis": -0.011466,
-      "rates": 0.001601
+      "market": 0.221137,
+      "semis": -0.011824,
+      "rates": 0.001908
      }
     },
     "meta": {
-     "turnover_yr": 1.781543,
-     "avg_gross": 0.23115,
+     "turnover_yr": 1.79219,
+     "avg_gross": 0.230879,
      "avg_short": 0.0,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
@@ -18712,53 +18773,54 @@
      "2026-08": 0.011071,
      "2026-09": 0.007213,
      "2026-10": -0.010323,
-     "2026-11": -0.003797
+     "2026-11": 0.000587,
+     "2026-12": 0.000123
     }
    },
    "vm_rule": {
     "gross": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.194031,
-     "vol": 0.213384,
-     "sharpe": 0.808394,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.195155,
+     "vol": 0.213224,
+     "sharpe": 0.813076,
      "maxdd": 0.268038,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.626168,
+     "months": 107,
      "best_month": 0.204486,
      "worst_month": -0.19053,
      "y2022": -0.129477,
      "turnover_yr": null,
      "exposure": {
-      "market": 0.652918,
-      "semis": -0.05235,
-      "rates": -0.008087
+      "market": 0.65266,
+      "semis": -0.053382,
+      "rates": -0.007196
      }
     },
     "net": {
      "from": "2018-02-01",
-     "to": "2026-11-27",
-     "days": 2218,
-     "cagr": 0.190088,
-     "vol": 0.213392,
-     "sharpe": 0.792861,
+     "to": "2026-12-03",
+     "days": 2222,
+     "cagr": 0.191193,
+     "vol": 0.213232,
+     "sharpe": 0.79747,
      "maxdd": 0.269941,
-     "hit_month": 0.632075,
-     "months": 106,
+     "hit_month": 0.626168,
+     "months": 107,
      "best_month": 0.204254,
      "worst_month": -0.190792,
      "y2022": -0.13049,
-     "turnover_yr": 6.616455,
+     "turnover_yr": 6.642343,
      "exposure": {
-      "market": 0.652916,
-      "semis": -0.052375,
-      "rates": -0.008161
+      "market": 0.652654,
+      "semis": -0.053414,
+      "rates": -0.007257
      }
     },
     "meta": {
-     "turnover_yr": 6.616455,
-     "avg_gross": 0.732064,
+     "turnover_yr": 6.642343,
+     "avg_gross": 0.731136,
      "avg_short": 0.0,
      "turnover_method": "net per name",
      "turnover_convention": "two-way (buys plus sells) over the day's opening NAV, a year"
@@ -18869,20 +18931,21 @@
      "2026-08": 0.028785,
      "2026-09": 0.020071,
      "2026-10": -0.066859,
-     "2026-11": -0.018004
+     "2026-11": -0.006868,
+     "2026-12": -0.000332
     }
    }
   },
   "bench": {
    "from": "2018-02-01",
-   "to": "2026-11-27",
-   "days": 2218,
-   "cagr": 0.172661,
-   "vol": 0.241586,
-   "sharpe": 0.665438,
+   "to": "2026-12-03",
+   "days": 2222,
+   "cagr": 0.176587,
+   "vol": 0.241488,
+   "sharpe": 0.679302,
    "maxdd": 0.351225,
-   "hit_month": 0.622642,
-   "months": 106,
+   "hit_month": 0.626168,
+   "months": 107,
    "best_month": 0.156901,
    "worst_month": -0.135957,
    "y2022": -0.325786,
@@ -20796,6 +20859,24 @@
     "vm_rule": 0.452606,
     "es_size": 0.658283,
     "dd_size": 0.548401
+   },
+   {
+    "date": "2026-11-30",
+    "size": 0.301666,
+    "binding": "dd",
+    "short": 0.6,
+    "rule": "simple",
+    "short_gross": 1.0,
+    "size_simple": 0.301666,
+    "short_simple": 0.6,
+    "sigma": 0.500607,
+    "es": 0.323518,
+    "vol_target": 0.399515,
+    "kelly": 0.052397,
+    "product": 0.052397,
+    "vm_rule": 0.138123,
+    "es_size": 0.370922,
+    "dd_size": 0.301666
    }
   ],
   "curve": {
@@ -22643,6 +22724,10 @@
     [
      "2026-11-29",
      9.943273
+    ],
+    [
+     "2026-12-06",
+     10.148479
     ]
    ],
    "call": [
@@ -24489,6 +24574,10 @@
     [
      "2026-11-29",
      3.657513
+    ],
+    [
+     "2026-12-06",
+     3.703845
     ]
    ],
    "call_short": [
@@ -26335,6 +26424,10 @@
     [
      "2026-11-29",
      5.383536
+    ],
+    [
+     "2026-12-06",
+     5.392719
     ]
    ],
    "bond30": [
@@ -28181,6 +28274,10 @@
     [
      "2026-11-29",
      9.116087
+    ],
+    [
+     "2026-12-06",
+     9.267577
     ]
    ],
    "product": [
@@ -30027,6 +30124,10 @@
     [
      "2026-11-29",
      1.953915
+    ],
+    [
+     "2026-12-06",
+     1.962756
     ]
    ],
    "vm_rule": [
@@ -31873,6 +31974,10 @@
     [
      "2026-11-29",
      4.6261
+    ],
+    [
+     "2026-12-06",
+     4.677007
     ]
    ],
    "qqq": [
@@ -33719,6 +33824,10 @@
     [
      "2026-11-29",
      4.062811
+    ],
+    [
+     "2026-12-06",
+     4.194932
     ]
    ]
   }
@@ -34478,81 +34587,81 @@
   }
  ],
  "backtest": {
-  "size": 0.443878,
+  "size": 0.451431,
   "binding": "drawdown_cap",
   "stats": {
    "from": "2018-01-02",
-   "to": "2026-11-27",
-   "days": 2239,
-   "cagr": 0.1604,
-   "vol": 0.135289,
-   "sharpe": 0.962557,
-   "maxdd": 0.220139,
-   "hit_month": 0.654206,
-   "months": 107,
-   "best_month": 0.089322,
-   "worst_month": -0.080526,
-   "y2022": -0.187282,
+   "to": "2026-12-03",
+   "days": 2243,
+   "cagr": 0.163573,
+   "vol": 0.137544,
+   "sharpe": 0.9686,
+   "maxdd": 0.223946,
+   "hit_month": 0.648148,
+   "months": 108,
+   "best_month": 0.09087,
+   "worst_month": -0.081897,
+   "y2022": -0.190787,
    "turnover_yr": null
   },
   "note": "Sized with the whole history's tail, then applied to that history: hindsight on both the names and the size."
  },
  "survivorship": {
-  "hindsight_hold_cagr": 0.298181,
-  "pit_hold_cagr": 0.296921,
-  "gap_cagr": 0.00126
+  "hindsight_hold_cagr": 0.300581,
+  "pit_hold_cagr": 0.302625,
+  "gap_cagr": -0.002044
  },
  "regimes": {
   "from": "1962-01",
-  "to": "2026-09",
+  "to": "2026-11",
   "rows": [
    {
     "regime": "All months",
-    "months": 776,
-    "corr": 0.07916,
-    "minvar_weight": -0.14671,
+    "months": 779,
+    "corr": 0.074992,
+    "minvar_weight": -0.139216,
     "var_cut_minvar": 0.0,
-    "var_cut_30": -0.051829,
-    "bond_in_selloffs": 0.005133,
-    "selloffs": 43
+    "var_cut_30": -0.050353,
+    "bond_in_selloffs": 0.00655,
+    "selloffs": 42
    },
    {
     "regime": "Inflation falling",
-    "months": 379,
-    "corr": 0.040201,
-    "minvar_weight": -0.072642,
+    "months": 380,
+    "corr": 0.033073,
+    "minvar_weight": -0.060049,
     "var_cut_minvar": 0.0,
-    "var_cut_30": -0.040912,
-    "bond_in_selloffs": 0.006394,
-    "selloffs": 18
+    "var_cut_30": -0.03823,
+    "bond_in_selloffs": 0.009969,
+    "selloffs": 17
    },
    {
     "regime": "Inflation rising",
-    "months": 397,
-    "corr": 0.102843,
-    "minvar_weight": -0.195604,
+    "months": 399,
+    "corr": 0.101334,
+    "minvar_weight": -0.192413,
     "var_cut_minvar": 0.0,
-    "var_cut_30": -0.057323,
+    "var_cut_30": -0.056982,
     "bond_in_selloffs": 0.004226,
     "selloffs": 25
    },
    {
     "regime": "Inflation above 3%",
-    "months": 400,
-    "corr": 0.246551,
-    "minvar_weight": -0.430752,
+    "months": 402,
+    "corr": 0.240322,
+    "minvar_weight": -0.421379,
     "var_cut_minvar": 0.0,
-    "var_cut_30": -0.114157,
-    "bond_in_selloffs": -0.002732,
-    "selloffs": 25
+    "var_cut_30": -0.111511,
+    "bond_in_selloffs": -0.00058,
+    "selloffs": 24
    },
    {
     "regime": "Inflation below 3%",
-    "months": 376,
-    "corr": -0.170277,
-    "minvar_weight": 0.345594,
-    "var_cut_minvar": 0.028994,
-    "var_cut_30": 0.028489,
+    "months": 377,
+    "corr": -0.168645,
+    "minvar_weight": 0.341789,
+    "var_cut_minvar": 0.028441,
+    "var_cut_30": 0.028016,
     "bond_in_selloffs": 0.016058,
     "selloffs": 18
    },
@@ -34578,29 +34687,29 @@
    },
    {
     "regime": "2021 to 2026",
-    "months": 68,
-    "corr": 0.347018,
-    "minvar_weight": -0.598854,
+    "months": 71,
+    "corr": 0.296439,
+    "minvar_weight": -0.518216,
     "var_cut_minvar": 0.0,
-    "var_cut_30": -0.150872,
-    "bond_in_selloffs": -0.019065,
-    "selloffs": 5
+    "var_cut_30": -0.131195,
+    "bond_in_selloffs": -0.010234,
+    "selloffs": 4
    }
   ]
  },
  "book_hedges": {
   "from": "2018-01",
-  "to": "2026-11",
-  "down_months": 20,
+  "to": "2026-12",
+  "down_months": 19,
   "short_weak": {
-   "corr": -0.720328,
-   "down": 0.067786,
-   "mean_ann": -0.409803
+   "corr": -0.718586,
+   "down": 0.06953,
+   "mean_ann": -0.410882
   },
   "long_bond": {
-   "corr": 0.208285,
-   "down": -0.00116,
-   "mean_ann": -0.000776
+   "corr": 0.208175,
+   "down": -0.001301,
+   "mean_ann": -0.002145
   }
  },
  "sizing_path": [
@@ -35663,11 +35772,21 @@
    "es_size": 0.60104,
    "dd_size": 0.49649,
    "size": 0.53093
+  },
+  {
+   "date": "2026-11-30",
+   "sigma": 0.545572,
+   "vol_target": 0.366588,
+   "kelly": 0.051151,
+   "product": 0.051151,
+   "es_size": 0.340351,
+   "dd_size": 0.277405,
+   "size": 0.402908
   }
  ],
- "asof": "2026-11-27",
+ "asof": "2026-12-03",
  "live": {
-  "calls": 19,
+  "calls": 20,
   "first_call": "2026-11-03T15:38:15Z",
   "first_effective": "2026-11-04",
   "restated": [
@@ -35689,12 +35808,12 @@
    }
   ],
   "convention": "a call governs from the session after the first close that follows its writing (ledger.governs_from)",
-  "marked_days": 17,
-  "last_mark": "2026-11-27",
-  "total": -0.031476,
-  "total_hedged": -0.015929,
-  "book_total": -0.059269,
-  "qqq_total": -0.050038,
+  "marked_days": 21,
+  "last_mark": "2026-12-03",
+  "total": -0.022082,
+  "total_hedged": -0.026588,
+  "book_total": -0.039824,
+  "qqq_total": -0.019145,
   "series": [
    [
     "2026-11-04",
@@ -35814,8 +35933,50 @@
     0.984071,
     0.940731,
     0.4443
+   ],
+   [
+    "2026-11-30",
+    0.979343,
+    0.997817,
+    0.963871,
+    0.4456
+   ],
+   [
+    "2026-12-01",
+    0.985284,
+    0.993442,
+    0.976898,
+    0.4439
+   ],
+   [
+    "2026-12-02",
+    0.981816,
+    0.991086,
+    0.968998,
+    0.4439
+   ],
+   [
+    "2026-12-03",
+    0.977918,
+    0.973412,
+    0.960176,
+    0.4439
    ]
   ],
-  "stats": null
+  "stats": {
+   "from": "2026-11-04",
+   "to": "2026-12-03",
+   "days": 21,
+   "cagr": -0.235058,
+   "vol": 0.281683,
+   "sharpe": -0.981339,
+   "maxdd": 0.076702,
+   "hit_month": 0.0,
+   "months": 2,
+   "best_month": -0.001455,
+   "worst_month": -0.020657,
+   "y2022": null,
+   "turnover_yr": null
+  }
  }
 }
