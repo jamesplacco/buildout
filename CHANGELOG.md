@@ -3,6 +3,25 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.50: a plainer site, and a second source for the call's yields.
+
+- **The call had stopped.** From Dec 2 the Treasury's site refused the daily run; the cached yields went more than
+  three sessions stale and the run refused to size, so the newest call stayed at the Nov 27 close. `book.treasury()`
+  now reads DGS2, DGS10 and DGS20 from FRED when home.treasury.gov does not answer (the same numbers, republished),
+  merges them after what the Treasury printed, and reports the source in the book's warnings. In the failure log.
+- **Header.** One bar: the name, text links, a search button. No mark, no version tag, no capsule, no pills, no
+  shadows or lift on hover. The library's sub-menu is a row of text links. On a phone one Menu button opens the list.
+- **No switch for the formulas.** The summary leaves them out; the library shows them. The M shortcut is gone.
+- **Buttons** are one height and one radius. **One footer** carries the disclaimer, the version and the links; the
+  per-page disclaimers and the home page's signature block are gone from the summary.
+- **More useful.** Today's call lists the last eight calls and how each changed. Book risk opens with the nine
+  holdings: weight, share of the book's risk, beta to the Nasdaq-100. The status line counts failing checks instead
+  of listing them.
+- **Plain names.** Home's headline says what the site is. Twenty-three library desks are renamed (Swans to Tail
+  risk, The brain to Shock transmission, Card room to Decision theory, Legends to Investor frameworks, and so on);
+  links and addresses are unchanged. "Workshop" is "Theory and background". Search says "Search the site".
+- Tests: `tests/test_v50.py`, `tests/test_yields_second_source.py`.
+
 Version 0.49: the brief. The front page is cut to five pages for a reader who knows finance and has ten minutes. No
 number, rule, call or ledger entry changed, and nothing was deleted: the library carries every desk as before.
 

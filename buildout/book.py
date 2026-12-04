@@ -135,10 +135,44 @@ def treasury(path: Path = TREASURY, start_year: int = 2017, max_age: float = TRE
                                         **{c: [round(float(v), 4) for v in f[c]] for c in f.columns}}))
             TREASURY_STATUS["source"] = "download"
         except Exception as exc:  # noqa: BLE001 - with a file in hand the run goes on and says so; with none it cannot
-            if have is None:
-                raise
-            TREASURY_STATUS["error"] = f"refresh failed, using the file to {have.index[-1].date()}: {type(exc).__name__}: {exc}"[:240]
+            # v0.50: the Treasury's site refused the daily run on Dec 2 and Dec 3, 2026, the cached file aged past
+            # TREASURY_LAG_MAX, and the call stopped for four sessions with nothing else wrong. FRED republishes
+            # these same three series (DGS2, DGS10, DGS20 are the Treasury's daily par yields), so it is the second
+            # source: the same numbers, usually one session later.
+            try:
+                f = _treasury_from_fred(have, start_year)
+                _write_treasury(path, f, "US Treasury daily par yield curve rates, as republished by FRED (DGS2, DGS10, DGS20) "
+                                         "because home.treasury.gov did not answer; percent")
+                TREASURY_STATUS.update({"source": "fred", "error": None,
+                                        "note": f"home.treasury.gov did not answer ({type(exc).__name__}); the same yields were read from FRED, to {f.index[-1].date()}"})
+            except Exception as exc2:  # noqa: BLE001
+                if have is None:
+                    raise exc
+                TREASURY_STATUS["error"] = (f"refresh failed, using the file to {have.index[-1].date()}: {type(exc).__name__}: {exc}"[:200]
+                                            + f"; FRED also failed: {type(exc2).__name__}"[:60])
     return _read_treasury(path)
+
+
+def _write_treasury(path: Path, f: pd.DataFrame, source: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"source": source, "series": list(f.columns), "from": str(f.index[0].date()), "to": str(f.index[-1].date()),
+                                "dates": [str(d.date()) for d in f.index], **{c: [round(float(v), 4) for v in f[c]] for c in f.columns}}))
+
+
+def _treasury_from_fred(have: pd.DataFrame | None, start_year: int) -> pd.DataFrame:
+    """DGS2, DGS10 and DGS20 from FRED, merged over what the cache already holds (v0.50). Rows the cache has are
+    kept as the Treasury printed them; FRED fills what comes after. Raises if FRED adds nothing newer."""
+    from .data import fred_source
+    cols = ["DGS2", "DGS10", "DGS20"]
+    f = pd.concat({c: fred_source.fetch(c) for c in cols}, axis=1).dropna(how="all").sort_index()
+    f = f[f.index >= pd.Timestamp(f"{start_year}-01-01")].astype(float)
+    if have is not None:
+        f = pd.concat([have[cols], f[f.index > have.index[-1]]]).sort_index()
+        if f.index[-1] <= have.index[-1]:
+            raise ValueError(f"FRED has nothing after {have.index[-1].date()}")
+    if f.empty:
+        raise ValueError("FRED returned no yields")
+    return f[~f.index.duplicated(keep="last")]
 
 
 def _frame(df: pd.DataFrame) -> pd.DataFrame:
@@ -538,6 +572,8 @@ def inputs(prices: dict[str, pd.DataFrame], ust: pd.DataFrame | None = None, boo
         ust = treasury()
         if TREASURY_STATUS.get("error"):
             warn.append(f"Treasury yields: {TREASURY_STATUS['error']}")
+        elif TREASURY_STATUS.get("note"):
+            warn.append(f"Treasury yields: {TREASURY_STATUS['note']}")
     P = panel(prices, ust, book)
     asof = P["R"].dropna(how="all").index[-1]
     ignored = int((ust.index > asof).sum())

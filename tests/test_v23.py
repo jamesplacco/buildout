@@ -202,7 +202,7 @@ def test_six_groups_cover_every_desk_once():
     assert groups["today"].startswith('"home", "desk"')                                     # v0.38: the home page first
     nav = re.findall(r'<a href="#(\w+)" data-group="(\w+)">', body)
     assert [g for _, g in nav] == list(groups) + ["library"] and all(v in views for v, _ in nav)
-    assert "parameters:" in (SRC / "views.js").read_text().split("const TAB_NAME = ")[1][:200]
+    assert "parameters:" in (SRC / "views.js").read_text().split("const TAB_NAME = ")[1][:260]
     guide = (SRC / "guide.js").read_text()
     assert '"parameters": {"q":' in guide and all(f'"{g}":' in guide.split("GUIDE_GROUPS = ")[1].split("\n")[0] for g in list(groups) + ["library"])
     assert "1 to 5 open a group" in guide and "/^[1-5]$/" in (SRC / "views.js").read_text()

@@ -19,7 +19,7 @@
     ["tools", "Decision tools", "Other ways to reach and stress the call", ["ooda", "decide", "portfolio", "solve", "journal"]],
     ["models", "Models and maps", "How the parts of the system connect, and whether the models' assumptions hold", ["mind", "brain", "atlas", "geometry", "matrix", "reality"]],
     ["internals", "Engine internals", "How the engine finds, tests and runs its methods, and how it was built", ["edges", "reasoning", "methods", "crossfield", "code", "agents"]],
-    ["workshop", "Workshop", "The mathematics behind the rules, and the people they were borrowed from", ["lab", "games", "cardroom", "making", "prop", "legends", "lenses"]],
+    ["workshop", "Theory and background", "The mathematics behind the rules, and where they were borrowed from", ["lab", "games", "cardroom", "making", "prop", "legends", "lenses"]],
   ];
   const shelfOf = (v) => SHELVES.find((s) => s[3].includes(v)) || null;
   // v0.43: the same sources build two pages; the assembler sets BUILD_CORE for the short one.
@@ -94,7 +94,7 @@
   // a link into a hidden part opens the library there. BRIEF_KEEP lists sections by aria-labelledby; BRIEF_HIDE
   // lists anything else on the desk that the short page drops.
   const BRIEF_KEEP = {
-    book: ["bk-size-t", "bk-front-t"],
+    book: ["bk-hold-t", "bk-size-t", "bk-front-t"],
     track: ["tr-three-t", "tr-wf-t", "tr-surv-t"],
     explained: ["hw-call-title", "hw-words-title", "hw-not-title"],
     desk: [],
@@ -165,7 +165,7 @@
     cardroom: () => { guard("The labs", renderLabsDesk, $("#lb-tiles")); guard("The card room", drawYale, $("#cr-yale")); },
     code: () => guard("Under the hood", renderCodeDesk, $("#cd-list")),
     agents: () => {},
-    desk: () => { guard("Today", renderToday7, $("#today7")); guard("Landing", renderLanding, $("#call-board")); guard("Nowcast today", renderNowcastToday, $("#t7-nowcast")); guard("Edge lab today", renderEdgesToday, $("#t7-edges")); guard("Rosette", () => drawRosette(true)); },
+    desk: () => { guard("Today", renderToday7, $("#today7")); if (CORE) guard("Recent calls", renderRecentCalls, $("#today7")); guard("Landing", renderLanding, $("#call-board")); guard("Nowcast today", renderNowcastToday, $("#t7-nowcast")); guard("Edge lab today", renderEdgesToday, $("#t7-edges")); guard("Rosette", () => drawRosette(true)); },
     parameters: () => guard("The parameters", renderParameters, $("#pm-tiles")),
     explained: () => { guard("How it works", renderExplained, $("#hw-read")); if (CORE) guard("How the call is made", renderBriefMethod, $("#hw-read")); },
     digest: () => guard("Research digest", renderDigest, $("#dg-tiles")),
@@ -199,7 +199,7 @@
     field: () => guard("Field compare", renderFieldCompare, $("#fd-ev")),
     ooda: () => { guard("Decision loop", renderOODA, $("#oo-strip")); guard("Decision record", wireOODA); guard("Correlation gauge", renderGauge, $("#gauge")); },
     positions: () => guard("Positions", renderPositions, $("#ps-grid")),
-    book: () => guard("Book risk", renderBookRisk, $("#bk-tiles")),
+    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) guard("Holdings", renderBriefHoldings, $("#bk-tiles")); },
     credit: () => guard("Private credit", renderCredit, $("#pc-tiles")),
     reading: () => guard("Reading room", renderReading, $("#rr-list")),
     home: () => guard("Home", renderHome, $("#hm-perf")),
@@ -298,20 +298,22 @@
     } else if (scroll) window.scrollTo(0, 0);
   }
 
-  /* ---------- show the math ---------- */
-  function setMath(on) {
-    document.documentElement.classList.toggle("math-on", on);
-    document.documentElement.classList.toggle("math-off", !on);
-    const b = $("#math-toggle");
-    if (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); b.title = on ? "Hide the formulas" : "Show every formula on the page"; const l = b.querySelector(".lab-t"); if (l) l.textContent = on ? "Hide the math" : "Show the math"; }
-    LS.set(CORE ? "bo-math49" : "bo-math25", on);
-  }
-  const toggleMath = () => setMath(!document.documentElement.classList.contains("math-on"));
+  /* ---------- the formulas ----------
+     v0.50: there is no switch. The brief leaves the formulas out; the library, which is the research, shows them. */
   function wireMath() {
-    const b = $("#math-toggle");
-    if (b) b.addEventListener("click", toggleMath);
-    // v0.25: the math shows by default; the button hides it. v0.49: on the brief it is hidden until asked for.
-    setMath(CORE ? LS.get("bo-math49", false) === true : LS.get("bo-math25", true) !== false);
+    document.documentElement.classList.toggle("math-on", !CORE);
+    document.documentElement.classList.toggle("math-off", CORE);
+  }
+
+  /* ---------- the menu on a narrow screen (v0.50): one button opens the page list, a choice or Escape closes it ---------- */
+  function wireNav() {
+    const btn = $("#nav-open"), bar = document.querySelector(".topbar");
+    if (!btn || !bar) return;
+    const set = (open) => { bar.classList.toggle("nav-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.textContent = open ? "Close" : "Menu"; };
+    btn.addEventListener("click", () => set(!bar.classList.contains("nav-open")));
+    bar.addEventListener("click", (e) => { if (e.target.closest(".tabs a, .subtabs a, #search-open, #map-open")) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("nav-open")) set(false); });
+    window.addEventListener("hashchange", () => set(false));
   }
 
   /* ---------- search: the v0.5 desks join the index ---------- */
@@ -385,7 +387,7 @@
    ["Episode atlas", buildEpisodes, "#ep-grid"], ["Glossary", buildGlossary, "#gloss"], ["Methods", buildMethods, "#methods"], ["Numbers to know", buildRules, "#rules"], ["Worked examples", buildExamples, "#examples"], ["Hard questions", buildFAQ, "#faq"], ["Model risk", buildModelRisk],
    ["Solver", buildSolve, "#rz-ledger"], ["Policy record", renderPolicyLive, "#pol-live"], ["Games", buildGames, "#gt-matrix"], ["Field", buildField, "#fd-ev"], ["Today", renderToday7, "#today7"],
    ["Data dictionary", buildDict], ["Reading list", buildReading, "#reading"], ["Checklists", buildChecklists, "#checklists"], ["Changelog", buildChangelog],
-   ["Contents", buildTOCs], ["Guide", wireGuide], ["Glossary links", () => linkTerms([BOOT_VIEW])], ["Search", buildIndex], ["Search, v0.5", buildIndex5], ["Navigation", wireNavigation], ["Vim and Emacs keys", wireKeys], ["Show the math", wireMath], ["Journal", wireJournal, "#jr-list"]].forEach(([name, fn, box]) => {
+   ["Contents", buildTOCs], ["Guide", wireGuide], ["Glossary links", () => linkTerms([BOOT_VIEW])], ["Search", buildIndex], ["Search, v0.5", buildIndex5], ["Navigation", wireNavigation], ["Vim and Emacs keys", wireKeys], ["Formulas", wireMath], ["Menu", wireNav], ["Journal", wireJournal, "#jr-list"]].forEach(([name, fn, box]) => {
     const v = box && name !== "Journal" ? lazyView(box) : null;
     if (!v || v === BOOT_VIEW) { guard(name, fn, box ? $(box) : null); return; }
     (LAZY.byView[v] = LAZY.byView[v] || []).push([name, fn, box]);

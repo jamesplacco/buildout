@@ -350,3 +350,34 @@
       if (jump) { const j = h("a", null, `${name} `); j.append(h("span", "lib-n", String(here.length))); j.href = "#shelf-" + key; jump.append(j); }
     });
   }
+
+  /* v0.50: WHAT IS IN THE BOOK. The brief named the nine stocks and never showed their weights. One table: the
+     weight of each, its share of the book's risk, and how much it moves with the Nasdaq-100. Drawn on the brief. */
+  const BRIEF_COMPANY = { MSFT: "Microsoft", AMZN: "Amazon", GOOGL: "Alphabet", NVDA: "Nvidia", META: "Meta", TSLA: "Tesla", AVGO: "Broadcom", ORCL: "Oracle", SPCX: "SpaceX" };
+  function renderBriefHoldings() {
+    const view = $("#view-book"), B = B30();
+    if (!view || !B || !B.risk || !Array.isArray(B.risk.contributions)) return;
+    let sec = $("#bk-hold-s");
+    if (!sec) {
+      sec = h("section", "section");
+      sec.id = "bk-hold-s";
+      sec.setAttribute("aria-labelledby", "bk-hold-t");
+      const head = h("div", "section-head"), h2 = h("h2", null, "Nine stocks, their weights and their share of the risk");
+      h2.id = "bk-hold-t";
+      head.append(h("p", "eyebrow", "The holdings"), h2);
+      const pr = h("p", "prose"); pr.id = "bk-hold-p";
+      const tw = h("div", "tablewrap"), tb = h("table", "data"); tb.id = "bk-hold";
+      tw.append(tb);
+      sec.append(head, pr, tw);
+      const first = view.querySelector(":scope > section.section");
+      if (first) first.before(sec); else view.append(sec);
+    }
+    const beta = Object.fromEntries((B.betas || []).map((b) => [b.name, b.market]));
+    const rows = B.risk.contributions.slice().sort((a, b) => b.weight - a.weight || b.share - a.share);
+    const top = rows.slice().sort((a, b) => b.share - a.share)[0];
+    const co = (n) => BRIEF_COMPANY[n] || n;
+    $("#bk-hold-p").textContent = `The weights are set by the model book and do not change with the call: the call scales all nine together. Risk is less even than the weights. ${co(top.name)} is ${b30P(top.weight, 0)} of the money and ${b30P(top.share, 0)} of the risk.`;
+    fillTable($("#bk-hold"), ["Stock", "Ticker", "Weight", "Share of the book's risk", "Beta to the Nasdaq-100"],
+      rows.map((r) => [co(r.name), r.name, b30P(r.weight, 0), b30P(r.share, 0), fin(beta[r.name]) ? fx(beta[r.name], 2) : "n/a"]), 2);
+  }
+

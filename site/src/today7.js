@@ -130,7 +130,7 @@
     const dNew = BC && BC.decision, dNow = typeof decisionInForce === "function" ? decisionInForce(nyToday()) : null;
     const inForce = !dNew ? "" : dNew.governs_from > nyToday() ? `decision ${dNew.id} takes effect ${isoNice(dNew.governs_from)}${dNow ? `; in force today: decision ${dNow.id} (${xx(dNow.call.size)})` : ""} · ` : `decision ${dNew.id}, in force since ${isoNice(dNew.governs_from)} · `;
     const chk = LIVE.status && Array.isArray(LIVE.status.checks) ? LIVE.status.checks : null, failing = chk ? chk.filter((c) => !c.ok && c.level !== "warn") : [], warned = chk ? chk.filter((c) => !c.ok && c.level === "warn") : [];
-    if (BUILD_CORE) $("#t7-status").textContent = `${Bs && Bs.asof ? `Prices through ${isoNice(Bs.asof)} · ` : ""}${!dNew ? "" : dNew.governs_from > nyToday() ? `decision ${dNew.id} takes effect ${isoNice(dNew.governs_from)}${dNow ? ` (in force today: ${pct0(dNow.call.size)} of full size)` : ""} · ` : `decision ${dNew.id}, in force since ${isoNice(dNew.governs_from)} · `}${chk ? `${chk.length - failing.length - warned.length} of ${chk.length} data checks pass${failing.length ? ` (failing: ${failing.map((c) => c.name).join("; ")})` : ""}` : ""}`.replace(/ · $/, ""); else
+    if (BUILD_CORE) $("#t7-status").textContent = `${Bs && Bs.asof ? `Prices through ${isoNice(Bs.asof)} · ` : ""}${!dNew ? "" : dNew.governs_from > nyToday() ? `decision ${dNew.id} takes effect ${isoNice(dNew.governs_from)}${dNow ? ` (in force today: ${pct0(dNow.call.size)} of full size)` : ""} · ` : `decision ${dNew.id}, in force since ${isoNice(dNew.governs_from)} · `}${chk ? `${chk.length - failing.length - warned.length} of ${chk.length} data checks pass${failing.length ? `, ${failing.length} failing` : ""}` : ""}`.replace(/ · $/, ""); else
     $("#t7-status").textContent = `${Bs && Bs.asof ? `Call on prices through ${isoNice(Bs.asof)} · ` : ""}${inForce}market data to ${isoNice(latestDataDate())}${chk ? ` · ${chk.length - failing.length - warned.length} of ${chk.length} data checks pass${failing.length ? ` (failing: ${failing.map((c) => c.name).join("; ")})` : ""}${warned.length ? `${failing.length ? "," : " ·"} ${warned.length} warning${warned.length === 1 ? "" : "s"}` : ""}` : ""}`;
     // one governing size, and the other rules named as cross-checks so the desks cannot seem to disagree
     const sz = $("#t7-sizing");
@@ -223,3 +223,31 @@
     const hd = d.hedge || {}, sz = d.size || {}, lim = d.limits || {};
     box.replaceChildren(h("p", null, `Databento cross-check run of ${isoNice(d.as_of)}, not the engine that sets the call (the call is on the Book risk desk): TLT ${hd.status !== "ok" ? "unavailable" : hd.on ? `on at ${fx(hd.ratio, 2)}x` : "off"}, stock-bond state ${(hd.gates && hd.gates.state && hd.gates.state.value) || "n/a"}; this run's equity scale ${xx(sz.scale)} with ${(sz.binding || "n/a").replace(/_/g, " ")} binding; total gross ${xx(lim.total_gross)}${(lim.binding || []).length ? ` (capped by ${lim.binding.join(", ").replace(/_/g, " ")})` : ""}. Effective risk contributors ${fx(S.effective_risk_contributors, 1)}; effective independent bets ${fx(S.effective_independent_bets, 2)}. ${d.blocked && d.blocked.length ? "Blocked: " + d.blocked.join("; ") + "." : "Nothing blocked."} Trials counted for the deflated Sharpe: ${S.trials_counted || "n/a"} (the deflation covers the variants tried on this book; it cannot deflate the choice of the nine names).${adjTxt(S.adjustments) ? ` Prices: ${adjTxt(S.adjustments).slice(2)}.` : ""}`));
   }
+
+  /* v0.50: THE RECENT CALLS. A reader of today's call wants to know whether it moved. The last eight entries of the
+     ledger, newest first: when each took effect, the prices it was made on, the size, the hedged alternative, and
+     the change from the call before. Drawn on the brief, under the call. */
+  function renderRecentCalls() {
+    const root = $("#today7"), T = typeof T38 === "function" ? T38() : null;
+    const E = T && T.ledger && Array.isArray(T.ledger.entries) ? T.ledger.entries.filter((e) => e && e.call && fin(e.call.size)) : [];
+    if (!root || E.length < 2) return;
+    let box = $("#t7-recent");
+    if (!box) {
+      box = h("div", "t7-recent"); box.id = "t7-recent";
+      const h2 = h("h2", "t7-recent-t", "The recent calls"), p = h("p", "t7-sizing"), tw = h("div", "tablewrap"), tb = h("table", "data");
+      p.id = "t7-recent-p"; tb.id = "t7-recent-tb";
+      tw.append(tb); box.append(h2, p, tw);
+      root.append(box);
+    }
+    const n = Math.min(8, E.length), last = E.slice(-n), prior = E.slice(-n - 1, -1);
+    const sizes = E.slice(-20).map((e) => e.call.size);
+    const lo = Math.min(...sizes), hi = Math.max(...sizes);
+    $("#t7-recent-p").textContent = `Each row is one entry in the ledger, written before the session it applies to. Over the last ${sizes.length} calls the size has ranged from ${pct0(lo)} to ${pct0(hi)} of full size.`;
+    const rows = last.map((e, i) => {
+      const c = e.call, prev = E.length > n ? prior[i] : last[i - 1], d = prev ? Math.round(c.size * 100) - Math.round(prev.call.size * 100) : null;
+      return [isoNice(governsFrom(e)), isoNice(e.data_asof), pct0(c.size), c.menu_high && fin(c.menu_high.short) ? `${pct0(c.menu_high.short)} of NAV` : "none",
+        (typeof BRIEF_LIMIT !== "undefined" && BRIEF_LIMIT[c.binding] ? BRIEF_LIMIT[c.binding].replace(/^the /, "") : c.binding || ""), d === null ? "" : d === 0 ? "unchanged" : `${d > 0 ? "+" : "\u2212"}${Math.abs(d)} pt${Math.abs(d) === 1 ? "" : "s"}`];
+    }).reverse();
+    fillTable($("#t7-recent-tb"), ["In force from", "Prices through", "Share held", "Or all of it, short", "Set by", "Change"], rows, 2);
+  }
+

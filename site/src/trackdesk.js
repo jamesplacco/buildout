@@ -273,7 +273,7 @@
     const bindPlain = head && head.call && head.call.binding ? BRIEF_LIMIT[head.call.binding] : BC ? BRIEF_LIMIT[BC.binding] : null;
     if (BUILD_CORE) {            // v0.49: the brief's wording, and what the book is in one paragraph
       const dek = document.querySelector("#view-home .hm-dek");
-      if (dek && BC) dek.textContent = `A model portfolio of nine AI stocks: Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each day a rule decides how much of it to hold and how to hedge it, so that a bad year stays inside a ${pctPlain(BC.B.limits.max_drawdown, 0)} loss limit. Every call is recorded before it takes effect. Not personal positions, not advice.`;
+      if (dek && BC) dek.textContent = `Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside a ${pctPlain(BC.B.limits.max_drawdown, 0)} loss limit. Every call is recorded before it takes effect. A model book: not personal positions, not investment advice.`;
       $("#hm-why").textContent = BC ? `${(bindPlain || "the tightest risk limit").replace(/^the /, "The ")} sets the size, not a market forecast. ${bondOff ? `Bonds are out: ${bstate === "hedging" ? "they have not hedged this book reliably" : bstate === "neutral" ? "they are not reliably moving opposite to stocks" : "they have been moving with stocks, not against them"}.` : "Bonds are in as a hedge: they are moving opposite to stocks."}` : "";
     } else
     $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. ${bondTxt}` : "";
@@ -291,7 +291,7 @@
       nx.textContent = c2 && BUILD_CORE ? `Next, from ${day(shown.governs_from)}: ${c2.menu_low && c2.menu_high ? `${pct0(c2.menu_low.gross)} of full size, or all of it with a ${pct0(c2.menu_high.short)} short` : pct0(c2.size) + " of full size"}.` : c2 ? `Next: decision ${shown.id}, on prices through ${day(shown.data_asof)}: ${c2.menu_low && c2.menu_high ? `${xx(c2.menu_low.gross)} of the book, or ${xx(c2.menu_high.gross)} with ${pct0(c2.menu_high.short)} short` : xx(c2.size)}. Takes effect ${day(shown.governs_from)}.` : "";
       nx.hidden = !c2;
       const behind = now && shown && now.seq > shown.seq ? `Superseded: decision ${now.id} has been in force since ${day(now.governs_from)}. The published site shows it.`
-        : age > 3 ? `This copy's call is ${age} business days old. The published site carries the current one.` : "";
+        : age > 3 ? `The newest call is ${age} business days old: the daily run has not logged a newer one.` : "";
       let bh = $("#hm-behind");
       if (!bh) { bh = h("p", "hm-behind"); bh.id = "hm-behind"; nx.after(bh); }
       bh.textContent = behind; bh.hidden = !behind;

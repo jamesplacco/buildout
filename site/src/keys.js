@@ -4,11 +4,11 @@
             desk, / search, : command line, yy copy this desk's link, Esc close.
      Emacs: C-n C-p scroll, C-v M-v a page, M-< M-> top and bottom, C-s search, M-x command line, C-x o next desk, C-g quit.
      The command line (: or M-x) takes: think <question>, whatif <condition>, go <desk>, triage <sharpe> <years> [tries],
-     erp <cash yield %> <growth %>, set keys=vim|emacs|default, math, help, q.
+     erp <cash yield %> <growth %>, set keys=vim|emacs|default, help, q.
      ===================================================================================== */
   const KY = { mode: "default", buf: "", t: 0, hist: [], hi: -1, ret: null };
   try { const m = localStorage.getItem("buildout.keys"); if (m === "vim" || m === "emacs") KY.mode = m; } catch (e) { /* storage blocked */ }
-  const KY_CMDS = ["think", "whatif", "go", "triage", "erp", "set keys=vim", "set keys=emacs", "set keys=default", "math", "help", "q"];
+  const KY_CMDS = ["think", "whatif", "go", "triage", "erp", "set keys=vim", "set keys=emacs", "set keys=default", "help", "q"];
   function kySetMode(m) {
     KY.mode = m;
     try { localStorage.setItem("buildout.keys", m); } catch (e) { /* storage blocked */ }
@@ -66,7 +66,6 @@
       setTimeout(() => { if ($("#ed-erp-cy")) { $("#ed-erp-cy").value = cy; $("#ed-erp-g").value = g; $("#ed-erp-cy").dispatchEvent(new Event("input")); $("#ed-erp-title").scrollIntoView({ block: "start" }); } }, 60);
     }
     else if (c === "set") { const m = (arg.match(/keys\s*=\s*(vim|emacs|default)/) || [])[1]; if (m) { kySetMode(m); kyFlash(`Key mode: ${m}`); } else kyFlash("set keys=vim, set keys=emacs or set keys=default"); }
-    else if (c === "math") toggleMath();
     else if (c === "help" || c === "h") { palReturn = document.activeElement; $("#keys").hidden = false; $("#keys-close").focus(); }
     else if (c === "q" || c === "quit") { ["#palette", "#keys"].forEach((id) => { if (!$(id).hidden) closeDialog($(id)); }); }
     else kyFlash(`Unknown command "${c}". Commands: ${KY_CMDS.join(", ")}`);

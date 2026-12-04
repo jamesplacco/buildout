@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <title>Buildout Risk Engine</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A decision desk for a concentrated AI-buildout book: data to rule to action, a reasoning brain that carries assumptions to fourth-order conclusions, a noteworthy feed from X, Telegram and Substack, prop trading and market making tools, the 2026 buyside field manual as engine modules, and a decision journal.">
+<meta name="description" content="Buildout: a model portfolio of nine AI stocks, sized each trading day by its risk limits. Today's call, the book's risk, the track record, and the method, with every call recorded before it takes effect.">
 <style>
 /*FONTS*/
 /* Layout: an engraved-certificate research desk. Sticky band with desk tabs; one left-aligned column
@@ -2416,4 +2416,85 @@ h3.sub { margin: 22px 0 8px; font: 600 var(--t-md)/1.3 var(--f-display); color: 
   .t7 > .call-board > .cb:nth-child(-n + 2) { border-top: 0; }
 }
 }
+
+/* ============================================================================================================
+   v0.50: THE CHROME, REDONE. One plain bar: a wordmark, text links, a search button. No capsule, no pills, no
+   shadows, no lift on hover, no mark, no switch for the formulas. On a narrow screen one Menu button opens the
+   page list. Buttons are one height and one radius. This block comes last and settles what the earlier
+   releases' header, sub-menu and button rules left in conflict.
+   ============================================================================================================ */
+svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none !important; }
+.topbar { background: color-mix(in srgb, var(--paper) 92%, transparent); border-bottom: 1px solid var(--rule); }
+.topbar-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 28px; padding-block: 0; min-height: 56px; }
+.brand { padding: 0; gap: 0; font: 600 1.3rem/1 var(--f-display); letter-spacing: 0; text-transform: none; justify-self: start; }
+.tabs { justify-self: start; background: none; border-radius: 0; padding: 0; gap: 2px; overflow: visible; }
+.tabs a, .tabs a:hover, .tabs a[aria-current="page"] { background: none; box-shadow: none; border-radius: 0; transform: none; }
+.tabs a { font: 500 0.97rem/1 var(--f-body); font-variant-caps: normal; letter-spacing: 0; text-transform: none; padding: 0 12px; min-height: 56px; display: inline-flex; align-items: center; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s ease; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs a.lib-link { margin-left: 10px; padding-left: 22px; position: relative; }
+.tabs a.lib-link::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; border-left: 1px solid var(--rule); }
+.tools { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.search-btn, .tool-btn, .nav-btn { height: 36px; margin: 0; padding: 0 12px; border-radius: 6px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); font: 500 0.92rem/1 var(--f-body); box-shadow: none; transform: none; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+.search-btn:hover, .tool-btn:hover, .nav-btn:hover { border-color: var(--ink-2); color: var(--ink); box-shadow: none; transform: none; }
+.search-btn kbd { display: none; }
+.nav-btn { display: none; }
+.subtabs { justify-content: flex-start; gap: 0 2px; padding-block: 0; border-top: 1px solid var(--rule); }
+.subtabs a, .subtabs a:hover, .subtabs a[aria-current="page"] { background: none; border: 0; border-radius: 0; transform: none; box-shadow: none; }
+.subtabs a { font: 500 0.9rem/1 var(--f-body); padding: 0 10px; min-height: 40px; display: inline-flex; align-items: center; color: var(--ink-2); border-bottom: 2px solid transparent; }
+.subtabs a:hover { color: var(--ink); }
+.subtabs a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--accent); }
+.subtabs .sub-label.sub-shelf { margin-right: 6px; }
+.btn, .hm-cta .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: 6px; border-width: 1px; font: 600 0.95rem/1.1 var(--f-body); letter-spacing: 0; box-shadow: none; text-decoration: none; transform: none; }
+.btn:hover { filter: none; transform: none; box-shadow: none; background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn.ghost { border: 1px solid var(--rule); background: var(--surface); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--ink-2); background: var(--surface); }
+.hm-hero h1 { max-width: 22ch; font: 500 clamp(2rem, 3.4vw, 2.9rem)/1.12 var(--f-display); letter-spacing: -0.01em; }
+.hm-sign { display: none; }
+.site-foot { max-width: 1352px; margin: 0 auto; padding: 18px var(--gutter-r) 36px var(--gutter-l); border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font: 400 var(--t-xs)/1.5 var(--f-body); color: var(--muted); }
+.site-foot p { margin: 0; }
+.site-foot strong { color: var(--ink-2); font-weight: 600; }
+.site-foot a { color: var(--ink-2); }
+.site-foot .ver { font-family: var(--f-mono); }
+@media (max-width: 860px) {
+  .topbar-inner { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 8px; min-height: 52px; }
+  .nav-btn { display: inline-flex; align-items: center; order: 3; color: var(--ink); }
+  .tools { order: 2; }
+  .tools .tool-btn { display: none; }
+  .search-btn { width: auto; padding: 0 10px; }
+  .search-btn .search-label { display: none; }
+  .tabs { display: none; order: 4; grid-column: 1 / -1; justify-self: stretch; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 10px; max-width: none; }
+  .topbar.nav-open .tabs { display: flex; }
+  .tabs a { min-height: 46px; padding: 0 2px; margin: 0; border-bottom: 1px solid var(--rule); font-size: 1.02rem; justify-content: flex-start; }
+  .tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; border-bottom-color: var(--rule); }
+  .tabs a.lib-link { margin-left: 0; padding-left: 2px; }
+  .tabs a.lib-link::before { display: none; }
+  .subtabs { display: none; }
+  .topbar.nav-open .subtabs { display: flex; flex-direction: column; align-items: stretch; border-top: 0; padding: 0 0 12px 14px; }
+  .topbar.nav-open .subtabs a { min-height: 40px; border-bottom: 0; }
+  .topbar.nav-open { max-height: 100dvh; overflow-y: auto; }
+  .site-foot { margin-top: 40px; }
+}
+.t7-recent { grid-column: 1 / -1; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.t7-recent-t { margin: 0 0 6px; font: 600 1.25rem/1.2 var(--f-display); color: var(--ink); }
+.t7-recent .tablewrap { margin-top: 12px; }
+#t7-recent-tb td:first-child, #t7-recent-tb td:nth-child(2), #t7-recent-tb td:nth-child(4) { white-space: nowrap; }
+@media (max-width: 700px) {          /* a phone: the date, the size, the short and the change */
+  #t7-recent-tb th:nth-child(2), #t7-recent-tb td:nth-child(2), #t7-recent-tb th:nth-child(5), #t7-recent-tb td:nth-child(5) { display: none; }
+  #t7-recent-tb th, #t7-recent-tb td { padding-left: 6px; padding-right: 6px; }
+  .is-brief #bk-size th:nth-child(2), .is-brief #bk-size td:nth-child(2), .is-brief #bk-hold th:nth-child(2), .is-brief #bk-hold td:nth-child(2) { display: none; }
+}
+/* the brief: flat figures in place of cards, one disclaimer (the site's footer), and no dead space under a page */
+.is-brief .at-tiles { gap: 0; border-top: 1px solid var(--ink); }
+.is-brief .at-tiles .at-kpi { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 14px 20px 4px 0; }
+.is-brief .at-tiles .at-kpi + .at-kpi { border-left: 1px solid var(--rule); padding-left: 20px; }
+.is-brief .at-tiles .at-kpi b { font: 500 2rem/1.1 var(--f-display); }
+.is-brief .view > footer.foot { display: none; }
+.is-brief .view { padding-bottom: 28px; }
+.is-brief main.page, .is-brief .page { padding-bottom: 40px; }
+.is-brief .brief-more { margin-top: 44px; }
+.dnext a, .dnext .dnext-card { border-radius: 8px; box-shadow: none; }
+.is-brief .panel { border-radius: 6px; box-shadow: none; }
+@media (max-width: 700px) { .is-brief .at-tiles .at-kpi + .at-kpi { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); } }
+@media print { .site-foot, .nav-btn { display: none !important; } }
 </style>

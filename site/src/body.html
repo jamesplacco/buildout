@@ -3,11 +3,9 @@
 <a class="skip" href="#main" id="skip">Skip to content</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#home">
-      <svg class="lotus" viewBox="0 0 330 330" aria-hidden="true"><use href="#lotus"></use></svg>
-      Buildout <span class="ver">v0.49</span>
-    </a>
-    <nav class="tabs" aria-label="Sections">
+    <a class="brand" href="#home">Buildout</a>
+    <button class="nav-btn" id="nav-open" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="tabs" id="site-nav" aria-label="Sections">
       <a href="#home" data-group="today">Call</a>
       <a href="#track" data-group="record">Record</a>
       <a href="#inventory" data-group="evidence">Evidence</a>
@@ -15,12 +13,11 @@
       <a href="#library" data-group="library">Library</a>
     </nav>
     <div class="tools">
-    <button class="search-btn" id="search-open" type="button" aria-haspopup="dialog" aria-controls="palette" aria-label="Search the desk (press /)">
+    <button class="search-btn" id="search-open" type="button" aria-haspopup="dialog" aria-controls="palette" aria-label="Search the site (press /)">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
-      <span class="search-label">Search</span><kbd>/</kbd>
+      <span class="search-label">Search</span>
     </button>
-    <button class="tool-btn" id="map-open" type="button" aria-haspopup="dialog" aria-controls="sitemap" aria-label="Map of every desk" title="Every desk, by the question it answers (press 0)"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M1.5 3.5l4-1.5 5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5z M5.5 2v10.5 M10.5 3.5V14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg><span class="lab-t">Map</span></button>
-    <button class="tool-btn" id="math-toggle" type="button" aria-pressed="true" title="Hide the formulas"><span class="sym" aria-hidden="true">&sum;</span><span class="lab-t">Show the math</span></button>
+    <button class="tool-btn" id="map-open" type="button" aria-haspopup="dialog" aria-controls="sitemap" aria-label="Site map: every desk" title="Every desk, by the question it answers (press 0)"><span>Site map</span></button>
     </div>
   </div>
   <nav class="subtabs" id="subtabs" aria-label="Desks in this section"></nav>
@@ -1256,7 +1253,7 @@
   <div class="vhead">
     <p class="eyebrow">Decide · From data to rule to action</p>
     <h1 id="decide-title">Seven decisions, traced from data to rule to position</h1>
-    <p class="lede">Each card shows the inputs with their source and date, the rule written down in advance, the action it produces today, how confident the desk can be given the assumptions underneath, and how far the data is from flipping the call. Toggle <strong>Show the math</strong> in the top band to see every formula.</p>
+    <p class="lede">Each card shows the inputs with their source and date, the rule written down in advance, the action it produces today, how confident the desk can be given the assumptions underneath, and how far the data is from flipping the call.</p>
   </div>
   <nav class="toc" aria-label="On this desk"><span class="flabel">On this desk</span><a href="#dec-title">Decisions</a><a href="#roc-title">Rates of change</a><a href="#as-title">Assumptions</a><a href="#kk-title">Knowns and unknowns</a><a href="#ch-title">2nd to 4th order</a></nav>
 
@@ -2461,7 +2458,7 @@
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 41,000 lines of engine code and 82 test files, run by GitHub Actions. Scheduled for 11:17 UTC, Tuesday to Saturday; GitHub starts scheduled jobs late, and runs have started between about 16:00 and 20:00 UTC, during the US session. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 41,000 lines of engine code and 84 test files, run by GitHub Actions. Scheduled for 11:17 UTC, Tuesday to Saturday; GitHub starts scheduled jobs late, and runs have started between about 16:00 and 20:00 UTC, during the US session. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">
@@ -2678,8 +2675,8 @@
 
 <!-- ======================= EDGE LAB (v0.26) ======================= -->
 <section class="view" id="view-library" data-guide="off" hidden aria-labelledby="lib-title">
-  <div class="vhead"><p class="eyebrow">Library</p><h1 id="lib-title">The library: fifty more desks, on seven shelves</h1>
-    <p class="lede">The call is made in four groups: Call, Record, Evidence and Method. Every other desk is here, filed once, on the shelf that says what it is for. Each line is a desk and the question it answers.</p></div>
+  <div class="vhead"><p class="eyebrow">Library</p><h1 id="lib-title">Library: the full research, fifty desks in seven sections</h1>
+    <p class="lede">Everything behind the summary: every table, test and formula. The call itself is under Call, Record, Evidence and Method in the menu. The fifty desks below are filed by what they are for, each with the question it answers.</p></div>
   <nav class="lib-jump" id="lib-jump" aria-label="Shelves"></nav>
   <div class="lib-grid" id="lib-grid"></div>
 </section>
@@ -2762,9 +2759,9 @@
 <section class="view" id="view-home" data-guide="off" hidden aria-labelledby="hm-title">
   <header class="hm-hero">
    <div class="hm-lead">
-    <p class="hm-kicker"><span class="hm-who">James Placco</span><span>Buildout research</span><span id="hm-asof">Data through Oct 23, 2026</span></p>
-    <h1 id="hm-title">Own the AI buildout at the size its risk allows. <em>Every call logged first.</em></h1>
-    <p class="hm-dek">A risk, sizing and hedging engine for a concentrated nine-name AI book: Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SPCX (SpaceX, listed June 2026). A model book, not personal positions. Every limit is measured on the names' own prices, every rule is walked forward before it may move the size, and every call is logged before it takes effect.</p>
+    <p class="hm-kicker"><span class="hm-who">James Placco</span><span id="hm-asof">Data through Oct 23, 2026</span></p>
+    <h1 id="hm-title">A model portfolio of nine AI stocks, sized each day by its risk limits.</h1>
+    <p class="hm-dek">Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside its loss limit. Every call is recorded before it takes effect. A model book: not personal positions, not investment advice.</p>
     <div class="hm-cta"><a class="btn" href="#desk">Today's call and why</a><a class="btn ghost" href="#track">Track record</a><button type="button" class="btn ghost" id="hm-pdf">Tear sheet (PDF)</button></div>
     <p class="hm-note" id="hm-pdf-note" aria-live="polite"></p>
    </div>
@@ -2802,7 +2799,7 @@
       <li><span class="hm-n">02</span><h3>Record</h3><p>What was decided in advance and what happened next: the walk-forward record, the ledger, the paper account.</p><p class="hm-links"><a href="#track">Track record</a> · <a href="#execution">Execution</a></p></li>
       <li><span class="hm-n">03</span><h3>Evidence</h3><p>What was tested, what failed, and whether the buildout pays for itself.</p><p class="hm-links"><a href="#inventory">Inventory</a> · <a href="#memos">Memos and misses</a> · <a href="#fundamentals">Fundamentals</a></p></li>
       <li><span class="hm-n">04</span><h3>Method</h3><p>How the call is made, which values were set by hand, and where each number comes from.</p><p class="hm-links"><a href="#explained">How it works</a> · <a href="#parameters">Parameters</a> · <a href="#engines">Data lineage</a> · <a href="#engine">Architecture</a> · <a href="#appendix">Appendix</a></p></li>
-      <li><span class="hm-n">05</span><h3>Library</h3><p>Fifty more desks on seven shelves: markets and hedges, live research, studies, tools, models, the engine's internals, the workshop.</p><p class="hm-links"><a href="#library">Open the library</a></p></li>
+      <li><span class="hm-n">05</span><h3>Library</h3><p>Fifty more desks in seven sections: markets and hedges, live research, studies, tools, models, the engine's internals, theory and background.</p><p class="hm-links"><a href="#library">Open the library</a></p></li>
     </ol>
   </section>
 
@@ -2997,7 +2994,7 @@ python -m buildout trade halt             # the kill switch, every route</pre>
   </section>
 </section>
 <section class="view" id="view-reading" hidden aria-labelledby="rr-title">
-  <div class="vhead"><p class="eyebrow">Evidence · the reading room</p><h1 id="rr-title">The reading room: what the desk reads, and what each source changes</h1>
+  <div class="vhead"><p class="eyebrow">Evidence · the reading room</p><h1 id="rr-title">Sources: what the desk reads, and what each source changes</h1>
     <p class="lede">A desk that reads only market data sees the buildout last. This room holds the rest, chosen for range the way a senior reading list is chosen: papers and policy work, data that moves before earnings, books and the history of other buildouts, and the strongest case against each thesis. Every entry was opened and checked, carries its date, names the theses it bears on, and says what it changes in the engine or on a desk.</p></div>
   <div class="at-tiles" id="rr-tiles"></div>
   <section class="section" aria-labelledby="rr-picks-t">
@@ -3182,7 +3179,7 @@ python -m buildout trade halt             # the kill switch, every route</pre>
   </section>
 </section>
 <section class="view" id="view-edges" hidden aria-labelledby="ed2-title">
-  <div class="vhead"><p class="eyebrow">Engine · invention</p><h1 id="ed2-title">The edge lab: a hypothesis factory that mines ordinary and unusual data across world markets, and a gauntlet most ideas do not survive</h1>
+  <div class="vhead"><p class="eyebrow">Engine · invention</p><h1 id="ed2-title">Signal discovery: a hypothesis generator that mines ordinary and unusual data across world markets, and a gauntlet most ideas do not survive</h1>
     <p class="lede" id="ed2-sub">The engine invents candidate edges by the tens of thousands: every market's own history, every other market as a lead, and unusual data from climate, astronomy and the calendar, each through a library of transforms and their combinations. Then it tries to kill them: corrected for how many were tried, required to work across a whole family of markets, checked against fake markets and fake signals run through the same pipeline, charged for trading, and judged on years it never saw. An independent audit then tried to break it, and this page shows what that changed.</p></div>
   <div class="at-tiles" id="ed2-tiles"></div>
   <section class="section" aria-labelledby="ed2-funnel-t">
@@ -4119,9 +4116,14 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
 
 </main>
 
+<footer class="site-foot">
+  <p><strong>Buildout</strong> <span class="ver">v0.50</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
+  <p><a href="https://github.com/jamesplacco/buildout" target="_blank" rel="noopener">Source code</a> · <a href="https://www.linkedin.com/in/james-placco/" target="_blank" rel="noopener">LinkedIn</a></p>
+</footer>
+
 <div class="palette" id="palette" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search the desk">
-    <input id="palette-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, terms, securities, theses, episodes" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search the desk">
+    <input id="palette-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the site" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search the desk">
     <ul id="palette-list" role="listbox" aria-label="Results"></ul>
     <p class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>?</kbd> shortcuts</span></p>
   </div>
@@ -4130,11 +4132,11 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
   <div class="palette-box keys" role="dialog" aria-modal="true" aria-labelledby="keys-title">
     <h2 id="keys-title">Keyboard shortcuts</h2>
     <dl class="dlist">
-      <dt>/ or Ctrl K</dt><dd>Search everything: tools, terms, securities, theses, episodes, questions</dd>
-      <dt>1 to 5</dt><dd>Jump to a group: Call, Record, Evidence, Method, Library</dd><dt>=</dt><dd>In search, type arithmetic (= 2bn / 3m, bsput(100, 95, 0.25, 22%)) for an exact answer</dd><dt>M</dt><dd>Show or hide the math</dd>
+      <dt>/ or Ctrl K</dt><dd>Search the site</dd>
+      <dt>1 to 5</dt><dd>Jump to a group: Call, Record, Evidence, Method, Library</dd><dt>=</dt><dd>In search, type arithmetic (= 2bn / 3m, bsput(100, 95, 0.25, 22%)) for an exact answer</dd>
       <dt>← →</dt><dd>Step through a focused chart</dd>
       <dt>?</dt><dd>This list</dd>
-      <dt>:</dt><dd>Command line: think &lt;question&gt;, whatif &lt;condition&gt;, go &lt;desk&gt;, triage 1.2 8 40, erp 3.5 6, set keys=vim, math, help (Tab completes, ↑ recalls)</dd>
+      <dt>:</dt><dd>Command line: think &lt;question&gt;, whatif &lt;condition&gt;, go &lt;desk&gt;, triage 1.2 8 40, erp 3.5 6, set keys=vim, help (Tab completes, ↑ recalls)</dd>
       <dt>Esc</dt><dd>Close a dialog</dd>
     </dl>
     <h3 class="ky-h">Key mode</h3>

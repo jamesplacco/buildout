@@ -304,13 +304,12 @@ async def keyboard_and_links(page, label: str) -> None:
         fail(f"{label}: the folded contents did not open: {opened}")
     await page.set_viewport_size({"width": 1280, "height": 900})
     await page.wait_for_timeout(200)
-    pre = await page.evaluate("document.documentElement.classList.contains('math-on')")      # v0.25: the math shows by default
+    # v0.50: there is no switch for the formulas. The library shows them and M does nothing.
+    pre = await page.evaluate("document.documentElement.classList.contains('math-on')")
     await page.keyboard.press("m")
-    flipped = await page.evaluate("document.documentElement.classList.contains('math-on') === !%s && document.getElementById('math-toggle').getAttribute('aria-pressed') === '%s'" % ("true" if pre else "false", "false" if pre else "true"))
-    await page.keyboard.press("M")
-    back = await page.evaluate("document.documentElement.classList.contains('math-on') === %s" % ("true" if pre else "false"))
-    if not (flipped and back):
-        fail(f"{label}: M did not toggle the math")
+    same = await page.evaluate("document.documentElement.classList.contains('math-on') === %s && !document.getElementById('math-toggle')" % ("true" if pre else "false"))
+    if not (pre and same):
+        fail(f"{label}: the library must show its formulas, with no switch (math-on {pre}, unchanged {same})")
     for token, view in [("t3", "theses"), ("sec-tips", "securities"), ("ep-covid-2020", "appendix"), ("pb-credit", "hedges"),
                         ("sig-vix", "decide"), ("g-convexity", "appendix"), ("nope-not-here", "library"), ("%E0%A4%A", "library"), ("size", "hedges"), ("parameters", "parameters"), ("pm-inv-title", "parameters"), ("explained", "explained"), ("hw-replay-title", "explained"), ("digest", "digest"), ("dg-how-t", "digest"), ("call-board", "desk"), ("flow-title", "desk"), ("fund-title", "desk"), ("dx-overlay", "decision"), ("pulse", "journal"), ("sysmap", "brain"), ("moves", "rates"), ("regime-title", "ooda"), ("live", "engines"), ("miss", "theses"),
                         ("faq-is-this-investment-advice", "appendix"), ("d-duration", "decide"), ("as-a-line-row", "decide"), ("ch-oil", "decide"), ("sw-credit", "swans"), ("lg-griffin", "legends"),

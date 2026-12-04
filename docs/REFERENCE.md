@@ -373,6 +373,9 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.50: the call's yields come from FRED when the Treasury's site does not answer, and the book's warnings say so
+  (tests/test_yields_second_source.py); the header, menus and buttons are one set of rules at the end of the
+  stylesheet, with no formula switch (tests/test_v50.py).
 - v0.49: the core page carries five desks and each shows only the sections the brief keeps; every desk it leaves
   out, and every link into a part it hides, opens in the library; the brief's words are drawn from the same data as
   the library's (tests/test_v49.py).

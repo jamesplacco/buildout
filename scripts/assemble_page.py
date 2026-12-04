@@ -46,7 +46,7 @@ STUB = """  // An inert stand-in for data the core page does not carry: any prop
   const __stub = (() => { const f = () => {}; const p = new Proxy(f, {
     get: (t, k) => (k === Symbol.iterator ? function* () {} : k === Symbol.toPrimitive ? () => 0 : k === "length" ? 0 : k === "then" ? undefined : p),
     apply: () => p, has: () => false, ownKeys: () => [], getOwnPropertyDescriptor: () => undefined, set: () => true }); return p; })();"""
-CORE_NAV = """    <nav class="tabs" aria-label="Sections">
+CORE_NAV = """    <nav class="tabs" id="site-nav" aria-label="Sections">
       <a href="#home" data-group="home">Home</a>
       <a href="#desk" data-group="desk">Today's call</a>
       <a href="#book" data-group="book">Book risk</a>
@@ -101,7 +101,7 @@ def core_body(body: str, keep: list[str] = CORE_VIEWS) -> str:
     for el in CORE_CUTS:
         if f'id="{el}"' in body:
             body = cut_element(body, el)
-    nav = re.search(r'    <nav class="tabs" aria-label="Sections">.*?</nav>', body, flags=re.S)
+    nav = re.search(r'    <nav class="tabs" id="site-nav" aria-label="Sections">.*?</nav>', body, flags=re.S)
     return body[: nav.start()] + CORE_NAV + body[nav.end():]
 
 

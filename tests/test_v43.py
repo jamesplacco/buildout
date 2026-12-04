@@ -79,11 +79,11 @@ def test_no_core_module_refers_to_anything_left_out():
 def test_cutting_a_desk_needs_balanced_markup():
     body = '<main>\n<section class="view" id="view-home"><div></div></section>\n<section class="view" id="view-games"><div></section>\n</main>'
     with pytest.raises(SystemExit, match="games desk is not balanced"):
-        A.core_body('    <nav class="tabs" aria-label="Sections"></nav>' + body, keep=["home"])
-    ok = A.core_body('    <nav class="tabs" aria-label="Sections"></nav><main>\n<section class="view" id="view-home"><p>a</p></section>\n<section class="view" id="view-games"><div></div></section>\n</main>', keep=["home"])
+        A.core_body('    <nav class="tabs" id="site-nav" aria-label="Sections"></nav>' + body, keep=["home"])
+    ok = A.core_body('    <nav class="tabs" id="site-nav" aria-label="Sections"></nav><main>\n<section class="view" id="view-home"><p>a</p></section>\n<section class="view" id="view-games"><div></div></section>\n</main>', keep=["home"])
     assert 'id="view-games"' not in ok and 'id="view-home"' in ok and ">Library</a>" in ok
     with pytest.raises(SystemExit, match="core desks missing"):
-        A.core_body('    <nav class="tabs" aria-label="Sections"></nav><main>\n<section class="view" id="view-games"><div></div></section>\n</main>', keep=["home"])
+        A.core_body('    <nav class="tabs" id="site-nav" aria-label="Sections"></nav><main>\n<section class="view" id="view-games"><div></div></section>\n</main>', keep=["home"])
 
 
 def test_a_link_to_a_library_desk_opens_the_library():

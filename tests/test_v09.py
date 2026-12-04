@@ -203,7 +203,8 @@ def test_mcp_trace_exposure_carries_the_frontier_and_matches_the_page(js):
         assert call("trace_exposure", bad)["isError"] is True
     L = call("learned_structure", {"link": "y10>eq"})["structuredContent"]
     assert L["order"]["learned_1990_2021"] == js["discovery"]["learn"]["order"]["low_inflation"]["learned"]
-    assert set(L["links"]) == {"y10>eq"} and L["months"] == len(js["discovery"]["series"]["dates"])
+    # v0.50: the server reads the day's file, which gains a month each month; the page's snapshot is as of its release
+    assert set(L["links"]) == {"y10>eq"} and L["months"] >= len(js["discovery"]["series"]["dates"])
     assert call("learned_structure", {"link": "nope"})["isError"] is True
 
 

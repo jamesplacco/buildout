@@ -47,7 +47,7 @@ def test_what_each_desk_keeps_exists_and_the_rest_is_hidden_not_deleted():
     boot, body, head = (SRC / "boot.js").read_text(), (SRC / "body.html").read_text(), (SRC / "head.html").read_text()
     keep = {k: json.loads("[" + v + "]") for k, v in re.findall(r"(\w+): \[([^\]]*)\]", _obj("BRIEF_KEEP", boot))}
     assert set(keep) == {"book", "track", "explained", "desk"}
-    made = {"hw-call-title"}          # written by explain.js renderBriefMethod on the brief
+    made = {"hw-call-title", "bk-hold-t"}          # written on the brief by explain.js renderBriefMethod and book.js renderBriefHoldings
     for v, ids in keep.items():
         for i in ids:
             assert i in made or f'id="{i}"' in body, (v, i)
@@ -157,7 +157,7 @@ def test_the_briefs_numbers_are_the_librarys(pages):
     assert size and short and lib, (v["desk"]["h1"], f["desk"]["h1"])
     assert int(size.group(1)) == round(float(lib.group(1)) * 100) and short.group(1) == lib.group(2)
     # the three limits and what the book reads fully invested: each figure in the brief's card is on the library's desk
-    card = re.findall(r"\b(\d+)%", v["desk"]["text"].split("The three risk limits.")[1].split("data checks")[0].split("Research desk")[0])
+    card = re.findall(r"\b(\d+)%", v["desk"]["text"].split("The three risk limits.")[1].split("The recent calls")[0])
     assert len(card) >= 9
     for n in card:
         assert re.search(rf"(?<![\d.]){n}(\.\d)?%", f["desk"]["text"] + f["book"]["text"]) or re.search(rf"0\.{int(n):02d}x", f["desk"]["text"]), n
@@ -200,7 +200,7 @@ def test_version_and_notes():
     import buildout
     assert buildout.__version__ >= "0.49.0"
     assert '["v0.49", "Nov 20, 2026"' in (SRC / "reference.js").read_text() and "Version 0.49:" in (ROOT / "CHANGELOG.md").read_text()
-    assert '<span class="ver">v0.49</span>' in (SRC / "body.html").read_text()
+    assert re.search(r'<span class="ver">v0\.(49|[5-9]\d)[\d.]*</span>', (SRC / "body.html").read_text())
     for p in ("tests/test_v49.py", "README.md", "site/src/explain.js"):
         low = (ROOT / p).read_text().lower()
         for b in (chr(0x2014), "inter" "section", "load" "-bearing"):

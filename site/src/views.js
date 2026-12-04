@@ -1173,9 +1173,9 @@
     el.title = ok ? "" : `Enter a number from ${lo.toLocaleString("en-US")} to ${hi.toLocaleString("en-US")}`;
     return ok ? v : raw !== "" && fin(v) ? clamp(v, lo, hi) : fallback;
   }
-  const TAB_NAME = { futures: "Futures", filings: "Filings", nowcast: "Nowcast", edges: "Edge lab", reasoning: "Reasoning", methods: "Every method", crossfield: "Borrowed methods", explained: "How it works", parameters: "Parameters", inventory: "Inventory", book: "Book risk", credit: "Private credit", reading: "Reading room", home: "Home", track: "Track record", hedgetest: "Hedge test", execution: "Execution", memos: "Memos", levers: "Value creation", library: "Library", digest: "Digest", desk: "Today's call", rates: "Rates", options: "Options", hedges: "Hedge menu", securities: "Securities", insurers: "Insurers", theses: "Theses", lenses: "Lenses", engine: "Architecture", appendix: "Appendix",
-    decide: "Seven decisions", journal: "Journal", swans: "Swans", fundamentals: "Fundamentals", physics: "Physics", findings: "Findings", legends: "Legends", lab: "Math lab",
-    noteworthy: "Noteworthy", brain: "The brain", prop: "Prop", making: "Market making", buyside: "Buyside 2026", solve: "Allocation", games: "Games", field: "Field", ooda: "OODA loop", decision: "Decision engine", portfolio: "Portfolio", matrix: "The shortcut", geometry: "Geometry", positions: "Positions", engines: "Data lineage", atlas: "Atlas", mind: "The mind", labs: "Rule tests", analysis: "Analysis", bonds: "Bonds", ml: "ML lab", deeprl: "Deep RL", reality: "Reality check", edge: "Primary sources", cardroom: "Card room", code: "Under the hood", agents: "Agents" };
+  const TAB_NAME = { futures: "Futures", filings: "Filings", nowcast: "Nowcast", edges: "Signal discovery", reasoning: "Reasoning", methods: "Methods", crossfield: "Methods from other fields", explained: "How it works", parameters: "Parameters", inventory: "Inventory", book: "Book risk", credit: "Private credit", reading: "Sources read", home: "Home", track: "Track record", hedgetest: "Hedge test", execution: "Execution", memos: "Memos", levers: "Value creation", library: "Library", digest: "Digest", desk: "Today's call", rates: "Rates", options: "Options", hedges: "Hedge menu", securities: "Securities", insurers: "Insurers", theses: "Theses", lenses: "Influences", engine: "Architecture", appendix: "Appendix",
+    decide: "Seven decisions", journal: "Journal", swans: "Tail risk", fundamentals: "Fundamentals", physics: "Physical constraints", findings: "Findings", legends: "Investor frameworks", lab: "Sizing mathematics",
+    noteworthy: "Emerging trends", brain: "Shock transmission", prop: "Trade sizing", making: "Market making", buyside: "Buyside field manual", solve: "Allocation", games: "Game theory", field: "Field evidence", ooda: "OODA loop", decision: "Decision engine", portfolio: "Portfolio", matrix: "Computation", geometry: "Geometry", positions: "Positions", engines: "Data lineage", atlas: "Atlas", mind: "Knowledge base", labs: "Rule tests", analysis: "Analysis", bonds: "Bonds", ml: "Machine learning", deeprl: "Reinforcement learning", reality: "Assumption checks", edge: "Primary sources", cardroom: "Decision theory", code: "Code and controls", agents: "How it was built" };
   const LINK_NAME = { "fw-title": "Carry and roll-down", "tb-title": "Tail-hedge budget", "hedge": "Hedge lab", "size": "Sizing lab", "iv-title": "Insurance price", "liq-title": "Liquidity",
     "lg-griffin": "Griffin's lens", "regime-title": "The regime", "roc-title": "Rates of change" };
   function linkLabel(target) {
@@ -2020,7 +2020,7 @@
   const KIND_RANK = { Desk: 9, Tool: 8, Term: 7, Signal: 6, Playbook: 6, Section: 5, Thesis: 5, Rule: 5, Example: 5, Hedge: 4, Security: 4, Episode: 3, Question: 3, Lens: 2 };
   function searchIndex(q) {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!terms.length) return INDEX.filter((x) => x.kind === "Desk" || x.kind === "Tool");
+    if (!terms.length) return INDEX.filter((x) => x.kind === "Desk" || (!BUILD_CORE && x.kind === "Tool"));      // v0.50: with nothing typed the summary lists its pages, not the library's tools
     return INDEX.map((x) => {
       let sc = 0;
       for (const t of terms) { if (x.t.startsWith(t)) sc += 6; else if (new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(x.t)) sc += 5; else if (x.t.includes(t)) sc += 3; else if (x.hay.includes(t)) sc += 1; else return null; }
@@ -2100,7 +2100,6 @@
       if (e.key === "/") { e.preventDefault(); openPalette(); }
       else if (e.key === "?") { e.preventDefault(); palReturn = document.activeElement; $("#keys").hidden = false; $("#keys-close").focus(); }
       else if (/^[1-5]$/.test(e.key) && $("#keys").hidden) goGroup(GROUP_ORDER[Number(e.key) - 1]);
-      else if ((e.key === "m" || e.key === "M") && $("#keys").hidden) toggleMath();
     });
     $("#keys").addEventListener("keydown", (e) => { if (e.key === "Tab") { e.preventDefault(); $("#keys-close").focus(); } });
     // print every desk with every hard question answered, then put the page back exactly as it was

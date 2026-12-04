@@ -67,7 +67,7 @@ def test_index_menu_and_map_read_the_same_shelves():
     assert "const LIBRARY = [" not in book and "SHELVES.forEach(([key, name, sub, views])" in book, "the index reads the shelves"
     assert "const shelf = g === \"library\" ? shelfOf(view) : null;" in boot, "a library desk's sub-tabs are its shelf"
     assert "SHELVES.forEach(([key, name, sub, views])" in guide and 'GROUP_ORDER.filter((gk) => gk !== "library")' in guide, "the map"
-    assert "fifty more desks, on seven shelves" in body and "Call, Record, Evidence and Method" in body
+    assert "fifty desks in seven sections" in body and "Call, Record, Evidence and Method" in body
     assert 'id="lib-jump"' in body and 'sec.id = "shelf-" + key;' in book
     # the Library tab opens the index, and so does the page with no link
     assert 'a.dataset.group === "library" ? "library"' in boot and "if (!token) return { view: FRONT, el: null };" in boot
