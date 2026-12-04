@@ -1,29 +1,29 @@
 {
  "schema": 2,
- "generated_utc": "2026-12-04T20:05:25+00:00",
- "commit": "f6e2538",
- "run_id": "47411308980",
+ "generated_utc": "2026-12-04T23:53:49+00:00",
+ "commit": "8f90c59",
+ "run_id": "47447183859",
  "python": "3.12.16",
  "files": {
   "macro.json": {
    "present": true,
    "valid": true,
    "schema": 2,
-   "as_of": "2026-12-02",
-   "bytes": 708721,
-   "weekdays_old": 2,
-   "sessions_behind": 1,
-   "written_utc": "2026-12-04T19:45Z"
+   "as_of": "2026-12-03",
+   "bytes": 708703,
+   "weekdays_old": 1,
+   "sessions_behind": 0,
+   "written_utc": "2026-12-04T23:31Z"
   },
   "report.json": {
    "present": true,
    "valid": true,
    "schema": 2,
    "as_of": "2026-12-03",
-   "bytes": 129166,
+   "bytes": 129160,
    "weekdays_old": 1,
    "sessions_behind": 0,
-   "written_utc": "2026-12-04T19:46Z"
+   "written_utc": "2026-12-04T23:33Z"
   },
   "capex.json": {
    "present": true,
@@ -33,7 +33,7 @@
    "bytes": 37253,
    "weekdays_old": null,
    "sessions_behind": null,
-   "written_utc": "2026-12-04T19:46Z",
+   "written_utc": "2026-12-04T23:33Z",
    "cadence": "quarterly"
   },
   "research.json": {
@@ -44,7 +44,7 @@
    "bytes": 13212,
    "weekdays_old": 4,
    "sessions_behind": null,
-   "written_utc": "2026-12-04T19:45Z",
+   "written_utc": "2026-12-04T23:31Z",
    "cadence": "monthly"
   },
   "brain.json": {
@@ -55,7 +55,7 @@
    "bytes": 219292,
    "weekdays_old": null,
    "sessions_behind": null,
-   "written_utc": "2026-12-04T19:45Z",
+   "written_utc": "2026-12-04T23:32Z",
    "cadence": "monthly"
   },
   "buyside.json": {
@@ -66,18 +66,18 @@
    "bytes": 3753,
    "weekdays_old": 4,
    "sessions_behind": null,
-   "written_utc": "2026-12-04T19:45Z",
+   "written_utc": "2026-12-04T23:32Z",
    "cadence": "monthly"
   },
   "feeds.json": {
    "present": true,
    "valid": true,
    "schema": 1,
-   "as_of": "2026-12-04T19:45:28Z",
-   "bytes": 117227,
+   "as_of": "2026-12-04T23:32:12Z",
+   "bytes": 121253,
    "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-04T19:45Z"
+   "written_utc": "2026-12-04T23:32Z"
   },
   "reason.json": {
    "present": true,
@@ -87,7 +87,7 @@
    "bytes": 12079,
    "weekdays_old": null,
    "sessions_behind": null,
-   "written_utc": "2026-12-04T19:56Z"
+   "written_utc": "2026-12-04T23:45Z"
   },
   "book.json": {
    "present": true,
@@ -97,7 +97,7 @@
    "bytes": 55461,
    "weekdays_old": 1,
    "sessions_behind": 0,
-   "written_utc": "2026-12-04T19:59Z"
+   "written_utc": "2026-12-04T23:46Z"
   },
   "live.json": {
    "present": true,
@@ -107,17 +107,17 @@
    "bytes": 2972,
    "weekdays_old": 1,
    "sessions_behind": 0,
-   "written_utc": "2026-12-04T19:59Z"
+   "written_utc": "2026-12-04T23:46Z"
   },
   "paper.json": {
    "present": true,
    "valid": true,
    "schema": 2,
    "as_of": "2026-12-03",
-   "bytes": 12950,
+   "bytes": 12552,
    "weekdays_old": 1,
    "sessions_behind": 0,
-   "written_utc": "2026-12-04T19:59Z"
+   "written_utc": "2026-12-04T23:46Z"
   },
   "track.json": {
    "present": true,
@@ -127,7 +127,7 @@
    "bytes": 495456,
    "weekdays_old": 1,
    "sessions_behind": 0,
-   "written_utc": "2026-12-04T20:05Z"
+   "written_utc": "2026-12-04T23:53Z"
   },
   "decision.json": {
    "present": true,
@@ -137,7 +137,7 @@
    "bytes": 110779,
    "weekdays_old": 4,
    "sessions_behind": null,
-   "written_utc": "2026-12-04T19:56Z",
+   "written_utc": "2026-12-04T23:44Z",
    "cadence": "monthly"
   },
   "technicals.json": {
@@ -145,23 +145,23 @@
    "valid": true,
    "schema": 2,
    "as_of": "2026-12-03",
-   "bytes": 118050,
+   "bytes": 117983,
    "weekdays_old": 1,
    "sessions_behind": 0,
-   "written_utc": "2026-12-04T19:52Z"
+   "written_utc": "2026-12-04T23:39Z"
   }
  },
  "checks": [
   {
    "name": "Correlations are within -1 and 1",
    "ok": true,
-   "detail": "-0.068099, 0.119695",
+   "detail": "-0.068904, 0.120149",
    "level": "fail"
   },
   {
    "name": "Hedge ratios are within 0 and 1",
    "ok": true,
-   "detail": "[0.0, 0.202394]",
+   "detail": "[0.0, 0.205071]",
    "level": "fail"
   },
   {
@@ -179,7 +179,7 @@
   {
    "name": "FRED data is at most 2 sessions behind the last completed one",
    "ok": true,
-   "detail": "as of 2026-12-02, 1 session behind",
+   "detail": "as of 2026-12-03, 0 sessions behind",
    "level": "fail"
   },
   {
@@ -305,7 +305,7 @@
   {
    "name": "Feed scraper read at least half its sources",
    "ok": true,
-   "detail": "20 read, 4 failed or skipped",
+   "detail": "17 read, 7 failed or skipped",
    "level": "warn"
   },
   {

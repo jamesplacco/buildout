@@ -75,7 +75,7 @@
   "book_vol_garch_next": 0.394207,
   "vol_target_scale": 0.466336,
   "kelly_leverage": 0.15806,
-  "drawdown_leverage_cap": 0.494614,
+  "drawdown_leverage_cap": 0.49469,
   "recommended_gross": 0.466336,
   "excess_return_needed_for_gross": 0.179417,
   "var99_hist": 0.05216,
@@ -105,15 +105,15 @@
    "sharpe": "excess over the accrued cash rate",
    "window": "every variant on the same dates after warm-up"
   },
-  "mu_shrunk": 0.192651,
-  "rf": 0.0433,
-  "drift": 0.104111,
+  "mu_shrunk": 0.192705,
+  "rf": 0.0434,
+  "drift": 0.104211,
   "drift_beta": 1.21623,
   "drift_method": "cash plus 5% a year per unit of the book's full-sample beta to QQQ (book.py's convention; it uses the broad market, which this run's universe does not carry)",
   "insample_mean_comparison": {
-   "mu_shrunk": 0.192651,
-   "kelly_leverage": 0.38819,
-   "drawdown_leverage_cap": 0.539093,
+   "mu_shrunk": 0.192705,
+   "kelly_leverage": 0.38807,
+   "drawdown_leverage_cap": 0.539169,
    "note": "comparison only: the same two numbers at the book's own shrunk in-sample mean return, which sized them before v0.47"
   },
   "limits": {
@@ -1147,7 +1147,7 @@
     "worst_days_avg": -0.042918,
     "worst_days_saved": 0.002051,
     "ann_return_drag": 0.011515,
-    "ann_financing": 0.005989,
+    "ann_financing": 0.00599,
     "avg_ratio": 0.232556
    },
    {
@@ -1200,7 +1200,7 @@
     "worst_days_avg": -0.042918,
     "worst_days_saved": 0.002051,
     "ann_return_drag": 0.011515,
-    "ann_financing": 0.005989,
+    "ann_financing": 0.00599,
     "avg_ratio": 0.232556
    },
    "IEF": {
@@ -2098,7 +2098,7 @@
    "index": "MSFT",
    "market": 0.389908,
    "ai": 0.371008,
-   "rates": -0.048641,
+   "rates": -0.048642,
    "n_obs": 2160.0,
    "resid_vol_ann": 0.263435
   },
@@ -2106,7 +2106,7 @@
    "index": "AMZN",
    "market": 0.869948,
    "ai": 0.310489,
-   "rates": -0.155846,
+   "rates": -0.155847,
    "n_obs": 2160.0,
    "resid_vol_ann": 0.308315
   },
@@ -2114,7 +2114,7 @@
    "index": "GOOGL",
    "market": 0.765836,
    "ai": 0.222671,
-   "rates": 0.014352,
+   "rates": 0.014351,
    "n_obs": 2160.0,
    "resid_vol_ann": 0.288216
   },
@@ -2122,15 +2122,15 @@
    "index": "META",
    "market": 0.929204,
    "ai": 0.193701,
-   "rates": 0.087748,
+   "rates": 0.087746,
    "n_obs": 2160.0,
    "resid_vol_ann": 0.356747
   },
   {
    "index": "NVDA",
    "market": 1.662156,
-   "ai": -0.096102,
-   "rates": -0.341497,
+   "ai": -0.096103,
+   "rates": -0.341498,
    "n_obs": 2160.0,
    "resid_vol_ann": 0.398948
   },
@@ -2146,7 +2146,7 @@
    "index": "TSLA",
    "market": 1.531252,
    "ai": 0.003543,
-   "rates": -0.043242,
+   "rates": -0.043243,
    "n_obs": 2160.0,
    "resid_vol_ann": 0.376274
   },
@@ -2154,14 +2154,14 @@
    "index": "SPCX",
    "market": 1.450191,
    "ai": 0.240762,
-   "rates": -0.151592,
+   "rates": -0.151594,
    "n_obs": 120.0,
    "resid_vol_ann": 0.595802
   },
   {
    "index": "ORCL",
    "market": 1.450163,
-   "ai": 0.686736,
+   "ai": 0.686737,
    "rates": 0.192372,
    "n_obs": 2160.0,
    "resid_vol_ann": 0.477921
@@ -2422,7 +2422,7 @@
    "Book, unhedged": {
     "cagr": 0.305082,
     "vol": 0.312798,
-    "sharpe": 0.916872,
+    "sharpe": 0.916871,
     "sortino": 1.335461,
     "max_drawdown": -0.470637,
     "calmar": 0.648231,
@@ -2514,12 +2514,12 @@
     "sr_per_period": 0.06087,
     "n": 2097,
     "years": 8.321429,
-    "final_equity": 5.865889,
+    "final_equity": 5.86589,
     "cash_cagr": 0.02889,
     "avg_turnover_ann": 4.90701,
     "cost_drag_ann": 0.000981,
     "financing_ann": 0.003213,
-    "nav_final": 5.865889,
+    "nav_final": 5.86589,
     "start": "2018-07-31",
     "dsr": 0.994632
    },
@@ -2530,8 +2530,8 @@
     "sortino": null,
     "max_drawdown": 0.0,
     "calmar": null,
-    "skew": -0.19479,
-    "kurtosis": 1.580083,
+    "skew": -0.194792,
+    "kurtosis": 1.580077,
     "hit_rate": 0.999046,
     "worst_day": 0.0,
     "best_day": 0.000223,
@@ -2540,12 +2540,12 @@
     "sr_per_period": 0.0,
     "n": 2097,
     "years": 8.321429,
-    "final_equity": 1.267439,
+    "final_equity": 1.26744,
     "cash_cagr": 0.02889,
     "avg_turnover_ann": 0.0,
     "cost_drag_ann": 0.0,
     "financing_ann": 0.028469,
-    "nav_final": 1.267439,
+    "nav_final": 1.26744,
     "start": "2018-07-31",
     "dsr": null
    }
@@ -6060,7 +6060,7 @@
      5.970933,
      5.64799,
      5.818964,
-     5.865889
+     5.86589
     ]
    },
    "Cash only": {
@@ -6938,7 +6938,7 @@
      1.264606,
      1.265694,
      1.266569,
-     1.267439
+     1.26744
     ]
    }
   }
@@ -7101,7 +7101,7 @@
    "binding": "vol_target",
    "candidates": {
     "vol_target": 0.466336,
-    "drawdown_cap": 0.494614,
+    "drawdown_cap": 0.49469,
     "max_gross": 1.5
    },
    "kelly_check": {
@@ -7176,7 +7176,7 @@
      "hedge": "TLT",
      "on_worst": 0.001109,
      "es_removed": 9.472e-05,
-     "carry": -0.177544,
+     "carry": -0.177543,
      "per_carry": 0.001778,
      "hit": 0.65,
      "periods": 397
@@ -7243,7 +7243,7 @@
     "Book + 30% TLT always": {
      "sharpe": [
       0.343545,
-      0.88802,
+      0.888019,
       1.38463
      ],
      "cagr": [
@@ -7318,13 +7318,13 @@
    "rank": 10,
    "of": 30,
    "neighbour_median": 0.975883,
-   "neighbour_min": 0.96117,
+   "neighbour_min": 0.961169,
    "neighbour_max": 1.012548,
    "spread": 0.051378,
    "grid": {
     "enter -0.05 exit +0.00 x0.5": 0.961964,
     "enter -0.05 exit +0.00 x1": 0.984043,
-    "enter -0.05 exit +0.05 x0.5": 0.96117,
+    "enter -0.05 exit +0.05 x0.5": 0.961169,
     "enter -0.05 exit +0.05 x1": 0.982452,
     "enter -0.05 exit +0.10 x0.5": 0.962478,
     "enter -0.05 exit +0.10 x1": 0.985084,
@@ -7334,17 +7334,17 @@
     "enter -0.10 exit +0.05 x1": 0.985084,
     "enter -0.10 exit +0.10 x0.5": 0.962478,
     "enter -0.10 exit +0.10 x1": 0.985084,
-    "enter -0.15 exit +0.00 x0.5": 0.968537,
-    "enter -0.15 exit +0.00 x1": 0.997318,
+    "enter -0.15 exit +0.00 x0.5": 0.968536,
+    "enter -0.15 exit +0.00 x1": 0.997317,
     "enter -0.15 exit +0.05 x0.5": 0.965453,
-    "enter -0.15 exit +0.05 x1": 0.991089,
+    "enter -0.15 exit +0.05 x1": 0.991088,
     "enter -0.15 exit +0.10 x0.5": 0.965453,
-    "enter -0.15 exit +0.10 x1": 0.991089,
-    "enter -0.20 exit +0.00 x0.5": 0.974269,
+    "enter -0.15 exit +0.10 x1": 0.991088,
+    "enter -0.20 exit +0.00 x0.5": 0.974268,
     "enter -0.20 exit +0.00 x1": 1.009001,
-    "enter -0.20 exit +0.05 x0.5": 0.974269,
+    "enter -0.20 exit +0.05 x0.5": 0.974268,
     "enter -0.20 exit +0.05 x1": 1.009001,
-    "enter -0.20 exit +0.10 x0.5": 0.974269,
+    "enter -0.20 exit +0.10 x0.5": 0.974268,
     "enter -0.20 exit +0.10 x1": 1.009001,
     "enter -0.30 exit +0.00 x0.5": 0.975883,
     "enter -0.30 exit +0.00 x1": 1.012548,

@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "version": "0.49.0",
- "run_at": "2026-12-04T19:56:43+00:00",
+ "version": "0.50.0",
+ "run_at": "2026-12-04T23:45:37+00:00",
  "engines": [
   {
    "name": "macro",
@@ -15,7 +15,7 @@
    ],
    "status": "external",
    "outputs": {
-    "macro.json": "6303027f8e598216"
+    "macro.json": "926f759be3745030"
    }
   },
   {
@@ -30,7 +30,7 @@
    ],
    "status": "external",
    "outputs": {
-    "research.json": "eea7ce0b5d0c4299"
+    "research.json": "473777062efdba59"
    }
   },
   {
@@ -62,7 +62,7 @@
    ],
    "status": "external",
    "outputs": {
-    "report.json": "dad8de3ee01d2ffb"
+    "report.json": "27bc1cf081f2d6fb"
    }
   },
   {
@@ -77,7 +77,7 @@
    ],
    "status": "external",
    "outputs": {
-    "capex.json": "a097b9cefd17fd6e"
+    "capex.json": "f06ed7179e13f806"
    }
   },
   {
@@ -92,7 +92,7 @@
    ],
    "status": "external",
    "outputs": {
-    "atlas.json": "1988b630d289f117"
+    "atlas.json": "ad0a9d2ddf938c5a"
    }
   },
   {
@@ -107,7 +107,7 @@
    ],
    "status": "external",
    "outputs": {
-    "labs.json": "537171c53f696e47"
+    "labs.json": "b6c880d494771aa0"
    }
   },
   {
@@ -122,7 +122,7 @@
    ],
    "status": "external",
    "outputs": {
-    "ml.json": "e1f6ca85aab996a2"
+    "ml.json": "d5cba1b509cc70b6"
    }
   },
   {
@@ -139,7 +139,7 @@
    ],
    "status": "external",
    "outputs": {
-    "reality.json": "971b92594871c2f4"
+    "reality.json": "0c421e02c4b28bbb"
    }
   },
   {
@@ -154,7 +154,7 @@
    ],
    "status": "external",
    "outputs": {
-    "connections.json": "ca059cb260616dee"
+    "connections.json": "b0a622e0623edfb0"
    }
   },
   {
@@ -170,8 +170,8 @@
    ],
    "status": "external",
    "outputs": {
-    "technicals.json": "70f7992d698f6e1b",
-    "statements.json": "e0bb07e5d9b4c397"
+    "technicals.json": "8eb3b7165e1773ea",
+    "statements.json": "c2f0088f67f48a7d"
    }
   },
   {
@@ -216,7 +216,7 @@
    ],
    "status": "external",
    "outputs": {
-    "geometry.json": "b5ce897e81dd1aa7"
+    "geometry.json": "6a963d518f57c672"
    }
   },
   {
@@ -231,7 +231,7 @@
    ],
    "status": "external",
    "outputs": {
-    "decision.json": "1aaceb873b75a827"
+    "decision.json": "a63a327323807454"
    }
   },
   {
@@ -261,7 +261,7 @@
    ],
    "status": "external",
    "outputs": {
-    "feeds.json": "b528cd0c94f4c9b5"
+    "feeds.json": "54a0591a873c33d0"
    }
   },
   {
@@ -300,12 +300,12 @@
    ],
    "status": "ok",
    "outputs": {
-    "valuation.json": "0992effafdf8f1c4"
+    "valuation.json": "44422d4dbdf853ff"
    },
-   "seconds": 0.74,
+   "seconds": 1.26,
    "inputs": {
-    "capex.json": "a097b9cefd17fd6e",
-    "macro.json": "6303027f8e598216"
+    "capex.json": "f06ed7179e13f806",
+    "macro.json": "926f759be3745030"
    },
    "attempts": 1
   },
@@ -325,7 +325,7 @@
    "outputs": {
     "causal.json": "b0a0f9f939ca883c"
    },
-   "seconds": 0.047,
+   "seconds": 0.102,
    "inputs": {
     "brain.json": "01ceaa67c1105252"
    },
@@ -345,11 +345,11 @@
    ],
    "status": "ok",
    "outputs": {
-    "hedges.json": "d239c8dff179957c"
+    "hedges.json": "30dfed8b2a3e3bd4"
    },
-   "seconds": 0.608,
+   "seconds": 1.392,
    "inputs": {
-    "macro.json": "6303027f8e598216"
+    "macro.json": "926f759be3745030"
    },
    "attempts": 1
   },
@@ -371,15 +371,15 @@
    ],
    "status": "ok",
    "outputs": {
-    "ooda.json": "480cb7e12c32469c"
+    "ooda.json": "dcf64bc10797d1eb"
    },
-   "seconds": 0.95,
+   "seconds": 1.971,
    "inputs": {
-    "macro.json": "6303027f8e598216",
-    "research.json": "eea7ce0b5d0c4299",
+    "macro.json": "926f759be3745030",
+    "research.json": "473777062efdba59",
     "brain.json": "01ceaa67c1105252",
-    "capex.json": "a097b9cefd17fd6e",
-    "report.json": "dad8de3ee01d2ffb"
+    "capex.json": "f06ed7179e13f806",
+    "report.json": "27bc1cf081f2d6fb"
    },
    "attempts": 1
   },
@@ -454,7 +454,7 @@
    ],
    "status": "skipped",
    "outputs": {
-    "status.json": "0597889571a710bf"
+    "status.json": "bed60a4780ce23a2"
    }
   }
  ],
@@ -463,9 +463,9 @@
  "runner": {
   "jobs": 4,
   "isolated": true,
-  "wall_seconds": 1.646,
-  "serial_seconds": 2.345,
-  "speedup": 1.43,
+  "wall_seconds": 3.156,
+  "serial_seconds": 4.725,
+  "speedup": 1.5,
   "levels": [
    [
     "atlas",
