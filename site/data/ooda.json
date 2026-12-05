@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "as_of": "2026-12-04",
+ "as_of": "2026-12-05",
  "observe": {
   "readings": {
    "oil": 1.882143,
@@ -67,7 +67,7 @@
    "brain": "brain.json",
    "fundamentals": "TTM through each company's latest report, collected Oct 21, 2026",
    "prices": "Oct 26, 2026 close (StockTitan rankings, data through Oct 26)",
-   "report": "2026-12-03"
+   "report": "2026-12-04"
   }
  },
  "orient": {
@@ -621,52 +621,51 @@
    }
   },
   "hedges": {
-   "equity": 0.466336,
+   "equity": 0.433068,
    "on": [],
    "current": {
-    "ce": 0.042857,
-    "worst": -0.149686,
+    "ce": 0.040632,
+    "worst": -0.138259,
     "cost_bp": 0.0,
     "rets": [
-     0.047107,
-     0.057134,
-     0.116591,
-     -0.06528,
-     -0.114711,
-     -0.10282,
-     -0.149686
+     0.044496,
+     0.053807,
+     0.109023,
+     -0.059874,
+     -0.105779,
+     -0.094736,
+     -0.138259
     ]
    },
    "advisor": {
     "cheapest_meeting_limit": [
      {
       "on": [],
-      "ce": 0.042857,
-      "worst": -0.149686,
+      "ce": 0.040632,
+      "worst": -0.138259,
       "cost_bp": 0.0,
       "meets": true,
       "all_in_bp": 0.0
      },
      {
       "on": [
-       "collar"
+       "gold"
       ],
-      "ce": 0.042051,
-      "worst": -0.122535,
-      "cost_bp": 9.218663,
+      "ce": 0.040731,
+      "worst": -0.140279,
+      "cost_bp": -0.834396,
       "meets": true,
-      "all_in_bp": 14.218663
+      "all_in_bp": 4.165604
      },
      {
       "on": [
-       "collar",
-       "gold"
+       "collar"
       ],
-      "ce": 0.04215,
-      "worst": -0.124555,
-      "cost_bp": 8.384268,
+      "ce": 0.039876,
+      "worst": -0.113045,
+      "cost_bp": 8.561012,
       "meets": true,
-      "all_in_bp": 18.384268
+      "all_in_bp": 13.561012
      }
     ],
     "best_growth": [
@@ -674,16 +673,16 @@
       "on": [
        "gold"
       ],
-      "ce": 0.042957,
-      "worst": -0.151706,
+      "ce": 0.040731,
+      "worst": -0.140279,
       "cost_bp": -0.834396,
-      "meets": false,
+      "meets": true,
       "all_in_bp": 4.165604
      },
      {
       "on": [],
-      "ce": 0.042857,
-      "worst": -0.149686,
+      "ce": 0.040632,
+      "worst": -0.138259,
       "cost_bp": 0.0,
       "meets": true,
       "all_in_bp": 0.0
@@ -693,11 +692,11 @@
        "collar",
        "gold"
       ],
-      "ce": 0.04215,
-      "worst": -0.124555,
-      "cost_bp": 8.384268,
+      "ce": 0.039974,
+      "worst": -0.115065,
+      "cost_bp": 7.726616,
       "meets": true,
-      "all_in_bp": 18.384268
+      "all_in_bp": 17.726616
      }
     ],
     "best_worst_case": [
@@ -709,24 +708,11 @@
        "gold",
        "put_spread"
       ],
-      "ce": 0.007342,
-      "worst": -0.007607,
-      "cost_bp": 367.139551,
+      "ce": 0.005938,
+      "worst": -0.004047,
+      "cost_bp": 357.316257,
       "meets": true,
-      "all_in_bp": 392.139551
-     },
-     {
-      "on": [
-       "ai_pair",
-       "beta_short",
-       "degross",
-       "put_spread"
-      ],
-      "ce": 0.007258,
-      "worst": -0.008387,
-      "cost_bp": 367.973946,
-      "meets": true,
-      "all_in_bp": 387.973946
+      "all_in_bp": 382.316257
      },
      {
       "on": [
@@ -737,15 +723,28 @@
        "gold",
        "put_spread"
       ],
-      "ce": 0.006425,
-      "worst": -0.008436,
-      "cost_bp": 376.358214,
+      "ce": 0.005081,
+      "worst": -0.004817,
+      "cost_bp": 365.877269,
       "meets": true,
-      "all_in_bp": 406.358214
+      "all_in_bp": 395.877269
+     },
+     {
+      "on": [
+       "ai_pair",
+       "beta_short",
+       "degross",
+       "put_spread"
+      ],
+      "ce": 0.005854,
+      "worst": -0.004827,
+      "cost_bp": 358.150653,
+      "meets": true,
+      "all_in_bp": 378.150653
      }
     ]
    },
-   "meets_limit": 509,
+   "meets_limit": 512,
    "combinations": 512,
    "loss_limit": 0.15
   },
@@ -976,7 +975,7 @@
     "information_nats": 0.007143
    }
   ],
-  "review_by": "2026-12-18",
+  "review_by": "2026-12-19",
   "note": "Proposals for a person to review; the engine places no orders."
  },
  "valuation": {

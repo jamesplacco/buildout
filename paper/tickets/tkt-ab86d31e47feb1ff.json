@@ -1,0 +1,424 @@
+{
+ "id": "tkt-ab86d31e47feb1ff",
+ "created": "2026-12-05T19:29:05Z",
+ "expires": "2026-12-05T19:44:05Z",
+ "mode": "paper",
+ "broker": "robinhood_agentic",
+ "call": {
+  "asof": "2026-12-04",
+  "size": 0.4473,
+  "binding": "drawdown_cap",
+  "effective_from": "2026-12-08",
+  "held_session": "2026-12-08",
+  "decision_id": "21-2b0b6a7c",
+  "decision_ts": "2026-12-05T19:29:02Z"
+ },
+ "target": {
+  "book_gross": 0.4473,
+  "short": 0.0,
+  "vix": 0.0,
+  "gross_total": 0.4473,
+  "weights": {
+   "MSFT": 0.062622,
+   "AMZN": 0.062622,
+   "GOOGL": 0.062622,
+   "NVDA": 0.062622,
+   "META": 0.053675999999999995,
+   "TSLA": 0.04473,
+   "AVGO": 0.035783999999999996,
+   "SPCX": 0.035783999999999996,
+   "ORCL": 0.026837999999999997
+  },
+  "variant": "unhedged",
+  "note": "PSQ is a daily-reset inverse ETF, close to but not the same as a futures short; VIXY carries the VIX futures roll cost."
+ },
+ "orders": [],
+ "stage": "single",
+ "account": {
+  "equity": 95806.58,
+  "cash": 53533.2,
+  "positions": {
+   "AMZN": 24.0,
+   "AVGO": 11.0,
+   "GOOGL": 22.0,
+   "META": 8.0,
+   "MSFT": 12.0,
+   "NVDA": 40.0,
+   "ORCL": 25.0,
+   "SPCX": 27.0,
+   "TSLA": 11.0
+  }
+ },
+ "quotes": {
+  "AMZN": {
+   "bid": 254.39274000000003,
+   "ask": 254.64726,
+   "last": 254.52,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 267.74,
+    "2026-11-19": 257.37,
+    "2026-11-20": 246.82,
+    "2026-11-23": 255.39,
+    "2026-11-24": 252.29,
+    "2026-11-25": 244.43,
+    "2026-11-27": 254.12,
+    "2026-11-30": 258.74,
+    "2026-12-01": 262.48,
+    "2026-12-02": 262.47,
+    "2026-12-03": 258.78,
+    "2026-12-04": 254.52
+   }
+  },
+  "AVGO": {
+   "bid": 317.02141,
+   "ask": 317.33859,
+   "last": 317.18,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 354.05,
+    "2026-11-19": 346.65,
+    "2026-11-20": 304.41,
+    "2026-11-23": 313.55,
+    "2026-11-24": 301.08,
+    "2026-11-25": 300.86,
+    "2026-11-27": 312.34,
+    "2026-11-30": 324.3,
+    "2026-12-01": 341.86,
+    "2026-12-02": 340.36,
+    "2026-12-03": 344.08,
+    "2026-12-04": 317.18
+   }
+  },
+  "GOOGL": {
+   "bid": 281.609125,
+   "ask": 281.890875,
+   "last": 281.75,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 279.2,
+    "2026-11-19": 271.02,
+    "2026-11-20": 264.0,
+    "2026-11-23": 279.53,
+    "2026-11-24": 276.58,
+    "2026-11-25": 270.98,
+    "2026-11-27": 272.44,
+    "2026-11-30": 291.78,
+    "2026-12-01": 296.6,
+    "2026-12-02": 288.49,
+    "2026-12-03": 287.74,
+    "2026-12-04": 281.75
+   }
+  },
+  "META": {
+   "bid": 625.3871500000001,
+   "ask": 626.01285,
+   "last": 625.7,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 616.38,
+    "2026-11-19": 596.22,
+    "2026-11-20": 560.84,
+    "2026-11-23": 597.6,
+    "2026-11-24": 589.82,
+    "2026-11-25": 609.89,
+    "2026-11-27": 628.96,
+    "2026-11-30": 633.47,
+    "2026-12-01": 647.97,
+    "2026-12-02": 646.3,
+    "2026-12-03": 627.51,
+    "2026-12-04": 625.7
+   }
+  },
+  "MSFT": {
+   "bid": 449.77500000000003,
+   "ask": 450.22499999999997,
+   "last": 450.0,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 508.29,
+    "2026-11-19": 498.3,
+    "2026-11-20": 484.52,
+    "2026-11-23": 492.5,
+    "2026-11-24": 496.13,
+    "2026-11-25": 489.93,
+    "2026-11-27": 492.85,
+    "2026-11-30": 487.2,
+    "2026-12-01": 475.46,
+    "2026-12-02": 476.54,
+    "2026-12-03": 467.11,
+    "2026-12-04": 450.0
+   }
+  },
+  "NVDA": {
+   "bid": 138.740595,
+   "ask": 138.879405,
+   "last": 138.81,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 150.96,
+    "2026-11-19": 145.98,
+    "2026-11-20": 125.53,
+    "2026-11-23": 165.05,
+    "2026-11-24": 155.38,
+    "2026-11-25": 149.3,
+    "2026-11-27": 150.49,
+    "2026-11-30": 152.55,
+    "2026-12-01": 156.67,
+    "2026-12-02": 151.72,
+    "2026-12-03": 150.57,
+    "2026-12-04": 138.81
+   }
+  },
+  "ORCL": {
+   "bid": 97.47124,
+   "ask": 97.56876,
+   "last": 97.52,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 113.89,
+    "2026-11-19": 110.57,
+    "2026-11-20": 101.19,
+    "2026-11-23": 113.68,
+    "2026-11-24": 109.5,
+    "2026-11-25": 103.88,
+    "2026-11-27": 107.13,
+    "2026-11-30": 110.44,
+    "2026-12-01": 109.23,
+    "2026-12-02": 107.19,
+    "2026-12-03": 107.69,
+    "2026-12-04": 97.52
+   }
+  },
+  "SPCX": {
+   "bid": 131.943995,
+   "ask": 132.07600499999998,
+   "last": 132.01,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 143.5,
+    "2026-11-19": 138.43,
+    "2026-11-20": 127.79,
+    "2026-11-23": 133.35,
+    "2026-11-24": 125.81,
+    "2026-11-25": 127.44,
+    "2026-11-27": 133.59,
+    "2026-11-30": 137.92,
+    "2026-12-01": 137.5,
+    "2026-12-02": 139.87,
+    "2026-12-03": 138.74,
+    "2026-12-04": 132.01
+   }
+  },
+  "TSLA": {
+   "bid": 410.444675,
+   "ask": 410.85532499999994,
+   "last": 410.65,
+   "asof": "2026-12-04",
+   "closes": {
+    "2026-11-18": 383.72,
+    "2026-11-19": 374.41,
+    "2026-11-20": 345.82,
+    "2026-11-23": 385.46,
+    "2026-11-24": 384.68,
+    "2026-11-25": 380.14,
+    "2026-11-27": 400.0,
+    "2026-11-30": 413.73,
+    "2026-12-01": 424.46,
+    "2026-12-02": 424.59,
+    "2026-12-03": 424.76,
+    "2026-12-04": 410.65
+   }
+  }
+ },
+ "rebalance": {
+  "triggered": false,
+  "gross_gap": 0.0061,
+  "gross_band": 0.01,
+  "names_outside_band": [],
+  "name_band": 0.02,
+  "rounding": "nearest share"
+ },
+ "policy": {
+  "cash_floor": 0.02,
+  "max_gross": 0.98,
+  "max_order_pct": 0.25,
+  "max_order_usd": 25000.0
+ },
+ "projected": {
+  "basis": "every position at its mark, each order at its limit price, fees out of cash; gross and cash over the account's value after the orders",
+  "before": {
+   "cash": 53533.2,
+   "long_value": 42273.38,
+   "nav": 95806.58,
+   "gross": 0.441237,
+   "cash_share": 0.558763
+  },
+  "after": {
+   "cash": 53533.2,
+   "long_value": 42273.38,
+   "nav": 95806.58,
+   "gross": 0.441237,
+   "cash_share": 0.558763
+  },
+  "checks": [
+   {
+    "metric": "gross",
+    "value": 0.44123670837639756,
+    "limit": 0.98,
+    "headroom": 0.5387632916236025,
+    "units": "fraction of NAV",
+    "kind": "max",
+    "status": "pass",
+    "note": ""
+   },
+   {
+    "metric": "cash",
+    "value": 0.5587632916236025,
+    "limit": 0.02,
+    "headroom": 0.5387632916236025,
+    "units": "fraction of NAV",
+    "kind": "min",
+    "status": "pass",
+    "note": ""
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "not halted",
+   "pass": true,
+   "value": null,
+   "note": "touch private/HALT or set BUILDOUT_TRADING_HALT to stop every ticket"
+  },
+  {
+   "check": "Agentic account",
+   "pass": true,
+   "value": "agentic (paper)",
+   "note": "Robinhood lets agents trade only the Agentic account; any other account is refused here too"
+  },
+  {
+   "check": "equity known",
+   "pass": true,
+   "value": 95806.58,
+   "note": ""
+  },
+  {
+   "check": "call's data at most 3 business days old",
+   "pass": true,
+   "value": {
+    "data": "2026-12-04",
+    "business_days": 0
+   },
+   "note": ""
+  },
+  {
+   "check": "call logged in the verified ledger before trading",
+   "pass": true,
+   "value": {
+    "ledger_ok": true,
+    "logged": true
+   },
+   "note": ""
+  },
+  {
+   "check": "the call is in force for the session the position is held through",
+   "pass": true,
+   "value": {
+    "effective_from": "2026-12-08",
+    "today": "2026-12-05",
+    "held_session": "2026-12-08"
+   },
+   "note": "an order filled at a close is held through the next session; the call traded is the one that governs that session, never a later one"
+  },
+  {
+   "check": "equity matches cash plus positions (within 2%)",
+   "pass": true,
+   "value": {
+    "reported": 95806.58,
+    "implied": 95806.58
+   },
+   "note": "a stale or wrong equity figure would size every order wrong"
+  },
+  {
+   "check": "every quote is a positive number with bid at most ask",
+   "pass": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "check": "every symbol has a quote",
+   "pass": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "check": "spreads within 1.0%",
+   "pass": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "check": "every symbol on the allowlist",
+   "pass": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "check": "no short sale (a sale at most what is held)",
+   "pass": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "check": "buys funded from cash on hand",
+   "pass": true,
+   "value": {
+    "buys": 0,
+    "cash": 53533.2
+   },
+   "note": ""
+  },
+  {
+   "check": "gross after at most 98% of equity (no borrowing)",
+   "pass": true,
+   "value": 0.4412,
+   "note": ""
+  },
+  {
+   "check": "cash after at least 2% of equity",
+   "pass": true,
+   "value": 53533.2,
+   "note": ""
+  },
+  {
+   "check": "each order at most 25% of equity and $25,000",
+   "pass": true,
+   "value": [],
+   "note": ""
+  },
+  {
+   "check": "turnover at most 60% of equity",
+   "pass": true,
+   "value": 0.0,
+   "note": "a first build from cash may reach 100%"
+  },
+  {
+   "check": "at most 1 executed ticket a day",
+   "pass": true,
+   "value": 0,
+   "note": ""
+  }
+ ],
+ "all_checks_pass": true,
+ "execute": false,
+ "summary": {
+  "orders": 0,
+  "buys_usd": 0,
+  "sells_usd": 0,
+  "cash_after": 53533.2,
+  "gross_after": 0.4412
+ },
+ "placed_by_buildout": false,
+ "instructions": "Show the person every order and check. Place nothing unless execute is true, every check passes, the ticket has not expired, and the person has approved this ticket id. Place each order through Robinhood's Trading MCP in seq order as a limit order at limit_price, then call record_fills with what Robinhood reports."
+}
