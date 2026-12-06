@@ -58,6 +58,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default=".cache/book")
     ap.add_argument("--inputs", help="a pickle of {prices, ust} to use instead of pulling (for tests)")
+    ap.add_argument("--reason", default="", help="one sentence on what changed, shown with the numbers (v0.51)")
     a = ap.parse_args()
     from buildout import book as bk, ledger, track
     if a.inputs:
@@ -85,7 +86,7 @@ def main() -> None:
     new = outs["after"]
     o = {"schema": 1, "version": a.version, "date": datetime.now(timezone.utc).date().isoformat(), "base": a.base,
          "asof": new.get("asof"), "computed_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-         "same_inputs": "one pull of every candidate's prices and one Treasury file, both runs", **compare(outs["before"], new),
+         "same_inputs": "one pull of every candidate's prices and one Treasury file, both runs", **({"reason": a.reason} if a.reason else {}), **compare(outs["before"], new),
          "live_rule": {k: new.get("live_rule", {}).get(k) for k in ("months", "fallbacks", "high_end_below_full_size", "high_end_max_total_gross", "total_gross_limit")}}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(o, indent=1))

@@ -531,7 +531,7 @@ def test_the_record_is_labelled_for_its_universe_and_its_restatement():
 
 def test_the_limitations_name_the_drawdown_model_and_the_cash_proxy():
     L = " ".join(bk.LIMITATIONS)
-    assert "geometric Brownian motion" in L and "not a stop" in L and "bill rate" in L
+    assert "geometric Brownian motion" in L and "not a stop" in L and "Cash is the 3-month Treasury bill yield" in L   # v0.51: the proxy was replaced
     assert "5% steps" in L
 
 

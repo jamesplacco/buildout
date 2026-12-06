@@ -3,6 +3,31 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.51: the evaluation an investment committee asks for, and cash as the 3-month bill.
+
+- **What the rule adds** (`buildout/evaluate.py`, in `track.json` under `evaluation`). The rule is compared with a
+  constant share of the book at its own average exposure, the rest in cash, so the part of the gap to holding in
+  full that is only "held less" drops out. Differences in return and Sharpe ratio carry 95% intervals from a
+  stationary bootstrap of paired days (2,000 resamples, mean run 21 days, fixed seed), and the page says whether
+  each is distinguishable from zero. The worst loss is one path, so it gets no interval; the page says instead
+  whether the difference survives resampling the same days in another order. The size at each month-end is
+  correlated with the next month's return and volatility.
+- **Did the limits hold.** Realized volatility in every one-year window, the realized average of the worst 5% of
+  21-day returns, and the worst fall in every one-year window, each beside its limit and judged as the limit is
+  defined, with the share of each limit used at the worst.
+- **Cash is the 3-month Treasury bill** (`DGS3MO`). The 2-year yield stood in for it, a shortcut the limitations
+  listed. A yields file cached before this release is read again in full; if the bill is missing the 2-year yield
+  is used and the book's warnings say so. Every Sharpe ratio and cash leg moves a little: the daily run computes
+  the record before and after once, on the same prices and yields (`site/data/restatement_v051.json`), and the
+  Track record states the revision from it.
+- **What would hurt** (Book risk, on the summary): the stated scenarios and the past episodes at full size, at the
+  call's size, and at full size with the index short.
+- **Investment memo** (`docs/MEMO.md`, `scripts/memo.py`): recommendation, what the rule is, the book, the
+  evidence, what would hurt, what would change the call, limitations. Written from `site/data` and the ledger by
+  each daily run, so it carries the site's numbers. Linked first in the README and from Home.
+- Nothing here feeds the call except the cash series. No limit moved.
+- Tests: `tests/test_v51.py`; `tests/test_yields_second_source.py` covers the bill series.
+
 Version 0.50: a plainer site, and a second source for the call's yields.
 
 - **The call had stopped.** From Dec 2 the Treasury's site refused the daily run; the cached yields went more than

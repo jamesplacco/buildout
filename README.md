@@ -4,7 +4,7 @@
 inside a 25% loss limit.** The stocks: Microsoft, Amazon, Alphabet, Meta, Nvidia, Broadcom, Tesla, Oracle and SpaceX
 (SPCX, listed June 2026). A model book, not personal positions, and not investment advice.
 
-[Live site](https://jamesplacco.github.io/buildout/) · [Changelog](CHANGELOG.md) · [Trading and the mandate](docs/TRADING.md) · [Reference](docs/REFERENCE.md)
+**[Investment memo](docs/MEMO.md)** · [Live site](https://jamesplacco.github.io/buildout/) · [Changelog](CHANGELOG.md) · [Trading and the mandate](docs/TRADING.md) · [Reference](docs/REFERENCE.md)
 
 ## What it does
 
@@ -36,6 +36,9 @@ Figures are as of Nov 19, 2026. The site carries the current run.
 - **The rule buys smaller losses, at a cost.** It cut the worst loss by more than half and earned less per unit of
   risk than holding in full. The same trade-off held on baskets other people chose (the Nasdaq-100, a semiconductor
   fund, an AI theme fund).
+- **What the rule adds is measured, not assumed.** The record is compared with a constant share of the book at the
+  same average exposure, with a bootstrap interval, and the realized risk is set beside each limit
+  (`buildout/evaluate.py`). The current numbers are in the [memo](docs/MEMO.md).
 - **The stocks were picked with hindsight.** The simulation chooses nine each January from a candidate list of
   sixteen, but that list was written in 2026. The index short looks best only because these nine beat the index by
   about 8% a year. Do not count on that repeating.

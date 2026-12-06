@@ -47,7 +47,7 @@ def test_what_each_desk_keeps_exists_and_the_rest_is_hidden_not_deleted():
     boot, body, head = (SRC / "boot.js").read_text(), (SRC / "body.html").read_text(), (SRC / "head.html").read_text()
     keep = {k: json.loads("[" + v + "]") for k, v in re.findall(r"(\w+): \[([^\]]*)\]", _obj("BRIEF_KEEP", boot))}
     assert set(keep) == {"book", "track", "explained", "desk"}
-    made = {"hw-call-title", "bk-hold-t"}          # written on the brief by explain.js renderBriefMethod and book.js renderBriefHoldings
+    made = {"hw-call-title", "bk-hold-t", "bk-hurt-t", "tr-val-t", "tr-cal-t"}          # written on the brief by explain.js renderBriefMethod and book.js renderBriefHoldings
     for v, ids in keep.items():
         for i in ids:
             assert i in made or f'id="{i}"' in body, (v, i)
@@ -136,9 +136,9 @@ def test_the_brief_is_short_and_the_library_is_whole(pages):
     assert pages["errs"] == [] and pages["nav"] == MENU
     v = pages["views"]
     for k in BRIEF:
-        assert 150 < v[k]["words"] <= 800, (k, v[k]["words"])
+        assert 150 < v[k]["words"] <= 1200, (k, v[k]["words"])          # v0.51: Track record and Book risk each gained what an IC asks for
         assert v[k]["cutShown"] == 0 and v[k]["sub"] == 0, k
-    assert sum(v[k]["words"] for k in BRIEF) <= 3200, "the whole brief reads in about ten minutes"
+    assert sum(v[k]["words"] for k in BRIEF) <= 4500, "the whole brief reads in about fifteen minutes"
     assert all(v[k]["cut"] >= 1 for k in ("desk", "book", "track", "explained")), "each desk leaves something to the library"
     for k in ("desk", "book", "track", "explained"):
         assert v[k]["more"] and v[k]["more"][0] == f"page.html#{k}" and all(h.startswith("page.html#") for h in v[k]["more"]), k

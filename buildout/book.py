@@ -74,9 +74,8 @@ LIMITATIONS = [
     "SPCX has traded since June 12, 2026. Before that its weight is spread over the other names pro rata, and its "
     "betas lean on TSLA's until it has two years of its own.",
     "The rates factor is a 20-year par bond rebuilt from the Treasury's daily par yields, a TLT proxy with duration "
-    "about 12 against TLT's 16. Cash is proxied by the 2-year yield (older Treasury files here carry 2, 10 and 20 "
-    "years only). That overstates what idle cash earned when the curve was steep (2021 and 2022) and understates it "
-    "when the curve was inverted (2023 and 2024); a bill rate is the right series and is not in use yet.",
+    "about 12 against TLT's 16. Cash is the 3-month Treasury bill yield (from v0.51; the 2-year yield stood in for "
+    "it before, which misstated what idle cash earned whenever the curve was steep or inverted).",
     "The drawdown cap is read from a constant-volatility simulation (geometric Brownian motion, 4,000 paths) at an "
     "assumed drift. It has no volatility clustering, no jumps and no change in correlation, so the 25% is a modelled "
     "95th percentile under those assumptions and not a stop: a real drawdown at that size can be deeper. From "
@@ -96,6 +95,10 @@ TREASURY_CSV = ("https://home.treasury.gov/resource-center/data-chart-center/int
                 "?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
 
 
+TREASURY_COLS = {"3 Mo": "DGS3MO", "2 Yr": "DGS2", "10 Yr": "DGS10", "20 Yr": "DGS20"}
+CASH_SERIES = "DGS3MO"                 # v0.51: cash is the 3-month Treasury bill. Before, the 2-year yield stood in for it, which overstated what idle
+                                       # cash earned when the curve was steep (2021, 2022) and understated it when the curve was inverted (2023, 2024).
+CASH_FALLBACK = "DGS2"                 # used, and said so, only when the bill series is missing from the file in hand
 TREASURY_MAX_AGE = 86400.0             # seconds: a cache file older than a day is refreshed (v0.47)
 TREASURY_STATUS: dict = {}             # how the last treasury() call got its data: {"source", "error"}
 
@@ -117,16 +120,17 @@ def treasury(path: Path = TREASURY, start_year: int = 2017, max_age: float = TRE
     have = _read_treasury(path) if path.exists() else None
     TREASURY_STATUS.clear()
     TREASURY_STATUS.update({"source": "cache", "error": None})
-    stale = have is None or (pd.Timestamp.now().timestamp() - path.stat().st_mtime) > max_age
+    whole = have is not None and all(c in have.columns for c in TREASURY_COLS.values())        # v0.51: a file from before the bill series is read again in full
+    stale = have is None or not whole or (pd.Timestamp.now().timestamp() - path.stat().st_mtime) > max_age
     if stale:
         try:
             from .data import http
-            first = start_year if have is None else int(have.index[-1].year)
-            frames = [] if have is None else [have[have.index.year < first]]
+            first = start_year if (have is None or not whole) else int(have.index[-1].year)
+            frames = [] if (have is None or not whole) else [have[have.index.year < first]]
             for y in range(first, pd.Timestamp.now().year + 1):
                 d = pd.read_csv(io.StringIO(http.get(TREASURY_CSV.format(y=y), timeout=45).decode()))
                 d["Date"] = pd.to_datetime(d["Date"])
-                frames.append(d.set_index("Date")[["2 Yr", "10 Yr", "20 Yr"]].rename(columns={"2 Yr": "DGS2", "10 Yr": "DGS10", "20 Yr": "DGS20"}).astype(float))
+                frames.append(d.set_index("Date").reindex(columns=list(TREASURY_COLS)).rename(columns=TREASURY_COLS).astype(float))   # a year without a column is blank there, not an error
             f = pd.concat(frames).sort_index()
             f = f[~f.index.duplicated(keep="last")].astype(float)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -141,7 +145,7 @@ def treasury(path: Path = TREASURY, start_year: int = 2017, max_age: float = TRE
             # source: the same numbers, usually one session later.
             try:
                 f = _treasury_from_fred(have, start_year)
-                _write_treasury(path, f, "US Treasury daily par yield curve rates, as republished by FRED (DGS2, DGS10, DGS20) "
+                _write_treasury(path, f, "US Treasury daily par yield curve rates, as republished by FRED (DGS3MO, DGS2, DGS10, DGS20) "
                                          "because home.treasury.gov did not answer; percent")
                 TREASURY_STATUS.update({"source": "fred", "error": None,
                                         "note": f"home.treasury.gov did not answer ({type(exc).__name__}); the same yields were read from FRED, to {f.index[-1].date()}"})
@@ -160,18 +164,23 @@ def _write_treasury(path: Path, f: pd.DataFrame, source: str) -> None:
 
 
 def _treasury_from_fred(have: pd.DataFrame | None, start_year: int) -> pd.DataFrame:
-    """DGS2, DGS10 and DGS20 from FRED, merged over what the cache already holds (v0.50). Rows the cache has are
-    kept as the Treasury printed them; FRED fills what comes after. Raises if FRED adds nothing newer."""
+    """The four yields from FRED, merged over what the cache already holds (v0.50; the bill series from v0.51). Rows
+    the cache has are kept as the Treasury printed them; FRED fills what comes after, and fills the bill column for
+    a cache written before v0.51. Raises if FRED adds neither a newer day nor the missing column."""
     from .data import fred_source
-    cols = ["DGS2", "DGS10", "DGS20"]
+    cols = list(TREASURY_COLS.values())
     f = pd.concat({c: fred_source.fetch(c) for c in cols}, axis=1).dropna(how="all").sort_index()
     f = f[f.index >= pd.Timestamp(f"{start_year}-01-01")].astype(float)
-    if have is not None:
-        f = pd.concat([have[cols], f[f.index > have.index[-1]]]).sort_index()
-        if f.index[-1] <= have.index[-1]:
-            raise ValueError(f"FRED has nothing after {have.index[-1].date()}")
     if f.empty:
         raise ValueError("FRED returned no yields")
+    if have is not None:
+        old = have.reindex(columns=cols)
+        adds_column = bool(old[CASH_SERIES].isna().all() and f[CASH_SERIES].notna().any())
+        old = old.combine_first(f.reindex(old.index))               # the Treasury's own prints win; FRED fills only blanks
+        newer = f[f.index > have.index[-1]]
+        if newer.empty and not adds_column:
+            raise ValueError(f"FRED has nothing after {have.index[-1].date()}")
+        f = pd.concat([old, newer]).sort_index()
     return f[~f.index.duplicated(keep="last")]
 
 
@@ -197,8 +206,13 @@ def bond_returns(ust: pd.DataFrame, dates: pd.DatetimeIndex, col: str = "DGS20",
     return on.pct_change().rename("rates")
 
 
+def cash_series(ust: pd.DataFrame) -> str:
+    """The column that stands for cash: the 3-month bill when the file carries it, else the 2-year yield (v0.51)."""
+    return CASH_SERIES if CASH_SERIES in ust.columns and ust[CASH_SERIES].notna().any() else CASH_FALLBACK
+
+
 def cash_returns(ust: pd.DataFrame, dates: pd.DatetimeIndex) -> pd.Series:
-    y = ust["DGS2"].reindex(ust.index.union(dates)).ffill().reindex(dates) / 100
+    y = ust[cash_series(ust)].reindex(ust.index.union(dates)).ffill().reindex(dates) / 100
     days = pd.Series(dates, index=dates).diff().dt.days.fillna(1)
     return (y.shift(1) * days / 365.0).rename("cash")
 
@@ -597,11 +611,14 @@ def inputs(prices: dict[str, pd.DataFrame], ust: pd.DataFrame | None = None, boo
                              f"(last: {s.index[-1].date() if len(s) else 'none'}): the call needs a cash rate and a long yield")
         return float(s.iloc[-1]) / 100, s.index[-1]
 
-    rf, rf_date = last("DGS2")
+    cs = cash_series(ust)
+    rf, rf_date = last(cs)
     y20, _ = last("DGS20")
+    if cs != CASH_SERIES:
+        warn.append("The 3-month bill yield is not in the yields file in hand; the 2-year yield stands in for cash, as it did before v0.51.")
     if rf_date < ust.index[-1]:
-        warn.append(f"The 2-year yield is blank after {rf_date.date()}; the cash rate is that day's.")
-    return {"ust": ust, "P": P, "asof": asof, "rf": rf, "rf_date": rf_date, "y20": y20, "treasury_lag_bdays": lag,
+        warn.append(f"The cash yield ({cs}) is blank after {rf_date.date()}; the cash rate is that day's.")
+    return {"ust": ust, "P": P, "asof": asof, "rf": rf, "rf_date": rf_date, "cash_series": cs, "y20": y20, "treasury_lag_bdays": lag,
             "treasury_rows_after_asof": ignored, "warnings": warn}
 
 
@@ -650,7 +667,7 @@ def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame | None = None, book
         "tail": tail, "var_backtest": {"normal": kupiec(rb), "filtered": kupiec(rb, model="filtered")},
         "limits": {"es_budget": ES_BUDGET, "vol_target": VOL_TARGET, "max_drawdown": MAX_DD, "max_gross": MAX_GROSS,
                    "max_long": MAX_GROSS, "max_total_gross": MAX_TOTAL_GROSS,          # v0.48: the two gross rules, each by name
-                   "drawdown_drift": mu, "cash_rate": rf, "cash_rate_date": str(I["rf_date"].date())},
+                   "drawdown_drift": mu, "cash_rate": rf, "cash_rate_date": str(I["rf_date"].date()), "cash_series": I["cash_series"]},
         "sizes": sizes, "binding": binding, "size": min(sizes.values()),
         "at_full": {"es95": tail["es95"]["governing"], "vol": sigma,
                     "drawdown95": sizing.drawdown_quantile(mu, sigma, 1.0, cash_rate=rf)},
@@ -880,7 +897,8 @@ def synthetic(seed: int = 30, days: int = 1500, beta: dict | None = None, ipo_da
     dates = pd.bdate_range("2017-01-02", periods=days)
     y20 = 3.0 + np.cumsum(rng.normal(0, 0.06, days))
     y2 = np.clip(y20 - 0.6 + rng.normal(0, 0.02, days), 0.1, None)
-    ust = pd.DataFrame({"DGS2": y2, "DGS10": y20 - 0.3, "DGS20": y20}, index=dates)
+    y3m = np.clip(y2 - 0.25, 0.05, None)                                      # v0.51: the bill, a little under the 2-year; no new random draws, so the world is otherwise unchanged
+    ust = pd.DataFrame({"DGS3MO": y3m, "DGS2": y2, "DGS10": y20 - 0.3, "DGS20": y20}, index=dates)
     bond = constant_maturity_returns(ust["DGS20"]).fillna(0.0).to_numpy()
     mkt = rng.standard_t(5, days) * 0.013 / math.sqrt(5 / 3) + 0.0004 - 0.15 * bond
     semi = rng.normal(0, 0.008, days)

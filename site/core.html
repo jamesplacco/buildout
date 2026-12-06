@@ -2713,7 +2713,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
     <p class="hm-kicker"><span class="hm-who">James Placco</span><span id="hm-asof">Data through Oct 23, 2026</span></p>
     <h1 id="hm-title">A model portfolio of nine AI stocks, sized each day by its risk limits.</h1>
     <p class="hm-dek">Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside its loss limit. Every call is recorded before it takes effect. A model book: not personal positions, not investment advice.</p>
-    <div class="hm-cta"><a class="btn" href="#desk">Today's call and why</a><a class="btn ghost" href="#track">Track record</a><button type="button" class="btn ghost" id="hm-pdf">Tear sheet (PDF)</button></div>
+    <div class="hm-cta"><a class="btn" href="#desk">Today's call and why</a><a class="btn ghost" href="#track">Track record</a><a class="btn ghost" id="hm-memo" href="https://github.com/jamesplacco/buildout/blob/main/docs/MEMO.md" target="_blank" rel="noopener">Investment memo</a><button type="button" class="btn ghost" id="hm-pdf">Tear sheet (PDF)</button></div>
     <p class="hm-note" id="hm-pdf-note" aria-live="polite"></p>
    </div>
    <aside class="hm-callbox" aria-labelledby="hm-call-t">
@@ -2807,7 +2807,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
 </main>
 
 <footer class="site-foot">
-  <p><strong>Buildout</strong> <span class="ver">v0.50</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
+  <p><strong>Buildout</strong> <span class="ver">v0.51</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
   <p><a href="https://github.com/jamesplacco/buildout" target="_blank" rel="noopener">Source code</a> · <a href="https://www.linkedin.com/in/james-placco/" target="_blank" rel="noopener">LinkedIn</a></p>
 </footer>
 
@@ -5324,6 +5324,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   ];
 
   const CHANGELOG = [
+    ["v0.51", "Dec 6, 2026", "The evaluation an investment committee asks for, and one correction to the method. What the rule adds: the record is compared with a constant share of the book at the rule's own average exposure, so the part of the gap that is only holding less drops out; the differences in return and Sharpe ratio carry 95% intervals from a stationary bootstrap of paired days, and the page says in words whether they are distinguishable from zero. Did the limits hold: realized volatility, the realized loss in a bad month and the worst fall in every one-year window, each beside its limit, with how much of each limit was used. What would hurt: on Book risk, the stated scenarios and past episodes at full size, at the call's size, and at full size with the index short. Cash is the 3-month Treasury bill; the 2-year yield stood in for it before, which misstated what idle cash earned whenever the curve was steep or inverted. The record moves a little; the daily run computes the before and after once and the Track record states it. An investment memo (docs/MEMO.md) is written from the day's published files by each daily run: recommendation, rule, evidence, risks, what would change the call, limitations."],
     ["v0.50", "Dec 4, 2026", "A plainer site, and a second source for the call's yields. The header is one bar: the name, text links, a search button; on a phone, one Menu button. The switch for the formulas is gone: the summary leaves them out and the library shows them. The mark, the version tag in the header, the capsule menu, the pill sub-menu and the hover effects are gone; buttons are one height and one shape; one footer carries the disclaimer. Today's call now lists the recent calls and how each changed; Book risk now opens with the nine holdings, their weights and their share of the risk. Twenty-three desks in the library take plain names (Tail risk, Shock transmission, Decision theory, Investor frameworks and so on). The call had stopped at the Nov 27 close because the Treasury's site refused the daily run from Dec 2; the same yields are now read from FRED when it does, and the stop is in the failure log."],
     ["v0.49", "Nov 20, 2026", "The brief: the front page cut to five pages for a reader who knows finance and has ten minutes. Home, Today's call, Book risk, Track record, How it works; one menu row, no groups. Each page keeps its first screen and says it in plain words: 53% of full size, not 0.53x of the book; the loss in a bad year, not the one-year drawdown at the 95th percentile. About 2,700 words where the fifteen desks it replaces ran to about 62,000. How it works is new on the brief: the six steps that make the call (measure, limit, hedge, bonds, forecast, record), where the old page explained a forecasting model that today has no say. Nothing was deleted. The other ten desks that carried the call (the decision engine, the hedge test, execution, the evidence, the method's internals) and everything the five pages leave out are in the library, unchanged, one link away from each page. No number, rule, call or ledger entry changed. The README is one page."],
     ["v0.48", "Nov 20, 2026", "Accounting, fills and limits: release 1 of the second outside audit's plan, merged onto v0.47. Every finding held against the code and each is fixed with a hand-calculated test. Accounting: one primitive (buildout/nav.py) for net trades per instrument, costs charged once and a drawdown from the starting value. The walk-forward charged a change in the size of the names and the trades inside them as two sums; they are one trade in each name. Limits: one evaluator (buildout/limits.py) judges every limit and says what it measured, against what, in which units and with how much room; a row is compliant only if every required check passed, and a check that could not be made is not a pass. The engine has two gross rules, 1.50x on the long side and 2.00x on long plus short, and the menu checked neither; both are now checked by name in the menu, at publication and in the record. Today's high end (1.00x long, a 0.85x short) is inside 2.00x. The record's hedged row is held to the menu's high end as the ledger logs it; in the months where full size would have needed a short above 100% of NAV it now holds the largest row inside the limit. Fills: a second partial fill on one order was dropped as a repeat and a negative quantity was accepted; executions now have their own identity, a bad row changes nothing and is kept with its reason, and a repeat is recorded once. The paper account's fills are taken in the order the closes happened, so a later sale cannot fund an earlier purchase. The mandate: tickets are planned under the tighter of the planner's and the mandate's limits, checked on the account the orders would leave, cut to fit when fees or rounding would breach, and planned again if the holdings, the cash or a quote has moved. The before and after of the record are computed by the next daily run on the same prices (scripts/restate.py) and stated beside the restatement table. The call is unchanged."],
@@ -16310,6 +16311,41 @@ The reader's question: ${q}`;
       rows.map((r) => [co(r.name), r.name, b30P(r.weight, 0), b30P(r.share, 0), fin(beta[r.name]) ? fx(beta[r.name], 2) : "n/a"]), 2);
   }
 
+  /* v0.51: WHAT WOULD HURT. The stated scenarios and the past episodes, at full size, at the call's size, and at
+     full size with the index short. Drawn on the brief after the menu; the library's desk has the full tables. */
+  function renderBriefStress() {
+    const view = $("#view-book"), B = B30();
+    if (!view || !B || !Array.isArray(B.scenarios) || !B.scenarios.length) return;
+    let sec = $("#bk-hurt-s");
+    if (!sec) {
+      const anchor = view.querySelector('section.section[aria-labelledby="bk-front-t"]');
+      if (!anchor) return;
+      sec = h("section", "section");
+      sec.id = "bk-hurt-s";
+      sec.setAttribute("aria-labelledby", "bk-hurt-t");
+      const head = h("div", "section-head"), h2 = h("h2", null, "What would hurt: stated scenarios and past episodes");
+      h2.id = "bk-hurt-t";
+      head.append(h("p", "eyebrow", "Stress"), h2);
+      const pr = h("p", "prose"); pr.id = "bk-hurt-p";
+      const t1 = h("div", "tablewrap"), a = h("table", "data"); a.id = "bk-hurt";
+      const t2 = h("div", "tablewrap"), e = h("table", "data"); e.id = "bk-hurt-ep";
+      t1.append(a); t2.append(e);
+      const rd = h("p", "prose"); rd.id = "bk-hurt-read";
+      sec.append(head, pr, t1, t2, rd);
+      anchor.after(sec);
+    }
+    const x = B.size, mv = (v) => (fin(v) ? b30S(v, 0) : "n/a");
+    $("#bk-hurt-p").textContent = "The scenarios are stated moves in the Nasdaq-100, in these stocks beyond the index, and in long yields, run through each stock's measured sensitivities. They are not forecasts. The episodes are what the same weights did in past sell-offs.";
+    fillTable($("#bk-hurt"), ["Scenario", "Nasdaq-100", "Book, fully invested", `At the call's size (${b30P(x, 0)})`, "Fully invested, with the index short"],
+      B.scenarios.map((s) => [s.scenario, mv(s.nasdaq), mv(s.book), mv(s.book * x), mv(s.with_nasdaq_hedge)]), 1);
+    const E = (B.episodes || []).filter((e) => fin(e.book));
+    $("#bk-hurt-ep").parentElement.hidden = !E.length;
+    if (E.length) fillTable($("#bk-hurt-ep"), ["Past episode", "Dates", "Nasdaq-100", "Book, fully invested", `At the call's size (${b30P(x, 0)})`],
+      E.map((e) => [e.episode, `${isoNice(e.from)} to ${isoNice(e.to)}`, mv(e.nasdaq), mv(e.book), mv(e.book * x)]), 2);
+    const worst = B.scenarios.slice().sort((p, q) => p.book - q.book)[0];
+    $("#bk-hurt-read").textContent = `Holding less cuts every loss in proportion. The index short removes the market's part of a loss and leaves the part that is specific to these stocks, which is why it helps least where the stocks fall on their own. The worst stated case, ${worst.scenario.toLowerCase().replace(/^ai /, "AI ")}, costs ${b30P(-worst.book, 0)} fully invested and ${b30P(-worst.book * x, 0)} at the call's size.`;
+  }
+
   /* snappc.js: not on the core page (scripts/prune_core.py) */
   let SNAPPC = __stub;
 
@@ -16658,7 +16694,7 @@ The reader's question: ${q}`;
     const RS = T.restated, rp = $("#tr-restate-p"), rw = $("#tr-restate-w");
     if (rp && rw) { rp.hidden = !RS; rw.hidden = !RS; }
     if (RS && rp) {
-      rp.textContent = `Restated ${isoNice(RS.date)} (${RS.version}), after an outside audit. Three things changed, and the table shows each policy before and after on the same prices (through ${isoNice(RS.asof)}). First, the equal-weight book is restored to its weights every day, and those trades were not charged; they are now, with the daily trades that hold the size at its share of NAV. Second, the hedged policy now shorts what the ledger would have logged (the smallest 5% step inside every limit) and not the exact minimum. Third, the modeled put is bought at the prior month-end close; before, its payoff included the move into its own purchase. ${RS.put ? `The put's variance cut across regimes was ${tP(RS.put.var_cut_min[0], 0)} to ${tP(RS.put.var_cut_max[0], 0)} and is ${tP(RS.put.var_cut_min[1], 0)} to ${tP(RS.put.var_cut_max[1], 0)}: the conclusion stands. ` : ""}Every earlier figure on this page is superseded by this table.${RS.revised ? ` Revised ${isoNice(RS.revised.date)} (${RS.revised.version}): a review of the backtest's arithmetic fixed five things (December's decision is sized on the names held from January; the hedge ratios divide by the same count as their covariance; the 10-year bond's duration; the weak-name short pays to trade; the simple limits' volatility forecast includes the decision day). The "after" columns are the revised numbers. Holding, the call and the call with the short each moved by less than ${fx(Math.max(RS.revised.head_sharpe_move, 0.001), 3)} of Sharpe ratio; no policy moved by more than ${fx(RS.revised.max_sharpe_move, 3)}, or by more than ${fx(Math.max(RS.revised.max_maxdd_move * 100, 0.1), 1)} points of worst drawdown.` : ""}${RS.revised2 && RS.revised2.policies.call ? ` Revised again ${isoNice(RS.revised2.date)} (${RS.revised2.version}), after a second outside audit: the record charged a change in the size of the names and the trades inside them as two sums, and they are one trade in each name, so a sale by one and a purchase by the other paid twice. Charged once, the call trades ${fx(RS.revised2.policies.call.turnover[1], 1)}x of the account a year (${fx(RS.revised2.policies.call.turnover[0], 1)}x as first counted) and its Sharpe ratio is ${fx(RS.revised2.policies.call.sharpe[1], 3)} (${fx(RS.revised2.policies.call.sharpe[0], 3)})${RS.revised2.policies.hold ? `; holding is ${fx(RS.revised2.policies.hold.sharpe[1], 3)} (${fx(RS.revised2.policies.hold.sharpe[0], 3)})` : ""}. Apart from the hedged row, no policy moved by more than ${fx(Math.max(RS.revised2.max_sharpe_move_unhedged, 0.001), 3)} of Sharpe ratio or ${fx(Math.max(RS.revised2.max_maxdd_move * 100, 0.1), 1)} points of worst drawdown.${RS.revised2.live_rule && fin(RS.revised2.live_rule.high_end_below_full_size) && RS.revised2.live_rule.high_end_below_full_size > 0 && RS.revised2.policies.call_short ? ` The hedged row changed for a second reason too. The engine limits long plus short to ${xx(RS.revised2.live_rule.total_gross_limit)}, and the menu had not checked it: in ${RS.revised2.live_rule.high_end_below_full_size} of ${RS.revised2.live_rule.months - RS.revised2.live_rule.fallbacks} months the record held every name at full size with a short above 100% of NAV, past that limit. In those months it now holds the largest row inside the limit, as the ledger would have logged. Its Sharpe ratio is ${fx(RS.revised2.policies.call_short.sharpe[1], 3)}; it was ${fx(RS.revised2.policies.call_short.sharpe[0], 3)}${RS.revised2.costs_only && fin(RS.revised2.costs_only.call_short) ? `, and ${fx(RS.revised2.costs_only.call_short, 3)} with the cost correction alone` : ""}.${RS.revised2.policies.hold && RS.revised2.policies.call_short.sharpe[1] < RS.revised2.policies.hold.sharpe[1] && RS.revised2.policies.call_short.sharpe[0] > RS.revised2.policies.hold.sharpe[0] ? ` Held to that limit, the hedged row is below holding the names (${fx(RS.revised2.policies.hold.sharpe[1], 3)}); before, it was above.` : ""}` : ""} The "after" columns are the latest numbers.` : ""}`;
+      rp.textContent = `Restated ${isoNice(RS.date)} (${RS.version}), after an outside audit. Three things changed, and the table shows each policy before and after on the same prices (through ${isoNice(RS.asof)}). First, the equal-weight book is restored to its weights every day, and those trades were not charged; they are now, with the daily trades that hold the size at its share of NAV. Second, the hedged policy now shorts what the ledger would have logged (the smallest 5% step inside every limit) and not the exact minimum. Third, the modeled put is bought at the prior month-end close; before, its payoff included the move into its own purchase. ${RS.put ? `The put's variance cut across regimes was ${tP(RS.put.var_cut_min[0], 0)} to ${tP(RS.put.var_cut_max[0], 0)} and is ${tP(RS.put.var_cut_min[1], 0)} to ${tP(RS.put.var_cut_max[1], 0)}: the conclusion stands. ` : ""}Every earlier figure on this page is superseded by this table.${RS.revised ? ` Revised ${isoNice(RS.revised.date)} (${RS.revised.version}): a review of the backtest's arithmetic fixed five things (December's decision is sized on the names held from January; the hedge ratios divide by the same count as their covariance; the 10-year bond's duration; the weak-name short pays to trade; the simple limits' volatility forecast includes the decision day). The "after" columns are the revised numbers. Holding, the call and the call with the short each moved by less than ${fx(Math.max(RS.revised.head_sharpe_move, 0.001), 3)} of Sharpe ratio; no policy moved by more than ${fx(RS.revised.max_sharpe_move, 3)}, or by more than ${fx(Math.max(RS.revised.max_maxdd_move * 100, 0.1), 1)} points of worst drawdown.` : ""}${RS.revised2 && RS.revised2.policies.call ? ` Revised again ${isoNice(RS.revised2.date)} (${RS.revised2.version}), after a second outside audit: the record charged a change in the size of the names and the trades inside them as two sums, and they are one trade in each name, so a sale by one and a purchase by the other paid twice. Charged once, the call trades ${fx(RS.revised2.policies.call.turnover[1], 1)}x of the account a year (${fx(RS.revised2.policies.call.turnover[0], 1)}x as first counted) and its Sharpe ratio is ${fx(RS.revised2.policies.call.sharpe[1], 3)} (${fx(RS.revised2.policies.call.sharpe[0], 3)})${RS.revised2.policies.hold ? `; holding is ${fx(RS.revised2.policies.hold.sharpe[1], 3)} (${fx(RS.revised2.policies.hold.sharpe[0], 3)})` : ""}. Apart from the hedged row, no policy moved by more than ${fx(Math.max(RS.revised2.max_sharpe_move_unhedged, 0.001), 3)} of Sharpe ratio or ${fx(Math.max(RS.revised2.max_maxdd_move * 100, 0.1), 1)} points of worst drawdown.${RS.revised2.live_rule && fin(RS.revised2.live_rule.high_end_below_full_size) && RS.revised2.live_rule.high_end_below_full_size > 0 && RS.revised2.policies.call_short ? ` The hedged row changed for a second reason too. The engine limits long plus short to ${xx(RS.revised2.live_rule.total_gross_limit)}, and the menu had not checked it: in ${RS.revised2.live_rule.high_end_below_full_size} of ${RS.revised2.live_rule.months - RS.revised2.live_rule.fallbacks} months the record held every name at full size with a short above 100% of NAV, past that limit. In those months it now holds the largest row inside the limit, as the ledger would have logged. Its Sharpe ratio is ${fx(RS.revised2.policies.call_short.sharpe[1], 3)}; it was ${fx(RS.revised2.policies.call_short.sharpe[0], 3)}${RS.revised2.costs_only && fin(RS.revised2.costs_only.call_short) ? `, and ${fx(RS.revised2.costs_only.call_short, 3)} with the cost correction alone` : ""}.${RS.revised2.policies.hold && RS.revised2.policies.call_short.sharpe[1] < RS.revised2.policies.hold.sharpe[1] && RS.revised2.policies.call_short.sharpe[0] > RS.revised2.policies.hold.sharpe[0] ? ` Held to that limit, the hedged row is below holding the names (${fx(RS.revised2.policies.hold.sharpe[1], 3)}); before, it was above.` : ""}` : ""} The "after" columns are the latest numbers.` : ""}${RS.revised3 ? ` Revised a third time ${isoNice(RS.revised3.date)} (${RS.revised3.version}). ${RS.revised3.reason || ""} On the same prices the rule's Sharpe ratio moved from ${fx(RS.revised3.policies.call.sharpe[0], 3)} to ${fx(RS.revised3.policies.call.sharpe[1], 3)} and holding in full from ${fx(RS.revised3.policies.hold.sharpe[0], 3)} to ${fx(RS.revised3.policies.hold.sharpe[1], 3)}; no row's Sharpe ratio moved by more than ${fx(RS.revised3.max_sharpe_move, 3)}, and no worst loss by more than ${tP(RS.revised3.max_maxdd_move, 1)}.` : ""}`;
       const rk = T_ORDER.filter((k) => RS.policies[k]);
       fillTable($("#tr-restate"), ["Policy", "Sharpe, before", "after", "CAGR, before", "after", "Worst drawdown, before", "after", "Turnover a year, before", "after"],
         rk.map((k) => { const r = RS.policies[k]; return [SNAP38.policy_name[k], fx(r.sharpe[0], 3), fx(r.sharpe[1], 3), tS(r.cagr[0]), tS(r.cagr[1]), tP(r.maxdd[0], 1), tP(r.maxdd[1], 1), fx(r.turnover[0], 1) + "x", fx(r.turnover[1], 1) + "x"]; }), 1);
@@ -16833,6 +16869,69 @@ The reader's question: ${q}`;
     items.forEach(([big, t, p, href, lab]) => { const li = h("li"), a = h("a", null, lab); a.href = href; li.append(h("span", "hm-big", big), h("h3", null, t), h("p", null, p), a); ol.append(li); });
   }
 
+  /* v0.51: WHAT THE RULE ADDS, AND WHETHER ITS LIMITS HELD (buildout/evaluate.py). Two sections after the
+     simulation, drawn when the record carries the evaluation. The first compares the rule with a constant share of
+     the book at the same average exposure, with intervals, and says in words whether the difference is
+     distinguishable from zero. The second sets realized risk beside each limit. */
+  function evalSection(id, label, title, after) {
+    let sec = $("#" + id + "-s");
+    if (sec) return sec;
+    const view = $("#view-track"), anchor = view && view.querySelector(`section.section[aria-labelledby="${after}"]`);
+    if (!anchor) return null;
+    sec = h("section", "section");
+    sec.id = id + "-s";
+    sec.setAttribute("aria-labelledby", id + "-t");
+    const head = h("div", "section-head"), h2 = h("h2", null, title);
+    h2.id = id + "-t";
+    head.append(h("p", "eyebrow", label), h2);
+    const pr = h("p", "prose"); pr.id = id + "-p";
+    const tw = h("div", "tablewrap"), tb = h("table", "data"); tb.id = id;
+    tw.append(tb);
+    const rd = h("p", "prose"); rd.id = id + "-read";
+    sec.append(head, pr, tw, rd);
+    anchor.after(sec);
+    return sec;
+  }
+  const ciTxt = (o, f) => `${f(o.lo)} to ${f(o.hi)}`;
+  function renderEvaluation() {
+    const T = T38(), EV = T && T.evaluation;
+    if (!EV || !EV.vs_matched || !EV.vs_matched.sharpe || !EV.calibration || !EV.calibration.vol) return;
+    const made = !$("#tr-val-s");
+    const V = EV.vs_matched, R = EV.rule, M = EV.matched, share = pct0(EV.share), pts = (v) => (Math.abs(v) < 0.0005 ? "0.0 pts" : `${v < 0 ? "\u2212" : "+"}${Math.abs(v * 100).toFixed(1)} pts`);
+    const sgn = (v) => `${v < 0 ? "\u2212" : "+"}${Math.abs(v).toFixed(2)}`;
+    // --- what the rule adds
+    if (evalSection("tr-val", "The rule's value", "What the rule adds over simply holding less", "tr-wf-t")) {
+      $("#tr-val-p").textContent = `Most of the gap between the rule and holding in full is that the rule held less. The fair comparison holds the rule's average share, ${share} of the book, every day with no timing. What is left is what moving the size around was worth.`;
+      fillTable($("#tr-val"), ["", "Return a year", "Volatility", "Sharpe ratio", "Worst loss"], [
+        ["The rule", tS(R.cagr, 1), tP(R.vol, 0), fx(R.sharpe, 2), tP(R.maxdd, 0)],
+        [`A constant ${share} of the book`, tS(M.cagr, 1), tP(M.vol, 0), fx(M.sharpe, 2), tP(M.maxdd, 0)],
+        ["Difference", pts(V.cagr.diff), pts(R.vol - M.vol), sgn(V.sharpe.diff), pts(V.maxdd.diff)],
+        ["95% interval", ciTxt(V.cagr, pts), "", ciTxt(V.sharpe, sgn), "one history"]], 1);
+      const dd = V.maxdd.diff, TM = EV.timing || {}, SH = EV.short_vs_hold;
+      const ddTxt = dd < 0
+        ? `The worst loss was ${Math.abs(dd * 100).toFixed(1)} points shallower in this history. ${V.maxdd.holds_when_resampled ? "It stays shallower when the same days are resampled in a different order." : `When the same days are resampled in a different order the two worst losses come out about the same (median difference ${pts(V.maxdd.resampled_median)}), so that advantage depends on how the sell-offs unfolded and should not be counted on.`}`
+        : `The worst loss was ${Math.abs(dd * 100).toFixed(1)} points deeper.`;
+      $("#tr-val-read").textContent = `${V.sharpe.distinguishable
+        ? `The Sharpe difference of ${sgn(V.sharpe.diff)} is outside what chance alone produces: the timing ${V.sharpe.diff > 0 ? "added" : "cost"} return for the risk taken.`
+        : `The Sharpe difference of ${sgn(V.sharpe.diff)} sits inside its interval, so it is not distinguishable from zero: the timing did not add return for the risk taken, and did not clearly cost it.`} It gave up ${Math.abs(V.cagr.diff * 100).toFixed(1)} points of return a year${V.cagr.lo < 0 && V.cagr.hi > 0 ? ", also inside its interval" : ""}. ${ddTxt}${fin(TM.corr_next_vol) ? ` The size ${TM.corr_next_vol < -0.1 ? "was smaller before volatile months" : TM.corr_next_vol > 0.1 ? "was larger before volatile months" : "did not anticipate volatile months"} (correlation ${sgn(TM.corr_next_vol)} with the next month's volatility)${fin(TM.corr_next_return) && TM.corr_next_return < -0.1 ? ` and also before good ones (${sgn(TM.corr_next_return)} with the next month's return), which is the cost` : ""}.` : ""}${SH && SH.sharpe ? ` The version with the index short is the same story against holding in full: ${sgn(SH.sharpe.diff)}, interval ${ciTxt(SH.sharpe, sgn)}.` : ""} Read plainly: the rule is risk control, not a source of return.`;
+    }
+    // --- did the limits hold
+    const K = EV.calibration;
+    if (evalSection("tr-cal", "The limits", "Did the limits hold, out of sample?", "tr-val-t")) {
+      const share0 = (v) => (v === 0 ? "none" : tP(v, 1));
+      $("#tr-cal-p").textContent = `The size is set so that three forecasts stay inside three limits. This is what happened afterward, over ${K.years.toFixed(1)} years of the simulation, in every one-year window (and every 21-day window for the bad month).`;
+      const yes = (ok, t) => (ok ? "Yes" : "No") + (t ? ": " + t : "");
+      fillTable($("#tr-cal"), ["Limit", "Limit", "Realized, typical", "Realized, worst", "Held?"], [
+        ["Volatility, over a year", tP(K.vol.limit, 0), tP(K.vol.median_year, 0), tP(K.vol.worst_year, 0), yes(K.vol.held, K.vol.held ? "no window over" : `over in ${tP(K.vol.share_above, 0)} of windows`)],
+        ["Loss in a bad month (average of the worst 5%)", tP(K.month.limit, 0), tP(K.month.realized, 0), `${tP(K.month.worst, 0)} (the single worst)`, yes(K.month.held, "the limit is on the average")],
+        ["Loss in a bad year (peak to trough)", tP(K.drawdown.limit, 0), tP(K.drawdown.median_year, 0), tP(K.drawdown.worst_year, 0), yes(K.drawdown.held, K.drawdown.share_above === 0 ? "no window over" : `over in ${tP(K.drawdown.share_above, 0)} of windows, inside the one in twenty allowed`)]], 1);
+      const U = K.budget_used;
+      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}.`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
+    }
+    // the list of sections beside the page was drawn before these two existed
+    if (made && $("#tr-val-s") && typeof railFor === "function" && $("#view-track") && !$("#view-track").hidden) { try { railFor("track"); } catch (e) { /* the rail is a convenience */ } }
+  }
+
   /* memos.js: not on the core page (scripts/prune_core.py) */
   let MEMOS = __stub;
   let FAILURES = __stub;
@@ -16868,8 +16967,8 @@ The reader's question: ${q}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 84;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1097;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 85;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1112;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -17975,8 +18074,8 @@ The reader's question: ${q}`;
   // a link into a hidden part opens the library there. BRIEF_KEEP lists sections by aria-labelledby; BRIEF_HIDE
   // lists anything else on the desk that the short page drops.
   const BRIEF_KEEP = {
-    book: ["bk-hold-t", "bk-size-t", "bk-front-t"],
-    track: ["tr-three-t", "tr-wf-t", "tr-surv-t"],
+    book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],
+    track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-surv-t"],
     explained: ["hw-call-title", "hw-words-title", "hw-not-title"],
     desk: [],
   };
@@ -18000,7 +18099,7 @@ The reader's question: ${q}`;
     "hw-not-title": "What this is not",
   };
   // the short label over each heading (the rail beside the page lists these)
-  const BRIEF_LABEL = { "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
+  const BRIEF_LABEL = { "tr-val-t": "The rule's value", "tr-cal-t": "The limits", "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
   const BRIEF_LEDE = {
     track: "A rule earns trust from calls made in advance. This page shows what is simulated, what is live, and where the simulation flatters itself.",
     explained: "The call comes from risk limits, not from a view on prices. Six steps, the terms they use, and what this is not.",
@@ -18080,11 +18179,11 @@ The reader's question: ${q}`;
     field: () => guard("Field compare", renderFieldCompare, $("#fd-ev")),
     ooda: () => { guard("Decision loop", renderOODA, $("#oo-strip")); guard("Decision record", wireOODA); guard("Correlation gauge", renderGauge, $("#gauge")); },
     positions: () => guard("Positions", renderPositions, $("#ps-grid")),
-    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) guard("Holdings", renderBriefHoldings, $("#bk-tiles")); },
+    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) { guard("Holdings", renderBriefHoldings, $("#bk-tiles")); guard("Stress", renderBriefStress, $("#bk-tiles")); } },
     credit: () => guard("Private credit", renderCredit, $("#pc-tiles")),
     reading: () => guard("Reading room", renderReading, $("#rr-list")),
     home: () => guard("Home", renderHome, $("#hm-perf")),
-    track: () => guard("Track record", renderTrack, $("#tr-tiles")),
+    track: () => { guard("Track record", renderTrack, $("#tr-tiles")); guard("Evaluation", renderEvaluation, $("#tr-tiles")); },
     hedgetest: () => { guard("Hedge test", renderHedgeTest, $("#ht-tiles")); guard("VIX hedge", renderVix, $("#vx-tiles")); },
     execution: () => { guard("Execution", renderExecution, $("#ex-tiles")); guard("The trader", renderTrader, $("#ex-modes")); },
     memos: () => guard("Memos", renderMemos, $("#mm-list")),
@@ -18345,7 +18444,8 @@ The reader's question: ${q}`;
   Promise.all([loadJSON("data/book.json"), loadJSON("data/calls.json"), loadJSON("data/live.json"), loadJSON("data/paper.json"), loadJSON("data/decision.json"),
     // the record is asked for only when this deployment lists it (data/manifest.json, written by scripts/build_site.py), so a site built before the first daily record logs no failed request
     loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["track.json"] ? loadJSON("data/track.json") : null)),
-    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement.json"] ? loadJSON("data/restatement.json") : null))]).then(([bkj, cl, lv, pp, dj, tk, rs]) => {
+    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement.json"] ? loadJSON("data/restatement.json") : null)),
+    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement_v051.json"] ? loadJSON("data/restatement_v051.json") : null))]).then(([bkj, cl, lv, pp, dj, tk, rs, rs3]) => {
     let changed = false;
     const PK = LIVE.pkg = {};
     if (typeof DX19 !== "undefined" && DX19) {
@@ -18372,7 +18472,7 @@ The reader's question: ${q}`;
       const was = T.asof, keptPol = Object.keys(T.pit.policies).filter((k) => !tk.pit.policies[k]);
       const pit = Object.assign({}, tk.pit, { policies: Object.assign({}, tk.pit.policies), curve: Object.assign({}, tk.pit.curve) });
       keptPol.forEach((k) => { pit.policies[k] = T.pit.policies[k]; if (T.pit.curve && T.pit.curve[k] && !pit.curve[k]) pit.curve[k] = T.pit.curve[k]; });
-      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });
+      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
       T.policy_name = Object.assign({}, T.policy_name, tk.policy_name);
       T.pit = pit; T.asof = tk.asof;
       T.kept = { asof: was, policies: keptPol, blocks: ["universe", "deeprl", "deeprl_book", "vix", "alternatives", "restated", "regime_walk"].filter((k) => T[k] != null) };
@@ -18381,6 +18481,8 @@ The reader's question: ${q}`;
     // v0.48: the before and after of the v0.48 correction, computed once by the daily run on the same prices
     // (scripts/restate.py). Until that file exists the restatement panel says nothing about v0.48.
     if (rs && T && T.restated && rs.policies && rs.policies.call && Array.isArray(rs.policies.call.sharpe)) { T.restated.revised2 = rs; changed = true; }
+    // v0.51: the same, for the change of the cash series
+    if (rs3 && T && T.restated && rs3.policies && rs3.policies.call && Array.isArray(rs3.policies.call.sharpe)) { T.restated.revised3 = rs3; changed = true; }
     if (cl && T && cl.verify && cl.verify.ok && Array.isArray(cl.entries) && cl.entries.length > ((T.ledger && T.ledger.entries) || []).length) {
       T.ledger = { verify: cl.verify, entries: cl.entries };
       T.live = { ...(T.live || {}), calls: cl.entries.length, first_effective: governsFrom(cl.entries[0]) || cl.entries[0].effective_from };

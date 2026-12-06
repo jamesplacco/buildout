@@ -203,16 +203,21 @@ def test_the_cap_solver_refuses_what_is_not_a_number(kw):
 def test_a_blank_cash_rate_on_the_last_row_is_the_last_one_printed(world):
     prices, ust, o = world
     u = ust.copy()
-    u.iloc[-1, u.columns.get_loc("DGS2")] = np.nan
+    cs = bk.cash_series(ust)                                                            # v0.51: cash is the 3-month bill
+    assert cs == "DGS3MO" == o["limits"]["cash_series"]
+    u.iloc[-1, u.columns.get_loc(cs)] = np.nan
     o2 = bk.build(prices, u)                                                            # was: size 0.0, binding drawdown_cap, cash_rate None
-    assert o2["limits"]["cash_rate"] == pytest.approx(float(ust["DGS2"].iloc[-2]) / 100, abs=1e-6)
-    assert o2["limits"]["cash_rate_date"] == str(ust.index[-2].date()) and any("2-year yield is blank" in x for x in o2["warnings"])
+    assert o2["limits"]["cash_rate"] == pytest.approx(float(ust[cs].iloc[-2]) / 100, abs=1e-6)
+    assert o2["limits"]["cash_rate_date"] == str(ust.index[-2].date()) and any("cash yield (DGS3MO) is blank" in x for x in o2["warnings"])
     assert o2["size"] == pytest.approx(o["size"], rel=0.02) and o2["size"] > 0.2 and o2["binding"] == o["binding"]
     s2 = sensitivity.build(prices, u)                                                   # the block beside the call reads the same rate
     assert s2["cash_rate"] == pytest.approx(o2["limits"]["cash_rate"], abs=1e-6) and s2["size"] == pytest.approx(o2["size"], abs=1e-6)
-    u.iloc[-6:, u.columns.get_loc("DGS2")] = np.nan
-    with pytest.raises(ValueError, match="DGS2"):
+    u.iloc[-6:, u.columns.get_loc(cs)] = np.nan
+    with pytest.raises(ValueError, match="DGS3MO"):
         bk.build(prices, u)
+    old = bk.build(prices, ust.drop(columns=[cs]))                                      # a yields file from before v0.51: the 2-year stands in, and says so
+    assert old["limits"]["cash_series"] == "DGS2" and any("2-year yield stands in for cash" in x for x in old["warnings"])
+    assert old["limits"]["cash_rate"] == pytest.approx(float(ust["DGS2"].iloc[-1]) / 100, abs=1e-6)
 
 
 # ---------------------------------------------------------------- 7. one as-of date
@@ -265,6 +270,7 @@ def test_the_treasury_cache_is_refreshed_after_a_day(tmp_path, monkeypatch):
     os.utime(p, (old, old))
     f3 = bk.treasury(p, start_year=year)                                                # a day old: the last year is read again and merged
     assert len(calls) == 2 and len(f3) == 3 and float(f3["DGS20"].iloc[-1]) == 5.2 and bk.TREASURY_STATUS["source"] == "download"
+    assert f3["DGS3MO"].isna().all() and bk.cash_series(f3) == "DGS2"                   # v0.51: a source file with no bill column is blank there, not an error
     os.utime(p, (old, old))
     monkeypatch.setattr(http, "get", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("the Treasury is down")))
     f4 = bk.treasury(p, start_year=year)                                                # the refresh fails: the old file, and it says so

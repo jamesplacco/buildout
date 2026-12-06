@@ -631,6 +631,11 @@ def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame, frames: dict | Non
                      "bench": stats(W["bench"], W["cash"]),
                      "decisions": [{**{k: (None if (isinstance(v, float) and math.isnan(v)) else v) for k, v in d.items()}} for d in W["decisions"].reset_index(drop=True).to_dict("records")],
                      "curve": {k: [[str(d.date()), float(v)] for d, v in ((1 + n).cumprod()).resample("W").last().items()] for k, (g, n, m) in pol.items()} | {"qqq": [[str(d.date()), float(v)] for d, v in (1 + W["bench"]).cumprod().resample("W").last().items()]}}
+    try:                                                       # v0.51: what the rule is worth, and whether its limits held (evaluate.py)
+        from . import evaluate
+        out["evaluation"] = evaluate.build(recs["pit"], {"vol": bk.VOL_TARGET, "es": bk.ES_BUDGET, "dd": bk.MAX_DD})
+    except Exception as exc:                                   # noqa: BLE001 - a report on the record never blocks the record
+        out["evaluation_error"] = f"{type(exc).__name__}: {exc}"[:200]
     out["weeks"] = weeks(recs["pit"]["policies"], recs["pit"]["bench"])
     # in-sample backtest: the full-history size, applied to the same history
     full = bk.build(prices, ust)

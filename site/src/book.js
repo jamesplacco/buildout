@@ -381,3 +381,38 @@
       rows.map((r) => [co(r.name), r.name, b30P(r.weight, 0), b30P(r.share, 0), fin(beta[r.name]) ? fx(beta[r.name], 2) : "n/a"]), 2);
   }
 
+  /* v0.51: WHAT WOULD HURT. The stated scenarios and the past episodes, at full size, at the call's size, and at
+     full size with the index short. Drawn on the brief after the menu; the library's desk has the full tables. */
+  function renderBriefStress() {
+    const view = $("#view-book"), B = B30();
+    if (!view || !B || !Array.isArray(B.scenarios) || !B.scenarios.length) return;
+    let sec = $("#bk-hurt-s");
+    if (!sec) {
+      const anchor = view.querySelector('section.section[aria-labelledby="bk-front-t"]');
+      if (!anchor) return;
+      sec = h("section", "section");
+      sec.id = "bk-hurt-s";
+      sec.setAttribute("aria-labelledby", "bk-hurt-t");
+      const head = h("div", "section-head"), h2 = h("h2", null, "What would hurt: stated scenarios and past episodes");
+      h2.id = "bk-hurt-t";
+      head.append(h("p", "eyebrow", "Stress"), h2);
+      const pr = h("p", "prose"); pr.id = "bk-hurt-p";
+      const t1 = h("div", "tablewrap"), a = h("table", "data"); a.id = "bk-hurt";
+      const t2 = h("div", "tablewrap"), e = h("table", "data"); e.id = "bk-hurt-ep";
+      t1.append(a); t2.append(e);
+      const rd = h("p", "prose"); rd.id = "bk-hurt-read";
+      sec.append(head, pr, t1, t2, rd);
+      anchor.after(sec);
+    }
+    const x = B.size, mv = (v) => (fin(v) ? b30S(v, 0) : "n/a");
+    $("#bk-hurt-p").textContent = "The scenarios are stated moves in the Nasdaq-100, in these stocks beyond the index, and in long yields, run through each stock's measured sensitivities. They are not forecasts. The episodes are what the same weights did in past sell-offs.";
+    fillTable($("#bk-hurt"), ["Scenario", "Nasdaq-100", "Book, fully invested", `At the call's size (${b30P(x, 0)})`, "Fully invested, with the index short"],
+      B.scenarios.map((s) => [s.scenario, mv(s.nasdaq), mv(s.book), mv(s.book * x), mv(s.with_nasdaq_hedge)]), 1);
+    const E = (B.episodes || []).filter((e) => fin(e.book));
+    $("#bk-hurt-ep").parentElement.hidden = !E.length;
+    if (E.length) fillTable($("#bk-hurt-ep"), ["Past episode", "Dates", "Nasdaq-100", "Book, fully invested", `At the call's size (${b30P(x, 0)})`],
+      E.map((e) => [e.episode, `${isoNice(e.from)} to ${isoNice(e.to)}`, mv(e.nasdaq), mv(e.book), mv(e.book * x)]), 2);
+    const worst = B.scenarios.slice().sort((p, q) => p.book - q.book)[0];
+    $("#bk-hurt-read").textContent = `Holding less cuts every loss in proportion. The index short removes the market's part of a loss and leaves the part that is specific to these stocks, which is why it helps least where the stocks fall on their own. The worst stated case, ${worst.scenario.toLowerCase().replace(/^ai /, "AI ")}, costs ${b30P(-worst.book, 0)} fully invested and ${b30P(-worst.book * x, 0)} at the call's size.`;
+  }
+

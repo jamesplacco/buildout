@@ -373,6 +373,10 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.51: `buildout/evaluate.py` reports on the record (the rule against a constant share at the same average
+  exposure, with bootstrap intervals; realized risk against each limit) and feeds nothing back into the call; cash is
+  `DGS3MO`, with `DGS2` standing in, and saying so, only when the bill is missing; `scripts/memo.py` writes
+  `docs/MEMO.md` from `site/data` and the ledger (tests/test_v51.py).
 - v0.50: the call's yields come from FRED when the Treasury's site does not answer, and the book's warnings say so
   (tests/test_yields_second_source.py); the header, menus and buttons are one set of rules at the end of the
   stylesheet, with no formula switch (tests/test_v50.py).

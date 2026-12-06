@@ -94,8 +94,8 @@
   // a link into a hidden part opens the library there. BRIEF_KEEP lists sections by aria-labelledby; BRIEF_HIDE
   // lists anything else on the desk that the short page drops.
   const BRIEF_KEEP = {
-    book: ["bk-hold-t", "bk-size-t", "bk-front-t"],
-    track: ["tr-three-t", "tr-wf-t", "tr-surv-t"],
+    book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],
+    track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-surv-t"],
     explained: ["hw-call-title", "hw-words-title", "hw-not-title"],
     desk: [],
   };
@@ -119,7 +119,7 @@
     "hw-not-title": "What this is not",
   };
   // the short label over each heading (the rail beside the page lists these)
-  const BRIEF_LABEL = { "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
+  const BRIEF_LABEL = { "tr-val-t": "The rule's value", "tr-cal-t": "The limits", "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
   const BRIEF_LEDE = {
     track: "A rule earns trust from calls made in advance. This page shows what is simulated, what is live, and where the simulation flatters itself.",
     explained: "The call comes from risk limits, not from a view on prices. Six steps, the terms they use, and what this is not.",
@@ -199,11 +199,11 @@
     field: () => guard("Field compare", renderFieldCompare, $("#fd-ev")),
     ooda: () => { guard("Decision loop", renderOODA, $("#oo-strip")); guard("Decision record", wireOODA); guard("Correlation gauge", renderGauge, $("#gauge")); },
     positions: () => guard("Positions", renderPositions, $("#ps-grid")),
-    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) guard("Holdings", renderBriefHoldings, $("#bk-tiles")); },
+    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) { guard("Holdings", renderBriefHoldings, $("#bk-tiles")); guard("Stress", renderBriefStress, $("#bk-tiles")); } },
     credit: () => guard("Private credit", renderCredit, $("#pc-tiles")),
     reading: () => guard("Reading room", renderReading, $("#rr-list")),
     home: () => guard("Home", renderHome, $("#hm-perf")),
-    track: () => guard("Track record", renderTrack, $("#tr-tiles")),
+    track: () => { guard("Track record", renderTrack, $("#tr-tiles")); guard("Evaluation", renderEvaluation, $("#tr-tiles")); },
     hedgetest: () => { guard("Hedge test", renderHedgeTest, $("#ht-tiles")); guard("VIX hedge", renderVix, $("#vx-tiles")); },
     execution: () => { guard("Execution", renderExecution, $("#ex-tiles")); guard("The trader", renderTrader, $("#ex-modes")); },
     memos: () => guard("Memos", renderMemos, $("#mm-list")),
@@ -464,7 +464,8 @@
   Promise.all([loadJSON("data/book.json"), loadJSON("data/calls.json"), loadJSON("data/live.json"), loadJSON("data/paper.json"), loadJSON("data/decision.json"),
     // the record is asked for only when this deployment lists it (data/manifest.json, written by scripts/build_site.py), so a site built before the first daily record logs no failed request
     loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["track.json"] ? loadJSON("data/track.json") : null)),
-    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement.json"] ? loadJSON("data/restatement.json") : null))]).then(([bkj, cl, lv, pp, dj, tk, rs]) => {
+    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement.json"] ? loadJSON("data/restatement.json") : null)),
+    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement_v051.json"] ? loadJSON("data/restatement_v051.json") : null))]).then(([bkj, cl, lv, pp, dj, tk, rs, rs3]) => {
     let changed = false;
     const PK = LIVE.pkg = {};
     if (typeof DX19 !== "undefined" && DX19) {
@@ -491,7 +492,7 @@
       const was = T.asof, keptPol = Object.keys(T.pit.policies).filter((k) => !tk.pit.policies[k]);
       const pit = Object.assign({}, tk.pit, { policies: Object.assign({}, tk.pit.policies), curve: Object.assign({}, tk.pit.curve) });
       keptPol.forEach((k) => { pit.policies[k] = T.pit.policies[k]; if (T.pit.curve && T.pit.curve[k] && !pit.curve[k]) pit.curve[k] = T.pit.curve[k]; });
-      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });
+      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
       T.policy_name = Object.assign({}, T.policy_name, tk.policy_name);
       T.pit = pit; T.asof = tk.asof;
       T.kept = { asof: was, policies: keptPol, blocks: ["universe", "deeprl", "deeprl_book", "vix", "alternatives", "restated", "regime_walk"].filter((k) => T[k] != null) };
@@ -500,6 +501,8 @@
     // v0.48: the before and after of the v0.48 correction, computed once by the daily run on the same prices
     // (scripts/restate.py). Until that file exists the restatement panel says nothing about v0.48.
     if (rs && T && T.restated && rs.policies && rs.policies.call && Array.isArray(rs.policies.call.sharpe)) { T.restated.revised2 = rs; changed = true; }
+    // v0.51: the same, for the change of the cash series
+    if (rs3 && T && T.restated && rs3.policies && rs3.policies.call && Array.isArray(rs3.policies.call.sharpe)) { T.restated.revised3 = rs3; changed = true; }
     if (cl && T && cl.verify && cl.verify.ok && Array.isArray(cl.entries) && cl.entries.length > ((T.ledger && T.ledger.entries) || []).length) {
       T.ledger = { verify: cl.verify, entries: cl.entries };
       T.live = { ...(T.live || {}), calls: cl.entries.length, first_effective: governsFrom(cl.entries[0]) || cl.entries[0].effective_from };
