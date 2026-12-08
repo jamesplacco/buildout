@@ -3,8 +3,8 @@
  "source": "Shiller S&P 500 data, BLS CPI-U, 10-year Treasury, EIA Brent, CBOE VIX, monthly gold (GitHub mirrors of public datasets)",
  "panel": {
   "start": "1871-02",
-  "end": "2026-11",
-  "months": 1870
+  "end": "2026-12",
+  "months": 1871
  },
  "hedge": {
   "rows": [
@@ -18,28 +18,28 @@
    {
     "bucket": "0 to 2%",
     "months": 406,
-    "mean_corr": -0.092081,
+    "mean_corr": -0.088808,
     "median_corr": -0.073238,
     "share_hedging": 0.630542
    },
    {
     "bucket": "2 to 3%",
     "months": 359,
-    "mean_corr": -0.037425,
-    "median_corr": -0.080087,
+    "mean_corr": -0.030665,
+    "median_corr": -0.06314,
     "share_hedging": 0.571031
    },
    {
     "bucket": "3 to 4%",
-    "months": 184,
-    "mean_corr": 0.127165,
-    "median_corr": 0.160968,
-    "share_hedging": 0.271739
+    "months": 185,
+    "mean_corr": 0.12825,
+    "median_corr": 0.160959,
+    "share_hedging": 0.275676
    },
    {
     "bucket": "4 to 6%",
     "months": 232,
-    "mean_corr": 0.263795,
+    "mean_corr": 0.265491,
     "median_corr": 0.309989,
     "share_hedging": 0.125
    },
@@ -61,7 +61,7 @@
    0.0275,
    0.0425
   ],
-  "trained_through": "2016-11",
+  "trained_through": "2016-12",
   "walk_forward": [
    {
     "from": "1904-01",
@@ -100,9 +100,9 @@
    },
    {
     "from": "2004-01",
-    "to": "2016-11",
+    "to": "2016-12",
     "cut": 0.0275,
-    "oos_gap": 0.5042,
+    "oos_gap": 0.5043,
     "held": true
    }
   ],
@@ -111,77 +111,77 @@
    "block_months": 36,
    "cut_p05": 0.0275,
    "cut_p95": 0.0425,
-   "gap_p05": 0.3465,
-   "gap_p95": 0.549,
+   "gap_p05": 0.346,
+   "gap_p95": 0.5487,
    "independent_windows": 47
   },
   "holdout": {
-   "from": "2016-12",
+   "from": "2017-01",
    "months": 120,
    "gap": 0.419,
    "agrees": true
   },
   "experiment": {
    "from": "1901-01",
-   "to": "2026-11",
-   "months": 1511,
+   "to": "2026-12",
+   "months": 1512,
    "hedge": 0.3,
    "best_tail_rule": "correlation_only",
    "inflation_adds_value": false,
    "note": "Information-timed and out of sample; 36-month windows overlap, so treat differences under ~0.2 points a month as noise.",
    "rules": {
     "never": {
-     "mean": 0.00886,
-     "vol": 0.14638,
+     "mean": 0.00884,
+     "vol": 0.14639,
      "worst5": -0.09602,
      "cvar5": -0.09654,
      "share_on": 0.0,
-     "growth": 0.09998,
-     "per_unit_vol_tail": -0.65594
+     "growth": 0.09967,
+     "per_unit_vol_tail": -0.65589
     },
     "always": {
-     "mean": 0.00883,
-     "vol": 0.14763,
+     "mean": 0.00881,
+     "vol": 0.14768,
      "worst5": -0.09547,
      "cvar5": -0.09642,
      "share_on": 1.0,
-     "growth": 0.09947,
-     "per_unit_vol_tail": -0.64668
+     "growth": 0.09912,
+     "per_unit_vol_tail": -0.64645
     },
     "correlation_only": {
-     "mean": 0.00887,
-     "vol": 0.1458,
-     "worst5": -0.09519,
-     "cvar5": -0.09586,
-     "share_on": 0.31304,
-     "growth": 0.10023,
-     "per_unit_vol_tail": -0.65291
+     "mean": 0.00883,
+     "vol": 0.14604,
+     "worst5": -0.09543,
+     "cvar5": -0.0961,
+     "share_on": 0.3082,
+     "growth": 0.09968,
+     "per_unit_vol_tail": -0.65343
     },
     "correlation_and_inflation": {
-     "mean": 0.00885,
-     "vol": 0.14582,
-     "worst5": -0.09526,
-     "cvar5": -0.09593,
-     "share_on": 0.27598,
-     "growth": 0.0999,
-     "per_unit_vol_tail": -0.65328
+     "mean": 0.00881,
+     "vol": 0.14606,
+     "worst5": -0.09549,
+     "cvar5": -0.09617,
+     "share_on": 0.27116,
+     "growth": 0.09935,
+     "per_unit_vol_tail": -0.6538
     },
     "less_equity": {
-     "mean": 0.00893,
-     "vol": 0.14763,
-     "worst5": -0.09683,
-     "cvar5": -0.09736,
+     "mean": 0.00891,
+     "vol": 0.14768,
+     "worst5": -0.09686,
+     "cvar5": -0.09739,
      "share_on": 0.0,
-     "growth": 0.10076,
-     "equity_scale": 1.00851,
-     "per_unit_vol_tail": -0.65594
+     "growth": 0.10048,
+     "equity_scale": 1.00878,
+     "per_unit_vol_tail": -0.65589
     }
    }
   },
   "latest": {
-   "month": "2026-11",
-   "corr": -0.054855,
-   "infl_avg": 0.033962
+   "month": "2026-12",
+   "corr": -0.180802,
+   "infl_avg": 0.03281
   },
   "decades": {
    "1870": 0.039,
@@ -198,10 +198,10 @@
    "1980": 0.31,
    "1990": 0.376,
    "2000": -0.163,
-   "2010": -0.402,
-   "2020": -0.023
+   "2010": -0.392,
+   "2020": 0.016
   },
-  "n": 1835,
+  "n": 1836,
   "start": "1874-01",
   "line60": 0.0275,
   "zone60": [
@@ -210,25 +210,25 @@
   ],
   "split": {
    "cut": 0.0425,
-   "below": 0.511032,
+   "below": 0.51138,
    "above": 0.067442
   }
  },
  "tails": {
-  "months": 1870,
-  "sigma": 0.040207,
+  "months": 1871,
+  "sigma": 0.04021,
   "alpha": 2.15,
   "rows": [
    {
     "k": 3,
     "obs": 24,
-    "exp": 2.52,
+    "exp": 2.53,
     "every": 61.7
    },
    {
     "k": 4,
     "obs": 7,
-    "exp": 0.0592,
+    "exp": 0.0593,
     "every": 2630.0
    },
    {
@@ -240,7 +240,7 @@
    {
     "k": 6,
     "obs": 2,
-    "exp": 1.84e-06,
+    "exp": 1.85e-06,
     "every": 84500000.0
    }
   ],
@@ -274,22 +274,22 @@
  },
  "roc": {
   "since": "1880",
-  "until": "2025-11",
-  "uncond": 0.085632,
+  "until": "2025-12",
+  "uncond": 0.085595,
   "rows": [
    {
     "state": "Growth up, accelerating",
     "n": 609,
-    "mean": 0.065684,
-    "median": 0.071289,
+    "mean": 0.065639,
+    "median": 0.071206,
     "up": 0.631
    },
    {
     "state": "Growth up, decelerating",
-    "n": 468,
-    "mean": 0.070823,
-    "median": 0.065106,
-    "up": 0.66
+    "n": 469,
+    "mean": 0.070774,
+    "median": 0.06446,
+    "up": 0.661
    },
    {
     "state": "Growth down, accelerating",
@@ -328,7 +328,7 @@
     "rel": null,
     "kind": "rebound",
     "fwd": -0.116,
-    "dy": 71
+    "dy": 70
    },
    {
     "m": "1990-08",
@@ -337,7 +337,7 @@
     "rel": null,
     "kind": "rebound",
     "fwd": 0.177,
-    "dy": -85
+    "dy": -20
    },
    {
     "m": "1996-10",
@@ -346,7 +346,7 @@
     "rel": 1.36,
     "kind": "supply",
     "fwd": 0.356,
-    "dy": -50
+    "dy": -62
    },
    {
     "m": "1999-07",
@@ -355,7 +355,7 @@
     "rel": 1.13,
     "kind": "rebound",
     "fwd": 0.067,
-    "dy": 26
+    "dy": 20
    },
    {
     "m": "2000-05",
@@ -364,7 +364,7 @@
     "rel": 1.51,
     "kind": "supply",
     "fwd": -0.104,
-    "dy": -105
+    "dy": -85
    },
    {
     "m": "2002-12",
@@ -373,7 +373,7 @@
     "rel": 1.29,
     "kind": "rebound",
     "fwd": 0.202,
-    "dy": 24
+    "dy": 25
    },
    {
     "m": "2004-09",
@@ -382,7 +382,7 @@
     "rel": 1.56,
     "kind": "supply",
     "fwd": 0.097,
-    "dy": 7
+    "dy": -2
    },
    {
     "m": "2005-03",
@@ -391,7 +391,7 @@
     "rel": 1.78,
     "kind": "supply",
     "fwd": 0.083,
-    "dy": 22
+    "dy": 40
    },
    {
     "m": "2005-06",
@@ -400,7 +400,7 @@
     "rel": 1.74,
     "kind": "supply",
     "fwd": 0.042,
-    "dy": 111
+    "dy": 97
    },
    {
     "m": "2007-11",
@@ -409,7 +409,7 @@
     "rel": 1.82,
     "kind": "supply",
     "fwd": -0.397,
-    "dy": -62
+    "dy": -72
    },
    {
     "m": "2008-01",
@@ -418,7 +418,7 @@
     "rel": 1.74,
     "kind": "supply",
     "fwd": -0.372,
-    "dy": -122
+    "dy": -168
    },
    {
     "m": "2009-12",
@@ -427,7 +427,7 @@
     "rel": 1.06,
     "kind": "rebound",
     "fwd": 0.118,
-    "dy": -30
+    "dy": -64
    },
    {
     "m": "2011-05",
@@ -436,7 +436,7 @@
     "rel": 1.46,
     "kind": "supply",
     "fwd": 0.002,
-    "dy": -137
+    "dy": -141
    },
    {
     "m": "2017-01",
@@ -445,7 +445,7 @@
     "rel": 0.66,
     "kind": "rebound",
     "fwd": 0.226,
-    "dy": 15
+    "dy": -9
    },
    {
     "m": "2018-05",
@@ -454,7 +454,7 @@
     "rel": 1.13,
     "kind": "rebound",
     "fwd": 0.057,
-    "dy": -58
+    "dy": -34
    },
    {
     "m": "2021-03",
@@ -463,7 +463,7 @@
     "rel": 1.16,
     "kind": "rebound",
     "fwd": 0.123,
-    "dy": 52
+    "dy": 67
    },
    {
     "m": "2022-01",
@@ -472,7 +472,7 @@
     "rel": 1.42,
     "kind": "supply",
     "fwd": -0.134,
-    "dy": 177
+    "dy": 215
    },
    {
     "m": "2026-04",
@@ -506,7 +506,7 @@
  "vix": {
   "half_life": 33.6,
   "median": 17.58,
-  "above30": 0.078885,
+  "above30": 0.078868,
   "s30": {
    "n": 16,
    "mean": 0.05174,
@@ -728,9 +728,9 @@
  "gold": {
   "since": "1972",
   "high_infl": {
-   "months": 214,
-   "gold": 0.084104,
-   "stocks": 0.008864
+   "months": 215,
+   "gold": 0.083036,
+   "stocks": 0.008915
   },
   "low_infl": {
    "months": 445,
@@ -830,10 +830,10 @@
     "d": 10,
     "lo": 25.17,
     "hi": 44.2,
-    "f": 0.03483,
+    "f": 0.035251,
     "w": -0.059239,
     "b": 0.117538,
-    "n": 163
+    "n": 164
    }
   ],
   "above30": {
@@ -841,6 +841,6 @@
    "mean": -0.010196,
    "max": 0.044874
   },
-  "n": 1631
+  "n": 1632
  }
 }

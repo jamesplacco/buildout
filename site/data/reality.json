@@ -3,17 +3,17 @@
  "checks": {
   "tails_month": {
    "series": "S&P 500 real total return, monthly since 1871",
-   "n": 1870,
-   "kurtosis": 20.968861,
+   "n": 1871,
+   "kurtosis": 20.955002,
    "jb_p": 0.0,
    "hill_alpha": 3.111506,
    "threshold_sd": 3.0,
    "observed_beyond": 23,
-   "gaussian_expects": 5.048619,
-   "ratio": 4.555702,
-   "var99_empirical": -0.114827,
-   "var99_normal": -0.088143,
-   "var_understatement": 0.302739,
+   "gaussian_expects": 5.051318,
+   "ratio": 4.553267,
+   "var99_empirical": -0.11481,
+   "var99_normal": -0.088164,
+   "var_understatement": 0.302236,
    "status": "broken"
   },
   "tails_day": {
@@ -33,25 +33,25 @@
   },
   "dependence": {
    "returns": {
-    "Q": 153.845061,
-    "p": 9.394e-27,
-    "rho1": 0.260576
+    "Q": 153.777163,
+    "p": 9.697e-27,
+    "rho1": 0.260455
    },
    "squared": {
-    "Q": 279.008721,
-    "p": 1.184e-52,
-    "rho1": 0.09181
+    "Q": 279.12193,
+    "p": 1.122e-52,
+    "rho1": 0.09178
    },
-   "n": 1870,
-   "n_effective": 1145.915458,
+   "n": 1871,
+   "n_effective": 1147.059577,
    "working_rho1": 0.25,
    "status": "broken"
   },
   "stability": {
    "sup_f": {
-    "F": 1.498631,
+    "F": 1.470652,
     "at": 599,
-    "p": 0.905
+    "p": 0.9
    },
    "break_date": "1921-01",
    "sharpe30_min": 0.202561,
@@ -63,54 +63,54 @@
    "status": "strained"
   },
   "correlation": {
-   "full": 0.142288,
-   "share_windows_positive": 0.737875,
+   "full": 0.142023,
+   "share_windows_positive": 0.736928,
    "low_inflation": 0.012672,
-   "high_inflation": 0.293796,
-   "months_high": 735,
+   "high_inflation": 0.292955,
+   "months_high": 736,
    "window_min": -0.770241,
    "window_max": 0.696218,
    "status": "broken"
   },
   "trend": {
    "sharpe_gain_by_delay": {
-    "1": 0.236846,
-    "2": 0.081777,
-    "3": 0.029659,
-    "4": -0.005386,
-    "6": -0.085012
+    "1": 0.235923,
+    "2": 0.080964,
+    "3": 0.028942,
+    "4": -0.005972,
+    "6": -0.085462
    },
-   "breakeven_cost": 0.005569,
-   "switches_per_year": 1.341176,
-   "hold_sharpe": 0.55704,
+   "breakeven_cost": 0.00552,
+   "switches_per_year": 1.34046,
+   "hold_sharpe": 0.555696,
    "status": "holds"
   },
   "kelly": {
-   "full": 3.950623,
+   "full": 3.940875,
    "window_years": 30,
    "min": 1.360444,
    "max": 8.007138,
    "share_over_2x": 0.007937,
    "share_below_half": 0.134921,
-   "last_window": 4.775441,
+   "last_window": 4.687302,
    "last_window_ci90": [
-    1.877598,
-    7.673284
+    1.80171,
+    7.572894
    ],
    "status": "strained"
   },
   "hedge": {
    "weight": 0.3,
-   "sigma_bond": 0.102953,
+   "sigma_bond": 0.102903,
    "sigma_book": 0.18,
-   "rho_star": -0.085794,
+   "rho_star": -0.085752,
    "now": null,
    "status": null
   },
   "testing": {
    "n": 34,
-   "p05": 15,
-   "t3": 8,
+   "p05": 13,
+   "t3": 9,
    "holm": 8
   },
   "garch": {
@@ -120,9 +120,9 @@
   "kappa": {
    "series": {
     "S&P 500, monthly": {
-     "kappa": 0.134181,
+     "kappa": 0.132238,
      "n": 30,
-     "n_equivalent_30": 39.046365
+     "n_equivalent_30": 38.874993
     },
     "Brent, daily": {
      "kappa": 0.150547,
@@ -130,14 +130,14 @@
      "n_equivalent_30": 40.552218
     },
     "Henry Hub gas, daily": {
-     "kappa": 0.355293,
+     "kappa": 0.334476,
      "n": 30,
-     "n_equivalent_30": 76.583594
+     "n_equivalent_30": 70.518638
     },
     "VIX, daily change": {
-     "kappa": 0.122461,
+     "kappa": 0.118842,
      "n": 30,
-     "n_equivalent_30": 38.035392
+     "n_equivalent_30": 37.733838
     },
     "Gaussian (check)": {
      "kappa": 0.0,
@@ -150,7 +150,7 @@
   "ml": {
    "skill": 0.039513,
    "pbo": 0.821429,
-   "novelty_pct": 0.159702,
+   "novelty_pct": 0.304348,
    "status": "holds"
   },
   "fragility": {
@@ -353,11 +353,11 @@
    "months": 600,
    "cost": 0.001,
    "all": {
-    "trend_sharpe": 0.5375,
-    "trend_dd": 0.8625,
+    "trend_sharpe": 0.515,
+    "trend_dd": 0.8875,
     "mix_sharpe": 0.8825,
-    "corr_median": 0.145405,
-    "mix_dd": 1.0
+    "corr_median": 0.14493,
+    "mix_dd": 0.995
    },
    "inflation": {
     "trend_sharpe": 0.7425,
@@ -400,7 +400,7 @@
     "trend",
     "stability"
    ],
-   "consequence": "Its Sharpe gain is gone at 56 basis points a switch and vanishes with longer delays.",
+   "consequence": "Its Sharpe gain is gone at 55 basis points a switch and vanishes with longer delays.",
    "statuses": [
     "holds",
     "strained"
@@ -525,10 +525,10 @@
   }
  ],
  "findings": [
-  "Normal returns: monthly stocks show 23 moves beyond 3 standard deviations where a bell curve expects 5.0; the normal 1-in-100 month understates the real one by 30%.",
+  "Normal returns: monthly stocks show 23 moves beyond 3 standard deviations where a bell curve expects 5.1; the normal 1-in-100 month understates the real one by 30%.",
   "Brent has 24 daily moves beyond 5 standard deviations where a bell curve expects 0.01.",
   "Taleb's kappa for monthly stocks is 0.13: matching what 30 Gaussian months reveal about the mean takes about 39 months.",
-  "The trend rule's Sharpe gain disappears at 56 basis points a switch, and by a four-month delay.",
+  "The trend rule's Sharpe gain disappears at 55 basis points a switch, and by a four-month delay.",
   "Kelly sizing on stocks from a 30-year backtest ranged from 1.4 to 8.0 times capital depending on which 30 years: the edge is not known well enough to bet full Kelly.",
   "In 400 bootstrapped histories a 60/40 mix beats all stocks on Sharpe 88% of the time; in histories drawn from inflationary months, 4%."
  ]

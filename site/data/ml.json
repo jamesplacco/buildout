@@ -16,25 +16,25 @@
  "crash_threshold": -0.15,
  "today": {
   "notes": {
-   "date": "2026-11",
+   "date": "2026-12",
    "cape": {
     "value": 40.86,
     "source": "research (multpl, secondary)"
    },
    "y10": {
-    "value": 5.08,
+    "value": 5.01,
     "source": "research (Treasury)"
    }
   },
   "features": {
    "log_cape": 3.710152,
-   "ecy": 0.007427,
-   "y10": 0.0508,
-   "infl12": 0.04088,
-   "mom12_1": 0.12982,
-   "trend_gap": 0.060111,
-   "vol12": 0.090114,
-   "drawdown": -0.009246
+   "ecy": 0.007994,
+   "y10": 0.0501,
+   "infl12": 0.04134,
+   "mom12_1": 0.13649,
+   "trend_gap": 0.00757,
+   "vol12": 0.104265,
+   "drawdown": -0.049643
   }
  },
  "return": {
@@ -51,125 +51,125 @@
   },
   "scores": {
    "cape_ols": {
-    "skill": -0.042969,
+    "skill": -0.042979,
     "dm": {
      "mean_gain": -0.001137,
-     "t": -0.631477,
-     "p_one_sided": 0.736136
+     "t": -0.631645,
+     "p_one_sided": 0.736191
     },
-    "hit": 0.487876,
+    "hit": 0.489341,
     "eras": {
      "1940 to 1969": 0.09958,
      "1970 to 1999": -0.238413,
-     "2000 on": -0.007407
+     "2000 on": -0.007438
     }
    },
    "ridge": {
-    "skill": -0.305105,
+    "skill": -0.305052,
     "dm": {
-     "mean_gain": -0.008076,
-     "t": -2.132456,
-     "p_one_sided": 0.983515
+     "mean_gain": -0.008067,
+     "t": -2.13212,
+     "p_one_sided": 0.983502
     },
-    "hit": 0.470417,
+    "hit": 0.471899,
     "eras": {
      "1940 to 1969": -0.422114,
      "1970 to 1999": -0.459101,
-     "2000 on": -0.011399
+     "2000 on": -0.01124
     }
    },
    "forest": {
-    "skill": -0.053343,
+    "skill": -0.053354,
     "dm": {
-     "mean_gain": -0.001412,
-     "t": -0.815708,
-     "p_one_sided": 0.792666
+     "mean_gain": -0.001411,
+     "t": -0.815886,
+     "p_one_sided": 0.792717
     },
-    "hit": 0.492726,
+    "hit": 0.491279,
     "eras": {
      "1940 to 1969": 0.023856,
      "1970 to 1999": -0.157198,
-     "2000 on": -0.036126
+     "2000 on": -0.036162
     }
    },
    "boost": {
-    "skill": -0.228367,
+    "skill": -0.228375,
     "dm": {
-     "mean_gain": -0.006045,
-     "t": -1.809328,
-     "p_one_sided": 0.9648
+     "mean_gain": -0.006039,
+     "t": -1.809388,
+     "p_one_sided": 0.964805
     },
-    "hit": 0.511154,
+    "hit": 0.50969,
     "eras": {
      "1940 to 1969": -0.184846,
      "1970 to 1999": -0.244461,
-     "2000 on": -0.262261
+     "2000 on": -0.262286
     }
    },
    "analogs": {
-    "skill": -0.236884,
+    "skill": -0.23696,
     "dm": {
-     "mean_gain": -0.00627,
-     "t": -3.337594,
-     "p_one_sided": 0.999577
+     "mean_gain": -0.006266,
+     "t": -3.338722,
+     "p_one_sided": 0.999579
     },
-    "hit": 0.480116,
+    "hit": 0.478682,
     "eras": {
      "1940 to 1969": 0.041063,
      "1970 to 1999": -0.329455,
-     "2000 on": -0.463832
+     "2000 on": -0.464065
     }
    },
    "combo": {
-    "skill": 0.021847,
+    "skill": 0.021886,
     "dm": {
-     "mean_gain": 0.000578,
-     "t": 1.282112,
-     "p_one_sided": 0.099902
+     "mean_gain": 0.000579,
+     "t": 1.284494,
+     "p_one_sided": 0.099485
     },
-    "hit": 0.488846,
+    "hit": 0.49031,
     "eras": {
      "1940 to 1969": 0.04958,
      "1970 to 1999": -0.018385,
-     "2000 on": 0.031033
+     "2000 on": 0.031157
     }
    },
    "dmspe": {
-    "skill": -0.062711,
+    "skill": -0.062693,
     "dm": {
-     "mean_gain": -0.00166,
-     "t": -0.904929,
-     "p_one_sided": 0.817249
+     "mean_gain": -0.001658,
+     "t": -0.904696,
+     "p_one_sided": 0.817187
     },
-    "hit": 0.474297,
+    "hit": 0.475775,
     "eras": {
      "1940 to 1969": 0.03623,
      "1970 to 1999": -0.151491,
-     "2000 on": -0.086164
+     "2000 on": -0.086108
     }
    },
    "ensemble_v24": {
-    "skill": -0.064294,
+    "skill": -0.064282,
     "dm": {
-     "mean_gain": -0.001702,
-     "t": -0.897171,
-     "p_one_sided": 0.815186
+     "mean_gain": -0.0017,
+     "t": -0.897021,
+     "p_one_sided": 0.815146
     },
-    "hit": 0.475267,
+    "hit": 0.476744,
     "eras": {
      "1940 to 1969": 0.051708,
      "1970 to 1999": -0.160245,
-     "2000 on": -0.10015
+     "2000 on": -0.100111
     }
    },
    "ensemble": {
     "skill": 0.039513,
     "dm": {
-     "mean_gain": 0.001046,
-     "t": 1.595415,
-     "p_one_sided": 0.05531
+     "mean_gain": 0.001045,
+     "t": 1.59539,
+     "p_one_sided": 0.055312
     },
-    "hit": 0.321048,
+    "hit": 0.320736,
     "eras": {
      "1940 to 1969": 0.094785,
      "1970 to 1999": 0.015645,
@@ -178,25 +178,25 @@
    }
   },
   "now": {
-   "cape_ols": -0.008526,
-   "ridge": 0.020988,
-   "forest": -0.011824,
-   "boost": 0.010771,
-   "analogs": 0.047925,
-   "combo": 0.045949,
-   "ensemble_v24": 0.022762,
-   "ensemble": 0.065361,
-   "dmspe": 0.021857,
-   "benchmark": 0.065361
+   "cape_ols": -0.008422,
+   "ridge": 0.007837,
+   "forest": -0.017757,
+   "boost": 0.011203,
+   "analogs": 0.017747,
+   "combo": 0.046895,
+   "ensemble_v24": 0.013185,
+   "ensemble": 0.065338,
+   "dmspe": 0.013544,
+   "benchmark": 0.065338
   },
-  "n_oos": 1031,
+  "n_oos": 1032,
   "refits": 86,
   "combine": "v25",
   "shrink": {
    "weight_now": 0.0,
    "delta": 0.991258,
    "min_known": 60,
-   "weight_mean": 0.448542,
+   "weight_mean": 0.448107,
    "weight_series": [
     0.0,
     0.0,
@@ -546,7 +546,7 @@
   },
   "importance": {
    "cape_ols": {
-    "log_cape": 0.001026,
+    "log_cape": 0.001029,
     "ecy": null,
     "y10": null,
     "infl12": null,
@@ -557,53 +557,53 @@
    },
    "ridge": {
     "log_cape": 0.001393,
-    "ecy": 0.000243,
+    "ecy": 0.000242,
     "y10": -0.000178,
-    "infl12": -0.00012,
-    "mom12_1": 0.001076,
-    "trend_gap": -0.0006,
-    "vol12": -3.913e-05,
-    "drawdown": -0.000364
+    "infl12": -0.000119,
+    "mom12_1": 0.001072,
+    "trend_gap": -0.000599,
+    "vol12": -3.928e-05,
+    "drawdown": -0.000363
    },
    "forest": {
-    "log_cape": 0.00025,
+    "log_cape": 0.000249,
     "ecy": 8.286e-05,
-    "y10": -1.344e-05,
+    "y10": -1.303e-05,
     "infl12": 7.99e-05,
     "mom12_1": 0.000292,
-    "trend_gap": -5.114e-05,
+    "trend_gap": -5.182e-05,
     "vol12": -0.000134,
-    "drawdown": 0.000231
+    "drawdown": 0.00023
    },
    "boost": {
     "log_cape": 0.000384,
     "ecy": 0.00025,
     "y10": -0.000195,
     "infl12": 0.00018,
-    "mom12_1": 0.000518,
-    "trend_gap": 2.953e-05,
-    "vol12": -0.000371,
+    "mom12_1": 0.000516,
+    "trend_gap": 2.975e-05,
+    "vol12": -0.000373,
     "drawdown": 0.000339
    },
    "analogs": {
-    "log_cape": 0.000754,
-    "ecy": 0.000373,
-    "y10": -0.000174,
-    "infl12": -0.000179,
-    "mom12_1": 0.000175,
+    "log_cape": 0.000749,
+    "ecy": 0.000389,
+    "y10": -0.000178,
+    "infl12": -0.000181,
+    "mom12_1": 0.000153,
     "trend_gap": -0.000435,
-    "vol12": -0.000241,
-    "drawdown": -9.725e-05
+    "vol12": -0.000225,
+    "drawdown": -9.771e-05
    },
    "combo": {
     "log_cape": 0.00012,
-    "ecy": 4.704e-05,
+    "ecy": 4.692e-05,
     "y10": -1.198e-05,
-    "infl12": -8.04e-06,
+    "infl12": -8.101e-06,
     "mom12_1": 0.0,
     "trend_gap": 0.0,
-    "vol12": 4.927e-06,
-    "drawdown": 8.812e-05
+    "vol12": 4.77e-06,
+    "drawdown": 8.815e-05
    }
   },
   "series": {
@@ -1297,7 +1297,7 @@
     0.1362,
     0.2336,
     0.1508,
-    0.1075
+    0.1113
    ],
    "bench": [
     0.0572,
@@ -1995,8 +1995,8 @@
   "interval": {
    "halfwidth": 0.192486,
    "level": 0.8,
-   "coverage": 0.825362,
-   "n": 899
+   "coverage": 0.825556,
+   "n": 900
   },
   "cpcv": {
    "splits": 28,
@@ -2004,26 +2004,26 @@
    "k": 2,
    "pbo": 0.821429,
    "oos_mean": {
-    "cape_ols": -0.053002,
-    "ridge": -0.223706,
-    "forest": -0.088115,
-    "boost": -0.405029,
-    "analogs": -0.20957,
-    "combo": 0.009461,
+    "cape_ols": -0.054118,
+    "ridge": -0.228052,
+    "forest": -0.085641,
+    "boost": -0.415623,
+    "analogs": -0.221113,
+    "combo": 0.009486,
     "mean": 0.0
    },
    "in_mean": {
-    "cape_ols": 0.03691,
-    "ridge": 0.127664,
-    "forest": 0.333809,
-    "boost": 0.557989,
-    "analogs": 0.311521,
-    "combo": 0.032429,
+    "cape_ols": 0.036965,
+    "ridge": 0.127453,
+    "forest": 0.333973,
+    "boost": 0.557385,
+    "analogs": 0.311122,
+    "combo": 0.032435,
     "mean": 0.0
    },
    "share_beating_mean": {
     "cape_ols": 0.607143,
-    "ridge": 0.321429,
+    "ridge": 0.285714,
     "forest": 0.357143,
     "boost": 0.178571,
     "analogs": 0.035714,
@@ -2044,168 +2044,168 @@
    {
     "variant": "shrink toward the mean, expanding weight",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": 0.002595,
-    "t": 1.160335,
-    "t_vs_benchmark": 0.106629,
+    "before": -0.064282,
+    "after": 0.002599,
+    "t": 1.160215,
+    "t_vs_benchmark": 0.10679,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.827586
+     "before": 0.813333,
+     "after": 0.827778
     }
    },
    {
     "variant": "shrink toward the mean, discounted weight",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
+    "before": -0.064282,
     "after": 0.021303,
-    "t": 1.444014,
-    "t_vs_benchmark": 0.743277,
+    "t": 1.443837,
+    "t_vs_benchmark": 0.743274,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.828699
+     "before": 0.813333,
+     "after": 0.828889
     }
    },
    {
     "variant": "truncate the ensemble at zero",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": -0.04398,
-    "t": 2.12821,
-    "t_vs_benchmark": -0.642311,
+    "before": -0.064282,
+    "after": -0.043969,
+    "t": 2.128151,
+    "t_vs_benchmark": -0.642152,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.810901
+     "before": 0.813333,
+     "after": 0.811111
     }
    },
    {
     "variant": "shrink (expanding) then truncate",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": 0.003946,
-    "t": 1.181535,
-    "t_vs_benchmark": 0.163809,
+    "before": -0.064282,
+    "after": 0.00395,
+    "t": 1.181415,
+    "t_vs_benchmark": 0.163972,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.826474
+     "before": 0.813333,
+     "after": 0.826667
     }
    },
    {
     "variant": "truncate each member at zero, then average",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": -0.024713,
-    "t": 2.440629,
-    "t_vs_benchmark": -0.383257,
+    "before": -0.064282,
+    "after": -0.024701,
+    "t": 2.440558,
+    "t_vs_benchmark": -0.383086,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.812013
+     "before": 0.813333,
+     "after": 0.812222
     }
    },
    {
     "variant": "shrink the restricted combination",
     "metric": "skill against the historical mean (before: restricted combination)",
-    "before": 0.021847,
-    "after": 0.018499,
-    "t": -0.661306,
-    "t_vs_benchmark": 1.134123,
+    "before": 0.021886,
+    "after": 0.018538,
+    "t": -0.661304,
+    "t_vs_benchmark": 1.136613,
     "adopted": false,
     "coverage80": {
-     "before": 0.825362,
-     "after": 0.825362
+     "before": 0.825556,
+     "after": 0.825556
     }
    },
    {
     "variant": "shrink the accuracy-weighted ensemble",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": 0.000485,
-    "t": 1.095608,
-    "t_vs_benchmark": 0.022313,
+    "before": -0.064282,
+    "after": 0.000491,
+    "t": 1.095518,
+    "t_vs_benchmark": 0.022568,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.827586
+     "before": 0.813333,
+     "after": 0.827778
     }
    },
    {
     "variant": "shrink each member (expanding), then average",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": 0.011577,
-    "t": 1.253549,
-    "t_vs_benchmark": 0.649536,
+    "before": -0.064282,
+    "after": 0.011588,
+    "t": 1.253567,
+    "t_vs_benchmark": 0.650207,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.826474
+     "before": 0.813333,
+     "after": 0.826667
     }
    },
    {
     "variant": "truncate members, average, shrink (expanding)",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": 0.005924,
-    "t": 1.173721,
-    "t_vs_benchmark": 0.294131,
+    "before": -0.064282,
+    "after": 0.005929,
+    "t": 1.17362,
+    "t_vs_benchmark": 0.294375,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.827586
+     "before": 0.813333,
+     "after": 0.827778
     }
    },
    {
     "variant": "truncate members, average, shrink (discounted)",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
+    "before": -0.064282,
     "after": 0.039513,
-    "t": 1.732631,
-    "t_vs_benchmark": 1.595415,
+    "t": 1.732454,
+    "t_vs_benchmark": 1.59539,
     "adopted": true,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.825362
+     "before": 0.813333,
+     "after": 0.825556
     }
    },
    {
     "variant": "shrink (discounted) then truncate",
     "metric": "skill against the historical mean (before: v24 ensemble)",
-    "before": -0.064294,
-    "after": 0.032964,
-    "t": 1.633311,
-    "t_vs_benchmark": 1.276444,
+    "before": -0.064282,
+    "after": 0.032963,
+    "t": 1.633134,
+    "t_vs_benchmark": 1.276431,
     "adopted": false,
     "coverage80": {
-     "before": 0.813126,
-     "after": 0.826474
+     "before": 0.813333,
+     "after": 0.826667
     }
    },
    {
     "variant": "quantile regression averaging on the members",
     "metric": "80% interval score (Winkler, lower is better; before: conformal)",
-    "before": 0.566637,
-    "after": 0.684011,
-    "t": -2.14688,
+    "before": 0.566461,
+    "after": 0.683692,
+    "t": -2.146402,
     "adopted": false,
     "coverage80": {
-     "before": 0.827946,
-     "after": 0.678832
+     "before": 0.828125,
+     "after": 0.679167
     }
    },
    {
     "variant": "quantile regression, intercept only",
     "metric": "80% interval score (Winkler, lower is better; before: conformal)",
-    "before": 0.566637,
-    "after": 0.585042,
-    "t": -2.170747,
+    "before": 0.566461,
+    "after": 0.584881,
+    "t": -2.174816,
     "adopted": false,
     "coverage80": {
-     "before": 0.827946,
-     "after": 0.822732
+     "before": 0.828125,
+     "after": 0.822917
     }
    }
   ]
@@ -2222,111 +2222,111 @@
   },
   "scores": {
    "logit": {
-    "skill": -0.190988,
+    "skill": -0.191015,
     "dm": {
-     "mean_gain": -0.02855,
-     "t": -1.945518,
-     "p_one_sided": 0.974144
+     "mean_gain": -0.028534,
+     "t": -1.946355,
+     "p_one_sided": 0.974194
     },
-    "auc": 0.587071,
-    "brier": 0.178033,
-    "brier_bench": 0.149484,
+    "auc": 0.587259,
+    "brier": 0.177917,
+    "brier_bench": 0.149383,
     "eras": {
      "1940 to 1969": -0.249731,
      "1970 to 1999": -0.321109,
-     "2000 on": 0.012501
+     "2000 on": 0.012222
     }
    },
    "forest": {
-    "skill": -0.104048,
+    "skill": -0.103871,
     "dm": {
-     "mean_gain": -0.015553,
-     "t": -2.071936,
-     "p_one_sided": 0.980864
+     "mean_gain": -0.015517,
+     "t": -2.068712,
+     "p_one_sided": 0.980713
     },
-    "auc": 0.52169,
-    "brier": 0.165037,
-    "brier_bench": 0.149484,
+    "auc": 0.522033,
+    "brier": 0.164899,
+    "brier_bench": 0.149383,
     "eras": {
      "1940 to 1969": -0.109443,
      "1970 to 1999": -0.142214,
-     "2000 on": -0.05859
+     "2000 on": -0.058064
     }
    },
    "boost": {
-    "skill": -0.257324,
+    "skill": -0.257199,
     "dm": {
-     "mean_gain": -0.038466,
-     "t": -3.205212,
-     "p_one_sided": 0.999325
+     "mean_gain": -0.038421,
+     "t": -3.204233,
+     "p_one_sided": 0.999323
     },
-    "auc": 0.516484,
-    "brier": 0.18795,
-    "brier_bench": 0.149484,
+    "auc": 0.516632,
+    "brier": 0.187804,
+    "brier_bench": 0.149383,
     "eras": {
      "1940 to 1969": -0.137502,
      "1970 to 1999": -0.34265,
-     "2000 on": -0.314261
+     "2000 on": -0.313804
     }
    },
    "analogs": {
-    "skill": -0.220772,
+    "skill": -0.220596,
     "dm": {
-     "mean_gain": -0.033002,
-     "t": -3.947831,
-     "p_one_sided": 0.999961
+     "mean_gain": -0.032953,
+     "t": -3.945343,
+     "p_one_sided": 0.99996
     },
-    "auc": 0.446867,
-    "brier": 0.182486,
-    "brier_bench": 0.149484,
+    "auc": 0.447149,
+    "brier": 0.182336,
+    "brier_bench": 0.149383,
     "eras": {
      "1940 to 1969": 0.036779,
      "1970 to 1999": -0.36509,
-     "2000 on": -0.383062
+     "2000 on": -0.382343
     }
    },
    "dmspe": {
-    "skill": -0.115621,
+    "skill": -0.115526,
     "dm": {
-     "mean_gain": -0.017283,
-     "t": -2.387448,
-     "p_one_sided": 0.991517
+     "mean_gain": -0.017257,
+     "t": -2.385999,
+     "p_one_sided": 0.991484
     },
-    "auc": 0.505449,
-    "brier": 0.166767,
-    "brier_bench": 0.149484,
+    "auc": 0.505792,
+    "brier": 0.16664,
+    "brier_bench": 0.149383,
     "eras": {
      "1940 to 1969": -0.026118,
      "1970 to 1999": -0.21885,
-     "2000 on": -0.117824
+     "2000 on": -0.117515
     }
    },
    "ensemble_v24": {
-    "skill": -0.116089,
+    "skill": -0.115991,
     "dm": {
-     "mean_gain": -0.017353,
-     "t": -2.281429,
-     "p_one_sided": 0.988738
+     "mean_gain": -0.017327,
+     "t": -2.28002,
+     "p_one_sided": 0.988697
     },
-    "auc": 0.515228,
-    "brier": 0.166837,
-    "brier_bench": 0.149484,
+    "auc": 0.515559,
+    "brier": 0.16671,
+    "brier_bench": 0.149383,
     "eras": {
      "1940 to 1969": -0.022469,
      "1970 to 1999": -0.217286,
-     "2000 on": -0.125318
+     "2000 on": -0.124994
     }
    },
    "ensemble": {
-    "skill": -0.027466,
+    "skill": -0.027458,
     "dm": {
-     "mean_gain": -0.004106,
-     "t": -1.129373,
-     "p_one_sided": 0.87063
+     "mean_gain": -0.004102,
+     "t": -1.129364,
+     "p_one_sided": 0.870628
     },
-    "auc": 0.533627,
-    "brier": 0.15359,
-    "brier_bench": 0.149484,
+    "auc": 0.534079,
+    "brier": 0.153484,
+    "brier_bench": 0.149383,
     "eras": {
      "1940 to 1969": -0.020674,
      "1970 to 1999": -0.062363,
@@ -2335,23 +2335,23 @@
    }
   },
   "now": {
-   "logit": 0.243401,
-   "forest": 0.277227,
-   "boost": 0.340972,
-   "analogs": 0.222222,
-   "ensemble_v24": 0.270955,
-   "ensemble": 0.209222,
-   "dmspe": 0.271575,
-   "benchmark": 0.209222
+   "logit": 0.295688,
+   "forest": 0.286332,
+   "boost": 0.431476,
+   "analogs": 0.305556,
+   "ensemble_v24": 0.329763,
+   "ensemble": 0.209101,
+   "dmspe": 0.326023,
+   "benchmark": 0.209101
   },
-  "n_oos": 1031,
+  "n_oos": 1032,
   "refits": 86,
   "combine": "v25",
   "shrink": {
    "weight_now": 0.0,
    "delta": 0.991258,
    "min_known": 60,
-   "weight_mean": 0.204536,
+   "weight_mean": 0.204338,
    "weight_series": [
     0.0,
     0.0,
@@ -2702,43 +2702,43 @@
   "importance": {
    "logit": {
     "log_cape": 0.008842,
-    "ecy": 0.001338,
-    "y10": -0.000439,
-    "infl12": -0.000856,
-    "mom12_1": 0.002789,
-    "trend_gap": -0.003068,
-    "vol12": -0.002467,
-    "drawdown": -0.004246
+    "ecy": 0.001341,
+    "y10": -0.000438,
+    "infl12": -0.000852,
+    "mom12_1": 0.002793,
+    "trend_gap": -0.003095,
+    "vol12": -0.002482,
+    "drawdown": -0.004247
    },
    "forest": {
-    "log_cape": 0.001654,
+    "log_cape": 0.001655,
     "ecy": 0.000745,
     "y10": 0.00011,
-    "infl12": -0.000644,
-    "mom12_1": 0.000405,
-    "trend_gap": -0.000328,
+    "infl12": -0.000645,
+    "mom12_1": 0.000406,
+    "trend_gap": -0.000329,
     "vol12": -0.001919,
     "drawdown": 0.000377
    },
    "boost": {
     "log_cape": 0.001353,
-    "ecy": 0.000874,
-    "y10": -0.000698,
+    "ecy": 0.000872,
+    "y10": -0.000689,
     "infl12": 0.000992,
-    "mom12_1": 0.002746,
-    "trend_gap": -0.001118,
-    "vol12": -0.001329,
-    "drawdown": 0.000835
+    "mom12_1": 0.002752,
+    "trend_gap": -0.001113,
+    "vol12": -0.001331,
+    "drawdown": 0.000843
    },
    "analogs": {
-    "log_cape": 0.003376,
-    "ecy": 0.00063,
-    "y10": -0.001771,
-    "infl12": -0.001702,
-    "mom12_1": -0.003567,
-    "trend_gap": -0.004588,
-    "vol12": -0.000976,
-    "drawdown": 0.000584
+    "log_cape": 0.003377,
+    "ecy": 0.000632,
+    "y10": -0.001757,
+    "infl12": -0.001698,
+    "mom12_1": -0.003458,
+    "trend_gap": -0.004621,
+    "vol12": -0.00096,
+    "drawdown": 0.000568
    }
   },
   "series": {
@@ -4145,9 +4145,9 @@
    {
     "lo": 0.2,
     "hi": 0.35,
-    "n": 904,
-    "forecast": 0.239042,
-    "realized": 0.199115
+    "n": 905,
+    "forecast": 0.239012,
+    "realized": 0.198895
    },
    {
     "lo": 0.35,
@@ -4161,25 +4161,25 @@
    "splits": 28,
    "groups": 8,
    "k": 2,
-   "pbo": 0.642857,
+   "pbo": 0.714286,
    "oos_mean": {
-    "logit": -0.121114,
-    "forest": -0.116878,
-    "boost": -0.308193,
-    "analogs": -0.209046,
+    "logit": -0.12233,
+    "forest": -0.116012,
+    "boost": -0.316913,
+    "analogs": -0.21648,
     "mean": 0.0
    },
    "in_mean": {
-    "logit": 0.110669,
-    "forest": 0.292261,
-    "boost": 0.49507,
-    "analogs": 0.281504,
+    "logit": 0.110644,
+    "forest": 0.29247,
+    "boost": 0.495117,
+    "analogs": 0.281122,
     "mean": 0.0
    },
    "share_beating_mean": {
     "logit": 0.142857,
-    "forest": 0.214286,
-    "boost": 0.178571,
+    "forest": 0.25,
+    "boost": 0.142857,
     "analogs": 0.0,
     "mean": 0.0
    },
@@ -4195,120 +4195,120 @@
    {
     "variant": "Platt scaling of the ensemble",
     "metric": "skill against the base rate (before: v24 ensemble)",
-    "before": -0.116089,
-    "after": -0.054425,
-    "t": 0.998299,
-    "t_vs_benchmark": -2.06645,
+    "before": -0.115991,
+    "after": -0.054307,
+    "t": 0.998923,
+    "t_vs_benchmark": -2.062105,
     "adopted": false,
     "ece": {
-     "before": 0.111735,
-     "after": 0.082249
+     "before": 0.111445,
+     "after": 0.082004
     },
     "auc": {
-     "before": 0.515228,
-     "after": 0.402717
+     "before": 0.515559,
+     "after": 0.403174
     }
    },
    {
     "variant": "isotonic calibration of the ensemble",
     "metric": "skill against the base rate (before: v24 ensemble)",
-    "before": -0.116089,
-    "after": -0.022814,
-    "t": 1.817382,
-    "t_vs_benchmark": -1.363892,
+    "before": -0.115991,
+    "after": -0.022757,
+    "t": 1.817072,
+    "t_vs_benchmark": -1.360743,
     "adopted": false,
     "ece": {
-     "before": 0.111735,
-     "after": 0.116392
+     "before": 0.111445,
+     "after": 0.116092
     },
     "auc": {
-     "before": 0.515228,
-     "after": 0.393472
+     "before": 0.515559,
+     "after": 0.39372
     }
    },
    {
     "variant": "shrink toward the base rate, expanding weight",
     "metric": "skill against the base rate (before: v24 ensemble)",
-    "before": -0.116089,
-    "after": -0.020759,
-    "t": 2.422034,
-    "t_vs_benchmark": -1.24677,
+    "before": -0.115991,
+    "after": -0.020753,
+    "t": 2.420202,
+    "t_vs_benchmark": -1.246758,
     "adopted": false,
     "ece": {
-     "before": 0.111735,
-     "after": 0.071165
+     "before": 0.111445,
+     "after": 0.071301
     },
     "auc": {
-     "before": 0.515228,
-     "after": 0.518794
+     "before": 0.515559,
+     "after": 0.519237
     }
    },
    {
     "variant": "shrink toward the base rate, discounted weight",
     "metric": "skill against the base rate (before: v24 ensemble)",
-    "before": -0.116089,
-    "after": -0.027466,
-    "t": 2.234393,
-    "t_vs_benchmark": -1.129373,
+    "before": -0.115991,
+    "after": -0.027458,
+    "t": 2.23261,
+    "t_vs_benchmark": -1.129364,
     "adopted": true,
     "ece": {
-     "before": 0.111735,
-     "after": 0.066291
+     "before": 0.111445,
+     "after": 0.066432
     },
     "auc": {
-     "before": 0.515228,
-     "after": 0.533627
+     "before": 0.515559,
+     "after": 0.534079
     }
    },
    {
     "variant": "Platt scaling of the logistic regression",
     "metric": "skill against the base rate (before: v24 ensemble)",
-    "before": -0.116089,
-    "after": -0.05708,
-    "t": 0.792571,
-    "t_vs_benchmark": -1.53491,
+    "before": -0.115991,
+    "after": -0.056957,
+    "t": 0.793151,
+    "t_vs_benchmark": -1.53185,
     "adopted": false,
     "ece": {
-     "before": 0.111735,
-     "after": 0.07499
+     "before": 0.111445,
+     "after": 0.074754
     },
     "auc": {
-     "before": 0.515228,
-     "after": 0.421711
+     "before": 0.515559,
+     "after": 0.422004
     }
    },
    {
     "variant": "shrink the logistic regression (expanding)",
     "metric": "skill against the base rate (before: v24 ensemble)",
-    "before": -0.116089,
-    "after": -0.020318,
-    "t": 2.134976,
-    "t_vs_benchmark": -1.979204,
+    "before": -0.115991,
+    "after": -0.02032,
+    "t": 2.13321,
+    "t_vs_benchmark": -1.979972,
     "adopted": false,
     "ece": {
-     "before": 0.111735,
-     "after": 0.069527
+     "before": 0.111445,
+     "after": 0.069668
     },
     "auc": {
-     "before": 0.515228,
-     "after": 0.471858
+     "before": 0.515559,
+     "after": 0.472408
     }
    },
    {
     "variant": "Platt-scale each member, then average",
     "metric": "skill against the base rate (before: v24 ensemble)",
-    "before": -0.116089,
-    "after": -0.018049,
-    "t": 1.536306,
-    "t_vs_benchmark": -0.78919,
+    "before": -0.115991,
+    "after": -0.017953,
+    "t": 1.53672,
+    "t_vs_benchmark": -0.785106,
     "adopted": false,
     "ece": {
-     "before": 0.111735,
-     "after": 0.05059
+     "before": 0.111445,
+     "after": 0.050371
     },
     "auc": {
-     "before": 0.515228,
-     "after": 0.406114
+     "before": 0.515559,
+     "after": 0.406458
     }
    }
   ]
@@ -4317,429 +4317,429 @@
   {
    "variant": "shrink toward the mean, expanding weight",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": 0.002595,
-   "t": 1.160335,
-   "t_vs_benchmark": 0.106629,
+   "before": -0.064282,
+   "after": 0.002599,
+   "t": 1.160215,
+   "t_vs_benchmark": 0.10679,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.827586
+    "before": 0.813333,
+    "after": 0.827778
    },
    "task": "return"
   },
   {
    "variant": "shrink toward the mean, discounted weight",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
+   "before": -0.064282,
    "after": 0.021303,
-   "t": 1.444014,
-   "t_vs_benchmark": 0.743277,
+   "t": 1.443837,
+   "t_vs_benchmark": 0.743274,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.828699
+    "before": 0.813333,
+    "after": 0.828889
    },
    "task": "return"
   },
   {
    "variant": "truncate the ensemble at zero",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": -0.04398,
-   "t": 2.12821,
-   "t_vs_benchmark": -0.642311,
+   "before": -0.064282,
+   "after": -0.043969,
+   "t": 2.128151,
+   "t_vs_benchmark": -0.642152,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.810901
+    "before": 0.813333,
+    "after": 0.811111
    },
    "task": "return"
   },
   {
    "variant": "shrink (expanding) then truncate",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": 0.003946,
-   "t": 1.181535,
-   "t_vs_benchmark": 0.163809,
+   "before": -0.064282,
+   "after": 0.00395,
+   "t": 1.181415,
+   "t_vs_benchmark": 0.163972,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.826474
+    "before": 0.813333,
+    "after": 0.826667
    },
    "task": "return"
   },
   {
    "variant": "truncate each member at zero, then average",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": -0.024713,
-   "t": 2.440629,
-   "t_vs_benchmark": -0.383257,
+   "before": -0.064282,
+   "after": -0.024701,
+   "t": 2.440558,
+   "t_vs_benchmark": -0.383086,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.812013
+    "before": 0.813333,
+    "after": 0.812222
    },
    "task": "return"
   },
   {
    "variant": "shrink the restricted combination",
    "metric": "skill against the historical mean (before: restricted combination)",
-   "before": 0.021847,
-   "after": 0.018499,
-   "t": -0.661306,
-   "t_vs_benchmark": 1.134123,
+   "before": 0.021886,
+   "after": 0.018538,
+   "t": -0.661304,
+   "t_vs_benchmark": 1.136613,
    "adopted": false,
    "coverage80": {
-    "before": 0.825362,
-    "after": 0.825362
+    "before": 0.825556,
+    "after": 0.825556
    },
    "task": "return"
   },
   {
    "variant": "shrink the accuracy-weighted ensemble",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": 0.000485,
-   "t": 1.095608,
-   "t_vs_benchmark": 0.022313,
+   "before": -0.064282,
+   "after": 0.000491,
+   "t": 1.095518,
+   "t_vs_benchmark": 0.022568,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.827586
+    "before": 0.813333,
+    "after": 0.827778
    },
    "task": "return"
   },
   {
    "variant": "shrink each member (expanding), then average",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": 0.011577,
-   "t": 1.253549,
-   "t_vs_benchmark": 0.649536,
+   "before": -0.064282,
+   "after": 0.011588,
+   "t": 1.253567,
+   "t_vs_benchmark": 0.650207,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.826474
+    "before": 0.813333,
+    "after": 0.826667
    },
    "task": "return"
   },
   {
    "variant": "truncate members, average, shrink (expanding)",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": 0.005924,
-   "t": 1.173721,
-   "t_vs_benchmark": 0.294131,
+   "before": -0.064282,
+   "after": 0.005929,
+   "t": 1.17362,
+   "t_vs_benchmark": 0.294375,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.827586
+    "before": 0.813333,
+    "after": 0.827778
    },
    "task": "return"
   },
   {
    "variant": "truncate members, average, shrink (discounted)",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
+   "before": -0.064282,
    "after": 0.039513,
-   "t": 1.732631,
-   "t_vs_benchmark": 1.595415,
+   "t": 1.732454,
+   "t_vs_benchmark": 1.59539,
    "adopted": true,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.825362
+    "before": 0.813333,
+    "after": 0.825556
    },
    "task": "return"
   },
   {
    "variant": "shrink (discounted) then truncate",
    "metric": "skill against the historical mean (before: v24 ensemble)",
-   "before": -0.064294,
-   "after": 0.032964,
-   "t": 1.633311,
-   "t_vs_benchmark": 1.276444,
+   "before": -0.064282,
+   "after": 0.032963,
+   "t": 1.633134,
+   "t_vs_benchmark": 1.276431,
    "adopted": false,
    "coverage80": {
-    "before": 0.813126,
-    "after": 0.826474
+    "before": 0.813333,
+    "after": 0.826667
    },
    "task": "return"
   },
   {
    "variant": "quantile regression averaging on the members",
    "metric": "80% interval score (Winkler, lower is better; before: conformal)",
-   "before": 0.566637,
-   "after": 0.684011,
-   "t": -2.14688,
+   "before": 0.566461,
+   "after": 0.683692,
+   "t": -2.146402,
    "adopted": false,
    "coverage80": {
-    "before": 0.827946,
-    "after": 0.678832
+    "before": 0.828125,
+    "after": 0.679167
    },
    "task": "return"
   },
   {
    "variant": "quantile regression, intercept only",
    "metric": "80% interval score (Winkler, lower is better; before: conformal)",
-   "before": 0.566637,
-   "after": 0.585042,
-   "t": -2.170747,
+   "before": 0.566461,
+   "after": 0.584881,
+   "t": -2.174816,
    "adopted": false,
    "coverage80": {
-    "before": 0.827946,
-    "after": 0.822732
+    "before": 0.828125,
+    "after": 0.822917
    },
    "task": "return"
   },
   {
    "variant": "Platt scaling of the ensemble",
    "metric": "skill against the base rate (before: v24 ensemble)",
-   "before": -0.116089,
-   "after": -0.054425,
-   "t": 0.998299,
-   "t_vs_benchmark": -2.06645,
+   "before": -0.115991,
+   "after": -0.054307,
+   "t": 0.998923,
+   "t_vs_benchmark": -2.062105,
    "adopted": false,
    "ece": {
-    "before": 0.111735,
-    "after": 0.082249
+    "before": 0.111445,
+    "after": 0.082004
    },
    "auc": {
-    "before": 0.515228,
-    "after": 0.402717
+    "before": 0.515559,
+    "after": 0.403174
    },
    "task": "crash"
   },
   {
    "variant": "isotonic calibration of the ensemble",
    "metric": "skill against the base rate (before: v24 ensemble)",
-   "before": -0.116089,
-   "after": -0.022814,
-   "t": 1.817382,
-   "t_vs_benchmark": -1.363892,
+   "before": -0.115991,
+   "after": -0.022757,
+   "t": 1.817072,
+   "t_vs_benchmark": -1.360743,
    "adopted": false,
    "ece": {
-    "before": 0.111735,
-    "after": 0.116392
+    "before": 0.111445,
+    "after": 0.116092
    },
    "auc": {
-    "before": 0.515228,
-    "after": 0.393472
+    "before": 0.515559,
+    "after": 0.39372
    },
    "task": "crash"
   },
   {
    "variant": "shrink toward the base rate, expanding weight",
    "metric": "skill against the base rate (before: v24 ensemble)",
-   "before": -0.116089,
-   "after": -0.020759,
-   "t": 2.422034,
-   "t_vs_benchmark": -1.24677,
+   "before": -0.115991,
+   "after": -0.020753,
+   "t": 2.420202,
+   "t_vs_benchmark": -1.246758,
    "adopted": false,
    "ece": {
-    "before": 0.111735,
-    "after": 0.071165
+    "before": 0.111445,
+    "after": 0.071301
    },
    "auc": {
-    "before": 0.515228,
-    "after": 0.518794
+    "before": 0.515559,
+    "after": 0.519237
    },
    "task": "crash"
   },
   {
    "variant": "shrink toward the base rate, discounted weight",
    "metric": "skill against the base rate (before: v24 ensemble)",
-   "before": -0.116089,
-   "after": -0.027466,
-   "t": 2.234393,
-   "t_vs_benchmark": -1.129373,
+   "before": -0.115991,
+   "after": -0.027458,
+   "t": 2.23261,
+   "t_vs_benchmark": -1.129364,
    "adopted": true,
    "ece": {
-    "before": 0.111735,
-    "after": 0.066291
+    "before": 0.111445,
+    "after": 0.066432
    },
    "auc": {
-    "before": 0.515228,
-    "after": 0.533627
+    "before": 0.515559,
+    "after": 0.534079
    },
    "task": "crash"
   },
   {
    "variant": "Platt scaling of the logistic regression",
    "metric": "skill against the base rate (before: v24 ensemble)",
-   "before": -0.116089,
-   "after": -0.05708,
-   "t": 0.792571,
-   "t_vs_benchmark": -1.53491,
+   "before": -0.115991,
+   "after": -0.056957,
+   "t": 0.793151,
+   "t_vs_benchmark": -1.53185,
    "adopted": false,
    "ece": {
-    "before": 0.111735,
-    "after": 0.07499
+    "before": 0.111445,
+    "after": 0.074754
    },
    "auc": {
-    "before": 0.515228,
-    "after": 0.421711
+    "before": 0.515559,
+    "after": 0.422004
    },
    "task": "crash"
   },
   {
    "variant": "shrink the logistic regression (expanding)",
    "metric": "skill against the base rate (before: v24 ensemble)",
-   "before": -0.116089,
-   "after": -0.020318,
-   "t": 2.134976,
-   "t_vs_benchmark": -1.979204,
+   "before": -0.115991,
+   "after": -0.02032,
+   "t": 2.13321,
+   "t_vs_benchmark": -1.979972,
    "adopted": false,
    "ece": {
-    "before": 0.111735,
-    "after": 0.069527
+    "before": 0.111445,
+    "after": 0.069668
    },
    "auc": {
-    "before": 0.515228,
-    "after": 0.471858
+    "before": 0.515559,
+    "after": 0.472408
    },
    "task": "crash"
   },
   {
    "variant": "Platt-scale each member, then average",
    "metric": "skill against the base rate (before: v24 ensemble)",
-   "before": -0.116089,
-   "after": -0.018049,
-   "t": 1.536306,
-   "t_vs_benchmark": -0.78919,
+   "before": -0.115991,
+   "after": -0.017953,
+   "t": 1.53672,
+   "t_vs_benchmark": -0.785106,
    "adopted": false,
    "ece": {
-    "before": 0.111735,
-    "after": 0.05059
+    "before": 0.111445,
+    "after": 0.050371
    },
    "auc": {
-    "before": 0.515228,
-    "after": 0.406114
+    "before": 0.515559,
+    "after": 0.406458
    },
    "task": "crash"
   }
  ],
  "analogs": [
   {
-   "date": "2000-09",
-   "distance": 0.648409,
-   "next12": -0.297852,
+   "date": "2000-10",
+   "distance": 0.562414,
+   "next12": -0.231733,
    "crash": true,
-   "cape": 43.617044
+   "cape": 42.638665
   },
   {
-   "date": "2024-06",
-   "distance": 0.853618,
-   "next12": 0.098794,
+   "date": "1998-09",
+   "distance": 0.828555,
+   "next12": 0.274958,
    "crash": false,
-   "cape": 34.097532
+   "cape": 35.698084
   },
   {
-   "date": "1998-08",
-   "distance": 0.866414,
-   "next12": 0.224141,
+   "date": "2023-12",
+   "distance": 1.012056,
+   "next12": 0.263763,
    "crash": false,
-   "cape": 38.598123
+   "cape": 30.3208
   },
   {
-   "date": "2018-10",
-   "distance": 1.10473,
-   "next12": 0.071251,
+   "date": "2018-11",
+   "distance": 1.075938,
+   "next12": 0.139285,
    "crash": false,
-   "cape": 33.260864
+   "cape": 31.683112
   },
   {
-   "date": "1996-12",
-   "distance": 1.135835,
-   "next12": 0.295658,
-   "crash": false,
-   "cape": 27.980316
-  },
-  {
-   "date": "2007-06",
-   "distance": 1.183005,
-   "next12": -0.139963,
+   "date": "2007-11",
+   "distance": 1.192037,
+   "next12": -0.389157,
    "crash": true,
-   "cape": 27.957899
+   "cape": 27.666525
+  },
+  {
+   "date": "1996-09",
+   "distance": 1.377113,
+   "next12": 0.384616,
+   "crash": false,
+   "cape": 25.755524
   },
   {
    "date": "1966-03",
-   "distance": 1.378836,
+   "distance": 1.44037,
    "next12": 0.012566,
    "crash": true,
    "cape": 23.840049
   },
   {
-   "date": "1968-12",
-   "distance": 1.450081,
-   "next12": -0.16825,
-   "crash": true,
-   "cape": 22.451803
+   "date": "2022-05",
+   "distance": 1.497738,
+   "next12": 0.00293,
+   "crash": false,
+   "cape": 34.486158
   }
  ],
  "shift": {
-  "novelty": 1.018338,
-  "novelty_pct": 0.159702,
+  "novelty": 1.171541,
+  "novelty_pct": 0.304348,
   "k": 24,
   "features": {
    "log_cape": {
     "value": 3.710152,
-    "pct": 0.98569,
-    "z": 2.119069,
+    "pct": 0.985698,
+    "z": 2.11603,
     "outside": false
    },
    "ecy": {
-    "value": 0.007427,
-    "pct": 0.163709,
-    "z": -0.866218,
+    "value": 0.007994,
+    "pct": 0.169336,
+    "z": -0.852751,
     "outside": false
    },
    "y10": {
-    "value": 0.0508,
-    "pct": 0.761878,
-    "z": 0.261395,
+    "value": 0.0501,
+    "pct": 0.755149,
+    "z": 0.231509,
     "outside": false
    },
    "infl12": {
-    "value": 0.04088,
-    "pct": 0.715512,
-    "z": 0.310703,
+    "value": 0.04134,
+    "pct": 0.71968,
+    "z": 0.319384,
     "outside": false
    },
    "mom12_1": {
-    "value": 0.12982,
-    "pct": 0.668002,
-    "z": 0.485311,
+    "value": 0.13649,
+    "pct": 0.688215,
+    "z": 0.523419,
     "outside": false
    },
    "trend_gap": {
-    "value": 0.060111,
-    "pct": 0.682885,
-    "z": 0.482352,
+    "value": 0.00757,
+    "pct": 0.389016,
+    "z": -0.151678,
     "outside": false
    },
    "vol12": {
-    "value": 0.090114,
-    "pct": 0.313681,
-    "z": -0.455874,
+    "value": 0.104265,
+    "pct": 0.474256,
+    "z": -0.248629,
     "outside": false
    },
    "drawdown": {
-    "value": -0.009246,
-    "pct": 0.873497,
-    "z": 1.174397,
+    "value": -0.049643,
+    "pct": 0.791762,
+    "z": 0.987505,
     "outside": false
    }
   },
-  "typical": 1.372591
+  "typical": 1.367601
  },
  "findings": [
   "Twelve-month real return, judged out of sample from 1940 with purged walk-forward refits: the ensemble's skill against the historical mean is +4.0% (Diebold-Mariano t 1.6); the best single model is combination of one-variable forecasts, restricted at +2.2%. Across 28 combinatorial purged splits the chance that picking the in-sample winner misleads is 82%.",
   "Since v0.25 the ensemble truncates each member's forecast at zero and shrinks the average toward the historical mean with a weight learned only from forecasts whose outcome was known (today 0.00, average 0.45); the equal-weight v0.24 ensemble scored -6.4%. The crash ensemble is shrunk toward the base rate the same way (Brier skill -2.7% against -11.6%). Each was chosen from the variants tried (11 for returns, 7 for crashes), so the margins are smaller than their t statistics suggest.",
   "Today the ensemble expects +6.8% real over the next year against a historical +6.8%, with an 80% conformal interval of plus or minus 19% in log terms (past intervals covered 83%).",
   "A fall of 15% or more within a year: the ensemble puts it at 21% against a base rate of 21%; its Brier skill out of sample is -2.7% and AUC 0.53.",
-  "Is today familiar? Its 24 nearest historical months are further away than they are for 16% of months in the record."
+  "Is today familiar? Its 24 nearest historical months are further away than they are for 30% of months in the record."
  ]
 }

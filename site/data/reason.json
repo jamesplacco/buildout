@@ -4,7 +4,7 @@
   "infl": true,
   "corr": false,
   "oil": null,
-  "vix": false,
+  "vix": true,
   "hy": false,
   "capex": true,
   "curve": null
@@ -17,8 +17,8 @@
   "y30": 0.0485,
   "rf": 0.042,
   "borrow_spread": 0.01,
-  "vix": 18.46,
-  "index_vol": 26.46,
+  "vix": 23.26,
+  "index_vol": 32.44,
   "skew_pts": 3.0,
   "horizon": 0.25,
   "max_loss": 0.15,
@@ -209,13 +209,13 @@
    0.04
   ],
   "posterior": [
-   0.636072,
-   0.105849,
-   0.14108,
-   0.058887,
-   0.034138,
-   0.020035,
-   0.003941
+   0.415352,
+   0.069119,
+   0.122833,
+   0.153811,
+   0.133751,
+   0.063959,
+   0.041176
   ],
   "log_contrib": {
    "inflation": [
@@ -228,13 +228,13 @@
     -0.804719
    ],
    "stress": [
-    -0.223144,
-    -0.223144,
-    -0.287682,
+    -1.609438,
+    -1.609438,
+    -1.386294,
     -0.693147,
-    -0.916291,
-    -0.798508,
-    -1.609438
+    -0.510826,
+    -0.597837,
+    -0.223144
    ],
    "credit": [
     -0.162519,
@@ -259,26 +259,26 @@
  "alternatives": {
   "keep": {
    "port": [
-    0.433068,
+    0.446378,
     0.0,
     0.0,
     0.0
    ],
    "rets": [
-    0.044496,
-    0.053807,
-    0.109023,
-    -0.059874,
-    -0.105779,
-    -0.094736,
-    -0.138259
+    0.045541,
+    0.055138,
+    0.112051,
+    -0.062036,
+    -0.109352,
+    -0.09797,
+    -0.142831
    ],
-   "elog": 0.037804,
-   "ce": 0.038528,
-   "worst": -0.138259,
-   "mean": 0.039799,
+   "elog": -0.003028,
+   "ce": -0.003023,
+   "worst": -0.142831,
+   "mean": 0.000175,
    "feasible": true,
-   "max_regret": 0.003852
+   "max_regret": 0.148281
   },
   "reduce": {
    "port": [
@@ -296,12 +296,12 @@
     -0.09885,
     -0.144075
    ],
-   "elog": 0.038808,
-   "ce": 0.039571,
+   "elog": -0.003165,
+   "ce": -0.00316,
    "worst": -0.144075,
-   "mean": 0.040945,
+   "mean": 9.106e-05,
    "feasible": true,
-   "max_regret": 0.005816
+   "max_regret": 0.149525
   },
   "hedge": {
    "port": [
@@ -319,37 +319,37 @@
     -0.0939,
     -0.149125
    ],
-   "elog": 0.039061,
-   "ce": 0.039834,
+   "elog": -0.00237,
+   "ce": -0.002367,
    "worst": -0.149125,
-   "mean": 0.04116,
+   "mean": 0.00081,
    "feasible": true,
-   "max_regret": 0.010866
+   "max_regret": 0.154575
   },
   "optimal": {
    "port": [
-    0.45,
+    0.0,
     0.0,
     0.0,
     0.1
    ],
    "rets": [
-    0.045775,
-    0.05645,
-    0.111825,
-    -0.060675,
-    -0.107375,
-    -0.0939,
-    -0.149125
+    0.01045,
+    0.01145,
+    0.00945,
+    0.01245,
+    0.01345,
+    0.01545,
+    0.00545
    ],
-   "elog": 0.039061,
-   "ce": 0.039834,
-   "worst": -0.149125,
-   "mean": 0.04116,
+   "elog": 0.011155,
+   "ce": 0.011217,
+   "worst": 0.00545,
+   "mean": 0.011219,
    "feasible": true,
-   "max_regret": 0.010866
+   "max_regret": 0.103425
   },
-  "minimax_regret": "keep"
+  "minimax_regret": "optimal"
  },
  "robust": {
   "names": [
@@ -359,10 +359,10 @@
    "optimal"
   ],
   "mix": [
-   1.0,
    0.0,
    0.0,
-   0.0
+   0.0,
+   1.0
   ],
   "nature": [
    0.0,
@@ -373,23 +373,23 @@
    0.0,
    1.0
   ],
-  "value": -0.138259,
+  "value": 0.00545,
   "mixed_port": [
-   0.433068,
    0.0,
    0.0,
-   0.0
+   0.0,
+   0.1
   ]
  },
  "value_of_info": {
-  "evpi_bp": 202.398972,
+  "evpi_bp": 403.053567,
   "signals": [
    {
     "id": "vix",
     "name": "VIX at or above 20",
     "p_on": 0.276856,
     "evsi_bp": 37.443255,
-    "observed": false,
+    "observed": true,
     "flip_changes_choice": true,
     "choice_if_on": [
      0.0,
@@ -407,58 +407,18 @@
    {
     "id": "hy",
     "name": "High-yield spread at or above 4.5%",
-    "p_on": 0.197165,
-    "evsi_bp": 36.087824,
+    "p_on": 0.326074,
+    "evsi_bp": 30.714039,
     "observed": false,
     "flip_changes_choice": true,
     "choice_if_on": [
      0.0,
      0.0,
-     0.0,
+     0.02,
      0.1
     ],
     "choice_if_off": [
-     0.45,
      0.0,
-     0.0,
-     0.1
-    ]
-   },
-   {
-    "id": "corr",
-    "name": "Stocks and bonds moving together (correlation above 0)",
-    "p_on": 0.470079,
-    "evsi_bp": 32.537619,
-    "observed": false,
-    "flip_changes_choice": false,
-    "choice_if_on": [
-     0.45,
-     0.0,
-     0.0,
-     0.1
-    ],
-    "choice_if_off": [
-     0.45,
-     0.0,
-     0.0,
-     0.1
-    ]
-   },
-   {
-    "id": "capex",
-    "name": "Builders' capex above 80% of operating cash flow",
-    "p_on": 0.512101,
-    "evsi_bp": 6.939e-14,
-    "observed": true,
-    "flip_changes_choice": false,
-    "choice_if_on": [
-     0.45,
-     0.0,
-     0.0,
-     0.1
-    ],
-    "choice_if_off": [
-     0.45,
      0.0,
      0.0,
      0.1
@@ -467,18 +427,18 @@
    {
     "id": "curve",
     "name": "2s10s curve inverted",
-    "p_on": 0.26582,
-    "evsi_bp": 6.939e-14,
+    "p_on": 0.306291,
+    "evsi_bp": 8.344427,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
-     0.45,
      0.0,
      0.0,
+     0.02,
      0.1
     ],
     "choice_if_off": [
-     0.45,
+     0.0,
      0.0,
      0.0,
      0.1
@@ -487,18 +447,38 @@
    {
     "id": "oil",
     "name": "Brent at or above 1.3x its 5-year average",
-    "p_on": 0.178268,
-    "evsi_bp": 0.0,
+    "p_on": 0.20721,
+    "evsi_bp": 6.657951,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
-     0.45,
+     0.0,
+     0.0,
+     0.02,
+     0.1
+    ],
+    "choice_if_off": [
+     0.0,
+     0.0,
+     0.0,
+     0.1
+    ]
+   },
+   {
+    "id": "capex",
+    "name": "Builders' capex above 80% of operating cash flow",
+    "p_on": 0.546659,
+    "evsi_bp": 4.154757,
+    "observed": true,
+    "flip_changes_choice": true,
+    "choice_if_on": [
+     0.0,
      0.0,
      0.0,
      0.1
     ],
     "choice_if_off": [
-     0.45,
+     0.25,
      0.0,
      0.0,
      0.1
@@ -507,18 +487,38 @@
    {
     "id": "infl",
     "name": "36-month inflation at or above 2.75%",
-    "p_on": 0.404098,
-    "evsi_bp": -3.233701,
+    "p_on": 0.413524,
+    "evsi_bp": 0.199647,
     "observed": true,
     "flip_changes_choice": false,
     "choice_if_on": [
-     0.45,
+     0.0,
      0.0,
      0.0,
      0.1
     ],
     "choice_if_off": [
-     0.45,
+     0.0,
+     0.0,
+     0.0,
+     0.1
+    ]
+   },
+   {
+    "id": "corr",
+    "name": "Stocks and bonds moving together (correlation above 0)",
+    "p_on": 0.542235,
+    "evsi_bp": -2.399234,
+    "observed": false,
+    "flip_changes_choice": false,
+    "choice_if_on": [
+     0.0,
+     0.0,
+     0.0,
+     0.1
+    ],
+    "choice_if_off": [
+     0.0,
      0.0,
      0.0,
      0.1
@@ -529,27 +529,27 @@
  "reverse_stress": {
   "low_inflation": {
    "shock": [
-    -0.075293,
-    -0.259779,
-    -0.000715,
-    -0.044377,
-    0.006673
+    -0.073048,
+    -0.252033,
+    -0.000694,
+    -0.043054,
+    0.006474
    ],
-   "sigmas": 2.399712,
-   "p_normal": 0.008204,
-   "port_sd": 0.062507
+   "sigmas": 2.328158,
+   "p_normal": 0.009952,
+   "port_sd": 0.064429
   },
   "inflation": {
    "shock": [
-    -0.068362,
-    -0.26775,
-    0.001437,
-    0.036516,
-    -0.011449
+    -0.066323,
+    -0.259766,
+    0.001394,
+    0.035427,
+    -0.011108
    ],
-   "sigmas": 2.436253,
-   "p_normal": 0.00742,
-   "port_sd": 0.06157
+   "sigmas": 2.36361,
+   "p_normal": 0.009049,
+   "port_sd": 0.063462
   }
  },
  "factor_cov": {
