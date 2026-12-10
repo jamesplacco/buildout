@@ -7,8 +7,7 @@ the record says, how the call is produced, how to run it, and its limits.
 
 ## Daily run (GitHub Actions)
 
-`.github/workflows/daily.yml` reads the prior US session's close. Scheduled for 11:17 UTC, Tuesday to Saturday; GitHub starts scheduled jobs late, and runs have started
-between about 16:00 and 20:00 UTC, during the US session. The ledger's timestamp is the record. A call governs
+`.github/workflows/daily.yml` reads the prior US session's close. Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs
 from the first session whose prior close came after it was written.
 It can also be started by hand from the Actions tab (Run workflow).
 
@@ -373,6 +372,16 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.52: the call is sized on completed sessions only. `book.completed_only` drops every row dated after the last
+  completed session before anything reads it; `book.publication` requires the newest row left to have been written
+  after its session closed (the mirror's commit time from `buildout/freshness.py`; volume across the names when
+  that cannot be read), and the book step waits when it was not. The workflow starts four times a day and
+  `scripts/gate.py` runs the job only when the mirror has published a session with no call on it, when a call is
+  26 hours overdue, or by hand. `scripts/step.py` records a failed command's last line (credentials removed) in
+  `site/data/run_log.json`; `status.json` repeats it as a failed check. `live.json` carries `coverage` (the closes
+  since the first entry was written, and the ones with no call) and `flagged` (entries sized on part of a session,
+  `ledger.PARTIAL_SESSION`, beside what the whole session gives). `evaluate.calibration` lists the stretches of
+  one-year windows in which volatility was over its limit.
 - v0.51: `buildout/evaluate.py` reports on the record (the rule against a constant share at the same average
   exposure, with bootstrap intervals; realized risk against each limit) and feeds nothing back into the call; cash is
   `DGS3MO`, with `DGS2` standing in, and saying so, only when the bill is missing; `scripts/memo.py` writes

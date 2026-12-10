@@ -67,7 +67,7 @@
     const sat = RS.length && RS.every((e) => isoOk(e.ts_utc) && new Date(e.ts_utc).getUTCDay() === 6);
     const num = (n) => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] || String(n);
     const rule = `A call is marked from the first close after it was written${RS.length ? `; ${num(RS.length)} call${RS.length === 1 ? "" : "s"} written ${sat ? "on a Saturday" : "after the session's close"} ${RS.length === 1 ? "was" : "were"} moved one session later in v0.47 (${tS(L.total, 2)} either way)` : ""}. `;
-    $("#tr-live-p").textContent = `${rule}${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"} marked, from ${isoNice(L.first_effective)} to ${isoNice(L.last_mark)}: ${tS(L.total, 1)} for the call as sized (the rest in cash) and ${tS(L.total_hedged, 1)} for full size with the call's Nasdaq-100 short, against ${tS(L.book_total, 1)} for the book held at 1.00x and ${tS(L.qqq_total, 1)} for the Nasdaq-100. Each day uses the call in force that day, after costs. ${L.marked_days < 20 ? "Too few days to annualize or to read anything into; it is here so the record cannot be chosen after the fact." : ""}`;
+    $("#tr-live-p").textContent = `${rule}${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"} marked, from ${isoNice(L.first_effective)} to ${isoNice(L.last_mark)}: ${tS(L.total, 1)} for the call as sized (the rest in cash) and ${tS(L.total_hedged, 1)} for full size with the call's Nasdaq-100 short, against ${tS(L.book_total, 1)} for the book held at 1.00x and ${tS(L.qqq_total, 1)} for the Nasdaq-100. Each day uses the call in force that day, after costs. ${coverageTxt(L, true)}${flaggedTxt(L)}${L.marked_days < 20 ? "Too few days to annualize or to read anything into; it is here so the record cannot be chosen after the fact." : ""}`;
     if (box) {
       box.replaceChildren();
       const xs = S.map((r) => Date.parse(r[0]));
@@ -133,6 +133,7 @@
     if (!T) { tiles.replaceChildren(h("p", "empty", "The track record is not in this build.")); return; }
     const W = T.pit, C = W.policies.call, CS = W.policies.call_short, Hd = W.policies.hold, L = T.live, V = T.ledger && T.ledger.verify;
     const bt = T.backtest, Q = W.bench;
+    const cov = coverageTxt(L);
     const liveTxt = L.marked_days ? `${tS(L.total, 1)} over ${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"}` : "no days marked yet";
     const liveFrom = (L.first_effective || L.first_call) ? isoNice((L.first_effective || L.first_call).slice(0, 10)) : "Nov 4, 2026";
     if (BUILD_CORE) {            // v0.49: the brief: four numbers against their two benchmarks, and the three records in plain words
@@ -140,7 +141,7 @@
         [tP(C.net.maxdd, 0), "Worst loss under the rule", `held in full ${tP(Hd.net.maxdd, 0)}; Nasdaq-100 ${tP(Q.maxdd, 0)}`],
         [tS(C.net.cagr, 1), "Return a year under the rule", `held in full ${tS(Hd.net.cagr, 1)}; Nasdaq-100 ${tS(Q.cagr, 1)}`],
         [fx(C.net.sharpe, 2), "Sharpe ratio under the rule", `held in full ${fx(Hd.net.sharpe, 2)}; Nasdaq-100 ${fx(Q.sharpe, 2)}`],
-        [String(L.calls || 0), "Live calls on record", `${liveTxt} since ${liveFrom}`]]);
+        [String(L.calls || 0), "Live calls on record", `${liveTxt} since ${liveFrom}${cov ? `; ${cov}` : ""}`]]);
       fillTable($("#tr-three"), ["Record", "What it is", "Result", "Can it be flattered?"], [
         ["1. Backtest", "Today's size applied to the whole history, on today's nine stocks", `${tS(bt.stats.cagr, 1)} a year, worst loss ${tP(bt.stats.maxdd, 0)}`, "Yes. The stocks and the size were both chosen knowing the history"],
         ["2. Simulation", "The size recomputed every month from what was known then, trading costs charged. Also called a walk-forward test", `${tS(C.net.cagr, 1)} a year, worst loss ${tP(C.net.maxdd, 0)}, Sharpe ratio ${fx(C.net.sharpe, 2)}`, "Partly. The rules were designed in 2026, with the history in view"],
@@ -295,6 +296,12 @@
       let bh = $("#hm-behind");
       if (!bh) { bh = h("p", "hm-behind"); bh.id = "hm-behind"; nx.after(bh); }
       bh.textContent = behind; bh.hidden = !behind;
+      // v0.52: a call sized on part of a session says so where the call is stated (ledger.PARTIAL_SESSION, live.json)
+      const FL = (T && T.live && Array.isArray(T.live.flagged) ? T.live.flagged : []).filter((x) => (shown && x.seq === shown.seq) || (head && x.seq === head.seq));
+      let fg = $("#hm-flag");
+      if (!fg) { fg = h("p", "hm-when hm-flag"); fg.id = "hm-flag"; bh.after(fg); }
+      fg.textContent = FL.length ? `Entry ${FL[0].seq} is flagged: it was sized on prices written before the ${day(FL[0].data_asof)} session closed.${FL[0].whole && fin(FL[0].whole.size) ? ` The whole session gives ${tP(FL[0].whole.size, 1)} of full size, bond hedge ${FL[0].whole.bond_hedge || "off"}.` : ""} The Track record has the detail.` : "";
+      fg.hidden = !FL.length;
     }
     const ct = $("#hm-contact");
     ct.replaceChildren();
@@ -315,7 +322,7 @@
         fig(tS(C.net.y2022, 0), "In 2022", `held in full ${tS(Hd.y2022, 0)}; Nasdaq-100 ${tS(Q.y2022, 0)}`),
         fig(tS(C.net.cagr, 1), "Return a year", `held in full ${tS(Hd.cagr, 1)}; Nasdaq-100 ${tS(Q.cagr, 1)}. The rule held ${pct0(C.meta.avg_gross)} of full size on average`),
         fig(fx(C.net.sharpe, 2), "Return per unit of risk (Sharpe ratio)", `held in full ${fx(Hd.sharpe, 2)}; Nasdaq-100 ${fx(Q.sharpe, 2)}`),
-        fig(String(L.calls || E.length || 0), "Live calls on record", L.marked_days ? `${tS(L.total, 1)} over ${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"}, since ${isoNice(L.first_effective)}` : "the live record starts now"));
+        fig(String(L.calls || E.length || 0), "Live calls on record", L.marked_days ? `${tS(L.total, 1)} over ${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"}, since ${isoNice(L.first_effective)}${coverageTxt(L) ? `; ${coverageTxt(L)}` : ""}` : "the live record starts now"));
       $("#hm-figs-note").textContent = "A simulation, not an account. Each month is sized using only what was known at the time, and trading costs are charged. The nine stocks were chosen knowing they had done well, so read the gap between the rule and holding in full, not the level of either.";
       const ct2 = $("#hm-curve-t");
       if (ct2) ct2.textContent = "Growth of $1 under the rule, held in full, and in the Nasdaq-100";
@@ -403,14 +410,45 @@
       const share0 = (v) => (v === 0 ? "none" : tP(v, 1));
       $("#tr-cal-p").textContent = `The size is set so that three forecasts stay inside three limits. This is what happened afterward, over ${K.years.toFixed(1)} years of the simulation, in every one-year window (and every 21-day window for the bad month).`;
       const yes = (ok, t) => (ok ? "Yes" : "No") + (t ? ": " + t : "");
-      fillTable($("#tr-cal"), ["Limit", "Limit", "Realized, typical", "Realized, worst", "Held?"], [
+      fillTable($("#tr-cal"), ["Measure", "Limit", "Realized, typical", "Realized, worst", "Held?"], [
         ["Volatility, over a year", tP(K.vol.limit, 0), tP(K.vol.median_year, 0), tP(K.vol.worst_year, 0), yes(K.vol.held, K.vol.held ? "no window over" : `over in ${tP(K.vol.share_above, 0)} of windows`)],
         ["Loss in a bad month (average of the worst 5%)", tP(K.month.limit, 0), tP(K.month.realized, 0), `${tP(K.month.worst, 0)} (the single worst)`, yes(K.month.held, "the limit is on the average")],
         ["Loss in a bad year (peak to trough)", tP(K.drawdown.limit, 0), tP(K.drawdown.median_year, 0), tP(K.drawdown.worst_year, 0), yes(K.drawdown.held, K.drawdown.share_above === 0 ? "no window over" : `over in ${tP(K.drawdown.share_above, 0)} of windows, inside the one in twenty allowed`)]], 1);
       const U = K.budget_used;
-      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}.`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
+      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}${calEpisodes(K.vol)}. The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; until that is tested, read ${tP(K.vol.limit, 0)} as a target the rule has overshot by up to ${tP(K.vol.worst_year / K.vol.limit - 1, 0)}, not as a ceiling.`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
     }
     // the list of sections beside the page was drawn before these two existed
     if (made && $("#tr-val-s") && typeof railFor === "function" && $("#view-track") && !$("#view-track").hidden) { try { railFor("track"); } catch (e) { /* the rail is a convenience */ } }
   }
 
+
+
+  // v0.52: on how many closes was a call logged? live.json counts the sessions since the first entry was written and
+  // lists the ones with no entry. Short form for a tile, long form (with the dates) for the live record's paragraph.
+  function coverageTxt(L, long) {
+    const c = L && L.coverage;
+    if (!c || !Number.isFinite(c.sessions) || !c.sessions) return "";
+    const short = `a call on ${c.called} of ${c.sessions} closes`;
+    if (!long) return short;
+    const m = Array.isArray(c.missed) ? c.missed : [];
+    if (!m.length) return `A call was logged on every one of the ${c.sessions} closes since ${isoNice(c.from)}. `;
+    const shown = m.slice(0, 8).map((d) => isoNice(d).replace(/, \d{4}$/, "")).join(", ");
+    return `A call was logged on ${c.called} of the ${c.sessions} closes since ${isoNice(c.from)}; none on ${shown}${m.length > 8 ? ` and ${m.length - 8} more` : ""}. On those days the call before stayed in force and is marked as usual; why each was missed is in the failure log on the Memos desk. `;
+  }
+
+  // v0.52: when the volatility limit was exceeded: the one-year windows ending in these months (evaluate._runs)
+  function calEpisodes(v) {
+    const e = (v && Array.isArray(v.episodes) ? v.episodes : []).slice().sort((a, b) => (a.from < b.from ? -1 : 1)).slice(0, 4);
+    if (!e.length) return "";
+    const mon = (iso) => isoNice(iso).replace(/ \d+,/, "");
+    return `, in the windows ending ${e.map((x) => (mon(x.from) === mon(x.to) ? mon(x.from) : `${mon(x.from)} to ${mon(x.to)}`)).join("; ")}`;
+  }
+
+  // v0.52: ledger entries sized on part of a session (ledger.PARTIAL_SESSION), and what the whole session gives
+  function flaggedTxt(L) {
+    const f = L && Array.isArray(L.flagged) ? L.flagged : [];
+    return f.map((x) => {
+      const w = x.whole && Number.isFinite(x.whole.size) ? ` On the whole session the same engine gives ${tP(x.whole.size, 1)} of full size with the bond hedge ${x.whole.bond_hedge || "off"} (logged: ${tP(x.size, 1)}, bond hedge ${x.bond_hedge || "off"}).` : " What the whole session gives is computed by the next daily run.";
+      return `Entry ${x.seq} is flagged: it was ${x.why}.${w} It stays in the ledger as written. `;
+    }).join("");
+  }

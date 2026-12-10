@@ -4,11 +4,13 @@
 
 ## Recommendation
 
-Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hold all of it and short Nasdaq-100 futures worth **100% of NAV**. With the bond hedge.
+Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hold all of it and short Nasdaq-100 futures worth **100% of NAV**. Bond hedge on: long 20-year Treasuries worth 44% of the stock position, for as long as bonds move opposite to stocks.
 
 The size is set by the limit on the loss in a bad year. Fully invested, the book would lose about 51% in a one-in-twenty year, against a limit of 25%. Volatility (34% against 20%) and the loss in a bad month (22% against 12%) are over their limits as well.
 
 Ledger entry 22, made on the Dec 9, 2026 close, in force from Dec 11, 2026.
+
+**This entry is flagged.** It was sized on the Dec 9 row the price mirror wrote at 17:10 UTC (12:10 pm in New York), before that session closed, on a run whose second source did not answer. It stays in the ledger as written. What the whole session gives is computed by the next daily run. From v0.52 a row for a session that has not closed is dropped before the call is sized.
 
 ## What this is
 
@@ -74,7 +76,7 @@ The Sharpe difference is not distinguishable from zero. The timing gave up 1.8 p
 
 ### Did the limits hold
 
-| Limit | Limit | Realized, typical | Realized, worst | Held? |
+| Measure | Limit | Realized, typical | Realized, worst | Held? |
 |---|---:|---:|---:|---:|
 | Volatility, over a year | 20% | 16% | 21% | No: over in 11% of windows |
 | Loss in a bad month (average of the worst 5%) | 12% | 8% | 20% (the single worst) | Yes: the limit is on the average |
@@ -102,8 +104,9 @@ Two of the three held over 8.8 years, out of sample. At its worst the rule used 
 ## What would change the call
 
 - **Size up** when the book's measured risk falls back inside its limits.
-- **Bonds return** as the hedge when they move opposite to stocks again and inflation cools.
+- **The bond hedge comes off** when bonds stop moving opposite to stocks (the 63-day correlation the call reads).
 - **The rule itself is reworked** if a limit is breached in more than one in twenty one-year windows, or if the comparison with the constant-exposure benchmark turns distinguishably negative.
+- **By that test the volatility limit is due for rework.** Realized volatility was over 20% in 11% of one-year windows, at worst 21.4%. The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; that test has not been run. Until it has, read 20% as a target the rule has overshot by up to 7%, not as a ceiling.
 
 ## Limitations
 

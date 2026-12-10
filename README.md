@@ -42,6 +42,9 @@ Figures are as of Nov 19, 2026. The site carries the current run.
 - **The stocks were picked with hindsight.** The simulation chooses nine each January from a candidate list of
   sixteen, but that list was written in 2026. The index short looks best only because these nine beat the index by
   about 8% a year. Do not count on that repeating.
+- **A call is sized only on finished sessions, and missed days are counted.** Prices dated after the last
+  completed session are dropped, and the newest one must have been written after its session closed. The live
+  record states on how many closes a call was logged and names the ones it missed.
 - **Mistakes are published.** Restated in v0.42.5 and again since, after outside audits: every wrong number, what
   it cost and what changed are in the failure log (the Memos desk) and in the changelog.
 

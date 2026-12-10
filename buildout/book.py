@@ -713,8 +713,9 @@ def _clean(o):
 
 # ---------------------------------------------------------------- download and the synthetic world
 # ---- v0.47: the price pull and what it must pass before a call is sized on it ----------------------------------
-# The mirror is one person's GitHub repository, refreshed from Yahoo Finance by yfinance (its README) at about 10:30 to
-# 12:20 UTC, Tuesday to Saturday. The call ledger, the marked record and the paper account are all built on it, so the
+# The mirror is one person's GitHub repository, rebuilt from Yahoo Finance by yfinance (its README) once a day. Through
+# Nov 21, 2026 that was between 10:30 and 12:20 UTC; since then the time has moved, and on Dec 8 and Dec 9 it fell
+# inside the New York session (v0.52: completed_only and publication below). The call ledger, the marked record and the paper account are all built on it, so the
 # pull is checked four ways and any failure stops the step (the daily job then turns red and opens the issue):
 #   form       duplicates, order, non-positive or missing closes (buildout/data/validate.py)
 #   date       every file ends on the session before today in New York (buildout/sessions.py). Before, staleness was
@@ -796,7 +797,71 @@ def cross_check(prices: dict, names: list[str], fetch=None, tol: float = CROSS_C
             "detail": detail, "names": rows}
 
 
-def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dict | None = None) -> dict:
+PARTIAL_VOLUME = 0.45           # v0.52: across the names, a newest bar on less than this share of its usual volume is part of a session.
+PARTIAL_VOLUME_EARLY = 0.22     # In ten years of the mirror's history no full session fell under 0.50 (Dec 26, 2025); the early closes run 0.32 to 0.56.
+
+
+def completed_only(out: dict, want: pd.Timestamp) -> dict:
+    """Drop every row dated after `want`, the last completed session, in place (v0.52). The mirror is rebuilt at a time
+    that moves, and when that falls inside the New York session its newest row is a few hours of trading labelled as
+    the day's close. A row for a session that has not finished is not a close and is never sized on, checked or
+    recorded. Returns what was dropped: {"after", "files", "dates"}."""
+    dates, files = set(), 0
+    for k, df in list(out.items()):
+        if not len(df):
+            continue
+        d = pd.to_datetime(df.iloc[:, 0], errors="coerce")
+        late = (d > want).to_numpy()
+        if late.any():
+            files += 1
+            dates |= {x.strftime("%Y-%m-%d") for x in d[late]}
+            out[k] = df.loc[~late].reset_index(drop=True)
+    return {"after": want.strftime("%Y-%m-%d"), "files": files, "dates": sorted(dates)}
+
+
+def volume_share(out: dict, day: pd.Timestamp) -> float | None:
+    """The newest bar's volume against the median of the twenty sessions before it, the median across the files that
+    end on `day`. None when fewer than three files can say."""
+    shares = []
+    for df in out.values():
+        if not len(df) or "volume" not in df:
+            continue
+        d = pd.to_datetime(df.iloc[:, 0], errors="coerce")
+        v = pd.Series(pd.to_numeric(df["volume"], errors="coerce").to_numpy(), index=d).dropna()
+        if len(v) > 20 and v.index[-1] == day and float(v.iloc[-21:-1].median()) > 0:
+            shares.append(float(v.iloc[-1] / v.iloc[-21:-1].median()))
+    return float(np.median(shares)) if len(shares) >= 3 else None
+
+
+def publication(out: dict, want: pd.Timestamp, written=None) -> dict:
+    """Is the newest row a whole session? (v0.52) Two kinds of evidence, the first decisive when it exists:
+        the mirror's write time   the last commit to its price file (freshness.written). Before the session's close
+                                  plus half an hour: part of a session. After: whole.
+        volume                    used only when the write time is not known: the newest bar on less than
+                                  PARTIAL_VOLUME of its usual volume across the names is part of a session.
+    Returns {"verdict": "whole" | "partial" | "unverified", "by", "written_utc", "close_utc", "volume_share", "detail"}."""
+    from . import freshness, sessions
+    day = want.date()
+    close = sessions.close_utc(day)
+    share = volume_share(out, want)
+    o = {"session": str(day), "close_utc": close.strftime("%Y-%m-%dT%H:%MZ"), "written_utc": None, "volume_share": share}
+    if written is not None:
+        w = pd.Timestamp(written)
+        w = (w.tz_localize("UTC") if w.tzinfo is None else w.tz_convert("UTC")).to_pydatetime()
+        whole = bool(freshness.published(day, w))
+        o["written_utc"] = w.strftime("%Y-%m-%dT%H:%MZ")
+        return {**o, "verdict": "whole" if whole else "partial", "by": "the mirror's write time",
+                "detail": (f"the mirror's price files were last written at {o['written_utc']}, after the {day} session closed ({o['close_utc']})" if whole else
+                           f"the mirror's price files were last written at {o['written_utc']}, before the {day} session closed and settled ({o['close_utc']}): its {day} row is part of a session")}
+    floor = PARTIAL_VOLUME_EARLY if sessions.early_close(day) else PARTIAL_VOLUME
+    if share is not None and share < floor:
+        return {**o, "verdict": "partial", "by": "volume",
+                "detail": f"the {day} bars carry {share:.0%} of their usual volume across the names (a whole session has not been under {floor:.0%}), and the mirror's write time could not be read"}
+    return {**o, "verdict": "unverified", "by": "volume" if share is not None else None,
+            "detail": "the mirror's write time could not be read" + (f"; the {day} bars carry {share:.0%} of their usual volume, which a whole session does" if share is not None else "")}
+
+
+def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dict | None = None, written=None, dropped: dict | None = None) -> dict:
     """Every rule above on one pull. Returns the validation record that book.json publishes (ok, failed, notes,
     dates, the cross-check); `ok` False means the call must not be sized on this pull. Does not raise."""
     from datetime import datetime, timezone
@@ -814,6 +879,15 @@ def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dic
             failed.setdefault(k, []).append(f"stale: ends {d.date()}, {n} session{'s' if n != 1 else ''} before the last completed session ({want.date()})")
         elif d < newest:
             failed.setdefault(k, []).append(f"stale: ends {d.date()}, behind the other names ({newest.date()})")
+    pub = None
+    if newest is not None and newest == want:               # v0.52: the newest row must be a whole session
+        pub = publication(out, want, written)
+        if pub["verdict"] == "partial":
+            failed.setdefault("mirror", []).append("partial: " + pub["detail"])
+        elif pub["verdict"] == "unverified":
+            notes.append("newest session: " + pub["detail"])
+    if dropped and dropped.get("files"):
+        notes.append(f"dropped the rows dated {', '.join(dropped['dates'])} from {dropped['files']} files: after the last completed session ({dropped['after']}), so not closes yet")
     closes = pd.DataFrame({k.upper(): _closes(df) for k, df in out.items() if len(df) and "close" in df})
     for sym, rows in unexplained_jumps(closes).items():
         failed.setdefault(sym.lower(), []).append("jump: " + ", ".join(f"{r['date']} {r['change']:+.0%}" + (f" (a {r['looks_like']} split?)" if r["looks_like"] else "") for r in rows[:5])
@@ -827,20 +901,25 @@ def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dic
         notes += [f"{f}: the second source's {g['date']} close differs by {g['gap']:+.2%}" for f, r in (check.get("names") or {}).items() for g in r.get("earlier_gaps") or []]
     return {"ok": not failed, "n": len(out), "failed": sorted(failed), "problems": {k: v for k, v in sorted(failed.items())}, "warnings": len(notes), "notes": notes[:40],
             "asof": newest.strftime("%Y-%m-%d") if newest is not None else None, "expected_asof": want.strftime("%Y-%m-%d"), "source": MIRROR_SOURCE,
-            "rules": {"stale": "every file ends on the session before today in New York, and on the same day as the others",
+            "published": pub, "dropped": dropped or {"after": want.strftime("%Y-%m-%d"), "files": 0, "dates": []},
+            "rules": {"completed": "rows dated after the last completed session are dropped; the newest row left must have been written after its session closed",
+                      "stale": "every file ends on the session before today in New York, and on the same day as the others",
                       "jump": f"no one-day fall beyond {SPLIT_GUARD_DOWN:.0%} or rise beyond {SPLIT_GUARD_UP:.0%} without a recorded split",
                       "cross_check": f"the newest close within {CROSS_CHECK_TOL:.0%} of a second source"},
             "cross_check": check or {"status": "not_run", "detail": "no second source was asked"},
             "checked_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
-def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate: bool = True, now=None, second_source=None) -> dict[str, pd.DataFrame]:
+def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate: bool = True, now=None, second_source=None, mirror_time=None) -> dict[str, pd.DataFrame]:
     """The mirror's CSVs, one per name and ETF, cached for a day. One missing file raises: a book without a name is
     a different book. Every pull is validated (validate_pull above) and a pull that fails raises ValueError, so the
     step stops rather than sizing on it. The result carries the validation record (`.validation`), which build()
     publishes in book.json. The second-source check runs when prices were fetched in this call (not when every file
     came from the day's cache: the check made when they were fetched is stored beside them and reused).
-    `now` and `second_source` are for tests."""
+    v0.52: rows dated after the last completed session are dropped before anything else reads them, and the newest
+    row left must be a whole session (publication above): the mirror is rebuilt at a time that moves, and a rebuild
+    inside the New York session leaves part of a day labelled as its close.
+    `now`, `second_source` and `mirror_time` (a time, or a function returning one or None) are for tests."""
     from .data import http
     files = sorted({FILE.get(k, k.lower()) for k in book} | set(FACTOR_ETF.values()))
     out, fetched = Prices(), False
@@ -857,12 +936,18 @@ def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate:
                 tmp.write_text(text)
                 tmp.replace(p)
         out[f] = pd.read_csv(io.StringIO(text))
+    dropped = completed_only(out, expected_asof(now))        # v0.52: whether or not the pull is validated, a session in progress is not data
     if validate:
         names = sorted({FILE.get(k, k.lower()) for k in book} | set(CROSS_CHECK_EXTRA) & set(out))
         lasts = [_closes(df).index[-1] for df in out.values() if len(df) and "close" in df and len(_closes(df))]
         newest = max(lasts).strftime("%Y-%m-%d") if lasts else None
         stored = Path(cache) / "cross_check.json" if cache else None
-        check = None
+        check, written = None, None
+        if fetched and mirror_time is None:                  # when the files in hand were written, asked once, when they are fetched
+            from . import freshness
+            written = freshness.written()
+        elif mirror_time is not None:
+            written = mirror_time() if callable(mirror_time) else mirror_time
         if fetched or second_source is not None:
             try:
                 check = cross_check(out, [n for n in names if n in out and len(out[n]) and "close" in out[n]], fetch=second_source)
@@ -870,16 +955,18 @@ def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate:
                 check = {"status": "unavailable", "detail": f"the cross-check could not run: {type(exc).__name__}: {exc}"[:200], "names": {}, "tolerance": CROSS_CHECK_TOL}
             if stored is not None:
                 stored.parent.mkdir(parents=True, exist_ok=True)
-                stored.write_text(json.dumps({"asof": newest, "check": check}))
+                stored.write_text(json.dumps({"asof": newest, "check": check, "written": pd.Timestamp(written).isoformat() if written is not None else None}))
         elif stored is not None and stored.exists():
             try:
                 prev = json.loads(stored.read_text())
                 check = prev["check"] if prev.get("asof") == newest else None
+                if written is None and prev.get("asof") == newest and prev.get("written"):
+                    written = pd.Timestamp(prev["written"])
             except (OSError, ValueError, KeyError):
                 check = None
         if check is None:
             check = {"status": "not_run", "detail": "the prices came from the local cache and no check is stored for this date", "names": {}, "tolerance": CROSS_CHECK_TOL}
-        v = validate_pull(out, book, now=now, check=check)
+        v = validate_pull(out, book, now=now, check=check, written=written, dropped=dropped)
         out.validation = v
         LAST_VALIDATION.clear(); LAST_VALIDATION.update(v)
         if not v["ok"]:   # v0.38: a bad pull stops the run (and the daily job alerts) rather than sizing on it

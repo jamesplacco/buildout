@@ -2807,7 +2807,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
 </main>
 
 <footer class="site-foot">
-  <p><strong>Buildout</strong> <span class="ver">v0.51</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
+  <p><strong>Buildout</strong> <span class="ver">v0.52</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
   <p><a href="https://github.com/jamesplacco/buildout" target="_blank" rel="noopener">Source code</a> · <a href="https://www.linkedin.com/in/james-placco/" target="_blank" rel="noopener">LinkedIn</a></p>
 </footer>
 
@@ -4895,7 +4895,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
     { g: "Start here: the engine in plain English", q: "What are agents and subagents?", a: "Copies of Claude given one narrow job each. The lead agent writes the code and the page; subagents run at the same time to research one topic or check another agent's work, then hand back a report. Their reports are treated as data to check, not as orders. The Agents page in Methods has the details." },
     { g: "Start here: the engine in plain English", q: "Can I read the code?", a: "Yes. The Under the hood page in Methods shows 68 of the engine's files as they shipped with this version, with a search box, and walks through how a question turns into a proposal a person approves." },
     { g: "Start here: the engine in plain English", q: "What should I not trust here?", a: "Anything labeled judged or hypothesis, numbers marked secondary, and any verdict whose range is wide. The mind only knows what is in its graph; it has no evidence on China or bitcoin beyond investor opinion, and says so. History can break: the stock-bond relationship flipped in 2022." },
-    { g: "Start here: the engine in plain English", q: "How often does it update?", a: "A GitHub Action runs Tuesday to Saturday, after each US session: it fetches public data, reruns every engine and records what each read and wrote. Scheduled for 11:17 UTC, Tuesday to Saturday; GitHub starts scheduled jobs late, and runs have started between about 16:00 and 20:00 UTC, during the US session. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. The research facts are refreshed by hand with the agent process described above, so their dates are shown." },
+    { g: "Start here: the engine in plain English", q: "How often does it update?", a: "A GitHub Action runs once for each US session, after its close: it fetches public data, reruns every engine and records what each read and wrote. Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. The research facts are refreshed by hand with the agent process described above, so their dates are shown." },
     { g: "Start here: the engine in plain English", q: "What is the single most useful thing to do with it?", a: "Ask it the question you are most sure about, read the strongest argument against you in the 'Against it' column, and look at what would change the view. If you cannot say why the hinge is wrong, size the position as if you might be." },
     { g: "Start here: the engine in plain English", q: "What is the technicals and fundamentals desk?", a: "Technical analysis, tested: about thirty indicators, today's readings, support and resistance, and for each of thirteen chart signals, how it actually did on that asset's own history, with a correction for testing many signals at once. Fundamental analysis, sourced: ratios and the Piotroski, Altman and Beneish scores computed from the company's own SEC filings, with every tag named." },
     { g: "Start here: the engine in plain English", q: "Do chart signals work?", a: "On the series tested here, mostly not in the direction the textbook says, and the answer differs by asset. Natural gas and the VIX mean-revert, so trend signals lose on them and fade signals win. Each signal's weight in the composite is set by its own track record on that asset, so one that never worked counts for nothing." },
@@ -5004,7 +5004,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
     { g: "The project", q: "Is this investment advice?", a: "No. It is a research tool. The book is a model book, the theses are research positions with written kill criteria, and every tool input is an assumption to stress." },
     { g: "The project", q: "Who is it for?", a: "Anyone running concentrated equity risk who has leaned on bonds as the hedge: a portfolio manager, an allocator, or an individual with a large technology position." },
     { g: "Data", q: "Where does the data come from, and what does it cost?", a: "FRED, free, for rates, credit, volatility, oil and the Nasdaq-100 back to 1986. Databento, pay as you go, for daily bars, corporate actions and CME futures. SEC EDGAR, free, for capex and cash flow. Kalshi, free, for event odds. Only derived analytics are stored; raw market data never enters git." },
-    { g: "Data", q: "How fresh is it?", a: "The daily run reads the prior US session's close. Scheduled for 11:17 UTC, Tuesday to Saturday; GitHub starts scheduled jobs late, and runs have started between about 16:00 and 20:00 UTC, during the US session. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Every live number carries its date, and the page flags anything more than three weekdays old." },
+    { g: "Data", q: "How fresh is it?", a: "The daily run reads the prior US session's close. Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Every live number carries its date, and the page flags anything more than three weekdays old." },
     { g: "Data", q: "What happens when a source fails?", a: "Each FRED series downloads on its own; a failure is recorded and the run continues without it. A status file lists every check and the Engine desk shows it. An invalid file shows an error on its own panel without breaking the rest of the page." },
     { g: "Data", q: "Why FRED's 20-year yield instead of TLT prices?", a: "History. TLT starts in 2002; the 20-year yield runs back to 1993 and lets the engine test the hedge through the 1994 rout, 2000, 2008, 2020 and 2022. The book run uses TLT itself once Databento data is in." },
     { g: "Method", q: "Why a 63-day half-life for the correlation?", a: "About one quarter: fast enough to catch a regime turn within weeks, slow enough not to chase noise. The one-year rolling correlation sits beside it as the slow read." },
@@ -5324,6 +5324,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   ];
 
   const CHANGELOG = [
+    ["v0.52", "Dec 10, 2026", "The call is sized on completed sessions only, and it arrives when the data does. The price source is rebuilt once a day at a time that moves, and on Dec 8 and Dec 9 that fell inside the New York session: its newest row was part of a session labelled as that day's close. On Dec 8 the run wrote no call. Early on Dec 10 a run asked a second source to confirm the Dec 9 row, got no answer, and sized on it: ledger entry 22 is flagged for that, stays as written, and is shown beside what the whole session gives. Rows dated after the last completed session are now dropped before anything reads them, and the newest row left must have been written after its session closed (the source's own commit time; volume across the names when that cannot be read), or the run waits. The job starts four times a day and a gate runs it only when the source has published a session the ledger has no call on. A command that fails leaves its last line in the repository and in the alert, with credentials removed. The Track record counts the closes with no call and names them. The first real evaluation arrived with the same run: realized volatility was over its 20% limit in 11% of one-year windows, which is past the memo's own line for rework, and the memo and the Track record now say so. The failure log has the miss."],
     ["v0.51", "Dec 6, 2026", "The evaluation an investment committee asks for, and one correction to the method. What the rule adds: the record is compared with a constant share of the book at the rule's own average exposure, so the part of the gap that is only holding less drops out; the differences in return and Sharpe ratio carry 95% intervals from a stationary bootstrap of paired days, and the page says in words whether they are distinguishable from zero. Did the limits hold: realized volatility, the realized loss in a bad month and the worst fall in every one-year window, each beside its limit, with how much of each limit was used. What would hurt: on Book risk, the stated scenarios and past episodes at full size, at the call's size, and at full size with the index short. Cash is the 3-month Treasury bill; the 2-year yield stood in for it before, which misstated what idle cash earned whenever the curve was steep or inverted. The record moves a little; the daily run computes the before and after once and the Track record states it. An investment memo (docs/MEMO.md) is written from the day's published files by each daily run: recommendation, rule, evidence, risks, what would change the call, limitations."],
     ["v0.50", "Dec 4, 2026", "A plainer site, and a second source for the call's yields. The header is one bar: the name, text links, a search button; on a phone, one Menu button. The switch for the formulas is gone: the summary leaves them out and the library shows them. The mark, the version tag in the header, the capsule menu, the pill sub-menu and the hover effects are gone; buttons are one height and one shape; one footer carries the disclaimer. Today's call now lists the recent calls and how each changed; Book risk now opens with the nine holdings, their weights and their share of the risk. Twenty-three desks in the library take plain names (Tail risk, Shock transmission, Decision theory, Investor frameworks and so on). The call had stopped at the Nov 27 close because the Treasury's site refused the daily run from Dec 2; the same yields are now read from FRED when it does, and the stop is in the failure log."],
     ["v0.49", "Nov 20, 2026", "The brief: the front page cut to five pages for a reader who knows finance and has ten minutes. Home, Today's call, Book risk, Track record, How it works; one menu row, no groups. Each page keeps its first screen and says it in plain words: 53% of full size, not 0.53x of the book; the loss in a bad year, not the one-year drawdown at the 95th percentile. About 2,700 words where the fifteen desks it replaces ran to about 62,000. How it works is new on the brief: the six steps that make the call (measure, limit, hedge, bonds, forecast, record), where the old page explained a forecasting model that today has no say. Nothing was deleted. The other ten desks that carried the call (the decision engine, the hedge test, execution, the evidence, the method's internals) and everything the five pages leave out are in the library, unchanged, one link away from each page. No number, rule, call or ledger entry changed. The README is one page."],
@@ -16010,7 +16011,7 @@ The reader's question: ${q}`;
   const BRIEF_LIMIT = { es_budget: "the bad-month loss limit", vol_target: "the volatility limit", drawdown_cap: "the bad-year loss limit", gross_cap: "the leverage limit" };
   function callPlain(c) {
     if (!c) return "";
-    const bond = c.bond_hedge && c.bond_hedge !== "off" ? "Bond hedge on." : "No bond hedge.";
+    const bond = c.bond_hedge && c.bond_hedge !== "off" ? (Number.isFinite(c.bond_ratio) ? `Bond hedge on: long 20-year Treasuries worth ${pct0(c.bond_ratio)} of the stock position.` : "Bond hedge on.") : "No bond hedge.";
     return c.menu_low && c.menu_high
       ? `Hold ${pct0(c.menu_low.gross)} of full size${c.menu_low.short ? ` with a ${pct0(c.menu_low.short)} Nasdaq-100 short` : ""}, or hold ${c.menu_high.gross >= 1 - 1e-9 ? "all of it" : pct0(c.menu_high.gross)} and short Nasdaq-100 futures worth ${pct0(c.menu_high.short)} of NAV. ${bond}`
       : `Hold ${pct0(c.size)} of full size. ${bond}`;
@@ -16585,7 +16586,7 @@ The reader's question: ${q}`;
     const sat = RS.length && RS.every((e) => isoOk(e.ts_utc) && new Date(e.ts_utc).getUTCDay() === 6);
     const num = (n) => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] || String(n);
     const rule = `A call is marked from the first close after it was written${RS.length ? `; ${num(RS.length)} call${RS.length === 1 ? "" : "s"} written ${sat ? "on a Saturday" : "after the session's close"} ${RS.length === 1 ? "was" : "were"} moved one session later in v0.47 (${tS(L.total, 2)} either way)` : ""}. `;
-    $("#tr-live-p").textContent = `${rule}${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"} marked, from ${isoNice(L.first_effective)} to ${isoNice(L.last_mark)}: ${tS(L.total, 1)} for the call as sized (the rest in cash) and ${tS(L.total_hedged, 1)} for full size with the call's Nasdaq-100 short, against ${tS(L.book_total, 1)} for the book held at 1.00x and ${tS(L.qqq_total, 1)} for the Nasdaq-100. Each day uses the call in force that day, after costs. ${L.marked_days < 20 ? "Too few days to annualize or to read anything into; it is here so the record cannot be chosen after the fact." : ""}`;
+    $("#tr-live-p").textContent = `${rule}${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"} marked, from ${isoNice(L.first_effective)} to ${isoNice(L.last_mark)}: ${tS(L.total, 1)} for the call as sized (the rest in cash) and ${tS(L.total_hedged, 1)} for full size with the call's Nasdaq-100 short, against ${tS(L.book_total, 1)} for the book held at 1.00x and ${tS(L.qqq_total, 1)} for the Nasdaq-100. Each day uses the call in force that day, after costs. ${coverageTxt(L, true)}${flaggedTxt(L)}${L.marked_days < 20 ? "Too few days to annualize or to read anything into; it is here so the record cannot be chosen after the fact." : ""}`;
     if (box) {
       box.replaceChildren();
       const xs = S.map((r) => Date.parse(r[0]));
@@ -16651,6 +16652,7 @@ The reader's question: ${q}`;
     if (!T) { tiles.replaceChildren(h("p", "empty", "The track record is not in this build.")); return; }
     const W = T.pit, C = W.policies.call, CS = W.policies.call_short, Hd = W.policies.hold, L = T.live, V = T.ledger && T.ledger.verify;
     const bt = T.backtest, Q = W.bench;
+    const cov = coverageTxt(L);
     const liveTxt = L.marked_days ? `${tS(L.total, 1)} over ${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"}` : "no days marked yet";
     const liveFrom = (L.first_effective || L.first_call) ? isoNice((L.first_effective || L.first_call).slice(0, 10)) : "Nov 4, 2026";
     if (BUILD_CORE) {            // v0.49: the brief: four numbers against their two benchmarks, and the three records in plain words
@@ -16658,7 +16660,7 @@ The reader's question: ${q}`;
         [tP(C.net.maxdd, 0), "Worst loss under the rule", `held in full ${tP(Hd.net.maxdd, 0)}; Nasdaq-100 ${tP(Q.maxdd, 0)}`],
         [tS(C.net.cagr, 1), "Return a year under the rule", `held in full ${tS(Hd.net.cagr, 1)}; Nasdaq-100 ${tS(Q.cagr, 1)}`],
         [fx(C.net.sharpe, 2), "Sharpe ratio under the rule", `held in full ${fx(Hd.net.sharpe, 2)}; Nasdaq-100 ${fx(Q.sharpe, 2)}`],
-        [String(L.calls || 0), "Live calls on record", `${liveTxt} since ${liveFrom}`]]);
+        [String(L.calls || 0), "Live calls on record", `${liveTxt} since ${liveFrom}${cov ? `; ${cov}` : ""}`]]);
       fillTable($("#tr-three"), ["Record", "What it is", "Result", "Can it be flattered?"], [
         ["1. Backtest", "Today's size applied to the whole history, on today's nine stocks", `${tS(bt.stats.cagr, 1)} a year, worst loss ${tP(bt.stats.maxdd, 0)}`, "Yes. The stocks and the size were both chosen knowing the history"],
         ["2. Simulation", "The size recomputed every month from what was known then, trading costs charged. Also called a walk-forward test", `${tS(C.net.cagr, 1)} a year, worst loss ${tP(C.net.maxdd, 0)}, Sharpe ratio ${fx(C.net.sharpe, 2)}`, "Partly. The rules were designed in 2026, with the history in view"],
@@ -16813,6 +16815,12 @@ The reader's question: ${q}`;
       let bh = $("#hm-behind");
       if (!bh) { bh = h("p", "hm-behind"); bh.id = "hm-behind"; nx.after(bh); }
       bh.textContent = behind; bh.hidden = !behind;
+      // v0.52: a call sized on part of a session says so where the call is stated (ledger.PARTIAL_SESSION, live.json)
+      const FL = (T && T.live && Array.isArray(T.live.flagged) ? T.live.flagged : []).filter((x) => (shown && x.seq === shown.seq) || (head && x.seq === head.seq));
+      let fg = $("#hm-flag");
+      if (!fg) { fg = h("p", "hm-when hm-flag"); fg.id = "hm-flag"; bh.after(fg); }
+      fg.textContent = FL.length ? `Entry ${FL[0].seq} is flagged: it was sized on prices written before the ${day(FL[0].data_asof)} session closed.${FL[0].whole && fin(FL[0].whole.size) ? ` The whole session gives ${tP(FL[0].whole.size, 1)} of full size, bond hedge ${FL[0].whole.bond_hedge || "off"}.` : ""} The Track record has the detail.` : "";
+      fg.hidden = !FL.length;
     }
     const ct = $("#hm-contact");
     ct.replaceChildren();
@@ -16833,7 +16841,7 @@ The reader's question: ${q}`;
         fig(tS(C.net.y2022, 0), "In 2022", `held in full ${tS(Hd.y2022, 0)}; Nasdaq-100 ${tS(Q.y2022, 0)}`),
         fig(tS(C.net.cagr, 1), "Return a year", `held in full ${tS(Hd.cagr, 1)}; Nasdaq-100 ${tS(Q.cagr, 1)}. The rule held ${pct0(C.meta.avg_gross)} of full size on average`),
         fig(fx(C.net.sharpe, 2), "Return per unit of risk (Sharpe ratio)", `held in full ${fx(Hd.sharpe, 2)}; Nasdaq-100 ${fx(Q.sharpe, 2)}`),
-        fig(String(L.calls || E.length || 0), "Live calls on record", L.marked_days ? `${tS(L.total, 1)} over ${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"}, since ${isoNice(L.first_effective)}` : "the live record starts now"));
+        fig(String(L.calls || E.length || 0), "Live calls on record", L.marked_days ? `${tS(L.total, 1)} over ${L.marked_days} trading day${L.marked_days === 1 ? "" : "s"}, since ${isoNice(L.first_effective)}${coverageTxt(L) ? `; ${coverageTxt(L)}` : ""}` : "the live record starts now"));
       $("#hm-figs-note").textContent = "A simulation, not an account. Each month is sized using only what was known at the time, and trading costs are charged. The nine stocks were chosen knowing they had done well, so read the gap between the rule and holding in full, not the level of either.";
       const ct2 = $("#hm-curve-t");
       if (ct2) ct2.textContent = "Growth of $1 under the rule, held in full, and in the Nasdaq-100";
@@ -16921,15 +16929,47 @@ The reader's question: ${q}`;
       const share0 = (v) => (v === 0 ? "none" : tP(v, 1));
       $("#tr-cal-p").textContent = `The size is set so that three forecasts stay inside three limits. This is what happened afterward, over ${K.years.toFixed(1)} years of the simulation, in every one-year window (and every 21-day window for the bad month).`;
       const yes = (ok, t) => (ok ? "Yes" : "No") + (t ? ": " + t : "");
-      fillTable($("#tr-cal"), ["Limit", "Limit", "Realized, typical", "Realized, worst", "Held?"], [
+      fillTable($("#tr-cal"), ["Measure", "Limit", "Realized, typical", "Realized, worst", "Held?"], [
         ["Volatility, over a year", tP(K.vol.limit, 0), tP(K.vol.median_year, 0), tP(K.vol.worst_year, 0), yes(K.vol.held, K.vol.held ? "no window over" : `over in ${tP(K.vol.share_above, 0)} of windows`)],
         ["Loss in a bad month (average of the worst 5%)", tP(K.month.limit, 0), tP(K.month.realized, 0), `${tP(K.month.worst, 0)} (the single worst)`, yes(K.month.held, "the limit is on the average")],
         ["Loss in a bad year (peak to trough)", tP(K.drawdown.limit, 0), tP(K.drawdown.median_year, 0), tP(K.drawdown.worst_year, 0), yes(K.drawdown.held, K.drawdown.share_above === 0 ? "no window over" : `over in ${tP(K.drawdown.share_above, 0)} of windows, inside the one in twenty allowed`)]], 1);
       const U = K.budget_used;
-      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}.`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
+      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}${calEpisodes(K.vol)}. The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; until that is tested, read ${tP(K.vol.limit, 0)} as a target the rule has overshot by up to ${tP(K.vol.worst_year / K.vol.limit - 1, 0)}, not as a ceiling.`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
     }
     // the list of sections beside the page was drawn before these two existed
     if (made && $("#tr-val-s") && typeof railFor === "function" && $("#view-track") && !$("#view-track").hidden) { try { railFor("track"); } catch (e) { /* the rail is a convenience */ } }
+  }
+
+
+
+  // v0.52: on how many closes was a call logged? live.json counts the sessions since the first entry was written and
+  // lists the ones with no entry. Short form for a tile, long form (with the dates) for the live record's paragraph.
+  function coverageTxt(L, long) {
+    const c = L && L.coverage;
+    if (!c || !Number.isFinite(c.sessions) || !c.sessions) return "";
+    const short = `a call on ${c.called} of ${c.sessions} closes`;
+    if (!long) return short;
+    const m = Array.isArray(c.missed) ? c.missed : [];
+    if (!m.length) return `A call was logged on every one of the ${c.sessions} closes since ${isoNice(c.from)}. `;
+    const shown = m.slice(0, 8).map((d) => isoNice(d).replace(/, \d{4}$/, "")).join(", ");
+    return `A call was logged on ${c.called} of the ${c.sessions} closes since ${isoNice(c.from)}; none on ${shown}${m.length > 8 ? ` and ${m.length - 8} more` : ""}. On those days the call before stayed in force and is marked as usual; why each was missed is in the failure log on the Memos desk. `;
+  }
+
+  // v0.52: when the volatility limit was exceeded: the one-year windows ending in these months (evaluate._runs)
+  function calEpisodes(v) {
+    const e = (v && Array.isArray(v.episodes) ? v.episodes : []).slice().sort((a, b) => (a.from < b.from ? -1 : 1)).slice(0, 4);
+    if (!e.length) return "";
+    const mon = (iso) => isoNice(iso).replace(/ \d+,/, "");
+    return `, in the windows ending ${e.map((x) => (mon(x.from) === mon(x.to) ? mon(x.from) : `${mon(x.from)} to ${mon(x.to)}`)).join("; ")}`;
+  }
+
+  // v0.52: ledger entries sized on part of a session (ledger.PARTIAL_SESSION), and what the whole session gives
+  function flaggedTxt(L) {
+    const f = L && Array.isArray(L.flagged) ? L.flagged : [];
+    return f.map((x) => {
+      const w = x.whole && Number.isFinite(x.whole.size) ? ` On the whole session the same engine gives ${tP(x.whole.size, 1)} of full size with the bond hedge ${x.whole.bond_hedge || "off"} (logged: ${tP(x.size, 1)}, bond hedge ${x.bond_hedge || "off"}).` : " What the whole session gives is computed by the next daily run.";
+      return `Entry ${x.seq} is flagged: it was ${x.why}.${w} It stays in the ledger as written. `;
+    }).join("");
   }
 
   /* memos.js: not on the core page (scripts/prune_core.py) */
@@ -16967,8 +17007,8 @@ The reader's question: ${q}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 85;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1112;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 86;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1141;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -17000,6 +17040,15 @@ The reader's question: ${q}`;
     return c === "stocks" ? "no bond hedge" : c === "bonds" ? "a 30% Treasury hedge" : c === "cash" ? "a 30% cash sleeve" : "";
   }
 
+  // v0.52: the bond hedge in the headline is the book's own reading, by the rule the ledger logs (ledger.bond_call):
+  // on when the stock-bond state is "hedging" and today's minimum-variance ratio is positive. Before, the headline
+  // took it from the decision engine's words, so it could say "No bond hedge" beside a logged call that had it on.
+  function bookBond(B, hw) {
+    const st = B && B.correlation && B.correlation.state, r = B && B.hedges && B.hedges.now && B.hedges.now.bond_ratio;
+    if (typeof st !== "string") return { bond_hedge: hw && hw !== "no bond hedge" ? "on" : "off" };
+    return st === "hedging" && fin(r) && r > 0 ? { bond_hedge: "on", bond_ratio: r } : { bond_hedge: "off" };
+  }
+
   function renderHeadline(N) {
     const el = $("#desk-title");
     if (!el || !N) return;
@@ -17011,7 +17060,7 @@ The reader's question: ${q}`;
     // v0.32: the call is the menu's two ends, not a point: the limits allow a range of size-and-hedge mixes at the same risk
     const M = BC && BC.menu;
     el.textContent = BUILD_CORE && BC && BC.cut && M
-      ? callPlain({ menu_low: M.lo, menu_high: M.hi, bond_hedge: hw && hw !== "no bond hedge" ? "on" : "off" })
+      ? callPlain({ menu_low: M.lo, menu_high: M.hi, ...bookBond(BC.B, hw) })
       : BC && BC.cut
       ? (M ? `Cut the book to about ${xx(M.lo.gross)}${M.lo.short ? ` with a ${pct0(M.lo.short)} Nasdaq-100 short` : ""}, or keep it at ${xx(M.hi.gross)} and short ${pct0(M.hi.short)} of NAV in Nasdaq-100 futures; ${hw || "no bond hedge"}.`
         : `Run the book at ${xx(BC.size)}${BC.keep != null ? `, or keep every name and short ${pct0(BC.keep)} of NAV in Nasdaq-100 futures` : ""}${hw ? "; " + hw : ""}.`)

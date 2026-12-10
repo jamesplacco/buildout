@@ -317,6 +317,19 @@ def build_status(out_dir: str | Path, now: datetime | None = None, ledger_path: 
             stale = sorted(n for n, v in files.items() if v.get("present") and (out / n).exists() and (out / n).stat().st_mtime <= t0)
             check("Every file was rewritten by this run", not stale, ", ".join(stale) + " kept from an earlier run" if stale else "")
 
+    # v0.52: a command of the call's steps that failed left its last line in run_log.json (scripts/step.py). Repeating
+    # it here puts the reason in the repository and in the alert; before, it was only in GitHub's log.
+    step_errors = []
+    try:
+        log = json.loads((out / "run_log.json").read_text())
+        if str(log.get("run_id")) == str(os.environ.get("GITHUB_RUN_ID") or "local"):
+            step_errors = [e for e in log.get("errors") or [] if isinstance(e, dict)]
+    except (OSError, ValueError, AttributeError):
+        pass
+    if step_errors or os.environ.get("GITHUB_ACTIONS"):
+        check("Every command of the call's steps ran", not step_errors,
+              "; ".join(f"{e.get('step')}: {e.get('error') or 'exit ' + str(e.get('exit'))}" for e in step_errors)[:500])
+
     return {
         "generated_utc": now.isoformat(timespec="seconds"),
         "commit": (os.environ.get("GITHUB_SHA") or "")[:7] or None,
@@ -324,6 +337,7 @@ def build_status(out_dir: str | Path, now: datetime | None = None, ledger_path: 
         "python": platform.python_version(),
         "files": files,
         "checks": checks,
+        "step_errors": step_errors,
         # ok: every check that can fail the run passed. Warnings are counted beside it, never hidden inside it.
         "ok": all(c["ok"] for c in checks if c["level"] == FAIL) if checks else False,
         "failed": sum(1 for c in checks if not c["ok"] and c["level"] == FAIL),

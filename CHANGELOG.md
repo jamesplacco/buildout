@@ -3,6 +3,59 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.52: completed sessions only, and a call when the data is there.
+
+Two failures with one cause. The price mirror the call reads is rebuilt once a day at a time that moves: between
+10:30 and 12:20 UTC through Nov 21, 2026, then later each day, and at 13:58, 14:46 and 17:10 UTC on Dec 7, 8 and 9.
+The last two fell inside the New York session, so the mirror's newest row was part of a session labelled as that
+day's close.
+
+- **Dec 8: no call.** The run that started at 22:26 UTC stopped at the book step (status.json: book.json kept from
+  an earlier run). Its log could not be read from the session that wrote this release; the mirror's commit times
+  are public and are what this account rests on.
+- **Dec 10, 01:48 UTC: a call on part of a session.** The run asked a second source to confirm the Dec 9 row, got
+  no answer, and sized on it. Ledger entry 22 says the Dec 9 close and is less than three hours of that session.
+  Entries 1 to 21 were checked against the mirror's commit times: each was sized on a whole session.
+
+What changed:
+
+- **Rows for a session still trading are dropped** (`book.completed_only`) before validation, sizing, the record or
+  the cross-check read them. Replayed against the mirror as it stood, the Dec 8 run sizes on the Dec 7 close.
+- **The newest row must be a whole session** (`book.publication`). Decisive evidence is the time of the mirror's
+  last commit to its price file (`buildout/freshness.py`): before that session's close plus half an hour, the row
+  is part of a session and the run waits for the next rebuild. When GitHub's API does not answer, volume stands
+  in: across the names, a newest bar on less than 45% of its usual volume is part of a session (no whole session
+  in ten years of the mirror's history was under 50%; early closes use 22%). The Dec 9 row carried 36%.
+- **Entry 22 stays in the ledger and is flagged** (`ledger.PARTIAL_SESSION`, `live.json` under `flagged`). The next
+  run computes what the same engine gives on the whole Dec 9 session and the Track record and the memo state both.
+  Its size is within a rounding of the call before it; it also turned the bond hedge on for the first time in the
+  live record, on a partial day. The gate does not count it as the Dec 9 call until a run has looked at the whole
+  session, so the published files are rebuilt on the whole of Dec 9 as soon as the mirror has it.
+- **The job starts four times a day and a gate decides** (`scripts/gate.py`, standard library, a few seconds). The
+  full run happens when the mirror has published a session the ledger has no call on, when a call is 26 hours
+  overdue (so the alert opens), or by hand. GitHub starts scheduled jobs hours late and the mirror's rebuild time
+  moves; one fixed start a day missed sessions for both reasons.
+- **A failed command says why, in the repository** (`scripts/step.py`). The call's commands run through a wrapper
+  that writes a failure's last line to `site/data/run_log.json` with credentials removed; `status.json` repeats it
+  as a failed check and the alert issue carries it.
+- **The closes with no call are counted** (`live.json`, `coverage`): 21 of the 26 closes from Nov 3 to Dec 9 have
+  an entry; Nov 30, Dec 1, Dec 2, Dec 7 and Dec 8 do not. The Track record, Home and the memo state the count. On
+  a missed close the call before it stays in force and is marked as usual.
+
+The first real evaluation (v0.51) arrived with the same run, and the memo applies its own test to it:
+
+- **The volatility limit is due for rework by the memo's test.** Realized volatility was over 20% in 11% of
+  one-year windows, at worst 21.4%; the memo's line for rework is one window in twenty. The memo and the Track
+  record now say so, say that the record sizes monthly while the live call sizes daily (so the record cannot show
+  whether the daily call would have stayed inside), and say the limit should be read as a target overshot by up to
+  7% until that is tested. `evaluate.calibration` lists the stretches of windows over the limit, so the next run
+  says when.
+- **The bond hedge is stated as a position.** When it is on, the call and the memo say what it is: long 20-year
+  Treasuries worth the logged ratio of the stock position.
+- The failure log's Dec 4 entry said no call was made for the closes of Nov 30 through Dec 3. The ledger has an
+  entry on the Dec 3 close; the entry now says Nov 30, Dec 1 and Dec 2.
+- No size, limit or cost changed. The record's arithmetic is as it was.
+
 Version 0.51: the evaluation an investment committee asks for, and cash as the 3-month bill.
 
 - **What the rule adds** (`buildout/evaluate.py`, in `track.json` under `evaluation`). The rule is compared with a

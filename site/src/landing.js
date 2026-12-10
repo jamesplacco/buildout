@@ -5,8 +5,8 @@
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 85;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1112;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 86;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1141;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -38,6 +38,15 @@
     return c === "stocks" ? "no bond hedge" : c === "bonds" ? "a 30% Treasury hedge" : c === "cash" ? "a 30% cash sleeve" : "";
   }
 
+  // v0.52: the bond hedge in the headline is the book's own reading, by the rule the ledger logs (ledger.bond_call):
+  // on when the stock-bond state is "hedging" and today's minimum-variance ratio is positive. Before, the headline
+  // took it from the decision engine's words, so it could say "No bond hedge" beside a logged call that had it on.
+  function bookBond(B, hw) {
+    const st = B && B.correlation && B.correlation.state, r = B && B.hedges && B.hedges.now && B.hedges.now.bond_ratio;
+    if (typeof st !== "string") return { bond_hedge: hw && hw !== "no bond hedge" ? "on" : "off" };
+    return st === "hedging" && fin(r) && r > 0 ? { bond_hedge: "on", bond_ratio: r } : { bond_hedge: "off" };
+  }
+
   function renderHeadline(N) {
     const el = $("#desk-title");
     if (!el || !N) return;
@@ -49,7 +58,7 @@
     // v0.32: the call is the menu's two ends, not a point: the limits allow a range of size-and-hedge mixes at the same risk
     const M = BC && BC.menu;
     el.textContent = BUILD_CORE && BC && BC.cut && M
-      ? callPlain({ menu_low: M.lo, menu_high: M.hi, bond_hedge: hw && hw !== "no bond hedge" ? "on" : "off" })
+      ? callPlain({ menu_low: M.lo, menu_high: M.hi, ...bookBond(BC.B, hw) })
       : BC && BC.cut
       ? (M ? `Cut the book to about ${xx(M.lo.gross)}${M.lo.short ? ` with a ${pct0(M.lo.short)} Nasdaq-100 short` : ""}, or keep it at ${xx(M.hi.gross)} and short ${pct0(M.hi.short)} of NAV in Nasdaq-100 futures; ${hw || "no bond hedge"}.`
         : `Run the book at ${xx(BC.size)}${BC.keep != null ? `, or keep every name and short ${pct0(BC.keep)} of NAV in Nasdaq-100 futures` : ""}${hw ? "; " + hw : ""}.`)

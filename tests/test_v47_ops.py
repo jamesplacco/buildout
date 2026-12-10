@@ -503,8 +503,10 @@ def test_a_name_behind_the_others_and_a_jump_stop_the_call(tmp_path):
         bk.download(tmp_path, now=NOW)
     ahead = pd.concat([good, pd.DataFrame({"date": ["2026-11-18"], "open": 12.0, "high": 12.5, "low": 11.5, "close": 12.0, "volume": 1e6})])
     _pull(tmp_path, **{f: ahead for f in FILES if f != "meta"})             # an evening pull: the others already have today
-    with pytest.raises(ValueError, match=r"^price validation failed: meta: stale: ends 2026-11-17, behind the other names \(2026-11-18\)$"):
-        bk.download(tmp_path, now=NOW)
+    p = bk.download(tmp_path, now=NOW)                                      # v0.52: today's rows are a session in progress and are dropped; this
+    assert p.validation["ok"] and p.validation["asof"] == "2026-11-17"      # stopped the call before ("meta: behind the other names"), as on Dec 8, 2026
+    assert p.validation["dropped"] == {"after": "2026-11-17", "files": len(FILES) - 1, "dates": ["2026-11-18"]}
+    assert all(str(df["date"].iloc[-1]) == "2026-11-17" for df in p.values())
     split = good.copy()
     split.loc[40:, ["open", "high", "low", "close"]] /= 2.0                 # a 2-for-1 the mirror did not adjust: was a warning nobody read
     _pull(tmp_path, meta=split)
@@ -523,7 +525,8 @@ def test_a_second_source_that_disagrees_stops_the_call_and_one_that_is_silent_wa
     p = bk.download(tmp_path, now=NOW, second_source=_second())
     cc = p.validation["cross_check"]
     assert cc["status"] == "ok" and sorted(cc["names"]) == sorted(set(FILES) - {"soxx", "vti"}) and cc["independent"] is False and "origin" in cc["note"]
-    assert p.validation["warnings"] == 0 and cc["names"]["goog"]["gap"] == pytest.approx(0.0)
+    assert p.validation["warnings"] == 1 and "write time could not be read" in p.validation["notes"][0]      # v0.52: no evidence of when the files were written is said
+    assert cc["names"]["goog"]["gap"] == pytest.approx(0.0)
     assert bk.download(tmp_path, now=NOW).validation["cross_check"]["status"] == "ok"       # stored beside the cache, reused by the next call
     with pytest.raises(ValueError, match=r"meta: cross-check: the 2026-11-17 close is 12\.00 here and 12\.36 at yahoo \(-2\.91%, limit 1\.0%\)"):
         bk.download(tmp_path, now=NOW, second_source=_second({"meta": 1.03}))
@@ -655,7 +658,7 @@ def test_gradcheck_ignores_rounding_on_a_zero_gradient_and_still_finds_a_wrong_o
 # ---------------------------------------------------------------- 12. the workflows (text and logic; they cannot run here)
 def _step(wf: str, name: str) -> dict:
     d = yaml.safe_load((WF / wf).read_text())
-    return next(s for s in next(iter(d["jobs"].values()))["steps"] if s.get("name", "").startswith(name))
+    return next(s for job in d["jobs"].values() for s in job["steps"] if s.get("name", "").startswith(name))      # v0.52: daily.yml has a gate job before the run
 
 
 def test_no_workflow_merges_generated_files_any_more():
@@ -664,7 +667,7 @@ def test_no_workflow_merges_generated_files_any_more():
         assert "pull --rebase" not in run and "git fetch -q origin main" in run and "git checkout -q --detach origin/main" in run and "git push -q origin HEAD:main" in run, wf
     daily = _step("daily.yml", "Commit results")["run"]
     assert "git add site/data ledger/calls.jsonl paper" in daily and "-- ledger/calls.jsonl paper" in daily
-    assert yaml.safe_load((WF / "daily.yml").read_text())[True]["schedule"] == [{"cron": "17 11 * * 2-6"}]      # the schedule is as it was
+    assert yaml.safe_load((WF / "daily.yml").read_text())[True]["schedule"] == [{"cron": "17 11,15,19,23 * * *"}]      # v0.52: four starts a day, and a gate (tests/test_v52.py)
 
 
 @pytest.mark.skipif(shutil.which("git") is None or shutil.which("bash") is None, reason="needs git and bash")

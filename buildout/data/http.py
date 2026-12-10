@@ -23,7 +23,7 @@ def reset() -> None:
     _fails.clear()
 
 
-def get(url: str, user_agent: str = "buildout/0.1", retries: int = 3, timeout: int = 30) -> bytes:
+def get(url: str, user_agent: str = "buildout/0.1", retries: int = 3, timeout: int = 30, headers: dict | None = None) -> bytes:
     host = urllib.parse.urlsplit(url).netloc
     user_agent = " ".join(str(user_agent).split())      # v0.39.1: a pasted line break or tab in a contact header is a space, not an invalid header
     if _fails.get(host, 0) >= BREAKER:
@@ -34,7 +34,7 @@ def get(url: str, user_agent: str = "buildout/0.1", retries: int = 3, timeout: i
         tries += 1
         try:
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "identity"})
+                req = urllib.request.Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "identity", **(headers or {})})
             except ValueError:
                 raise RuntimeError("the User-Agent header is not valid (its value is not repeated here)") from None
             with urllib.request.urlopen(req, timeout=timeout) as resp:

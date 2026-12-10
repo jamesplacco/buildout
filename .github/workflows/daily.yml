@@ -1,14 +1,17 @@
 name: daily-run
 
-# Scheduled for 11:17 UTC, Tuesday to Saturday, so each run sees the prior session's close. GitHub starts scheduled
-# jobs late: these runs have started between about 16:00 and 20:00 UTC, during the US session. Nothing depends on the
-# start time: the ledger stamps each call when it is written, and a call governs from the first session whose prior
-# close came after that (buildout/ledger.py, governs_from). A run that does start on time waits for the price mirror's
-# morning refresh (the book step, --wait-minutes).
+# v0.52: started four times a day, every day; each start asks a gate first and the full run happens once per session.
+# Neither clock this depends on is fixed. GitHub starts scheduled jobs hours late (these have begun anywhere from 13:47
+# to 22:26 UTC for an 11:17 schedule), and the price mirror the call reads is rebuilt at a time that moves (02:53 UTC
+# on Dec 3, 2026; 17:10 UTC, inside the New York session, on Dec 9). One fixed start therefore missed days. The gate
+# (scripts/gate.py, a few seconds, standard library) says "run" when the mirror has published a session the ledger has
+# no call on, when a call is overdue (so the alert opens), or when the run is started by hand; otherwise the job is
+# skipped. Nothing depends on the start time: the ledger stamps each call when it is written, and a call governs from
+# the first session whose prior close came after that (buildout/ledger.py, governs_from).
 # Steps that need a secret or variable skip themselves cleanly until it is set.
 on:
   schedule:
-    - cron: "17 11 * * 2-6"
+    - cron: "17 11,15,19,23 * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,7 +25,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      needed: ${{ steps.decide.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Is there a call to make?
+        id: decide
+        env:
+          MIRROR_API_TOKEN: ${{ github.token }}     # reads the public mirror's commit time; lifts the anonymous rate limit
+          EVENT: ${{ github.event_name }}
+        run: python3 scripts/gate.py >> "$GITHUB_OUTPUT"
+
   run:
+    needs: gate
+    # Runs unless the gate said "false" in so many words: a gate that fails or prints nothing must not stop the call.
+    if: always() && needs.gate.outputs.needed != 'false'
     runs-on: ubuntu-24.04
     env:
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # v0.33: optional; FRED's official API when set, its graph CSV otherwise
@@ -212,15 +234,21 @@ jobs:
         if: always() && steps.smoke.outcome == 'success'      # v0.39.1: a broken install never writes a call
         timeout-minutes: 130
         continue-on-error: true
+        env:
+          MIRROR_API_TOKEN: ${{ github.token }}     # v0.52: when the mirror's price files were written (buildout/freshness.py)
         run: |
-          # v0.47: prices must reach the last completed session. The mirror refreshes between about 10:30 and 12:30 UTC;
-          # a run that starts before that waits for it (checking every five minutes) rather than failing or sizing on
-          # a day-old pull. Any other validation failure stops at once.
-          python -m buildout book --out site/data --wait-minutes 110
-          python -m buildout ledger append --book site/data/book.json
-          python -m buildout ledger verify
-          python -m buildout live --out site/data       # v0.40: the ledger's calls marked to market, every day
-          python -m buildout trader --once --paper --out site/data   # v0.42: the public paper bot, a model account run by the trader
+          # v0.47: prices must reach the last completed session; a run that starts before the mirror has published it
+          # waits (checking every five minutes) rather than failing or sizing on a day-old pull.
+          # v0.52: rows for a session still trading are dropped, and a newest row written before its session closed
+          # counts as not published. Each command runs through scripts/step.py, which records a failure's last line
+          # in site/data/run_log.json, so the reason a call was not made is in the repository and in the alert.
+          set -e
+          python scripts/step.py --reset
+          python scripts/step.py ledger -- python -m buildout book --out site/data --wait-minutes 110
+          python scripts/step.py ledger -- python -m buildout ledger append --book site/data/book.json
+          python scripts/step.py ledger -- python -m buildout ledger verify
+          python scripts/step.py ledger -- python -m buildout live --out site/data       # v0.40: the ledger's calls marked to market, every day
+          python scripts/step.py ledger -- python -m buildout trader --once --paper --out site/data   # v0.42: the public paper bot, a model account run by the trader
 
       - name: Walk-forward record and tear sheet (every candidate's prices; the PDF from the day's record)
         id: record
@@ -229,9 +257,12 @@ jobs:
         continue-on-error: true
         # v0.47: the record on the page and the tear sheet were rebuilt by hand at each release and went stale between
         # releases (they read Nov 5 on Nov 18). They are now rebuilt from the day's prices: about three minutes.
+        env:
+          MIRROR_API_TOKEN: ${{ github.token }}
         run: |
-          python -m buildout track --out site/data
-          python scripts/snapshot_v38.py --pdf-only --track-json site/data/track.json --out site/tearsheet.pdf
+          set -e
+          python scripts/step.py record -- python -m buildout track --out site/data
+          python scripts/step.py record -- python scripts/snapshot_v38.py --pdf-only --track-json site/data/track.json --out site/tearsheet.pdf
 
       - name: Restatement of the record for v0.48 (once; the record before and after on the same prices)
         id: restate
@@ -260,7 +291,9 @@ jobs:
 
       - name: Investment memo (docs/MEMO.md, from the day's published files)
         id: memo
-        if: always() && steps.record.outcome == 'success'
+        # v0.52: after the call, whether or not the record step succeeded. The memo is written from whatever the day
+        # published; tied to the record step, a day with a new call and a failed record left it describing yesterday.
+        if: always() && steps.ledger.outcome == 'success'
         timeout-minutes: 5
         continue-on-error: true
         run: python scripts/memo.py

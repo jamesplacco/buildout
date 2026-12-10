@@ -210,6 +210,29 @@ def governs_from(entry: dict) -> str:
         return stored
 
 
+# v0.52: entries sized on a row for a session that had not finished. The ledger is append-only and these lines stay
+# as written; they are listed here, with the evidence, so that the record says which they are. Entries 1 to 21 were
+# checked against the price mirror's commit times on Dec 9, 2026 and every one was sized on rows written after its
+# session closed. Entry 22 was written by v0.51 a few hours before this release: the mirror's last rebuild was at
+# 17:10 UTC on Dec 9, inside that day's session, and the second source did not answer, so nothing stopped the row.
+PARTIAL_SESSION = {
+    22: {"data_asof": "2026-12-09", "ts_utc": "2026-12-10T01:48:53Z", "mirror_written_utc": "2026-12-09T17:10:05Z", "session_close_utc": "2026-12-09T21:00:00Z",
+         "why": "sized on the Dec 9 row the price mirror wrote at 17:10 UTC (12:10 pm in New York), before that session closed, "
+                "on a run whose second source did not answer"},
+}
+
+
+def flagged(rows: list[dict] | None = None) -> list[dict]:
+    """The entries in PARTIAL_SESSION that are in this chain as described, for disclosure (live.json, the page)."""
+    out = []
+    for e in (read() if rows is None else rows):
+        f = PARTIAL_SESSION.get(e.get("seq"))
+        if f and e.get("data_asof") == f["data_asof"] and e.get("ts_utc") == f["ts_utc"]:
+            c = e.get("call") or {}
+            out.append({"seq": e["seq"], "size": c.get("size"), "bond_hedge": c.get("bond_hedge"), "bond_ratio": c.get("bond_ratio"), "governs_from": governs_from(e), **f})
+    return out
+
+
 def restated(rows: list[dict] | None = None) -> list[dict]:
     """The entries whose governing session differs from the effective date they stored, for disclosure."""
     out = []

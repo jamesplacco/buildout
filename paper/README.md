@@ -1,7 +1,7 @@
 # The paper bot's account
 
 A model account of $100,000, run by Buildout's trader (`python -m buildout trader --once --paper`) from the daily
-workflow, on the prior session's close. Scheduled for 11:17 UTC, Tuesday to Saturday; GitHub starts scheduled jobs late, and runs have started between about 16:00 and 20:00 UTC, during the US session. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written.
+workflow, on the prior session's close. Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written.
 
 The call in force is turned into a ticket and checked, and its orders are written. Since v0.47 the bot follows the
 call: it rebalances when the whole book is more than 1% of equity away from the call's size, or any name is outside

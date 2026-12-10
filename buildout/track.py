@@ -679,6 +679,29 @@ def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame, frames: dict | Non
     return out
 
 
+def coverage(rows: list, through) -> dict:
+    """On how many closes was a call logged? (v0.52) The sessions from the day the first entry was written through
+    `through`, the ones the ledger has an entry on, and the ones it has none on. A missed close is not a gap in the
+    live record: the call before it stays in force and is marked to market as usual. It is a day the engine did not
+    do its one job, and the count is published so that it cannot be left out."""
+    from datetime import datetime
+    from . import sessions
+    if not rows:
+        return {"sessions": 0, "called": 0, "missed": []}
+    t = datetime.fromisoformat(str(rows[0]["ts_utc"]).replace("Z", "+00:00"))
+    d = t.astimezone(sessions.NY).date()
+    d = d if sessions.is_session(d) else sessions.next_session(d)
+    end = pd.Timestamp(through).date()
+    have = {str(r.get("data_asof")) for r in rows}
+    days = []
+    while d <= end:
+        days.append(str(d))
+        d = sessions.next_session(d)
+    missed = [x for x in days if x not in have]
+    return {"from": days[0] if days else None, "through": str(end), "sessions": len(days), "called": len(days) - len(missed), "missed": missed,
+            "share": (len(days) - len(missed)) / len(days) if days else None}
+
+
 def live_record(rows: list, prices: dict, ust: pd.DataFrame) -> dict:
     """The ledger's calls marked to market, day by day: each call held from the first session it governs until the
     next call takes over (two governing from the same day: the newer). Two variants, as the call offers them: the
@@ -724,7 +747,7 @@ def live_record(rows: list, prices: dict, ust: pd.DataFrame) -> dict:
     hed = g_hed - d_short * COST["fut_bp"] / 1e4 - nav.sleeve_turnover(gh, Rn, Wn, g_hed) * COST["stock_bp"] / 1e4
     lvl = lambda r: (1 + r).cumprod()
     q_tot = float((1 + P["E"]["QQQ"].reindex(x.index).fillna(0.0)).prod() - 1)
-    return {**base, "marked_days": int(len(x)), "last_mark": str(x.index[-1].date()),
+    return {**base, "marked_days": int(len(x)), "last_mark": str(x.index[-1].date()), "coverage": coverage(rows, x.index[-1].date()),
             "total": float(lvl(unh).iloc[-1] - 1), "total_hedged": float(lvl(hed).iloc[-1] - 1), "book_total": float(lvl(x).iloc[-1] - 1), "qqq_total": q_tot,
             "series": [[str(d.date()), round(float(a), 6), round(float(b), 6), round(float(c), 6), round(float(s_), 4)]
                        for d, a, b, c, s_ in zip(x.index, lvl(unh), lvl(hed), lvl(x), size)],

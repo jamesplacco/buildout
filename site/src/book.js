@@ -80,7 +80,7 @@
   const BRIEF_LIMIT = { es_budget: "the bad-month loss limit", vol_target: "the volatility limit", drawdown_cap: "the bad-year loss limit", gross_cap: "the leverage limit" };
   function callPlain(c) {
     if (!c) return "";
-    const bond = c.bond_hedge && c.bond_hedge !== "off" ? "Bond hedge on." : "No bond hedge.";
+    const bond = c.bond_hedge && c.bond_hedge !== "off" ? (Number.isFinite(c.bond_ratio) ? `Bond hedge on: long 20-year Treasuries worth ${pct0(c.bond_ratio)} of the stock position.` : "Bond hedge on.") : "No bond hedge.";
     return c.menu_low && c.menu_high
       ? `Hold ${pct0(c.menu_low.gross)} of full size${c.menu_low.short ? ` with a ${pct0(c.menu_low.short)} Nasdaq-100 short` : ""}, or hold ${c.menu_high.gross >= 1 - 1e-9 ? "all of it" : pct0(c.menu_high.gross)} and short Nasdaq-100 futures worth ${pct0(c.menu_high.short)} of NAV. ${bond}`
       : `Hold ${pct0(c.size)} of full size. ${bond}`;

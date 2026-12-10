@@ -122,10 +122,11 @@ def _trade(a) -> None:
 def _download_when_fresh(bk, cache, wait_minutes: float, pause: float = 300.0, sleep=None, clock=None):
     """bk.download, waiting for the mirror when the only thing wrong is that it has not been refreshed yet (v0.47).
 
-    The mirror publishes the prior session's closes in the morning, New York time. A run that starts earlier gets a
-    pull that ends a session short; that is the one validation failure worth waiting for. Anything else (a name behind
-    the others, an unexplained jump, a disagreement with the second source) raises at once, and so does a pull that is
-    still short when the wait runs out."""
+    The mirror is rebuilt once a day at a time that moves. A run that starts before the rebuild gets a pull that ends a
+    session short, or (v0.52) one whose newest row was written while that session was still trading; those are the
+    validation failures worth waiting for. Anything else (a name behind the others, an unexplained jump, a
+    disagreement with the second source on a whole session) raises at once, and so does a pull that is still short
+    when the wait runs out."""
     import time as _time
     from pathlib import Path as _P
     sleep, clock = sleep or _time.sleep, clock or _time.monotonic
@@ -136,14 +137,50 @@ def _download_when_fresh(bk, cache, wait_minutes: float, pause: float = 300.0, s
         except ValueError as exc:
             v = dict(bk.LAST_VALIDATION)
             behind = bool(v.get("asof") and v.get("expected_asof") and v["asof"] < v["expected_asof"])
-            if not behind or clock() >= deadline:
+            partial = (v.get("published") or {}).get("verdict") == "partial"      # v0.52: a newest row written before its session closed is not published yet either
+            if not (behind or partial) or clock() >= deadline:
                 raise
-            print(f"prices end {v['asof']}, the last completed session is {v['expected_asof']}: waiting for the mirror ({exc})"[:300], flush=True)
+            print((f"prices end {v['asof']}, the last completed session is {v['expected_asof']}" if behind else f"the {v['asof']} row is part of a session")
+                  + f": waiting for the mirror ({exc})"[:300], flush=True)
             if cache:                           # the day's cache would answer the next try with the same short pull
                 for f in _P(cache).glob("*.csv"):
                     f.unlink(missing_ok=True)
                 (_P(cache) / "cross_check.json").unlink(missing_ok=True)
             sleep(min(pause, max(1.0, deadline - clock())))
+
+
+def _whole_session(flagged: list, prices, live_path, bk, ledger, build=None) -> list:
+    """For each flagged entry, the call the same engine makes on that session once the mirror holds all of it (v0.52):
+    the size, the binding limit and the bond hedge, beside what was logged. Computed once, when the prices in hand
+    run past the entry's date (a later rebuild rewrote that row) or end on it as a whole session, and then carried
+    in live.json. Never raises: the live record does not wait on a footnote."""
+    import json as _j
+    import pandas as pd
+    try:
+        kept = {f["seq"]: f["whole"] for f in _j.loads(live_path.read_text()).get("flagged") or [] if isinstance(f.get("whole"), dict)}
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
+        kept = {}
+    v = getattr(prices, "validation", None) or {}
+    newest = v.get("asof")
+    out = []
+    for f in flagged:
+        f = dict(f)
+        day = f["data_asof"]
+        if f["seq"] in kept:
+            f["whole"] = kept[f["seq"]]
+        elif newest and (newest > day or (newest == day and (v.get("published") or {}).get("verdict") == "whole")):
+            try:
+                cut = {}
+                for k, df in prices.items():
+                    d = pd.to_datetime(df.iloc[:, 0], errors="coerce")
+                    cut[k] = df.loc[(d <= pd.Timestamp(day)).to_numpy()]
+                o = (build or bk.build)(cut)
+                f["whole"] = {"size": round(float(o["size"]), 4), "binding": o["binding"], **ledger.bond_call(o), "asof": o.get("asof"),
+                              "computed_utc": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ")}
+            except Exception as exc:  # noqa: BLE001
+                f["whole_error"] = f"{type(exc).__name__}: {exc}"[:200]
+        out.append(f)
+    return out
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -707,7 +744,11 @@ def main(argv: list[str] | None = None) -> None:
         broken = ledger.continuity(_P(a.out) / "live.json", ledger.PATH)
         if broken:
             raise SystemExit(f"refusing to write live.json: {broken}. The file in {a.out} is left as it was; compare ledger/calls.jsonl with git's history.")
-        L = track.live_record(ledger.read(ledger.PATH), bk.download(a.cache), bk.treasury())
+        rows, prices = ledger.read(ledger.PATH), bk.download(a.cache)
+        L = track.live_record(rows, prices, bk.treasury())
+        fl = ledger.flagged(rows)
+        if fl:                                           # v0.52: entries sized on part of a session, and what the whole session gives
+            L["flagged"] = _whole_session(fl, prices, _P(a.out) / "live.json", bk, ledger)
         L["ledger"] = {"ok": True, "entries": v["entries"], "head": v.get("head")}
         L["ledger_head"], L["ledger_entries"] = v.get("head"), v["entries"]
         p = jsonout.write(L, a.out, "live.json")

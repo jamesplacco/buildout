@@ -29,6 +29,11 @@ def day(iso: str | None) -> str:
     return f"{MONTHS[int(m) - 1]} {int(d)}, {y}"
 
 
+def month(iso: str) -> str:
+    y, m, _ = iso[:10].split("-")
+    return f"{MONTHS[int(m) - 1]} {y}"
+
+
 def pct(v, d: int = 0) -> str:
     return "n/a" if v is None else f"{v * 100:.{d}f}%"
 
@@ -74,7 +79,10 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
     add("## Recommendation")
     add("")
     alt = f", or hold all of it and short Nasdaq-100 futures worth **{pct(full['short'])} of NAV**" if full and full.get("short") else ""
-    add(f"Hold **{pct(size)} of full size** in the nine-stock AI book and the rest in cash{alt}. {'No bond hedge.' if bond_off else 'With the bond hedge.'}")
+    bond = ("No bond hedge." if bond_off else
+            f"Bond hedge on: long 20-year Treasuries worth {pct(c['bond_ratio'])} of the stock position, for as long as bonds move opposite to stocks."
+            if isinstance(c.get("bond_ratio"), (int, float)) else "Bond hedge on.")
+    add(f"Hold **{pct(size)} of full size** in the nine-stock AI book and the rest in cash{alt}. {bond}")
     add("")
     add(f"The size is set by {LIMIT.get(B['binding'], B['binding'])}. Fully invested, the book would lose about {pct(B['at_full']['drawdown95'])} in a one-in-twenty year, "
         f"against a limit of {pct(L['max_drawdown'])}. Volatility ({pct(R['vol'])} against {pct(L['vol_target'])}) and the loss in a bad month "
@@ -82,6 +90,15 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
     if call_row:
         add("")
         add(f"Ledger entry {call_row.get('seq')}, made on the {day(call_row.get('data_asof'))} close, in force from {day(call_row.get('effective_from'))}.")
+        fl = next((f for f in LV.get("flagged") or [] if f.get("seq") == call_row.get("seq")), None)
+        if fl:                                           # v0.52: this entry was sized on part of a session; say so where the call is stated
+            w = fl.get("whole") or {}
+            add("")
+            add(f"**This entry is flagged.** It was {fl['why']}. It stays in the ledger as written. "
+                + (f"On the whole session the same engine gives {pct(w['size'], 1)} of full size with the bond hedge {w.get('bond_hedge', 'off')} "
+                   f"(logged: {pct(fl['size'], 1)}, bond hedge {fl.get('bond_hedge', 'off')})." if w.get("size") is not None else
+                   "What the whole session gives is computed by the next daily run.")
+                + " From v0.52 a row for a session that has not closed is dropped before the call is sized.")
     add("")
     add("## What this is")
     add("")
@@ -147,12 +164,17 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
         add("### Did the limits hold")
         add("")
         yes = lambda ok, t: ("Yes" if ok else "No") + (": " + t if t else "")  # noqa: E731
-        add(table(["Limit", "Limit", "Realized, typical", "Realized, worst", "Held?"], [
+        add(table(["Measure", "Limit", "Realized, typical", "Realized, worst", "Held?"], [
             ["Volatility, over a year", pct(K["vol"]["limit"]), pct(K["vol"]["median_year"]), pct(K["vol"]["worst_year"]), yes(K["vol"]["held"], "no window over" if K["vol"]["held"] else f"over in {pct(K['vol']['share_above'])} of windows")],
             ["Loss in a bad month (average of the worst 5%)", pct(K["month"]["limit"]), pct(K["month"]["realized"]), f"{pct(K['month']['worst'])} (the single worst)", yes(K["month"]["held"], "the limit is on the average")],
             ["Loss in a bad year (peak to trough)", pct(K["drawdown"]["limit"]), pct(K["drawdown"]["median_year"]), pct(K["drawdown"]["worst_year"]), yes(K["drawdown"]["held"], "no window over" if K["drawdown"]["share_above"] == 0 else f"over in {pct(K['drawdown']['share_above'])} of windows")]]))
         add("")
         u = K["budget_used"]
+        eps = sorted(K["vol"].get("episodes") or [], key=lambda e: e["from"])
+        if eps:
+            add("Volatility was over its limit in the one-year windows ending "
+                + "; ".join(f"{month(e['from'])} to {month(e['to'])} (peak {pct(e['peak'], 1)})" if month(e["from"]) != month(e["to"]) else f"{month(e['from'])} (peak {pct(e['peak'], 1)})" for e in eps[:4]) + ".")
+            add("")
         add(f"{'All three limits held' if K['held'] else ['None', 'One', 'Two'][K['held_count']] + ' of the three held'} over {K['years']:.1f} years, out of sample. "
             f"At its worst the rule used {pct(u['vol'])} of the volatility limit, {pct(u['month'])} of the bad-month limit and {pct(u['drawdown'])} of the bad-year limit. "
             "The sample is a strong market for these stocks; a weaker one would use more.")
@@ -163,6 +185,13 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
     if LV.get("calls"):
         add(f"**Live record.** {LV['calls']} calls logged since {day(LV.get('first_effective') or LV.get('first_call'))}; "
             f"{spct(LV.get('total'))} over {LV.get('marked_days', 0)} trading days. Too short to judge, and the only part of the record that cannot be flattered.")
+        cv = LV.get("coverage") or {}
+        if cv.get("sessions"):
+            missed = cv.get("missed") or []
+            add("")
+            add(f"**Reliability.** A call was logged on {cv['called']} of the {cv['sessions']} closes since {day(cv['from'])}"
+                + (f"; none on {', '.join(day(d).rsplit(',', 1)[0] for d in missed[:8])}{' and ' + str(len(missed) - 8) + ' more' if len(missed) > 8 else ''}. "
+                   "On a missed close the call before it stayed in force; the cause of each is in the failure log." if missed else "."))
         add("")
     add("## What would hurt")
     add("")
@@ -182,8 +211,19 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
     add("## What would change the call")
     add("")
     add("- **Size up** when the book's measured risk falls back inside its limits.")
-    add("- **Bonds return** as the hedge when they move opposite to stocks again and inflation cools.")
+    add("- **Bonds return** as the hedge when they move opposite to stocks again and inflation cools." if bond_off else
+        "- **The bond hedge comes off** when bonds stop moving opposite to stocks (the 63-day correlation the call reads).")
     add("- **The rule itself is reworked** if a limit is breached in more than one in twenty one-year windows, or if the comparison with the constant-exposure benchmark turns distinguishably negative.")
+    Kc = (EV or {}).get("calibration") or {}
+    if Kc.get("vol") and Kc["vol"].get("share_above", 0) > 0.05:          # v0.52: the test above, applied; the memo does not move its own line
+        kv = Kc["vol"]
+        add(f"- **By that test the volatility limit is due for rework.** Realized volatility was over {pct(kv['limit'])} in {pct(kv['share_above'])} of one-year windows, "
+            f"at worst {pct(kv['worst_year'], 1)}. The record sets the size once a month and the live call sets it every day, so the record cannot show whether "
+            f"the daily call would have stayed inside; that test has not been run. Until it has, read {pct(kv['limit'])} as a target the rule has overshot by up to "
+            f"{pct(kv['worst_year'] / kv['limit'] - 1)}, not as a ceiling.")
+    if Kc.get("drawdown") and Kc["drawdown"].get("share_above", 0) > 0.05:
+        kd = Kc["drawdown"]
+        add(f"- **By that test the bad-year limit is due for rework.** The fall inside a year was over {pct(kd['limit'])} in {pct(kd['share_above'])} of one-year windows, at worst {pct(kd['worst_year'], 1)}.")
     add("")
     add("## Limitations")
     add("")
@@ -209,6 +249,19 @@ def load(root: Path = ROOT) -> tuple[dict, dict, dict | None]:
     row = json.loads(lines[-1]) if lines else None
     if row and row.get("data_asof") != B.get("asof"):            # the memo's call is the book's; a ledger entry for another day is not cited as it
         row = None
+    # v0.52: the live record's own file is the newer one (coverage, flagged entries); the ledger names the flagged
+    # entries even before a run has written them there
+    lp = root / "site" / "data" / "live.json"
+    if lp.exists():
+        lv = json.loads(lp.read_text())
+        if lv.get("calls", 0) >= (T.get("live") or {}).get("calls", 0):
+            T["live"] = {**(T.get("live") or {}), **lv}
+    if lines and not (T.get("live") or {}).get("flagged"):
+        sys.path.insert(0, str(root))
+        from buildout import ledger
+        fl = ledger.flagged([json.loads(ln) for ln in lines])
+        if fl:
+            T.setdefault("live", {})["flagged"] = fl
     return B, T, row
 
 

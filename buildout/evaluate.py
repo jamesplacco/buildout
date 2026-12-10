@@ -117,6 +117,26 @@ def timing(decisions: pd.DataFrame, hold: pd.Series) -> dict:
             "size_min": float(a[:, 0].min()), "size_max": float(a[:, 0].max()), "size_mean": float(a[:, 0].mean())}
 
 
+def _runs(over: pd.Series, value: pd.Series, most: int = 6) -> list[dict]:
+    """The stretches in which `over` is true: the first and last window-end date, how many windows, and the peak of
+    `value` with its date (v0.52). Says when a limit was exceeded, not only how often."""
+    out, start, prev = [], None, None
+    for t, flag in over.items():
+        if flag and start is None:
+            start = t
+        if not flag and start is not None:
+            out.append((start, prev))
+            start = None
+        prev = t
+    if start is not None:
+        out.append((start, prev))
+    rows = []
+    for a, b in out:
+        seg = value.loc[a:b]
+        rows.append({"from": str(a.date()), "to": str(b.date()), "windows": int(len(seg)), "peak": float(seg.max()), "peak_date": str(seg.idxmax().date())})
+    return sorted(rows, key=lambda r: -r["peak"])[:most]
+
+
 def calibration(net: pd.Series, limits: dict) -> dict:
     """The rule's realized risk against its three limits, out of sample. Windows overlap, so the number of
     independent years is the span in years, not the count of windows."""
@@ -126,7 +146,8 @@ def calibration(net: pd.Series, limits: dict) -> dict:
         return out
     rv = (x.rolling(YEAR).std(ddof=1) * math.sqrt(YEAR)).dropna()
     out["vol"] = {"limit": float(limits["vol"]), "realized": float(x.std(ddof=1) * math.sqrt(YEAR)), "worst_year": float(rv.max()), "median_year": float(rv.median()),
-                  "share_above": float((rv > limits["vol"] + 1e-12).mean()), "windows": int(len(rv))}
+                  "share_above": float((rv > limits["vol"] + 1e-12).mean()), "windows": int(len(rv)),
+                  "episodes": _runs(rv > limits["vol"] + 1e-12, rv)}        # v0.52: window-end dates of each stretch over the limit
     m = ((1 + x).rolling(MONTH).apply(np.prod, raw=True) - 1).dropna()
     k = max(1, int(math.floor(len(m) * 0.05)))
     worst = np.sort(m.to_numpy())[:k]
