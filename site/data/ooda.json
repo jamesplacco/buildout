@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "as_of": "2026-12-08",
+ "as_of": "2026-12-10",
  "observe": {
   "readings": {
    "oil": 1.882143,
@@ -67,7 +67,7 @@
    "brain": "brain.json",
    "fundamentals": "TTM through each company's latest report, collected Oct 21, 2026",
    "prices": "Oct 26, 2026 close (StockTitan rankings, data through Oct 26)",
-   "report": "2026-12-07"
+   "report": "2026-12-09"
   }
  },
  "orient": {
@@ -197,10 +197,10 @@
    "NVDA": {
     "verdict": {
      "code": "extreme",
-     "text": "The price needs about 24% a year of revenue growth for ten years (22% real). Only 0.3% of companies this size ever did that."
+     "text": "The price needs about 22% a year of revenue growth for ten years (19% real). Only 0.4% of companies this size ever did that."
     },
-    "implied_growth": 0.243516,
-    "p_achieve": 0.002805,
+    "implied_growth": 0.218249,
+    "p_achieve": 0.0042,
     "quality": "low",
     "flags": [
      {
@@ -211,19 +211,19 @@
      {
       "key": "accruals",
       "grade": "red",
-      "text": "accruals are 18.3% of assets: earnings ahead of cash"
+      "text": "accruals are 21.0% of assets: earnings ahead of cash"
      }
     ],
     "why": [
      {
       "driver": "base_rate",
-      "points": 20.657795,
-      "text": "Outside view: only 0.3% of companies with sales above $50 billion grew at least 22% a year in real terms for a decade."
+      "points": 18.13114,
+      "text": "Outside view: only 0.4% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.077693,
-      "text": "Margins: if the steady-state free cash flow margin settled a third lower (27% instead of 41%), the growth required rises 5.1 points."
+      "points": 4.974201,
+      "text": "Margins: if the steady-state free cash flow margin settled a third lower (27% instead of 41%), the growth required rises 5.0 points."
      },
      {
       "driver": "crowding",
@@ -231,10 +231,10 @@
       "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      }
     ],
-    "pe": 27.063459,
-    "ev_sales": 17.13337,
-    "owner_fcf_yield": 0.022943,
-    "price_to_p90_value": 2.510625
+    "pe": 23.071211,
+    "ev_sales": 14.344394,
+    "owner_fcf_yield": 0.027021,
+    "price_to_p90_value": 2.118012
    },
    "MSFT": {
     "verdict": {
@@ -621,20 +621,20 @@
    }
   },
   "hedges": {
-   "equity": 0.446378,
+   "equity": 0.470103,
    "on": [],
    "current": {
-    "ce": 0.003247,
-    "worst": -0.142831,
+    "ce": 0.002685,
+    "worst": -0.15098,
     "cost_bp": 0.0,
     "rets": [
-     0.045541,
-     0.055138,
-     0.112051,
-     -0.062036,
-     -0.109352,
-     -0.09797,
-     -0.142831
+     0.047403,
+     0.05751,
+     0.117448,
+     -0.065892,
+     -0.115723,
+     -0.103735,
+     -0.15098
     ]
    },
    "advisor": {
@@ -645,11 +645,11 @@
        "degross",
        "trend"
       ],
-      "ce": 0.008476,
-      "worst": -0.071255,
-      "cost_bp": -35.260484,
+      "ce": 0.008293,
+      "worst": -0.075601,
+      "cost_bp": -37.13458,
       "meets": true,
-      "all_in_bp": -20.260484
+      "all_in_bp": -22.13458
      },
      {
       "on": [
@@ -658,22 +658,22 @@
        "gold",
        "trend"
       ],
-      "ce": 0.008741,
-      "worst": -0.070075,
-      "cost_bp": -37.703216,
+      "ce": 0.00856,
+      "worst": -0.074421,
+      "cost_bp": -39.577311,
       "meets": true,
-      "all_in_bp": -17.703216
+      "all_in_bp": -19.577311
      },
      {
       "on": [
        "collar",
        "trend"
       ],
-      "ce": 0.006716,
-      "worst": -0.095226,
-      "cost_bp": -26.809125,
+      "ce": 0.006387,
+      "worst": -0.100845,
+      "cost_bp": -28.234031,
       "meets": true,
-      "all_in_bp": -16.809125
+      "all_in_bp": -18.234031
      }
     ],
     "best_growth": [
@@ -685,11 +685,11 @@
        "gold",
        "trend"
       ],
-      "ce": 0.009929,
-      "worst": -0.020675,
-      "cost_bp": -38.407261,
+      "ce": 0.009836,
+      "worst": -0.024021,
+      "cost_bp": -40.281356,
       "meets": true,
-      "all_in_bp": -13.407261
+      "all_in_bp": -15.281356
      },
      {
       "on": [
@@ -698,11 +698,11 @@
        "degross",
        "trend"
       ],
-      "ce": 0.009675,
-      "worst": -0.021455,
-      "cost_bp": -35.964529,
+      "ce": 0.009582,
+      "worst": -0.025201,
+      "cost_bp": -37.838625,
       "meets": true,
-      "all_in_bp": -15.964529
+      "all_in_bp": -17.838625
      },
      {
       "on": [
@@ -713,11 +713,11 @@
        "trend",
        "vix_calls"
       ],
-      "ce": 0.00956,
-      "worst": -0.017655,
-      "cost_bp": -33.937319,
+      "ce": 0.009532,
+      "worst": -0.021991,
+      "cost_bp": -36.336159,
       "meets": true,
-      "all_in_bp": -3.937319
+      "all_in_bp": -6.336159
      }
     ],
     "best_worst_case": [
@@ -730,11 +730,11 @@
        "put_spread",
        "vix_calls"
       ],
-      "ce": 0.005232,
-      "worst": -0.002452,
-      "cost_bp": 9.994238,
+      "ce": 0.005072,
+      "worst": -0.006081,
+      "cost_bp": 9.344414,
       "meets": true,
-      "all_in_bp": 39.994238
+      "all_in_bp": 39.344414
      },
      {
       "on": [
@@ -744,11 +744,11 @@
        "put_spread",
        "vix_calls"
       ],
-      "ce": 0.004988,
-      "worst": -0.003232,
-      "cost_bp": 12.43697,
+      "ce": 0.004827,
+      "worst": -0.006861,
+      "cost_bp": 11.787146,
       "meets": true,
-      "all_in_bp": 37.43697
+      "all_in_bp": 36.787146
      },
      {
       "on": [
@@ -760,15 +760,15 @@
        "put_spread",
        "vix_calls"
       ],
-      "ce": 0.006337,
-      "worst": -0.003245,
-      "cost_bp": -1.598472,
+      "ce": 0.006243,
+      "worst": -0.006917,
+      "cost_bp": -2.864449,
       "meets": true,
-      "all_in_bp": 33.401528
+      "all_in_bp": 32.135551
      }
     ]
    },
-   "meets_limit": 511,
+   "meets_limit": 508,
    "combinations": 512,
    "loss_limit": 0.15
   },
@@ -850,12 +850,12 @@
     "verdict": "extreme",
     "quality": "low",
     "frameworks": {
-     "outside_view": "Only 0.3% of companies with sales above $50 billion achieved the 24% a year the price requires.",
+     "outside_view": "Only 0.4% of companies with sales above $50 billion achieved the 22% a year the price requires.",
      "inside_view": "Revenue grew 83% last year. Accounting quality low: operating cash flow is 70% of net income.",
-     "pre_mortem": "Most likely way this goes wrong: Outside view: only 0.3% of companies with sales above $50 billion grew at least 22% a year in real terms for a decade.",
-     "margin_of_safety": "Price is 2.51x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "pre_mortem": "Most likely way this goes wrong: Outside view: only 0.4% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade.",
+     "margin_of_safety": "Price is 2.12x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
-     "kill_criteria": "Reverse if revenue growth stays above 24% for four quarters with clean cash conversion."
+     "kill_criteria": "Reverse if revenue growth stays above 22% for four quarters with clean cash conversion."
     }
    },
    {
@@ -948,7 +948,7 @@
     "from": 0.14,
     "to": 0.07,
     "confidence": "medium",
-    "kill": "Reverse if revenue growth stays above 24% for four quarters with clean cash conversion.",
+    "kill": "Reverse if revenue growth stays above 22% for four quarters with clean cash conversion.",
     "door": "two-way"
    },
    {
@@ -1023,7 +1023,7 @@
     "information_nats": 0.007143
    }
   ],
-  "review_by": "2026-12-22",
+  "review_by": "2026-12-24",
   "note": "Proposals for a person to review; the engine places no orders."
  },
  "valuation": {
@@ -1033,33 +1033,33 @@
     "name": "Nvidia",
     "market_cap": 5220,
     "quality": {
-     "op_margin": 0.65214,
-     "net_margin": 0.636631,
-     "core_net_income": 162.01478,
+     "op_margin": 0.660819,
+     "net_margin": 0.62535,
+     "core_net_income": 196.05298,
      "nonoperating_share": null,
-     "cash_conversion": 0.696599,
-     "accruals": 0.18272,
-     "fcf": 127.006,
-     "fcf_margin": 0.419203,
-     "sbc_to_revenue": 0.0239,
-     "owner_fcf": 119.765,
-     "owner_fcf_margin": 0.395303,
-     "growth_capex": 3.667,
-     "steady_fcf": 123.432,
-     "steady_fcf_margin": 0.407407,
+     "cash_conversion": 0.702138,
+     "accruals": 0.210424,
+     "fcf": 148.723,
+     "fcf_margin": 0.411056,
+     "sbc_to_revenue": 0.021213,
+     "owner_fcf": 141.048,
+     "owner_fcf_margin": 0.389843,
+     "growth_capex": 5.95,
+     "steady_fcf": 146.998,
+     "steady_fcf_margin": 0.406288,
      "steady_basis": "cash",
-     "steady_fcf_cash": 123.432,
-     "steady_cash_margin": 0.407407,
-     "working_capital_lift": -0.127349,
-     "capex_to_da": 1.994576,
-     "capex_norm_ebit": 193.912,
-     "capex_norm_margin": 0.640037,
-     "depreciation_drag": 0.01856,
-     "interest_cover": 425.81681,
-     "net_debt": -29.103,
-     "net_debt_to_ebitda": -0.1446,
-     "roic": 0.810556,
-     "roe": 0.84233,
+     "steady_fcf_cash": 146.998,
+     "steady_cash_margin": 0.406288,
+     "working_capital_lift": -0.135583,
+     "capex_to_da": 2.420048,
+     "capex_norm_ebit": 233.139,
+     "capex_norm_margin": 0.644374,
+     "depreciation_drag": 0.024886,
+     "interest_cover": 298.48814,
+     "net_debt": -30.098,
+     "net_debt_to_ebitda": -0.123718,
+     "roic": 0.985756,
+     "roe": 0.988087,
      "flags": [
       {
        "key": "cash_conversion",
@@ -1069,7 +1069,7 @@
       {
        "key": "accruals",
        "grade": "red",
-       "text": "accruals are 18.3% of assets: earnings ahead of cash"
+       "text": "accruals are 21.0% of assets: earnings ahead of cash"
       }
      ],
      "quality_grade": "low"
@@ -1084,36 +1084,36 @@
      "years": 10,
      "cost_of_debt_spread": 0.012
     },
-    "ev": 5190.897,
-    "discount_rate": 0.133721,
-    "m0": 0.395303,
-    "m_star": 0.407407,
-    "pe": 27.063459,
-    "ev_sales": 17.13337,
-    "ev_ebit": 26.272514,
-    "fcf_yield": 0.024331,
-    "owner_fcf_yield": 0.022943,
-    "implied_growth": 0.243516,
-    "implied_real_pct": 21.851578,
-    "terminal_share": 0.595126,
+    "ev": 5189.902,
+    "discount_rate": 0.133736,
+    "m0": 0.389843,
+    "m_star": 0.406288,
+    "pe": 23.071211,
+    "ev_sales": 14.344394,
+    "ev_ebit": 21.706988,
+    "fcf_yield": 0.028491,
+    "owner_fcf_yield": 0.027021,
+    "implied_growth": 0.218249,
+    "implied_real_pct": 19.324923,
+    "terminal_share": 0.577163,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.002805,
-    "p_at_or_below": 0.997195,
+    "p_achieve": 0.0042,
+    "p_at_or_below": 0.9958,
     "own_growth": 0.8338,
     "verdict": {
      "code": "extreme",
-     "text": "The price needs about 24% a year of revenue growth for ten years (22% real). Only 0.3% of companies this size ever did that."
+     "text": "The price needs about 22% a year of revenue growth for ten years (19% real). Only 0.4% of companies this size ever did that."
     },
     "why": [
      {
       "driver": "base_rate",
-      "points": 20.657795,
-      "text": "Outside view: only 0.3% of companies with sales above $50 billion grew at least 22% a year in real terms for a decade."
+      "points": 18.13114,
+      "text": "Outside view: only 0.4% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.077693,
-      "text": "Margins: if the steady-state free cash flow margin settled a third lower (27% instead of 41%), the growth required rises 5.1 points."
+      "points": 4.974201,
+      "text": "Margins: if the steady-state free cash flow margin settled a third lower (27% instead of 41%), the growth required rises 5.0 points."
      },
      {
       "driver": "crowding",
@@ -1123,7 +1123,7 @@
      {
       "driver": "quality_accruals",
       "points": 3.0,
-      "text": "Accounting: accruals are 18.3% of assets: earnings ahead of cash."
+      "text": "Accounting: accruals are 21.0% of assets: earnings ahead of cash."
      },
      {
       "driver": "quality_cash_conversion",
@@ -1134,22 +1134,22 @@
     "why_right": [
      {
       "driver": "momentum",
-      "points": 59.028422,
-      "text": "Momentum: revenue grew 83% last year; the price only needs it to average 24%. It already assumes a slowdown."
+      "points": 61.555077,
+      "text": "Momentum: revenue grew 83% last year; the price only needs it to average 22%. It already assumes a slowdown."
      },
      {
       "driver": "margin_expansion",
-      "points": 4.797796,
-      "text": "Margins: if the steady-state free cash flow margin rose to 60% from 41% (mix shift, operating leverage), the growth required falls 4.8 points."
+      "points": 4.743544,
+      "text": "Margins: if the steady-state free cash flow margin rose to 60% from 41% (mix shift, operating leverage), the growth required falls 4.7 points."
      },
      {
       "driver": "discount_rate",
-      "points": 1.980206,
-      "text": "Rates: 60% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.0 points. A buyer here is partly betting on rates or the risk premium falling."
+      "points": 1.927327,
+      "text": "Rates: 58% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 1.9 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 2079.163849,
-    "price_to_p90_value": 2.510625
+    "value_at_p90_growth": 2464.574887,
+    "price_to_p90_value": 2.118012
    },
    "MSFT": {
     "ticker": "MSFT",
@@ -3613,7 +3613,7 @@
    ],
    "door": "two-way",
    "note": "Pays as the VIX rises past 25, capped at 15 points; decays in calm quarters.",
-   "price": 3.404122
+   "price": 2.90813
   },
   {
    "id": "beta_short",

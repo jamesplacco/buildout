@@ -1,0 +1,177 @@
+{
+ "schema": 1,
+ "version": "v0.51",
+ "date": "2026-12-10",
+ "base": "55fc344fa9c047ddbc75f6473c375fadbcfa72ef",
+ "asof": "2026-12-09",
+ "computed_utc": "2026-12-10T02:05:48Z",
+ "same_inputs": "one pull of every candidate's prices and one Treasury file, both runs",
+ "reason": "Cash is now the 3-month Treasury bill; the 2-year yield stood in for it before.",
+ "policies": {
+  "hold": {
+   "sharpe": [
+    0.865357,
+    0.864883
+   ],
+   "cagr": [
+    0.293589,
+    0.293589
+   ],
+   "maxdd": [
+    0.515011,
+    0.515011
+   ],
+   "turnover": [
+    3.607772,
+    3.607772
+   ],
+   "gross_maxdd": [
+    0.514205,
+    0.514205
+   ]
+  },
+  "call": {
+   "sharpe": [
+    0.761293,
+    0.769406
+   ],
+   "cagr": [
+    0.147977,
+    0.149579
+   ],
+   "maxdd": [
+    0.232519,
+    0.23207
+   ],
+   "turnover": [
+    2.329862,
+    2.327786
+   ],
+   "gross_maxdd": [
+    0.231744,
+    0.231305
+   ]
+  },
+  "call_short": {
+   "sharpe": [
+    0.865452,
+    0.889731
+   ],
+   "cagr": [
+    0.153068,
+    0.156915
+   ],
+   "maxdd": [
+    0.240599,
+    0.241609
+   ],
+   "turnover": [
+    4.366437,
+    4.393329
+   ],
+   "gross_maxdd": [
+    0.238094,
+    0.239022
+   ]
+  },
+  "call_simple": {
+   "sharpe": [
+    0.850754,
+    0.857698
+   ],
+   "cagr": [
+    0.16287,
+    0.164327
+   ],
+   "maxdd": [
+    0.200355,
+    0.20163
+   ],
+   "turnover": [
+    3.012567,
+    3.015494
+   ],
+   "gross_maxdd": [
+    0.199513,
+    0.200798
+   ]
+  },
+  "bond30": {
+   "sharpe": [
+    0.83788,
+    0.837277
+   ],
+   "cagr": [
+    0.281279,
+    0.281222
+   ],
+   "maxdd": [
+    0.559869,
+    0.558656
+   ],
+   "turnover": [
+    3.639588,
+    3.639561
+   ],
+   "gross_maxdd": [
+    0.559112,
+    0.557896
+   ]
+  },
+  "product": {
+   "sharpe": [
+    0.808151,
+    0.805372
+   ],
+   "cagr": [
+    0.083935,
+    0.083912
+   ],
+   "maxdd": [
+    0.093837,
+    0.093789
+   ],
+   "turnover": [
+    1.68274,
+    1.68273
+   ],
+   "gross_maxdd": [
+    0.093633,
+    0.093584
+   ]
+  },
+  "vm_rule": {
+   "sharpe": [
+    0.822049,
+    0.819456
+   ],
+   "cagr": [
+    0.190414,
+    0.189974
+   ],
+   "maxdd": [
+    0.30221,
+    0.302575
+   ],
+   "turnover": [
+    6.251349,
+    6.251342
+   ],
+   "gross_maxdd": [
+    0.300415,
+    0.300782
+   ]
+  }
+ },
+ "max_sharpe_move": 0.02427900000000005,
+ "max_sharpe_move_unhedged": 0.008113000000000037,
+ "max_maxdd_move": 0.0012749999999999984,
+ "max_gross_maxdd_move": 0.0012850000000000084,
+ "live_rule": {
+  "months": 107,
+  "fallbacks": 2,
+  "high_end_below_full_size": 13,
+  "high_end_max_total_gross": 2.0,
+  "total_gross_limit": 2.0
+ }
+}
