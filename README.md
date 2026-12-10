@@ -37,8 +37,9 @@ Figures are as of Nov 19, 2026. The site carries the current run.
   risk than holding in full. The same trade-off held on baskets other people chose (the Nasdaq-100, a semiconductor
   fund, an AI theme fund).
 - **What the rule adds is measured, not assumed.** The record is compared with a constant share of the book at the
-  same average exposure, with a bootstrap interval, and the realized risk is set beside each limit
-  (`buildout/evaluate.py`). The current numbers are in the [memo](docs/MEMO.md).
+  same average exposure, with a bootstrap interval, and the realized risk is set beside each limit, for the rule
+  sized once a month (the record) and at every close (the live call) (`buildout/evaluate.py`). The current
+  numbers are in the [memo](docs/MEMO.md).
 - **The stocks were picked with hindsight.** The simulation chooses nine each January from a candidate list of
   sixteen, but that list was written in 2026. The index short looks best only because these nine beat the index by
   about 8% a year. Do not count on that repeating.

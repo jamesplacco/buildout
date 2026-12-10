@@ -208,8 +208,8 @@ def test_the_daily_run_writes_the_memo_and_the_restatement_once():
 
 def test_the_pages_draw_the_evaluation_from_the_record():
     boot, desk, book, body = (SRC / "boot.js").read_text(), (SRC / "trackdesk.js").read_text(), (SRC / "book.js").read_text(), (SRC / "body.html").read_text()
-    assert '"book_hedges", "cost", "evaluation"].forEach' in boot, "the day's evaluation replaces the snapshot's"
-    assert 'track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-surv-t"],' in boot and 'book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],' in boot
+    assert '"book_hedges", "cost", "evaluation"' in boot, "the day's evaluation replaces the snapshot's"
+    assert 'track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-cad-t", "tr-surv-t"],' in boot and 'book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],' in boot
     assert 'guard("Evaluation", renderEvaluation, $("#tr-tiles"))' in boot and 'guard("Stress", renderBriefStress, $("#bk-tiles"))' in boot
     assert 'mf.data["restatement_v051.json"] ? loadJSON("data/restatement_v051.json")' in boot and "T.restated.revised3 = rs3" in boot
     assert "Revised a third time ${isoNice(RS.revised3.date)}" in desk

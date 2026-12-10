@@ -100,7 +100,8 @@ def test_every_daily_data_step_has_a_limit_and_never_blocks_the_rest():
     for s in data:
         # v0.47: the book step may wait up to 110 minutes for the price mirror's morning refresh (--wait-minutes); the
         # record step rebuilds the walk-forward (about three minutes on a runner's four cores)
-        limit = 130 if s.get("id") == "ledger" else 25 if s.get("id") == "record" else 20
+        # v0.53: the record step also sizes the rule at every close (about ten minutes on four cores, inside a 20-minute budget)
+        limit = 130 if s.get("id") == "ledger" else 55 if s.get("id") == "record" else 20
         assert s.get("continue-on-error") is True and 0 < s.get("timeout-minutes", 0) <= limit, s["name"]
     smoke = next(s for s in job["steps"] if s.get("name", "").startswith("Smoke test"))
     assert "pytest" in smoke["run"] and "tests/test_page.py" not in smoke["run"]

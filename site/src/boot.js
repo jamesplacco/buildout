@@ -95,7 +95,7 @@
   // lists anything else on the desk that the short page drops.
   const BRIEF_KEEP = {
     book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],
-    track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-surv-t"],
+    track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-cad-t", "tr-surv-t"],
     explained: ["hw-call-title", "hw-words-title", "hw-not-title"],
     desk: [],
   };
@@ -119,7 +119,7 @@
     "hw-not-title": "What this is not",
   };
   // the short label over each heading (the rail beside the page lists these)
-  const BRIEF_LABEL = { "tr-val-t": "The rule's value", "tr-cal-t": "The limits", "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
+  const BRIEF_LABEL = { "tr-val-t": "The rule's value", "tr-cal-t": "The limits", "tr-cad-t": "The cadence", "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
   const BRIEF_LEDE = {
     track: "A rule earns trust from calls made in advance. This page shows what is simulated, what is live, and where the simulation flatters itself.",
     explained: "The call comes from risk limits, not from a view on prices. Six steps, the terms they use, and what this is not.",
@@ -492,7 +492,7 @@
       const was = T.asof, keptPol = Object.keys(T.pit.policies).filter((k) => !tk.pit.policies[k]);
       const pit = Object.assign({}, tk.pit, { policies: Object.assign({}, tk.pit.policies), curve: Object.assign({}, tk.pit.curve) });
       keptPol.forEach((k) => { pit.policies[k] = T.pit.policies[k]; if (T.pit.curve && T.pit.curve[k] && !pit.curve[k]) pit.curve[k] = T.pit.curve[k]; });
-      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
+      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation", "cadence", "daily_rule"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
       T.policy_name = Object.assign({}, T.policy_name, tk.policy_name);
       T.pit = pit; T.asof = tk.asof;
       T.kept = { asof: was, policies: keptPol, blocks: ["universe", "deeprl", "deeprl_book", "vix", "alternatives", "restated", "regime_walk"].filter((k) => T[k] != null) };

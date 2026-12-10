@@ -47,7 +47,7 @@ def test_what_each_desk_keeps_exists_and_the_rest_is_hidden_not_deleted():
     boot, body, head = (SRC / "boot.js").read_text(), (SRC / "body.html").read_text(), (SRC / "head.html").read_text()
     keep = {k: json.loads("[" + v + "]") for k, v in re.findall(r"(\w+): \[([^\]]*)\]", _obj("BRIEF_KEEP", boot))}
     assert set(keep) == {"book", "track", "explained", "desk"}
-    made = {"hw-call-title", "bk-hold-t", "bk-hurt-t", "tr-val-t", "tr-cal-t"}          # written on the brief by explain.js renderBriefMethod and book.js renderBriefHoldings
+    made = {"hw-call-title", "bk-hold-t", "bk-hurt-t", "tr-val-t", "tr-cal-t", "tr-cad-t"}          # written on the brief by explain.js renderBriefMethod and book.js renderBriefHoldings
     for v, ids in keep.items():
         for i in ids:
             assert i in made or f'id="{i}"' in body, (v, i)

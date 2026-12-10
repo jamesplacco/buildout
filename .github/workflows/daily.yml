@@ -253,7 +253,7 @@ jobs:
       - name: Walk-forward record and tear sheet (every candidate's prices; the PDF from the day's record)
         id: record
         if: always() && steps.ledger.outcome == 'success'
-        timeout-minutes: 25
+        timeout-minutes: 55      # v0.53: the record now also sizes the rule at every close (about ten minutes on four cores, inside its own 20-minute budget)
         continue-on-error: true
         # v0.47: the record on the page and the tear sheet were rebuilt by hand at each release and went stale between
         # releases (they read Nov 5 on Nov 18). They are now rebuilt from the day's prices: about three minutes.

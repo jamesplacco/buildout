@@ -415,9 +415,43 @@
         ["Loss in a bad month (average of the worst 5%)", tP(K.month.limit, 0), tP(K.month.realized, 0), `${tP(K.month.worst, 0)} (the single worst)`, yes(K.month.held, "the limit is on the average")],
         ["Loss in a bad year (peak to trough)", tP(K.drawdown.limit, 0), tP(K.drawdown.median_year, 0), tP(K.drawdown.worst_year, 0), yes(K.drawdown.held, K.drawdown.share_above === 0 ? "no window over" : `over in ${tP(K.drawdown.share_above, 0)} of windows, inside the one in twenty allowed`)]], 1);
       const U = K.budget_used;
-      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}${calEpisodes(K.vol)}. The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; until that is tested, read ${tP(K.vol.limit, 0)} as a target the rule has overshot by up to ${tP(K.vol.worst_year / K.vol.limit - 1, 0)}, not as a ceiling.`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
+      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}${calEpisodes(K.vol)}. ${T.cadence && T.cadence.daily ? "The record sets the size once a month and the live call sets it every day; the next section sizes the same rule every day." : `The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; until that is tested, read ${tP(K.vol.limit, 0)} as a target the rule has overshot by up to ${tP(K.vol.worst_year / K.vol.limit - 1, 0)}, not as a ceiling.`}`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
     }
-    // the list of sections beside the page was drawn before these two existed
+    // --- v0.53: the same rule sized at every close, which is how the live call is made (evaluate.cadence)
+    const CD = T.cadence;
+    if (CD && CD.daily && CD.monthly && CD.daily.calibration && CD.daily.calibration.vol && evalSection("tr-cad", "The cadence", "Does it hold when the rule is sized every day?", "tr-cal-t")) {
+      const Dy = CD.daily, Mo = CD.monthly, kd = Dy.calibration, km = Mo.calibration, V2 = CD.daily_vs_monthly || {}, RW = CD.rework || {};
+      const over = (k) => (k.vol.share_above === 0 ? "none" : tP(k.vol.share_above, k.vol.share_above < 0.01 ? 1 : 0));
+      const turns = (v) => (fin(v) ? `${v.toFixed(1)}x NAV` : "n/a");
+      $("#tr-cad-p").textContent = `The record above sets the size once a month and holds it. The live call sets it at every close. This is the same rule, the same days and the same costs, sized both ways${Dy.days_fell_back ? ` (on ${Dy.days_fell_back} days the daily rule could not size and the monthly size was held)` : ""}.`;
+      fillTable($("#tr-cad"), ["Sized", "Volatility, worst year", `Windows over ${tP(kd.vol.limit, 0)}`, "Bad month (worst 5%)", "Worst fall in a year", "Return a year", "Sharpe ratio", "Trading a year"], [
+        ["Once a month (the record)", tP(km.vol.worst_year, 1), over(km), tP(km.month.realized, 1), tP(km.drawdown.worst_year, 1), tS(Mo.cagr, 1), fx(Mo.sharpe, 2), turns(Mo.turnover_yr)],
+        ["Every day (the live call)", tP(kd.vol.worst_year, 1), over(kd), tP(kd.month.realized, 1), tP(kd.drawdown.worst_year, 1), tS(Dy.cagr, 1), fx(Dy.sharpe, 2), turns(Dy.turnover_yr)]], 1);
+      const volRead = RW.due
+        ? `Sizing every day does not bring volatility inside: it was over ${tP(kd.vol.limit, 0)} in ${over(kd)} of one-year windows, at worst ${tP(kd.vol.worst_year, 1)}${calEpisodes(kd.vol)}. A limit exceeded in more than one window in twenty is due for rework, and this one is.${CD.buffer && CD.buffer.size_multiple < 1 ? ` Every size ${tP(1 - CD.buffer.size_multiple, 0)} smaller would have kept every window inside. That number is read off this sample after the fact: a place to start a test, not a setting.` : ""}`
+        : kd.vol.share_above === 0
+          ? `Sized every day, the rule kept volatility inside ${tP(kd.vol.limit, 0)} in every one-year window (worst ${tP(kd.vol.worst_year, 1)}).${RW.monthly_due ? " The overshoot in the monthly record comes from holding a size for a month while volatility rises, not from the rule." : ""}`
+          : `Sized every day, volatility was over ${tP(kd.vol.limit, 0)} in ${over(kd)} of one-year windows, at worst ${tP(kd.vol.worst_year, 1)}${calEpisodes(kd.vol)}: inside the one window in twenty this page allows before a limit is reworked${RW.monthly_due ? ", where the monthly record is outside it" : ""}. Read ${tP(kd.vol.limit, 0)} as a target that has been overshot by up to ${tP(kd.vol.worst_year / kd.vol.limit - 1, 0)}, not as a ceiling.`;
+      const costRead = V2.cagr ? ` Daily sizing traded ${turns(Dy.turnover_yr)} a year against ${turns(Mo.turnover_yr)} and returned ${tS(Dy.cagr, 1)} a year against ${tS(Mo.cagr, 1)} after costs (difference ${pts(V2.cagr.diff)}, 95% interval ${ciTxt(V2.cagr, pts)}); the Sharpe ratio moved by ${sgn(V2.sharpe.diff)} (interval ${ciTxt(V2.sharpe, sgn)})${V2.sharpe.distinguishable ? "" : ", not distinguishable from zero"}.` : "";
+      $("#tr-cad-read").textContent = `${volRead}${costRead} The headline record on this page stays the monthly one until the daily one has been published for a while; they are the same rule.`;
+      // the size each version held: the monthly one moves in steps, the daily one moves with the risk
+      if (Array.isArray(CD.sizes) && CD.sizes.length > 50) {
+        let fig = $("#tr-cad-fig");
+        if (!fig) {
+          fig = h("figure", "panel chart"); fig.id = "tr-cad-fig"; fig.style.margin = "0";
+          const box = h("div", "svgbox"); box.id = "tr-cad-chart";
+          const cap = h("p", "prose"); cap.id = "tr-cad-cap";
+          fig.append(box);
+          $("#tr-cad-read").after(fig, cap);
+        }
+        const P = (i) => CD.sizes.map((r) => [Date.parse(r[0]), r[i]]);
+        xyChart($("#tr-cad-chart"), { series: [{ name: "Sized once a month", color: "var(--muted)", width: 1.4, pts: P(1) }, { name: "Sized every day", color: "var(--accent)", width: 1.8, pts: P(2) }],
+          yfmt: (v) => tP(v, 0), xfmt: dateLabel, xticks: yearTicks(P(1)[0][0], P(1)[CD.sizes.length - 1][0]), label: "Share of full size held, session by session", height: 260, zero: true });
+        const G = CD.largest_gap;
+        $("#tr-cad-cap").textContent = `The share of full size each version held. The monthly one moves in steps at each month-end; the daily one moves with the risk in between.${G && fin(G.monthly) ? ` They were furthest apart on ${isoNice(G.date)}: ${tP(G.monthly, 0)} held by the monthly version, ${tP(G.daily, 0)} by the daily one.` : ""}`;
+      }
+    }
+    // the list of sections beside the page was drawn before these existed
     if (made && $("#tr-val-s") && typeof railFor === "function" && $("#view-track") && !$("#view-track").hidden) { try { railFor("track"); } catch (e) { /* the rail is a convenience */ } }
   }
 

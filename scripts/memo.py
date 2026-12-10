@@ -46,6 +46,10 @@ def pts(v, d: int = 1) -> str:
     return f"{'+' if v >= 0 else MINUS}{abs(v) * 100:.{d}f} pts"
 
 
+def snum(v, d: int = 2) -> str:
+    return "n/a" if v is None else f"{'\u2212' if v < 0 else '+'}{abs(v):.{d}f}"
+
+
 def num(v, d: int = 2) -> str:
     return "n/a" if v is None else f"{v:.{d}f}"
 
@@ -179,6 +183,25 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
             f"At its worst the rule used {pct(u['vol'])} of the volatility limit, {pct(u['month'])} of the bad-month limit and {pct(u['drawdown'])} of the bad-year limit. "
             "The sample is a strong market for these stocks; a weaker one would use more.")
         add("")
+        CD = T.get("cadence") or {}
+        if (CD.get("daily") or {}).get("calibration", {}).get("vol"):       # v0.53: the same rule sized at every close, as the live call is
+            Dy, Mo = CD["daily"], CD["monthly"]
+            kd, km = Dy["calibration"], Mo["calibration"]
+            over = lambda k: "none" if k["vol"]["share_above"] == 0 else pct(k["vol"]["share_above"], 1 if k["vol"]["share_above"] < 0.01 else 0)  # noqa: E731
+            add("### Sized every day, as the live call is")
+            add("")
+            add("The record above sets the size once a month and holds it; the live call sets it at every close. The same rule, days and costs, sized both ways:")
+            add("")
+            add(table(["Sized", "Volatility, worst year", f"Windows over {pct(kd['vol']['limit'])}", "Bad month (worst 5%)", "Worst fall in a year", "Return a year", "Sharpe", "Trading a year"], [
+                ["Once a month (the record)", pct(km["vol"]["worst_year"], 1), over(km), pct(km["month"]["realized"], 1), pct(km["drawdown"]["worst_year"], 1), spct(Mo["cagr"]), num(Mo["sharpe"]), f"{Mo['turnover_yr']:.1f}x NAV"],
+                ["Every day (the live call)", pct(kd["vol"]["worst_year"], 1), over(kd), pct(kd["month"]["realized"], 1), pct(kd["drawdown"]["worst_year"], 1), spct(Dy["cagr"]), num(Dy["sharpe"]), f"{Dy['turnover_yr']:.1f}x NAV"]]))
+            add("")
+            V2 = CD.get("daily_vs_monthly") or {}
+            if V2.get("cagr"):
+                add(f"Daily sizing changed the return by {pts(V2['cagr']['diff'])} a year after costs (95% interval {pts(V2['cagr']['lo'])} to {pts(V2['cagr']['hi'])}) "
+                    f"and the Sharpe ratio by {snum(V2['sharpe']['diff'])} ({snum(V2['sharpe']['lo'])} to {snum(V2['sharpe']['hi'])})"
+                    f"{'' if V2['sharpe'].get('distinguishable') else ', not distinguishable from zero'}. The headline record stays the monthly one for now; they are the same rule.")
+                add("")
     else:
         add("*The comparison with a constant-exposure benchmark and the check of the limits out of sample are computed by the daily run and appear here after its next pass.*")
         add("")
@@ -215,7 +238,22 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
         "- **The bond hedge comes off** when bonds stop moving opposite to stocks (the 63-day correlation the call reads).")
     add("- **The rule itself is reworked** if a limit is breached in more than one in twenty one-year windows, or if the comparison with the constant-exposure benchmark turns distinguishably negative.")
     Kc = (EV or {}).get("calibration") or {}
-    if Kc.get("vol") and Kc["vol"].get("share_above", 0) > 0.05:          # v0.52: the test above, applied; the memo does not move its own line
+    CDr = T.get("cadence") or {}
+    kdv = ((CDr.get("daily") or {}).get("calibration") or {}).get("vol")
+    if kdv and Kc.get("vol"):                                             # v0.53: the test, applied to the rule as it is run (sized every day)
+        kv = Kc["vol"]
+        if (CDr.get("rework") or {}).get("due"):
+            buf = (CDr.get("buffer") or {}).get("size_multiple")
+            add(f"- **By that test the volatility limit is due for rework.** Sized every day, as the live call is, realized volatility was still over {pct(kdv['limit'])} in "
+                f"{pct(kdv['share_above'])} of one-year windows, at worst {pct(kdv['worst_year'], 1)} (sized monthly: {pct(kv['share_above'])}, {pct(kv['worst_year'], 1)}). "
+                + (f"Every size {pct(1 - buf)} smaller would have kept every window inside; that is read off this sample after the fact and is where a test starts, not a setting. " if buf and buf < 1 else "")
+                + f"Until the rework is tested, read {pct(kdv['limit'])} as a target the rule has overshot by up to {pct(kdv['worst_year'] / kdv['limit'] - 1)}, not as a ceiling.")
+        elif kv.get("share_above", 0) > 0.05:
+            add(f"- **The volatility limit passes that test at the cadence the call is made.** Sized every day, realized volatility was over {pct(kdv['limit'])} in "
+                f"{'none' if kdv['share_above'] == 0 else pct(kdv['share_above'], 1 if kdv['share_above'] < 0.01 else 0)} of one-year windows, at worst {pct(kdv['worst_year'], 1)}. "
+                f"The monthly record is outside the line ({pct(kv['share_above'])} of windows, {pct(kv['worst_year'], 1)}) because it holds a size for a month while volatility rises. "
+                + (f"Read {pct(kdv['limit'])} as a target that has been overshot by up to {pct(kdv['worst_year'] / kdv['limit'] - 1)}, not as a ceiling." if kdv["worst_year"] > kdv["limit"] else ""))
+    elif Kc.get("vol") and Kc["vol"].get("share_above", 0) > 0.05:        # v0.52: the test above, applied; the memo does not move its own line
         kv = Kc["vol"]
         add(f"- **By that test the volatility limit is due for rework.** Realized volatility was over {pct(kv['limit'])} in {pct(kv['share_above'])} of one-year windows, "
             f"at worst {pct(kv['worst_year'], 1)}. The record sets the size once a month and the live call sets it every day, so the record cannot show whether "

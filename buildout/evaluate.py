@@ -173,6 +173,46 @@ def calibration(net: pd.Series, limits: dict) -> dict:
     return out
 
 
+def cadence(W: dict, limits: dict) -> dict:
+    """The record sizes once a month; the live call sizes every day. Does it matter? (v0.53)
+
+    Two versions of the same rule on the same days and the same costs: the size set at each month-end and held for
+    the month (the record's headline), and the size set at every close and held the next session (what the daily
+    call would have held). For each: the summary, the three limits out of sample, and the trading it took. Then the
+    daily version less the monthly one, with intervals from the same paired bootstrap as the rest of this file.
+
+    `rework` answers the memo's own test with the daily version, which is the rule as it is run: a limit exceeded in
+    more than one in twenty one-year windows is due for rework. `buffer` is how much smaller every size would have
+    had to be for realized volatility to stay inside its limit in every window. It is computed on this sample after
+    the fact, so it is a starting point for a test, not a parameter."""
+    pol, cash = W["policies"], W["cash"]
+    m, d = pol["call"], pol["call_daily"]
+    out = {"schema": 1}
+    for key, (g, n, meta) in (("monthly", m), ("daily", d)):
+        k = calibration(n, limits)
+        out[key] = {**_summary(n, cash), "calibration": k, "turnover_yr": float(meta.get("turnover_yr", float("nan"))), "avg_size": float(meta.get("avg_gross", float("nan"))),
+                    "cost_yr": float(_cagr(g.dropna().to_numpy()) - _cagr(n.dropna().to_numpy()))}
+    out["daily"].update(days_sized=int(d[2].get("days_sized", 0)), days_fell_back=int(d[2].get("days_fell_back", 0)),
+                        avg_abs_size_change=float(d[2].get("avg_abs_size_change", float("nan"))))
+    out["daily_vs_monthly"] = compare(d[1], m[1], cash)
+    if "held_daily" in W:                                 # the size each version held, session by session, for the chart
+        hm, hd = W["held"]["size"].astype(float), W["held_daily"].astype(float)
+        out["sizes"] = [[str(t.date()), round(float(hm.loc[t]), 4), round(float(hd.loc[t]), 4)] for t in hd.index]
+        gap = (hd - hm)
+        out["largest_gap"] = {"date": str(gap.abs().idxmax().date()), "monthly": float(hm.loc[gap.abs().idxmax()]), "daily": float(hd.loc[gap.abs().idxmax()])}
+    kd = out["daily"]["calibration"]
+    if kd.get("vol"):
+        over = [name for name, key in (("volatility", "vol"), ("bad-year loss", "drawdown")) if kd[key]["share_above"] > REWORK_SHARE]
+        out["rework"] = {"line": REWORK_SHARE, "due": bool(over), "limits": over,
+                         "monthly_due": bool(out["monthly"]["calibration"]["vol"]["share_above"] > REWORK_SHARE or out["monthly"]["calibration"]["drawdown"]["share_above"] > REWORK_SHARE)}
+        worst = kd["vol"]["worst_year"]
+        out["buffer"] = {"size_multiple": float(min(1.0, limits["vol"] / worst)) if worst > 0 else 1.0, "in_sample": True}
+    return out
+
+
+REWORK_SHARE = 0.05               # the memo's line: a limit exceeded in more than one in twenty one-year windows is reworked
+
+
 def build(W: dict, limits: dict) -> dict:
     """W is track.walk_forward()'s result for the point-in-time record. `limits` holds vol, es and dd."""
     pol, cash = W["policies"], W["cash"]

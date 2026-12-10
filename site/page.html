@@ -4964,7 +4964,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 41,000 lines of engine code and 86 test files, run by GitHub Actions. Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 41,000 lines of engine code and 87 test files, run by GitHub Actions. Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">
@@ -6623,7 +6623,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
 </main>
 
 <footer class="site-foot">
-  <p><strong>Buildout</strong> <span class="ver">v0.52</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
+  <p><strong>Buildout</strong> <span class="ver">v0.53</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
   <p><a href="https://github.com/jamesplacco/buildout" target="_blank" rel="noopener">Source code</a> · <a href="https://www.linkedin.com/in/james-placco/" target="_blank" rel="noopener">LinkedIn</a></p>
 </footer>
 
@@ -9136,6 +9136,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
   ];
 
   const CHANGELOG = [
+    ["v0.53", "Dec 10, 2026", "The rule sized at every close, which is how the live call is made. The record sets the size once a month; on it, realized volatility was over its 20% limit in more one-year windows than this page allows before a limit is reworked, and the record could not say whether that was the rule or the monthly cadence. The same rule is now also sized on the data to every close and held the next session, on the same days and costs, and the Track record shows the two side by side: the three limits out of sample, return, Sharpe ratio and trading, with intervals on the differences. The memo applies its own test to the daily version. If the limit is still exceeded there, the page says by how much every size would have had to be smaller, as a number read off the sample and not a setting. The headline record stays the monthly one for now. Sizing every close uses a lean path that is the full engine's own arithmetic, held equal to it by a test."],
     ["v0.52", "Dec 10, 2026", "The call is sized on completed sessions only, and it arrives when the data does. The price source is rebuilt once a day at a time that moves, and on Dec 8 and Dec 9 that fell inside the New York session: its newest row was part of a session labelled as that day's close. On Dec 8 the run wrote no call. Early on Dec 10 a run asked a second source to confirm the Dec 9 row, got no answer, and sized on it: ledger entry 22 is flagged for that, stays as written, and is shown beside what the whole session gives. Rows dated after the last completed session are now dropped before anything reads them, and the newest row left must have been written after its session closed (the source's own commit time; volume across the names when that cannot be read), or the run waits. The job starts four times a day and a gate runs it only when the source has published a session the ledger has no call on. A command that fails leaves its last line in the repository and in the alert, with credentials removed. The Track record counts the closes with no call and names them. The first real evaluation arrived with the same run: realized volatility was over its 20% limit in 11% of one-year windows, which is past the memo's own line for rework, and the memo and the Track record now say so. The failure log has the miss."],
     ["v0.51", "Dec 6, 2026", "The evaluation an investment committee asks for, and one correction to the method. What the rule adds: the record is compared with a constant share of the book at the rule's own average exposure, so the part of the gap that is only holding less drops out; the differences in return and Sharpe ratio carry 95% intervals from a stationary bootstrap of paired days, and the page says in words whether they are distinguishable from zero. Did the limits hold: realized volatility, the realized loss in a bad month and the worst fall in every one-year window, each beside its limit, with how much of each limit was used. What would hurt: on Book risk, the stated scenarios and past episodes at full size, at the call's size, and at full size with the index short. Cash is the 3-month Treasury bill; the 2-year yield stood in for it before, which misstated what idle cash earned whenever the curve was steep or inverted. The record moves a little; the daily run computes the before and after once and the Track record states it. An investment memo (docs/MEMO.md) is written from the day's published files by each daily run: recommendation, rule, evidence, risks, what would change the call, limitations."],
     ["v0.50", "Dec 4, 2026", "A plainer site, and a second source for the call's yields. The header is one bar: the name, text links, a search button; on a phone, one Menu button. The switch for the formulas is gone: the summary leaves them out and the library shows them. The mark, the version tag in the header, the capsule menu, the pill sub-menu and the hover effects are gone; buttons are one height and one shape; one footer carries the disclaimer. Today's call now lists the recent calls and how each changed; Book risk now opens with the nine holdings, their weights and their share of the risk. Twenty-three desks in the library take plain names (Tail risk, Shock transmission, Decision theory, Investor frameworks and so on). The call had stopped at the Nov 27 close because the Treasury's site refused the daily run from Dec 2; the same yields are now read from FRED when it does, and the stop is in the failure log."],
@@ -24056,9 +24057,43 @@ Quotes: ${JSON.stringify(cands)}`;
         ["Loss in a bad month (average of the worst 5%)", tP(K.month.limit, 0), tP(K.month.realized, 0), `${tP(K.month.worst, 0)} (the single worst)`, yes(K.month.held, "the limit is on the average")],
         ["Loss in a bad year (peak to trough)", tP(K.drawdown.limit, 0), tP(K.drawdown.median_year, 0), tP(K.drawdown.worst_year, 0), yes(K.drawdown.held, K.drawdown.share_above === 0 ? "no window over" : `over in ${tP(K.drawdown.share_above, 0)} of windows, inside the one in twenty allowed`)]], 1);
       const U = K.budget_used;
-      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}${calEpisodes(K.vol)}. The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; until that is tested, read ${tP(K.vol.limit, 0)} as a target the rule has overshot by up to ${tP(K.vol.worst_year / K.vol.limit - 1, 0)}, not as a ceiling.`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
+      $("#tr-cal-read").textContent = `${K.held ? "All three limits held." : `${["None", "One", "Two"][K.held_count]} of the three held.`}${K.vol.held ? "" : ` Volatility ran over ${tP(K.vol.limit, 0)} in ${tP(K.vol.share_above, 0)} of one-year windows, reaching ${tP(K.vol.worst_year, 1)}${calEpisodes(K.vol)}. ${T.cadence && T.cadence.daily ? "The record sets the size once a month and the live call sets it every day; the next section sizes the same rule every day." : `The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; until that is tested, read ${tP(K.vol.limit, 0)} as a target the rule has overshot by up to ${tP(K.vol.worst_year / K.vol.limit - 1, 0)}, not as a ceiling.`}`} At its worst the rule used ${pct0(U.vol)} of the volatility limit, ${pct0(U.month)} of the bad-month limit and ${pct0(U.drawdown)} of the bad-year limit. The sample is a strong market for these stocks, and a weaker one would use more. The windows overlap, so this is ${K.years.toFixed(0)} years of evidence, not ${K.drawdown.windows} independent tests.`;
     }
-    // the list of sections beside the page was drawn before these two existed
+    // --- v0.53: the same rule sized at every close, which is how the live call is made (evaluate.cadence)
+    const CD = T.cadence;
+    if (CD && CD.daily && CD.monthly && CD.daily.calibration && CD.daily.calibration.vol && evalSection("tr-cad", "The cadence", "Does it hold when the rule is sized every day?", "tr-cal-t")) {
+      const Dy = CD.daily, Mo = CD.monthly, kd = Dy.calibration, km = Mo.calibration, V2 = CD.daily_vs_monthly || {}, RW = CD.rework || {};
+      const over = (k) => (k.vol.share_above === 0 ? "none" : tP(k.vol.share_above, k.vol.share_above < 0.01 ? 1 : 0));
+      const turns = (v) => (fin(v) ? `${v.toFixed(1)}x NAV` : "n/a");
+      $("#tr-cad-p").textContent = `The record above sets the size once a month and holds it. The live call sets it at every close. This is the same rule, the same days and the same costs, sized both ways${Dy.days_fell_back ? ` (on ${Dy.days_fell_back} days the daily rule could not size and the monthly size was held)` : ""}.`;
+      fillTable($("#tr-cad"), ["Sized", "Volatility, worst year", `Windows over ${tP(kd.vol.limit, 0)}`, "Bad month (worst 5%)", "Worst fall in a year", "Return a year", "Sharpe ratio", "Trading a year"], [
+        ["Once a month (the record)", tP(km.vol.worst_year, 1), over(km), tP(km.month.realized, 1), tP(km.drawdown.worst_year, 1), tS(Mo.cagr, 1), fx(Mo.sharpe, 2), turns(Mo.turnover_yr)],
+        ["Every day (the live call)", tP(kd.vol.worst_year, 1), over(kd), tP(kd.month.realized, 1), tP(kd.drawdown.worst_year, 1), tS(Dy.cagr, 1), fx(Dy.sharpe, 2), turns(Dy.turnover_yr)]], 1);
+      const volRead = RW.due
+        ? `Sizing every day does not bring volatility inside: it was over ${tP(kd.vol.limit, 0)} in ${over(kd)} of one-year windows, at worst ${tP(kd.vol.worst_year, 1)}${calEpisodes(kd.vol)}. A limit exceeded in more than one window in twenty is due for rework, and this one is.${CD.buffer && CD.buffer.size_multiple < 1 ? ` Every size ${tP(1 - CD.buffer.size_multiple, 0)} smaller would have kept every window inside. That number is read off this sample after the fact: a place to start a test, not a setting.` : ""}`
+        : kd.vol.share_above === 0
+          ? `Sized every day, the rule kept volatility inside ${tP(kd.vol.limit, 0)} in every one-year window (worst ${tP(kd.vol.worst_year, 1)}).${RW.monthly_due ? " The overshoot in the monthly record comes from holding a size for a month while volatility rises, not from the rule." : ""}`
+          : `Sized every day, volatility was over ${tP(kd.vol.limit, 0)} in ${over(kd)} of one-year windows, at worst ${tP(kd.vol.worst_year, 1)}${calEpisodes(kd.vol)}: inside the one window in twenty this page allows before a limit is reworked${RW.monthly_due ? ", where the monthly record is outside it" : ""}. Read ${tP(kd.vol.limit, 0)} as a target that has been overshot by up to ${tP(kd.vol.worst_year / kd.vol.limit - 1, 0)}, not as a ceiling.`;
+      const costRead = V2.cagr ? ` Daily sizing traded ${turns(Dy.turnover_yr)} a year against ${turns(Mo.turnover_yr)} and returned ${tS(Dy.cagr, 1)} a year against ${tS(Mo.cagr, 1)} after costs (difference ${pts(V2.cagr.diff)}, 95% interval ${ciTxt(V2.cagr, pts)}); the Sharpe ratio moved by ${sgn(V2.sharpe.diff)} (interval ${ciTxt(V2.sharpe, sgn)})${V2.sharpe.distinguishable ? "" : ", not distinguishable from zero"}.` : "";
+      $("#tr-cad-read").textContent = `${volRead}${costRead} The headline record on this page stays the monthly one until the daily one has been published for a while; they are the same rule.`;
+      // the size each version held: the monthly one moves in steps, the daily one moves with the risk
+      if (Array.isArray(CD.sizes) && CD.sizes.length > 50) {
+        let fig = $("#tr-cad-fig");
+        if (!fig) {
+          fig = h("figure", "panel chart"); fig.id = "tr-cad-fig"; fig.style.margin = "0";
+          const box = h("div", "svgbox"); box.id = "tr-cad-chart";
+          const cap = h("p", "prose"); cap.id = "tr-cad-cap";
+          fig.append(box);
+          $("#tr-cad-read").after(fig, cap);
+        }
+        const P = (i) => CD.sizes.map((r) => [Date.parse(r[0]), r[i]]);
+        xyChart($("#tr-cad-chart"), { series: [{ name: "Sized once a month", color: "var(--muted)", width: 1.4, pts: P(1) }, { name: "Sized every day", color: "var(--accent)", width: 1.8, pts: P(2) }],
+          yfmt: (v) => tP(v, 0), xfmt: dateLabel, xticks: yearTicks(P(1)[0][0], P(1)[CD.sizes.length - 1][0]), label: "Share of full size held, session by session", height: 260, zero: true });
+        const G = CD.largest_gap;
+        $("#tr-cad-cap").textContent = `The share of full size each version held. The monthly one moves in steps at each month-end; the daily one moves with the risk in between.${G && fin(G.monthly) ? ` They were furthest apart on ${isoNice(G.date)}: ${tP(G.monthly, 0)} held by the monthly version, ${tP(G.daily, 0)} by the daily one.` : ""}`;
+      }
+    }
+    // the list of sections beside the page was drawn before these existed
     if (made && $("#tr-val-s") && typeof railFor === "function" && $("#view-track") && !$("#view-track").hidden) { try { railFor("track"); } catch (e) { /* the rail is a convenience */ } }
   }
 
@@ -24615,8 +24650,8 @@ Quotes: ${JSON.stringify(cands)}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 86;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1141;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 87;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1153;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -25771,7 +25806,7 @@ Quotes: ${JSON.stringify(cands)}`;
   // lists anything else on the desk that the short page drops.
   const BRIEF_KEEP = {
     book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],
-    track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-surv-t"],
+    track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-cad-t", "tr-surv-t"],
     explained: ["hw-call-title", "hw-words-title", "hw-not-title"],
     desk: [],
   };
@@ -25795,7 +25830,7 @@ Quotes: ${JSON.stringify(cands)}`;
     "hw-not-title": "What this is not",
   };
   // the short label over each heading (the rail beside the page lists these)
-  const BRIEF_LABEL = { "tr-val-t": "The rule's value", "tr-cal-t": "The limits", "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
+  const BRIEF_LABEL = { "tr-val-t": "The rule's value", "tr-cal-t": "The limits", "tr-cad-t": "The cadence", "bk-size-t": "The size", "bk-front-t": "The choices", "tr-three-t": "Three records", "tr-wf-t": "The simulation", "tr-surv-t": "The catch", "hw-words-title": "The terms", "hw-not-title": "What it is not" };
   const BRIEF_LEDE = {
     track: "A rule earns trust from calls made in advance. This page shows what is simulated, what is live, and where the simulation flatters itself.",
     explained: "The call comes from risk limits, not from a view on prices. Six steps, the terms they use, and what this is not.",
@@ -26168,7 +26203,7 @@ Quotes: ${JSON.stringify(cands)}`;
       const was = T.asof, keptPol = Object.keys(T.pit.policies).filter((k) => !tk.pit.policies[k]);
       const pit = Object.assign({}, tk.pit, { policies: Object.assign({}, tk.pit.policies), curve: Object.assign({}, tk.pit.curve) });
       keptPol.forEach((k) => { pit.policies[k] = T.pit.policies[k]; if (T.pit.curve && T.pit.curve[k] && !pit.curve[k]) pit.curve[k] = T.pit.curve[k]; });
-      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
+      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation", "cadence", "daily_rule"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
       T.policy_name = Object.assign({}, T.policy_name, tk.policy_name);
       T.pit = pit; T.asof = tk.asof;
       T.kept = { asof: was, policies: keptPol, blocks: ["universe", "deeprl", "deeprl_book", "vix", "alternatives", "restated", "regime_walk"].filter((k) => T[k] != null) };

@@ -282,8 +282,13 @@ def ewma_vol(r: pd.Series, lam: float = EWMA_LAMBDA) -> pd.Series:
     x = r.dropna()
     v = np.empty(len(x))
     v[0] = float(np.var(x.iloc[:20])) if len(x) >= 20 else float(x.iloc[0] ** 2)
+    # v0.53: the same recursion on plain floats. It read each return through pandas (x.iloc[i - 1]), which was half of
+    # the time a sizing took; the arithmetic and its order are unchanged, so every number is the same to the last bit.
+    sq = [float(a) * float(a) for a in x.to_numpy(dtype=float)]
+    acc, keep = float(v[0]), 1 - lam
     for i in range(1, len(x)):
-        v[i] = lam * v[i - 1] + (1 - lam) * x.iloc[i - 1] ** 2
+        acc = lam * acc + keep * sq[i - 1]
+        v[i] = acc
     s = pd.Series(np.sqrt(v), index=x.index)        # s[t] is known at the close of t-1: the forecast for day t
     return s
 
@@ -622,27 +627,48 @@ def inputs(prices: dict[str, pd.DataFrame], ust: pd.DataFrame | None = None, boo
             "treasury_rows_after_asof": ignored, "warnings": warn}
 
 
-def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame | None = None, book: dict[str, float] = BOOK,
-          meta: dict | None = None, long_record: dict | None = None) -> dict:
-    I = inputs(prices, ust, book)
-    ust, P, asof, rf, y20 = I["ust"], I["P"], I["asof"], I["rf"], I["y20"]
+def _size(I: dict, book: dict[str, float]) -> dict:
+    """The size and what it is the minimum of, from inputs(): the book's returns, the factor-model volatility, the
+    three one-month tail estimates, the drift the drawdown simulation uses, and the four sizes. build() calls this
+    and so does size_only(), so the two cannot drift apart."""
+    P, rf = I["P"], I["rf"]
     w = pd.Series(book, dtype=float)
-    R, F, E, cash = P["R"], P["F"], P["E"], P["cash"]
+    R, F, E = P["R"], P["F"], P["E"]
     rb = book_returns(R, w)
     fm = factor_model(R, F, w)
     sigma = fm["vol"]
     tail = tail_block(rb, sigma)
     beta_vti = float(pd.concat([rb, E["VTI"]], axis=1).dropna().cov().iloc[0, 1] / E["VTI"].var())
+    mu = rf + EQUITY_PREMIUM * beta_vti              # rf: the cash yield last printed on or before the as-of date (inputs)
+    sizes = {"es_budget": ES_BUDGET / tail["es95"]["governing"], "vol_target": VOL_TARGET / sigma,
+             "drawdown_cap": sizing.max_leverage(mu, sigma, MAX_DD, cash_rate=rf), "gross_cap": MAX_GROSS}
+    return {"w": w, "rb": rb, "fm": fm, "sigma": sigma, "tail": tail, "beta_vti": beta_vti, "mu": mu, "sizes": sizes, "binding": min(sizes, key=sizes.get)}
+
+
+def size_only(prices: dict[str, pd.DataFrame], ust: pd.DataFrame | None = None, book: dict[str, float] = BOOK) -> dict:
+    """The call's size on these prices, and nothing else build() computes (v0.53): no hedge menu, no scenarios, no
+    backtests. The same inputs() and the same _size() as build(), so the size, the binding limit and the four sizes
+    are build()'s own to the last digit (tests/test_v53.py); about a tenth of the time. For the daily-cadence record,
+    which sizes every session."""
+    I = inputs(prices, ust, book)
+    S = _size(I, book)
+    return _clean({"asof": str(I["asof"].date()), "size": min(S["sizes"].values()), "binding": S["binding"], "sizes": S["sizes"],
+                   "vol": S["sigma"], "es95": S["tail"]["es95"]["governing"], "drift": S["mu"], "cash_rate": I["rf"]})
+
+
+def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame | None = None, book: dict[str, float] = BOOK,
+          meta: dict | None = None, long_record: dict | None = None) -> dict:
+    I = inputs(prices, ust, book)
+    ust, P, asof, rf, y20 = I["ust"], I["P"], I["asof"], I["rf"], I["y20"]
+    R, F, E, cash = P["R"], P["F"], P["E"], P["cash"]
+    S = _size(I, book)                               # v0.53: the size's own arithmetic, shared with size_only
+    w, rb, fm, sigma, tail, beta_vti, mu, sizes, binding = (S[k] for k in ("w", "rb", "fm", "sigma", "tail", "beta_vti", "mu", "sizes", "binding"))
     broad = {}                                       # each name's single-factor beta to the broad US market (VTI), as the page's other desks use
     for k in R:
         b = exposures.ewls_betas(R[k], E[["VTI"]].rename(columns={"VTI": "m"}), halflife=BETA_HL, min_obs=20).dropna()
         own = float(b["m"].iloc[-1]) if len(b) else float("nan")
         n = float(b["n_obs"].iloc[-1]) if len(b) else 0.0
         broad[k] = own if n >= 504 else exposures.shrink(own, n, broad.get(PRIORS.get(k), own), 126.0)
-    mu = rf + EQUITY_PREMIUM * beta_vti              # rf: the last 2-year yield printed on or before the as-of date (inputs)
-    sizes = {"es_budget": ES_BUDGET / tail["es95"]["governing"], "vol_target": VOL_TARGET / sigma,
-             "drawdown_cap": sizing.max_leverage(mu, sigma, MAX_DD, cash_rate=rf), "gross_cap": MAX_GROSS}
-    binding = min(sizes, key=sizes.get)
     hedge_need = keep_names_hedge(rb, E, cash, fm, w, rf)
     rc = fm["rc"]
     B = fm["betas"]

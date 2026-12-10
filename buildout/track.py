@@ -244,8 +244,56 @@ def live_rule_path(prices: dict, ust: pd.DataFrame, members: dict, month_ends: l
     return D
 
 
+def _dr_one(job):
+    t, members = job
+    P, U = _LR["prices"], _LR["ust"]
+    pp = {k: v[v.iloc[:, 0].astype(str) <= t] for k, v in P.items()}
+    book = {m.upper(): 1.0 / len(members) for m in members}
+    try:
+        o = bk.size_only(pp, U.loc[:t], book)
+        return {"date": t, "size": float(o["size"]), "binding": o["binding"], "asof": o["asof"], "ok": True}
+    except Exception as exc:                              # noqa: BLE001 - the day holds the monthly size, counted
+        return {"date": t, "ok": False, "error": f"{type(exc).__name__}: {exc}"[:160]}
+
+
+DAILY_BUDGET_S = 20 * 60          # the daily path stops here and says how far it got; the record never waits on it
+
+
+def daily_rule_path(prices: dict, ust: pd.DataFrame, members: dict, days: list, workers: int | None = None, budget_s: float = DAILY_BUDGET_S,
+                    clock=None) -> pd.DataFrame:
+    """The live call's size at every close, not only the month-ends (v0.53): book.size_only on the data to that
+    close, for the point-in-time names the next session holds. The record sizes once a month and the live call
+    sizes every day; this is the path that says what the daily call would have held. About a second a day, so it
+    is run in parallel and inside a time budget: days not reached are left out and counted, never guessed."""
+    import os
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    clock = clock or time.monotonic
+    held = {t: members.get((t + pd.offsets.BDay(1)).year) or members.get(t.year) for t in days}
+    jobs = [(str(t.date()), held[t]) for t in days if held[t]]
+    n = workers or max(1, min(4, os.cpu_count() or 1))
+    out, t0, step = [], clock(), 64
+    if n == 1:
+        _lr_init(prices, ust)
+        for j in jobs:
+            if clock() - t0 > budget_s:
+                break
+            out.append(_dr_one(j))
+    else:
+        with ProcessPoolExecutor(n, initializer=_lr_init, initargs=(prices, ust)) as ex:
+            for i in range(0, len(jobs), step):       # in blocks, so the budget is checked between them
+                if clock() - t0 > budget_s:
+                    break
+                out.extend(ex.map(_dr_one, jobs[i:i + step], chunksize=8))
+    D = pd.DataFrame(out if out else [{"date": None, "ok": False}])
+    D = D[D["date"].notna()]
+    D.index = pd.to_datetime(D["date"])
+    D.attrs.update(asked=len(jobs), done=len(out), seconds=float(clock() - t0), workers=n)
+    return D
+
+
 def walk_forward(r: pd.Series, qx: pd.Series, bond: pd.Series, cash: pd.Series, turn_names: pd.Series | None = None,
-                 rule: pd.DataFrame | None = None, rl_rule: pd.DataFrame | None = None) -> dict:
+                 rule: pd.DataFrame | None = None, rl_rule: pd.DataFrame | None = None, daily: pd.DataFrame | None = None) -> dict:
     """Monthly decisions frozen at each month-end close; daily returns with and without costs for each policy.
     r: the book's daily return; qx: QQQ in excess of cash (the futures leg); bond: 20-year par bond total return.
     rule: the live rule's size and short at each month-end (live_rule_path); without it, the simple limits stand in.
@@ -330,11 +378,20 @@ def walk_forward(r: pd.Series, qx: pd.Series, bond: pd.Series, cash: pd.Series, 
         pol["call_simple"] = run(held["size_simple"])
     if rl_rule is not None:
         pol["call_rl"] = run(held["size_rl"])
+    if daily is not None and len(daily):                  # v0.53: the same rule sized at every close, held the next session
+        ok = daily[daily["ok"].astype(bool)]
+        hd = ok["size"].astype(float).reindex(idx).shift(1).reindex(held.index)       # decided at the close of t-1, held on t; no fill
+        fell = hd.isna()
+        hd = hd.where(~fell, held["size"])                                           # a day the rule did not size holds the monthly size, and is counted
+        pol["call_daily"] = run(hd)
+        pol["call_daily"][2].update(days_sized=int((~fell).sum()), days_fell_back=int(fell.sum()), avg_abs_size_change=float(hd.diff().abs().mean()))
+        held_daily = hd
     pol["bond30"] = run(pd.Series(1.0, index=held.index), bondw=bk.STATIC_BOND)
     pol["product"] = run(held["product"].clip(upper=bk.MAX_GROSS), stop=True)
     pol["vm_rule"] = run(held["vm_rule"].fillna(1.0).clip(0, sizing_rules.HEADLINE["cap"]))
     bench = qx.reindex(held.index).fillna(0.0) + c
-    return {"decisions": D, "held": held, "policies": pol, "bench": bench, "cash": c, "factors_ret": {"market": q + c, "rates": b}}
+    return {"decisions": D, "held": held, "policies": pol, "bench": bench, "cash": c, "factors_ret": {"market": q + c, "rates": b},
+            **({"held_daily": held_daily} if "call_daily" in pol else {})}
 
 
 # ---------------------------------------------------------------- statistics
@@ -594,9 +651,12 @@ POLICY_NAME = {"hold": "The book at 1.00x, unhedged", "call": "The call: the liv
                "bond30": "Full size, long bond 30% (the old TLT rule)", "product": "Vol target, quarter Kelly, drawdown stop", "vm_rule": "Volatility-managed rule (Moreira and Muir)"}
 
 
-def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame, frames: dict | None = None, ledger_rows: list | None = None, rl_nets: dict | None = None) -> dict:
+def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame, frames: dict | None = None, ledger_rows: list | None = None, rl_nets: dict | None = None,
+          cadence: bool = False, cadence_budget_s: float = DAILY_BUDGET_S) -> dict:
     """rl_nets (v0.41): deeprl.build()["nets"], the sizer trained through each year; adds the call_rl policy to the
-    point-in-time record and out["deeprl_book"]."""
+    point-in-time record and out["deeprl_book"].
+    cadence (v0.53): also size the rule at every close (daily_rule_path) and report it beside the monthly record
+    (out["cadence"]). Off unless asked for: it is about ten minutes of sizing on four cores."""
     P = bk.panel(prices, ust)
     cal = P["R"].index
     cash, bond = P["cash"], P["bond"]
@@ -623,7 +683,22 @@ def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame, frames: dict | Non
             out["deeprl_book"] = {"months": int(rl_rule["ok"].astype(bool).sum()), "fallbacks": int((~rl_rule["ok"].astype(bool)).sum()),
                                   "avg_exposure": float(rl_rule.loc[rl_rule["ok"].astype(bool), "action"].mean()), "time_out": float((rl_rule.loc[rl_rule["ok"].astype(bool), "action"] == 0).mean()),
                                   "path": [[str(d.date()), float(v)] for d, v in rl_rule.loc[rl_rule["ok"].astype(bool), "size"].items()]}
-        W = walk_forward(r, qx, bond, cash, tn, rule, rl_rule)
+        daily = None
+        if name == "pit" and cadence and rule is not None:
+            try:
+                mes0 = [t for t in month_ends(r.dropna().index)[:-1] if t >= pd.Timestamp(START)]
+                days = [t for t in r.dropna().index[:-1] if t >= mes0[0]]
+                daily = daily_rule_path(prices, ust, members, days, budget_s=cadence_budget_s)
+                out["daily_rule"] = {"days": int(daily.attrs["asked"]), "sized": int(daily["ok"].astype(bool).sum()) if len(daily) else 0,
+                                     "reached": int(daily.attrs["done"]), "seconds": daily.attrs["seconds"], "workers": daily.attrs["workers"],
+                                     "complete": bool(daily.attrs["done"] == daily.attrs["asked"]),
+                                     "errors": daily.loc[~daily["ok"].astype(bool), "error"].dropna().head(3).tolist() if len(daily) and "error" in daily else []}
+                if not out["daily_rule"]["complete"]:      # part of a path is not a record: say how far it got and leave the policy out
+                    daily = None
+            except Exception as exc:                       # noqa: BLE001 - the cadence test never blocks the record
+                out["daily_rule"] = {"error": f"{type(exc).__name__}: {exc}"[:200], "complete": False}
+                daily = None
+        W = walk_forward(r, qx, bond, cash, tn, rule, rl_rule, daily)
         pol = W["policies"]
         recs[name] = W
         out[name] = {"policies": {k: {"gross": stats(g, W["cash"], None, F), "net": stats(n, W["cash"], m["turnover_yr"], F), "meta": m,
@@ -634,6 +709,8 @@ def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame, frames: dict | Non
     try:                                                       # v0.51: what the rule is worth, and whether its limits held (evaluate.py)
         from . import evaluate
         out["evaluation"] = evaluate.build(recs["pit"], {"vol": bk.VOL_TARGET, "es": bk.ES_BUDGET, "dd": bk.MAX_DD})
+        if "call_daily" in recs["pit"]["policies"]:            # v0.53: the same limits, with the rule sized every day
+            out["cadence"] = evaluate.cadence(recs["pit"], {"vol": bk.VOL_TARGET, "es": bk.ES_BUDGET, "dd": bk.MAX_DD})
     except Exception as exc:                                   # noqa: BLE001 - a report on the record never blocks the record
         out["evaluation_error"] = f"{type(exc).__name__}: {exc}"[:200]
     out["weeks"] = weeks(recs["pit"]["policies"], recs["pit"]["bench"])

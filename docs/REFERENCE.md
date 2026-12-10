@@ -372,6 +372,13 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.53: the daily-cadence record. `track.daily_rule_path` sizes the live rule at every close with `book.size_only`
+  (the size and nothing else; it shares `book._size` with `build()`), `walk_forward` holds each size the next
+  session as the policy `call_daily`, and `evaluate.cadence` writes `track.json` `cadence`: the monthly and the
+  daily version on the three limits, return, Sharpe ratio, trading and cost, the difference with intervals,
+  `rework` (the memo's line applied to the daily version) and `buffer`. `track.json` `daily_rule` says how many
+  closes were sized and whether the path finished inside its budget. `python -m buildout track --no-cadence`
+  skips it.
 - v0.52: the call is sized on completed sessions only. `book.completed_only` drops every row dated after the last
   completed session before anything reads it; `book.publication` requires the newest row left to have been written
   after its session closed (the mirror's commit time from `buildout/freshness.py`; volume across the names when

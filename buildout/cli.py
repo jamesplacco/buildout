@@ -333,6 +333,7 @@ def main(argv: list[str] | None = None) -> None:
     lgp.add_argument("action", nargs="?", default="verify")
     lgp.add_argument("--book", default=None)
     tkp = sub.add_parser("track", help="v0.38: the track record: walk-forward with costs, point-in-time universe, the hedge by regime, the weeks")
+    tkp.add_argument("--no-cadence", action="store_true", help="v0.53: skip the daily-cadence record (the rule sized at every close; about ten minutes on four cores)")
     tkp.add_argument("--out", default="out")
     tkp.add_argument("--cache", default=".cache/book")
     lvp = sub.add_parser("live", help="v0.40: mark the ledger's calls to market and write live.json (the live paper record)")
@@ -729,7 +730,7 @@ def main(argv: list[str] | None = None) -> None:
         # the "point-in-time" universe was ranked among today's survivors and the record read better than it is (holding:
         # a worst drawdown of 44%, not 52%). The published snapshot was built from all sixteen and was not affected.
         universe = {**bk.BOOK, **{t.upper(): 0.0 for t in track.CANDIDATES}}
-        o = bk._clean(track.build(bk.download(a.cache, book=universe), bk.treasury(), None, ledger.read()))
+        o = bk._clean(track.build(bk.download(a.cache, book=universe), bk.treasury(), None, ledger.read(), cadence=not a.no_cadence))
         print("wrote", write(o, a.out, "track.json"))
         return
     if a.cmd == "live":

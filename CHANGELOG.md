@@ -3,6 +3,36 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.53: the rule sized at every close, which is how the live call is made.
+
+v0.52 left a question open in the memo itself. On the record, realized volatility was over its 20% limit in 11% of
+one-year windows, past the memo's line for rework, and the record could not say whether that was the rule or the
+record: it sets the size once a month, and the live call sets it every day.
+
+- **The daily-cadence record** (`track.daily_rule_path`, policy `call_daily`, `track.json` under `cadence`). The same
+  rule is sized on the data to every close and held the next session, on the same days and with the same costs as
+  the monthly record. A day the rule cannot size holds the monthly size and is counted.
+- **`book.size_only`**: the size, the binding limit and the four sizes, and nothing else `build()` computes. It and
+  `build()` call one shared function, so they cannot drift apart; a test holds them equal to the last digit. About
+  a second a close instead of seven.
+- **`evaluate.cadence`** reports both versions side by side: the three limits out of sample, return, Sharpe ratio,
+  trading and cost, and the daily version less the monthly one with bootstrap intervals. It applies the memo's line
+  to the daily version, which is the rule as it is run. If the limit is still exceeded it also states how much
+  smaller every size would have had to be, labelled as read off the sample after the fact.
+- **The Track record and the memo state the result** in a new section, "Does it hold when the rule is sized every
+  day?", and the memo's rework bullet now answers with the daily version. The headline record stays the monthly
+  one for now.
+- **A check made while writing this**, on the mirror's prices through Dec 4 with stand-in yields (the session
+  could not reach the Treasury or FRED, so these are not published figures): sized monthly, volatility was over 20%
+  in 5% of one-year windows, at worst 21.1%, all of them windows ending between March and September 2020; sized
+  daily, in none, at worst 19.0%. Return 14.7% a year against 15.1% (difference inside its interval), Sharpe ratio
+  0.78 against 0.78, trading 2.1 against 2.3 times NAV a year. The first run on GitHub computes the real figures.
+- **The volatility recursion is twice as fast and the same to the last bit** (`book.ewma_vol` read each return
+  through pandas). `build()` returns byte-identical output on four reference dates.
+- The record step's limit is 55 minutes (was 25). The daily path has its own 20-minute budget; past it, the path is
+  left out and the record says how far it got.
+- No size, limit or cost changed.
+
 Version 0.52: completed sessions only, and a call when the data is there.
 
 Two failures with one cause. The price mirror the call reads is rebuilt once a day at a time that moves: between
