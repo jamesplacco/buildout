@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "generated_utc": "2026-12-12T04:26:30+00:00",
- "commit": "91d367a",
- "run_id": "48929276227",
+ "generated_utc": "2026-12-12T12:27:52+00:00",
+ "commit": "b3983d2",
+ "run_id": "48971845687",
  "python": "3.12.16",
  "files": {
   "macro.json": {
@@ -10,10 +10,10 @@
    "valid": true,
    "schema": 2,
    "as_of": "2026-12-10",
-   "bytes": 709140,
+   "bytes": 709139,
    "weekdays_old": 1,
-   "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:12Z"
+   "sessions_behind": 1,
+   "written_utc": "2026-12-12T12:03Z"
   },
   "report.json": {
    "present": true,
@@ -23,7 +23,7 @@
    "bytes": 129421,
    "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:13Z"
+   "written_utc": "2026-12-12T12:04Z"
   },
   "capex.json": {
    "present": true,
@@ -33,7 +33,7 @@
    "bytes": 37259,
    "weekdays_old": null,
    "sessions_behind": null,
-   "written_utc": "2026-12-12T04:13Z",
+   "written_utc": "2026-12-12T12:04Z",
    "cadence": "quarterly"
   },
   "research.json": {
@@ -44,7 +44,7 @@
    "bytes": 13211,
    "weekdays_old": -15,
    "sessions_behind": null,
-   "written_utc": "2026-12-12T04:12Z",
+   "written_utc": "2026-12-12T12:03Z",
    "cadence": "monthly"
   },
   "brain.json": {
@@ -55,7 +55,7 @@
    "bytes": 219292,
    "weekdays_old": null,
    "sessions_behind": null,
-   "written_utc": "2026-12-12T04:12Z",
+   "written_utc": "2026-12-12T12:04Z",
    "cadence": "monthly"
   },
   "buyside.json": {
@@ -66,18 +66,18 @@
    "bytes": 3755,
    "weekdays_old": -15,
    "sessions_behind": null,
-   "written_utc": "2026-12-12T04:12Z",
+   "written_utc": "2026-12-12T12:04Z",
    "cadence": "monthly"
   },
   "feeds.json": {
    "present": true,
    "valid": true,
    "schema": 1,
-   "as_of": "2026-12-12T04:12:57Z",
-   "bytes": 112413,
+   "as_of": "2026-12-12T12:04:09Z",
+   "bytes": 112640,
    "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:13Z"
+   "written_utc": "2026-12-12T12:04Z"
   },
   "reason.json": {
    "present": true,
@@ -87,47 +87,47 @@
    "bytes": 12071,
    "weekdays_old": null,
    "sessions_behind": null,
-   "written_utc": "2026-12-12T04:21Z"
+   "written_utc": "2026-12-12T12:13Z"
   },
   "book.json": {
    "present": true,
    "valid": true,
    "schema": 1,
-   "as_of": "2026-12-10",
-   "bytes": 56072,
-   "weekdays_old": 1,
+   "as_of": "2026-12-11",
+   "bytes": 56691,
+   "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:21Z"
+   "written_utc": "2026-12-12T12:13Z"
   },
   "live.json": {
    "present": true,
    "valid": true,
    "schema": 2,
-   "as_of": "2026-12-10",
-   "bytes": 4257,
-   "weekdays_old": 1,
+   "as_of": "2026-12-11",
+   "bytes": 4330,
+   "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:22Z"
+   "written_utc": "2026-12-12T12:14Z"
   },
   "paper.json": {
    "present": true,
    "valid": true,
    "schema": 2,
-   "as_of": "2026-12-10",
-   "bytes": 13504,
-   "weekdays_old": 1,
+   "as_of": "2026-12-11",
+   "bytes": 13190,
+   "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:22Z"
+   "written_utc": "2026-12-12T12:14Z"
   },
   "track.json": {
    "present": true,
    "valid": true,
    "schema": 2,
-   "as_of": "2026-12-10",
-   "bytes": 500570,
-   "weekdays_old": 1,
+   "as_of": "2026-12-11",
+   "bytes": 645926,
+   "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:26Z"
+   "written_utc": "2026-12-12T12:27Z"
   },
   "decision.json": {
    "present": true,
@@ -137,7 +137,7 @@
    "bytes": 110791,
    "weekdays_old": -15,
    "sessions_behind": null,
-   "written_utc": "2026-12-12T04:21Z",
+   "written_utc": "2026-12-12T12:12Z",
    "cadence": "monthly"
   },
   "technicals.json": {
@@ -148,7 +148,7 @@
    "bytes": 117981,
    "weekdays_old": 0,
    "sessions_behind": 0,
-   "written_utc": "2026-12-12T04:17Z"
+   "written_utc": "2026-12-12T12:09Z"
   }
  },
  "checks": [
@@ -179,7 +179,7 @@
   {
    "name": "FRED data is at most 2 sessions behind the last completed one",
    "ok": true,
-   "detail": "as of 2026-12-10, 0 sessions behind",
+   "detail": "as of 2026-12-10, 1 session behind",
    "level": "fail"
   },
   {
@@ -305,7 +305,7 @@
   {
    "name": "Feed scraper read at least half its sources",
    "ok": true,
-   "detail": "20 read, 4 failed or skipped",
+   "detail": "17 read, 7 failed or skipped",
    "level": "warn"
   },
   {
@@ -329,13 +329,13 @@
   {
    "name": "The call's prices are from the last completed session",
    "ok": true,
-   "detail": "as of 2026-12-10, 0 sessions behind",
+   "detail": "as of 2026-12-11, 0 sessions behind",
    "level": "fail"
   },
   {
    "name": "The call's size is a number within the gross limit",
    "ok": true,
-   "detail": "0.446396 (drawdown_cap)",
+   "detail": "0.44754 (drawdown_cap)",
    "level": "fail"
   },
   {
@@ -347,7 +347,7 @@
   {
    "name": "Price validation raised no warnings",
    "ok": false,
-   "detail": "dropped the rows dated 2026-12-11 from 12 files: after the last completed session (2026-12-10), so not closes yet",
+   "detail": "appended from a direct pull: 2026-12-11 (yahoo); close only, no dividend, until the mirror publishes; dropped the rows dated 2026-12-11 from 12 files: the mirror wrote them before those sessions closed (written 2026-12-11T19:57Z)",
    "level": "warn"
   },
   {
@@ -357,51 +357,63 @@
    "level": "warn"
   },
   {
+   "name": "The call is sized on the newest closed session",
+   "ok": true,
+   "detail": "as of 2026-12-11, 0 behind 2026-12-11",
+   "level": "warn"
+  },
+  {
+   "name": "The newest closes came from the mirror",
+   "ok": false,
+   "detail": "2026-12-11 appended from a direct pull (yahoo): close only, no dividend, until the mirror publishes",
+   "level": "warn"
+  },
+  {
    "name": "The ledger's newest call is for the book's data date",
    "ok": true,
-   "detail": "ledger 2026-12-10 (entry 23), book 2026-12-10",
+   "detail": "ledger 2026-12-11 (entry 24), book 2026-12-11",
    "level": "fail"
   },
   {
    "name": "The logged call matches the book as computed now",
    "ok": true,
-   "detail": "logged 0.4464 (drawdown_cap), book 0.446396 (drawdown_cap)",
+   "detail": "logged 0.4475 (drawdown_cap), book 0.44754 (drawdown_cap)",
    "level": "warn"
   },
   {
    "name": "The calls marked to market are at most 1 session behind the last completed one",
    "ok": true,
-   "detail": "as of 2026-12-10, 0 sessions behind",
+   "detail": "as of 2026-12-11, 0 sessions behind",
    "level": "fail"
   },
   {
    "name": "The marked record was built from the current ledger",
    "ok": true,
-   "detail": "live.json: 23 entries; ledger: 23",
+   "detail": "live.json: 24 entries; ledger: 24",
    "level": "fail"
   },
   {
    "name": "The paper account's marks are at most 1 session behind the last completed one",
    "ok": true,
-   "detail": "as of 2026-12-10, 0 sessions behind",
+   "detail": "as of 2026-12-11, 0 sessions behind",
    "level": "fail"
   },
   {
    "name": "The paper account's equity is a positive number",
    "ok": true,
-   "detail": "94504.53",
+   "detail": "95046.57",
    "level": "fail"
   },
   {
    "name": "The walk-forward record is at most 1 session behind the last completed one",
    "ok": true,
-   "detail": "as of 2026-12-10, 0 sessions behind",
+   "detail": "as of 2026-12-11, 0 sessions behind",
    "level": "fail"
   },
   {
    "name": "The walk-forward record ranks nine names and carries the call's row",
    "ok": true,
-   "detail": "9 names; Sharpe 0.76207",
+   "detail": "9 names; Sharpe 0.76748",
    "level": "fail"
   },
   {
@@ -456,5 +468,5 @@
  "step_errors": [],
  "ok": true,
  "failed": 0,
- "warnings": 1
+ "warnings": 2
 }

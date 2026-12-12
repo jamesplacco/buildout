@@ -1,14 +1,14 @@
 # Buildout: investment memo
 
-*Prices through Dec 10, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
+*Prices through Dec 11, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
 
 ## Recommendation
 
-Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hold all of it and short Nasdaq-100 futures worth **100% of NAV**. Bond hedge on: long 20-year Treasuries worth 44% of the stock position, for as long as bonds move opposite to stocks.
+Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hold all of it and short Nasdaq-100 futures worth **100% of NAV**. Bond hedge on: long 20-year Treasuries worth 39% of the stock position, for as long as bonds move opposite to stocks.
 
 The size is set by the limit on the loss in a bad year. Fully invested, the book would lose about 51% in a one-in-twenty year, against a limit of 25%. Volatility (34% against 20%) and the loss in a bad month (22% against 12%) are over their limits as well.
 
-Ledger entry 23, made on the Dec 10, 2026 close, in force from Dec 15, 2026.
+Ledger entry 24, made on the Dec 11, 2026 close, in force from Dec 15, 2026.
 
 ## What this is
 
@@ -24,10 +24,10 @@ Ledger entry 23, made on the Dec 10, 2026 close, in force from Dec 15, 2026.
 | Amazon (AMZN) | 14% | 11% | 0.87 |
 | Alphabet (GOOGL) | 14% | 10% | 0.81 |
 | Microsoft (MSFT) | 14% | 8% | 0.66 |
-| Meta (META) | 12% | 10% | 0.90 |
-| Tesla (TSLA) | 10% | 13% | 1.54 |
+| Meta (META) | 12% | 10% | 0.91 |
+| Tesla (TSLA) | 10% | 13% | 1.53 |
 | SpaceX (SPCX) | 8% | 11% | 1.45 |
-| Broadcom (AVGO) | 8% | 9% | 1.40 |
+| Broadcom (AVGO) | 8% | 9% | 1.42 |
 | Oracle (ORCL) | 6% | 8% | 1.52 |
 
 Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, and the nine behave like 1.3 independent positions. Measured on daily prices from Jan 4, 2017.
@@ -46,18 +46,18 @@ Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, 
 | Volatility (a year) | 20% | 34% | 58% |
 | Loss in a bad month (average of the worst 5%) | 12% | 22% | 54% |
 
-The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.36%).
+The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.37%).
 
 ## Evidence
 
-A simulation, not an account: Feb 1, 2018 to Dec 10, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
+A simulation, not an account: Feb 1, 2018 to Dec 11, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
 
 |  | Return a year | Volatility | Sharpe ratio | Worst loss | 2022 |
 |---|---:|---:|---:|---:|---:|
-| The rule | +14.8% | 16% | 0.76 | 23% | −21% |
-| The rule with the index short | +15.7% | 14% | 0.89 | 24% | −21% |
-| Held in full | +29.0% | 33% | 0.86 | 52% | −48% |
-| Nasdaq-100 | +16.8% | 24% | 0.65 | 35% | −33% |
+| The rule | +14.9% | 16% | 0.77 | 23% | −21% |
+| The rule with the index short | +15.8% | 14% | 0.90 | 24% | −21% |
+| Held in full | +29.3% | 33% | 0.86 | 52% | −48% |
+| Nasdaq-100 | +17.0% | 24% | 0.65 | 35% | −33% |
 
 ### What the rule adds
 
@@ -65,10 +65,10 @@ Most of the gap to holding in full is that the rule held less. The fair benchmar
 
 |  | Return a year | Sharpe ratio | Worst loss |
 |---|---:|---:|---:|
-| The rule | +14.8% | 0.76 | 23% |
-| A constant 49% of the book | +16.6% | 0.86 | 28% |
+| The rule | +14.9% | 0.77 | 23% |
+| A constant 49% of the book | +16.7% | 0.86 | 28% |
 | Difference | −1.8 pts | −0.09 | −4.5 pts |
-| 95% interval | −4.7 pts to +0.9 pts | −0.23 to +0.06 | one history |
+| 95% interval | −4.6 pts to +0.8 pts | −0.23 to +0.05 | one history |
 
 The Sharpe difference is not distinguishable from zero. The timing gave up 1.8 points of return a year. The worst loss was 4.5 points shallower in this history, but when the same days are resampled in a different order the two come out about the same (median difference +1.6 pts), so that advantage depends on how the sell-offs unfolded. **The rule is risk control, not a source of return.**
 
@@ -84,9 +84,20 @@ Volatility was over its limit in the one-year windows ending Mar 2020 to Feb 202
 
 Two of the three held over 8.8 years, out of sample. At its worst the rule used 107% of the volatility limit, 69% of the bad-month limit and 93% of the bad-year limit. The sample is a strong market for these stocks; a weaker one would use more.
 
-**Live record.** 23 calls logged since Nov 4, 2026; −5.3% over 26 trading days. Too short to judge, and the only part of the record that cannot be flattered.
+### Sized every day, as the live call is
 
-**Reliability.** A call was logged on 22 of the 27 closes since Nov 3, 2026; none on Nov 30, Dec 1, Dec 2, Dec 7, Dec 8. On a missed close the call before it stayed in force; the cause of each is in the failure log.
+The record above sets the size once a month and holds it; the live call sets it at every close. The same rule, days and costs, sized both ways:
+
+| Sized | Volatility, worst year | Windows over 20% | Bad month (worst 5%) | Worst fall in a year | Return a year | Sharpe | Trading a year |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Once a month (the record) | 21.4% | 11% | 8.3% | 23.2% | +14.9% | 0.77 | 2.3x NAV |
+| Every day (the live call) | 19.0% | none | 8.1% | 23.7% | +14.5% | 0.77 | 2.1x NAV |
+
+Daily sizing changed the return by −0.4 pts a year after costs (95% interval −1.5 pts to +0.5 pts) and the Sharpe ratio by +0.01 (−0.06 to +0.08), not distinguishable from zero. The headline record stays the monthly one for now; they are the same rule.
+
+**Live record.** 24 calls logged since Nov 4, 2026; −4.5% over 27 trading days. Too short to judge, and the only part of the record that cannot be flattered.
+
+**Reliability.** A call was logged on 23 of the 28 closes since Nov 3, 2026; none on Nov 30, Dec 1, Dec 2, Dec 7, Dec 8. On a missed close the call before it stayed in force; the cause of each is in the failure log.
 
 ## What would hurt
 
@@ -99,7 +110,7 @@ Two of the three held over 8.8 years, out of sample. At its worst the rule used 
 | Soft landing, cuts | +8% | +13% | +6% | +5% |
 
 - **The limits are forecasts, not stops.** A gap or a jump in correlation can take a real loss past a modelled one.
-- **The size depends on the loss model.** Under seven alternative models of the same limit (fat tails, clustered volatility, no equity premium, today's volatility and others) the allowed size runs from 35% to 45%.
+- **The size depends on the loss model.** Under seven alternative models of the same limit (fat tails, clustered volatility, no equity premium, today's volatility and others) the allowed size runs from 36% to 46%.
 - **The stocks were chosen with hindsight.** The list of sixteen candidates was written in 2026, so companies that failed never appear. Read the record as evidence about the rule, not about the stocks.
 - **The index short is a bet on stock selection.** It removes the market's part of a loss and keeps the part specific to these nine.
 
@@ -108,7 +119,7 @@ Two of the three held over 8.8 years, out of sample. At its worst the rule used 
 - **Size up** when the book's measured risk falls back inside its limits.
 - **The bond hedge comes off** when bonds stop moving opposite to stocks (the 63-day correlation the call reads).
 - **The rule itself is reworked** if a limit is breached in more than one in twenty one-year windows, or if the comparison with the constant-exposure benchmark turns distinguishably negative.
-- **By that test the volatility limit is due for rework.** Realized volatility was over 20% in 11% of one-year windows, at worst 21.4%. The record sets the size once a month and the live call sets it every day, so the record cannot show whether the daily call would have stayed inside; that test has not been run. Until it has, read 20% as a target the rule has overshot by up to 7%, not as a ceiling.
+- **The volatility limit passes that test at the cadence the call is made.** Sized every day, realized volatility was over 20% in none of one-year windows, at worst 19.0%. The monthly record is outside the line (11% of windows, 21.4%) because it holds a size for a month while volatility rises. 
 
 ## Limitations
 
