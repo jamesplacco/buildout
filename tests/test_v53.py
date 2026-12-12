@@ -204,7 +204,7 @@ def test_the_memo_applies_its_test_to_the_rule_as_it_is_run():
     assert "**By that test the volatility limit is due for rework.** Sized every day, as the live call is, realized volatility was still over 20% in 9% of one-year windows, at worst 21.2% (sized monthly: 11%, 21.4%)." in text
     assert "Every size 6% smaller would have kept every window inside" in text and "where a test starts, not a setting" in text and "passes that test" not in text
     T["cadence"] = _C(0.0, 0.19)
-    assert "over 20% in none of one-year windows, at worst 19.0%" in memo.render(B, T, row)
+    assert "Sized every day, realized volatility stayed inside 20% in every one-year window, at worst 19.0%. The monthly record" in memo.render(B, T, row)
     T.pop("cadence")                                                      # no daily record yet: the v0.52 wording stands
     assert "the record cannot show whether the daily call would have stayed inside" in memo.render(B, T, row)
 

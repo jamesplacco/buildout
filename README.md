@@ -22,14 +22,16 @@ effect, and a paper account follows it.
 
 ## What the record says
 
-Figures are as of Nov 19, 2026. The site carries the current run.
+<!-- record:start (written by scripts/memo.py from site/data; the daily run rewrites this block) -->
+Figures are through Dec 11, 2026, from the day's published files; the daily run rewrites this table.
 
-| Feb 2018 to Nov 2026, after costs | Return a year | Worst loss | Sharpe ratio |
-|---|---|---|---|
-| The rule: hold what the limits allow | +14.8% | 23% | 0.77 |
-| The rule with the index short | +17.2% | 24% | 0.93 |
-| The nine stocks held in full | +29.7% | 52% | 0.88 |
-| Nasdaq-100 | +17.2% | 35% | 0.67 |
+| Feb 2018 to Dec 2026, after costs | Return a year | Worst loss | Sharpe ratio |
+|---|---:|---:|---:|
+| The rule: hold what the limits allow | +14.9% | 23% | 0.77 |
+| The rule with the index short | +15.8% | 24% | 0.90 |
+| The nine stocks held in full | +29.3% | 52% | 0.86 |
+| Nasdaq-100 | +17.0% | 35% | 0.65 |
+<!-- record:end -->
 
 - **This is a simulation, not an account.** Each month is sized from what was known at the time and trading costs
   are charged. The live record began Nov 4, 2026 and is too short to judge.
@@ -60,7 +62,7 @@ and formula.
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                                  # about 1,080 tests, no data or keys needed
+pytest -q                                  # about 1,200 tests, no data or keys needed
 python -m buildout book --out out          # the run that sets the call: no key, public daily closes
 python -m buildout ledger verify           # recompute the ledger's hash chain
 python scripts/build_site.py site _site    # the site, standard library only; open _site/index.html

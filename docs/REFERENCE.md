@@ -372,6 +372,11 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.55: `staleNotice` (boot.js) puts one notice on every view when the page is on its built-in snapshot, or when its
+  newest prices are more than `CALL_OLD_DAYS` (3) business days old. `takeDaily` replaces a snapshot with the day's
+  file in place when `sameShape` and the desk's own test pass; `labs`, `ml`, `rl`, `portfolio` and `geometry` are read
+  this way and their desks wait for `DAILY.ready` (7 s at most). `scripts/memo.py` writes the README's record table
+  between `<!-- record:start -->` and `<!-- record:end -->`; `--check` covers it and the daily commit adds README.md.
 - v0.54: the pull is sized on the newest closed session by the clock (`book.last_closed`). `book.whole_sessions`
   drops rows for sessions still open and rows the mirror wrote before their session closed; `book.direct_fill`
   appends the closed sessions the mirror lacks from `datahub.recent_closes` (every file or none, and only if the

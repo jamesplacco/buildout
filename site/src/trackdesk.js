@@ -280,8 +280,6 @@
     $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. ${bondTxt}` : "";
     const wh = $("#hm-when");
     if (wh && B) {
-      const bd = (a, b) => { let n = 0; const d = new Date(a + "T12:00:00Z"), e = new Date(b + "T12:00:00Z"); while (d < e) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) n++; } return n; };
-      const age = bd(B.asof, today);
       const bits = head ? [`Decision ${head.id}`, `prices through ${day(head.data_asof)}`, head.governs_from > today ? `takes effect ${day(head.governs_from)}` : `in force since ${day(head.governs_from)}`]
         : ["Not yet in the ledger", `prices through ${day(B.asof)}`];
       wh.textContent = bits.join(" · ");
@@ -291,8 +289,11 @@
       const c2 = pending && now && shown.call ? shown.call : null;
       nx.textContent = c2 && BUILD_CORE ? `Next, from ${day(shown.governs_from)}: ${c2.menu_low && c2.menu_high ? `${pct0(c2.menu_low.gross)} of full size, or all of it with a ${pct0(c2.menu_high.short)} short` : pct0(c2.size) + " of full size"}.` : c2 ? `Next: decision ${shown.id}, on prices through ${day(shown.data_asof)}: ${c2.menu_low && c2.menu_high ? `${xx(c2.menu_low.gross)} of the book, or ${xx(c2.menu_high.gross)} with ${pct0(c2.menu_high.short)} short` : xx(c2.size)}. Takes effect ${day(shown.governs_from)}.` : "";
       nx.hidden = !c2;
-      const behind = now && shown && now.seq > shown.seq ? `Superseded: decision ${now.id} has been in force since ${day(now.governs_from)}. The published site shows it.`
-        : age > 3 ? `The newest call is ${age} business days old: the daily run has not logged a newer one.` : "";
+      // v0.55: a copy on its built-in snapshot says so across the top (boot.js staleNotice); it does not also name a
+      // "newer" decision from the same old snapshot as if that one were current. The same notice now also carries
+      // "the newest prices here are N business days old", on every page of both sites, so this line no longer does.
+      const offline = LIVE.loaded === true && !LIVE.book;
+      const behind = !offline && now && shown && now.seq > shown.seq ? `Superseded: decision ${now.id} has been in force since ${day(now.governs_from)}. The published site shows it.` : "";
       let bh = $("#hm-behind");
       if (!bh) { bh = h("p", "hm-behind"); bh.id = "hm-behind"; nx.after(bh); }
       bh.textContent = behind; bh.hidden = !behind;

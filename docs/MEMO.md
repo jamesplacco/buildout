@@ -119,7 +119,7 @@ Daily sizing changed the return by âˆ’0.4 pts a year after costs (95% interval â
 - **Size up** when the book's measured risk falls back inside its limits.
 - **The bond hedge comes off** when bonds stop moving opposite to stocks (the 63-day correlation the call reads).
 - **The rule itself is reworked** if a limit is breached in more than one in twenty one-year windows, or if the comparison with the constant-exposure benchmark turns distinguishably negative.
-- **The volatility limit passes that test at the cadence the call is made.** Sized every day, realized volatility was over 20% in none of one-year windows, at worst 19.0%. The monthly record is outside the line (11% of windows, 21.4%) because it holds a size for a month while volatility rises. 
+- **The volatility limit passes that test at the cadence the call is made.** Sized every day, realized volatility stayed inside 20% in every one-year window, at worst 19.0%. The monthly record is outside the line (11% of windows, 21.4%) because it holds a size for a month while volatility rises.
 
 ## Limitations
 

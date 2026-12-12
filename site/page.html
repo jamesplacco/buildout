@@ -2349,6 +2349,9 @@ h3.sub { margin: 22px 0 8px; font: 600 var(--t-md)/1.3 var(--f-display); color: 
 .hm-when { font: 500 var(--t-xs)/1.45 var(--f-body); color: var(--muted); letter-spacing: 0.01em; }
 .hm-when b { font-weight: 600; color: var(--ink-2); }
 .hm-behind { font: 500 var(--t-xs)/1.45 var(--f-body); color: var(--bad, #b3261e); margin-top: 4px; }
+/* v0.55: a copy showing the built-in snapshot says so across the top */
+.stale-note { margin: 16px 0 18px; padding: 10px 14px; border: 1px solid var(--warn); border-radius: 6px; background: var(--zone-warn); color: var(--ink); font: 500 var(--t-sm)/1.5 var(--f-body); max-width: 78ch; }
+.stale-note[hidden] { display: none; }
 .hm-next { margin-top: 4px; color: var(--ink-2); }
 /* v0.47: one badge for every desk drawn from a snapshot built into the page */
 .snap-badge { display: inline-block; margin: 10px 0 0; padding: 4px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--zone-warn, #fbf3dc); color: var(--warn-ink, #6b4e00); font: 500 var(--t-xs)/1.3 var(--f-mono); letter-spacing: 0.01em; max-width: 100%; }
@@ -4964,7 +4967,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 41,000 lines of engine code and 88 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 41,000 lines of engine code and 89 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">
@@ -6623,7 +6626,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
 </main>
 
 <footer class="site-foot">
-  <p><strong>Buildout</strong> <span class="ver">v0.54</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
+  <p><strong>Buildout</strong> <span class="ver">v0.55</span> · James Placco · Research on a model portfolio. Not personal positions, not investment advice; nothing on this site places an order.</p>
   <p><a href="https://github.com/jamesplacco/buildout" target="_blank" rel="noopener">Source code</a> · <a href="https://www.linkedin.com/in/james-placco/" target="_blank" rel="noopener">LinkedIn</a></p>
 </footer>
 
@@ -9136,6 +9139,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
   ];
 
   const CHANGELOG = [
+    ["v0.55", "Dec 12, 2026", "Old figures no longer pass as current ones. A copy of the page that cannot load the day's files says, across the top, that it is showing the snapshot built into it; a page whose newest prices are more than three business days old says that too. Five library desks (Labs, Machine learning, the RL panel, Portfolio, Geometry) now read the files the daily run already wrote for them, after checking each file against the shape the desk expects. The README's results table is written from the day's files by the memo step. Found by a crawl of all 73 views with and without the daily files. Not fixed: four desks whose daily files have drifted from what the desk reads, and the research snapshots that carry a dated label."],
     ["v0.54", "Dec 11, 2026", "The call no longer waits on two clocks it does not control. v0.52 made the run wait until the price source had published a whole session, and counted on GitHub starting the job again if a start came too early. GitHub started it once in a day and a half, before that day's rebuild, and no call was logged on the Dec 10 close. Now the call is sized on the newest closed session by the clock, whenever the run starts. Rows the source wrote before their session closed are dropped. A closed session the source does not hold yet is asked for directly, and is used only if every name answers and the direct closes match the source on the days both have; those rows carry the close and no dividend until the source catches up. If the direct pull does not answer, the call is sized on the newest whole session in hand, one day short, and the status says so. The site's own publishing step had been failing about one run in four since November, because it deployed the pages seconds after uploading them; it now builds and deploys in two jobs and tries twice. The failure log has both."],
     ["v0.53", "Dec 10, 2026", "The rule sized at every close, which is how the live call is made. The record sets the size once a month; on it, realized volatility was over its 20% limit in more one-year windows than this page allows before a limit is reworked, and the record could not say whether that was the rule or the monthly cadence. The same rule is now also sized on the data to every close and held the next session, on the same days and costs, and the Track record shows the two side by side: the three limits out of sample, return, Sharpe ratio and trading, with intervals on the differences. The memo applies its own test to the daily version. If the limit is still exceeded there, the page says by how much every size would have had to be smaller, as a number read off the sample and not a setting. The headline record stays the monthly one for now. Sizing every close uses a lean path that is the full engine's own arithmetic, held equal to it by a test."],
     ["v0.52", "Dec 10, 2026", "The call is sized on completed sessions only, and it arrives when the data does. The price source is rebuilt once a day at a time that moves, and on Dec 8 and Dec 9 that fell inside the New York session: its newest row was part of a session labelled as that day's close. On Dec 8 the run wrote no call. Early on Dec 10 a run asked a second source to confirm the Dec 9 row, got no answer, and sized on it: ledger entry 22 is flagged for that, stays as written, and is shown beside what the whole session gives. Rows dated after the last completed session are now dropped before anything reads them, and the newest row left must have been written after its session closed (the source's own commit time; volume across the names when that cannot be read), or the run waits. The job starts four times a day and a gate runs it only when the source has published a session the ledger has no call on. A command that fails leaves its last line in the repository and in the alert, with credentials removed. The Track record counts the closes with no call and names them. The first real evaluation arrived with the same run: realized volatility was over its 20% limit in 11% of one-year windows, which is past the memo's own line for rework, and the memo and the Track record now say so. The failure log has the miss."],
@@ -23923,8 +23927,6 @@ Quotes: ${JSON.stringify(cands)}`;
     $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. ${bondTxt}` : "";
     const wh = $("#hm-when");
     if (wh && B) {
-      const bd = (a, b) => { let n = 0; const d = new Date(a + "T12:00:00Z"), e = new Date(b + "T12:00:00Z"); while (d < e) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) n++; } return n; };
-      const age = bd(B.asof, today);
       const bits = head ? [`Decision ${head.id}`, `prices through ${day(head.data_asof)}`, head.governs_from > today ? `takes effect ${day(head.governs_from)}` : `in force since ${day(head.governs_from)}`]
         : ["Not yet in the ledger", `prices through ${day(B.asof)}`];
       wh.textContent = bits.join(" · ");
@@ -23934,8 +23936,11 @@ Quotes: ${JSON.stringify(cands)}`;
       const c2 = pending && now && shown.call ? shown.call : null;
       nx.textContent = c2 && BUILD_CORE ? `Next, from ${day(shown.governs_from)}: ${c2.menu_low && c2.menu_high ? `${pct0(c2.menu_low.gross)} of full size, or all of it with a ${pct0(c2.menu_high.short)} short` : pct0(c2.size) + " of full size"}.` : c2 ? `Next: decision ${shown.id}, on prices through ${day(shown.data_asof)}: ${c2.menu_low && c2.menu_high ? `${xx(c2.menu_low.gross)} of the book, or ${xx(c2.menu_high.gross)} with ${pct0(c2.menu_high.short)} short` : xx(c2.size)}. Takes effect ${day(shown.governs_from)}.` : "";
       nx.hidden = !c2;
-      const behind = now && shown && now.seq > shown.seq ? `Superseded: decision ${now.id} has been in force since ${day(now.governs_from)}. The published site shows it.`
-        : age > 3 ? `The newest call is ${age} business days old: the daily run has not logged a newer one.` : "";
+      // v0.55: a copy on its built-in snapshot says so across the top (boot.js staleNotice); it does not also name a
+      // "newer" decision from the same old snapshot as if that one were current. The same notice now also carries
+      // "the newest prices here are N business days old", on every page of both sites, so this line no longer does.
+      const offline = LIVE.loaded === true && !LIVE.book;
+      const behind = !offline && now && shown && now.seq > shown.seq ? `Superseded: decision ${now.id} has been in force since ${day(now.governs_from)}. The published site shows it.` : "";
       let bh = $("#hm-behind");
       if (!bh) { bh = h("p", "hm-behind"); bh.id = "hm-behind"; nx.after(bh); }
       bh.textContent = behind; bh.hidden = !behind;
@@ -24218,6 +24223,7 @@ Quotes: ${JSON.stringify(cands)}`;
   ];
 
   const FAILURES = [
+    { d: "2026-12-12", v: "v0.55", what: "Three places reported old figures in the voice of current ones. A copy of the page that cannot load the day's files (a preview, a saved page) shows the snapshot built into it, and said \"prices through Nov 5\" and named its call exactly as the published site names today's. Five library desks (Labs, Machine learning, the RL panel, Portfolio, Geometry) drew data ending in August and September while the daily run wrote a newer file for each one every day; nothing read those files. And the results table at the top of the README was typed by hand on Nov 20 from the Nov 19 run, one run before v0.48's accounting restated the index-short record, so it gave that version +17.2% a year and a Sharpe ratio of 0.93 where the published record has said about +15.5% and 0.88 since Nov 21.", cost: "No call or ledger entry was affected. A reader of the preview saw a call five weeks old with nothing to say so. A reader of the README saw the index-short version overstated by about 1.5 points a year for three weeks. Five desks were three months behind files that already existed.", fix: "A page on its built-in snapshot says so across the top, and so does a page whose newest prices are more than three business days old, on every view of both sites. The five desks read their daily files, and check each against the shape the desk expects before using it. The README table is written from the day's files by the same step that writes the memo, and a test fails if it drifts. Four more desks (Technicals, Statements, Bonds, Reality check) have files whose format no longer matches what the desk reads; they keep their dated snapshot label until the desks are reworked." },
     { d: "2026-12-11", v: "v0.54", what: "The fix for the last failure stopped the call. v0.52 made the run wait until the price mirror had published a whole session, and assumed GitHub would start the job again a few hours later if it had not. GitHub started it once in a day and a half, on Dec 11 before the mirror's rebuild, and the gate skipped that start. Separately, the site did not update: the workflow that publishes it uploaded the pages and deployed them seconds apart, and the deploy sometimes asked for the upload before GitHub had indexed it. It had failed that way in 15 of its first 65 runs, the v0.52 push among them, and nothing here counted it.", cost: "No call on the Dec 10 close; entry 22, sized on part of the Dec 9 session, stayed the newest call. The public site kept serving the files of the run before v0.52 for two days.", fix: "The call is sized on the newest closed session by the clock, whenever the run starts. Rows the mirror wrote before their session closed are dropped; closed sessions it does not hold yet are appended from a direct pull that must match the mirror on its last sessions; a pull one session short is sized on with a warning and two short stops it. The gate runs the job whenever the newest closed session has no call. The site is built and deployed in two jobs and the deploy is tried twice (tests/test_v54.py)." },
     { d: "2026-12-10", v: "v0.52", what: "A call was sized on part of a session, and two days earlier the call stopped for a reason the engine could not see. The prices come from a mirror that a third party rebuilds once a day, at a time that moves. On Dec 8 it was rebuilt sixteen minutes after New York opened, so its newest row was a quarter of an hour of trading labelled as that day's close, and the run that evening wrote no call. On Dec 9 it was rebuilt at 12:10 pm in New York. The run that started at 8:48 pm asked a second source to confirm that row, got no answer, and sized on it: ledger entry 22 says the Dec 9 close and is less than three hours of that session. Nothing in the engine dropped a row for a session still trading, and nothing knew when the mirror's files were written. The reason for the first stop was in GitHub's log and nowhere in the repository.", cost: "No call on the closes of Dec 7 and Dec 8. Entry 22 governs from Dec 11 until the next call takes over. Its size (44.8% of full size) is within a rounding of the call before it, but it turns the bond hedge on for the first time in the live record, on a partial day. The live record's mark for Dec 9 and the walk-forward's last day were computed on the same row; the next run recomputes both. Entries 1 to 21 were checked against the times the mirror was written: each was sized on a whole session.", fix: "Rows dated after the last completed session are dropped before anything reads them. The newest row left must have been written after its session closed (the mirror's commit time; volume when that cannot be read), or the run waits. Entry 22 stays in the ledger and is flagged on the Track record beside what the whole session gives. The job starts four times a day and a gate runs it only when the mirror has published a session with no call on it. A failed command leaves its last line in run_log.json, in status.json and in the alert (tests/test_v52.py)." },
     { d: "2026-12-04", v: "v0.50", what: "The call stopped for four sessions because one website stopped answering. From Dec 2 the Treasury's site refused the daily run. The cached yields then trailed the prices by more than three sessions, and the run refused to size on them, which is the rule working as written. But the same three yields are republished by FRED, which was answering the whole time, and the run did not look there. The newest call stayed at the Nov 27 close while prices ran to Dec 3.", cost: "No call for the closes of Nov 30, Dec 1 and Dec 2; the call in force stayed at 44% of full size. The page said the call was stale, in red, on its first screen. The paper account and the marked record stopped on the same day.", fix: "The call's yields have a second source: when home.treasury.gov does not answer, DGS2, DGS10 and DGS20 are read from FRED and merged after what the Treasury already printed, and the book says which source it used (buildout/book.py, tests/test_yields_second_source.py)." },
@@ -24652,8 +24658,8 @@ Quotes: ${JSON.stringify(cands)}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 88;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1218;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 89;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1229;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -25305,15 +25311,15 @@ Quotes: ${JSON.stringify(cands)}`;
       digest: () => SNAP24.digest.built,
       nowcast: () => SNAP27.nowcast.data_through,
       futures: () => SNAP29.futures.runs.pysystemtrade.built,
-      labs: () => SNAP14.labs.trend.now.date,
+      labs: () => (LIVE.labs ? null : SNAP14.labs.trend.now.date),
       analysis: () => SNAP16.technicals.as_of,
-      ml: () => SNAP15.ml.today.notes.date,
+      ml: () => (LIVE.ml ? null : SNAP15.ml.today.notes.date),
       deeprl: () => SNAP38.deeprl.data.to,
       reality: () => SNAP15.reality.checks.correlation.now.month,
       edge: () => BUILT.snap15,
       levers: () => LEVERS_DATA.asof,
-      portfolio: () => SNAP20.portfolio.end,
-      geometry: () => SNAP22.geometry.notes.end,
+      portfolio: () => (LIVE.portfolio ? null : SNAP20.portfolio.end),
+      geometry: () => (LIVE.geometry ? null : SNAP22.geometry.notes.end),
       matrix: () => BUILT.snap21,
       mind: () => BUILT.snap14,
       code: () => BUILT.snap14,
@@ -26236,7 +26242,72 @@ Quotes: ${JSON.stringify(cands)}`;
     if (changed && current && RENDER[current]) guard(TAB_NAME[current], RENDER[current]);
     if (changed && typeof renderBrief === "function" && $("#brief")) guard("Brief", renderBrief, $("#brief"));   // v0.47: the Do card cited the snapshot's decision
     if (current) guard("Snapshot badge", () => snapBadge(current));
+    LIVE.loaded = true;
+    guard("Snapshot notice", () => staleNotice(!LIVE.book, (typeof B30 === "function" && B30() || {}).asof));
+    if (!LIVE.book && !changed && current && RENDER[current]) guard(TAB_NAME[current], RENDER[current]);      // drawn before the answer was known
   });
+  // v0.55: five library desks drew a snapshot from months before while the daily run wrote their files every day and
+  // the page never read them (the labs, the machine-learning lab, the RL agent, the portfolio engine, the shape of
+  // the market). Each file now replaces its snapshot in place, before the desk is first drawn, if it has every
+  // field the snapshot has and the desk's own check accepts it; otherwise the snapshot stays and its badge says so.
+  // Four more files are written daily in a shape their desks no longer read (technicals, statements, bonds,
+  // reality); those desks keep their snapshot and its date until the desks are reworked.
+  const DAILY = { settled: CORE, took: {}, ready: Promise.resolve() };
+  const sameShape = (snap, d) => !!(d && typeof d === "object" && !Array.isArray(d) && Object.keys(snap).every((k) => k in d && (d[k] === null || snap[k] === null || Array.isArray(d[k]) === Array.isArray(snap[k]) && typeof d[k] === typeof snap[k])));
+  function takeDaily(name, snap, d, ok) {
+    if (!snap || !sameShape(snap, d)) { if (d) LIVE.problems.push(`${name}.json is not in the shape its desk reads; the snapshot stays`); return false; }
+    const old = Object.assign({}, snap);
+    Object.keys(snap).forEach((k) => { delete snap[k]; });
+    Object.assign(snap, d);
+    let fine = false;
+    try { fine = !!ok(); } catch (e) { fine = false; }
+    if (!fine) { Object.keys(snap).forEach((k) => { delete snap[k]; }); Object.assign(snap, old); LIVE.problems.push(`${name}.json failed its desk's check; the snapshot stays`); return false; }
+    LIVE[name] = d; DAILY.took[name] = true;
+    return true;
+  }
+  if (!CORE) {
+    const files = ["labs", "ml", "rl", "portfolio", "geometry"];
+    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo]) => {
+      guard("Daily desks", () => {
+        if (typeof SNAP14 !== "undefined" && SNAP14 && SNAP14.labs) takeDaily("labs", SNAP14.labs, lb, () => labsOk(SNAP14.labs));
+        if (typeof SNAP15 !== "undefined" && SNAP15 && SNAP15.ml) takeDaily("ml", SNAP15.ml, ml, () => mlOk(SNAP15.ml));
+        if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.rl) takeDaily("rl", SNAP16.rl, rl, () => SNAP16.rl.configs && SNAP16.rl.configs[SNAP16.rl.best] && SNAP16.rl.hold && SNAP16.rl.curve);
+        if (typeof SNAP20 !== "undefined" && SNAP20 && SNAP20.portfolio) takeDaily("portfolio", SNAP20.portfolio, pf, () => pfOk());
+        if (typeof SNAP22 !== "undefined" && SNAP22 && SNAP22.geometry) takeDaily("geometry", SNAP22.geometry, geo, () => geoOk());
+      });
+    });
+    DAILY.ready = Promise.race([all, new Promise((res) => setTimeout(res, 7000))]).then(() => { DAILY.settled = true; });
+    ["labs", "ml", "portfolio", "geometry", "analysis"].forEach((v) => {     // these desks draw once; they wait for their file (or for the wait to run out). "analysis" holds the RL panel
+      const draw = RENDER[v];
+      if (typeof draw !== "function") return;
+      RENDER[v] = () => {
+        if (DAILY.settled) { draw(); return; }
+        DAILY.ready.then(() => { if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
+      };
+    });
+  }
+  // v0.55: a copy of the page that could not load the day's files shows the snapshot built into it. It said "prices
+  // through Nov 5" in the same voice as the live site says today's date; now it says what it is.
+  const CALL_OLD_DAYS = 3;         // business days, the mandate's own limit on a call's data (a Friday close is three old on Wednesday)
+  const bdaysOld = (asof, today) => {
+    const a = String(asof || "").slice(0, 10), t = String(today || "").slice(0, 10);
+    if (!/^\d{4}-\d\d-\d\d$/.test(a) || !/^\d{4}-\d\d-\d\d$/.test(t)) return null;
+    let n = 0; const d = new Date(a + "T12:00:00Z"), e = new Date(t + "T12:00:00Z");
+    while (d < e && n < 9999) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) n++; }
+    return n;
+  };
+  function staleNotice(on, asof, today) {
+    let b = $("#stale-note");
+    const age = bdaysOld(asof, today || (typeof nyToday === "function" ? nyToday() : null)), old = !on && age != null && age > CALL_OLD_DAYS;
+    if (!on && !old) { if (b) b.hidden = true; return; }
+    if (!b) { b = h("p", "stale-note"); b.id = "stale-note"; b.setAttribute("role", "status"); const m = $("#main"); if (!m) return; m.prepend(b); }
+    // Two ways a page can be behind: it never loaded the day's files (a saved or previewed copy), or the files it
+    // loaded are old (the daily run has not published, or this is an old copy with its files). Each says which.
+    b.textContent = on
+      ? `This copy could not load the day's files, so it shows the snapshot built into the page${asof ? `: prices through ${isoNice(asof)}` : ""}. It is not today's call. The published site carries the current one.`
+      : `The newest prices here are through ${isoNice(asof)}, ${age} business days ago. Either the daily run has not published since, or this is an old copy of the page. Check the run log before acting on this call.`;
+    b.hidden = false;
+  }
   // v0.47: two library desks said things the daily files contradict (the filings engine "awaiting first run", one of
   // eight data sources reachable). Both files are published every day; the library now reads them.
   const filingsOk = (f) => !!(f && typeof f.built === "string" && Array.isArray(f.tests) && f.tests.length && f.universe && fin(f.universe.tickers_ever) && f.coverage && fin(f.coverage.months) && f.fakes && fin(f.n_hypotheses));

@@ -290,7 +290,7 @@ jobs:
           git fetch --depth=1 origin 55fc344fa9c047ddbc75f6473c375fadbcfa72ef
           python scripts/restate.py --base 55fc344fa9c047ddbc75f6473c375fadbcfa72ef --version v0.51 --out site/data/restatement_v051.json --reason "Cash is now the 3-month Treasury bill; the 2-year yield stood in for it before."
 
-      - name: Investment memo (docs/MEMO.md, from the day's published files)
+      - name: Investment memo and the README's record table (from the day's published files)
         id: memo
         # v0.52: after the call, whether or not the record step succeeded. The memo is written from whatever the day
         # published; tied to the record step, a day with a new call and a failed record left it describing yesterday.
@@ -311,6 +311,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data ledger/calls.jsonl paper
           if [ -f docs/MEMO.md ]; then git add docs/MEMO.md; fi                 # v0.51: rewritten by the memo step
+          if [ -f README.md ]; then git add README.md; fi                       # v0.55: its record table is rewritten by the memo step
           if [ -f site/tearsheet.pdf ]; then git add site/tearsheet.pdf; fi      # v0.47: rebuilt by the record step
           if git diff --cached --quiet; then
             echo "No new data."

@@ -249,10 +249,12 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
                 + (f"Every size {pct(1 - buf)} smaller would have kept every window inside; that is read off this sample after the fact and is where a test starts, not a setting. " if buf and buf < 1 else "")
                 + f"Until the rework is tested, read {pct(kdv['limit'])} as a target the rule has overshot by up to {pct(kdv['worst_year'] / kdv['limit'] - 1)}, not as a ceiling.")
         elif kv.get("share_above", 0) > 0.05:
-            add(f"- **The volatility limit passes that test at the cadence the call is made.** Sized every day, realized volatility was over {pct(kdv['limit'])} in "
-                f"{'none' if kdv['share_above'] == 0 else pct(kdv['share_above'], 1 if kdv['share_above'] < 0.01 else 0)} of one-year windows, at worst {pct(kdv['worst_year'], 1)}. "
-                f"The monthly record is outside the line ({pct(kv['share_above'])} of windows, {pct(kv['worst_year'], 1)}) because it holds a size for a month while volatility rises. "
-                + (f"Read {pct(kdv['limit'])} as a target that has been overshot by up to {pct(kdv['worst_year'] / kdv['limit'] - 1)}, not as a ceiling." if kdv["worst_year"] > kdv["limit"] else ""))
+            # v0.55: the first real run wrote "over 20% in none of one-year windows"; a clean pass is said as one
+            inside = (f"realized volatility stayed inside {pct(kdv['limit'])} in every one-year window, at worst {pct(kdv['worst_year'], 1)}" if kdv["share_above"] == 0 else
+                      f"realized volatility was over {pct(kdv['limit'])} in {pct(kdv['share_above'], 1 if kdv['share_above'] < 0.01 else 0)} of one-year windows, at worst {pct(kdv['worst_year'], 1)}")
+            add((f"- **The volatility limit passes that test at the cadence the call is made.** Sized every day, {inside}. "
+                 f"The monthly record is outside the line ({pct(kv['share_above'])} of windows, {pct(kv['worst_year'], 1)}) because it holds a size for a month while volatility rises. "
+                 + (f"Read {pct(kdv['limit'])} as a target that has been overshot by up to {pct(kdv['worst_year'] / kdv['limit'] - 1)}, not as a ceiling." if kdv["worst_year"] > kdv["limit"] else "")).rstrip())
     elif Kc.get("vol") and Kc["vol"].get("share_above", 0) > 0.05:        # v0.52: the test above, applied; the memo does not move its own line
         kv = Kc["vol"]
         add(f"- **By that test the volatility limit is due for rework.** Realized volatility was over {pct(kv['limit'])} in {pct(kv['share_above'])} of one-year windows, "
@@ -303,20 +305,55 @@ def load(root: Path = ROOT) -> tuple[dict, dict, dict | None]:
     return B, T, row
 
 
+README_START = "<!-- record:start (written by scripts/memo.py from site/data; the daily run rewrites this block) -->"
+README_END = "<!-- record:end -->"
+
+
+def readme_block(T: dict) -> str:
+    """The record table at the top of the README, from the day's track.json (v0.55). It was typed in by hand and said
+    "as of Nov 19" three weeks later; the first page a visitor to the repository reads should not be the stale one."""
+    P = T["pit"]["policies"]
+    C, Hd, Q = P["call"]["net"], P["hold"]["net"], T["pit"]["bench"]
+    rows = [["The rule: hold what the limits allow", spct(C["cagr"]), pct(C["maxdd"]), num(C["sharpe"])]]
+    if "call_short" in P:
+        n = P["call_short"]["net"]
+        rows.append(["The rule with the index short", spct(n["cagr"]), pct(n["maxdd"]), num(n["sharpe"])])
+    rows += [["The nine stocks held in full", spct(Hd["cagr"]), pct(Hd["maxdd"]), num(Hd["sharpe"])], ["Nasdaq-100", spct(Q["cagr"]), pct(Q["maxdd"]), num(Q["sharpe"])]]
+    return "\n".join([README_START, f"Figures are through {day(T['asof'])}, from the day's published files; the daily run rewrites this table.", "",
+                      table([f"{month(C['from'])} to {month(C['to'])}, after costs", "Return a year", "Worst loss", "Sharpe ratio"], rows), README_END])
+
+
+def readme_text(old: str, T: dict) -> str:
+    """`old` with the block between the two markers replaced; unchanged if the markers are not both there."""
+    if README_START not in old or README_END not in old:
+        return old
+    i, j = old.index(README_START), old.index(README_END) + len(README_END)
+    return old[:i] + readme_block(T) + old[j:]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "docs" / "MEMO.md"))
+    ap.add_argument("--readme", default=str(ROOT / "README.md"))
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    text = render(*load())
-    out = Path(a.out)
+    B, T, row = load()
+    text = render(B, T, row)
+    out, rd = Path(a.out), Path(a.readme)
+    readme = readme_text(rd.read_text(), T) if rd.exists() else None
     if a.check:
         if not out.exists() or out.read_text() != text:
             print(f"{out} is not what the published files give; run scripts/memo.py")
             sys.exit(1)
+        if readme is not None and rd.read_text() != readme:
+            print(f"{rd}: the record table is not what the published files give; run scripts/memo.py")
+            sys.exit(1)
         print(f"{out} is current")
         return
     out.write_text(text)
+    if readme is not None and rd.read_text() != readme:
+        rd.write_text(readme)
+        print("wrote the record table in", rd)
     print("wrote", out, f"({len(text.splitlines())} lines)")
 
 

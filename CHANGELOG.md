@@ -3,6 +3,47 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.55: old figures no longer pass as current ones.
+
+An audit for stale data, run by crawling all 73 views of both pages twice: once with the day's files and once with
+them blocked. The published summary was current. Three other places were not, and each stated its figures in the
+same voice as a current one.
+
+- **A copy without the day's files said "prices through Nov 5".** Both pages carry a snapshot from the last full
+  release so they still open when the daily files cannot be loaded (a preview, a saved copy). Nothing on the page
+  said which it was showing. Now a notice across the top of every view says the page is on its built-in snapshot,
+  gives the snapshot's date, and says it is not today's call (`staleNotice` in boot.js). The Home line that named a
+  "superseded" decision from the same snapshot is not shown in that case.
+- **A page with old files says so too.** If the newest prices on the page are more than three business days old
+  (the mandate's own limit on a call's data), the same notice says how old and points to the run log. It replaces a
+  line that only the Home view carried.
+- **Five library desks read their daily files.** The run writes twelve files the pages never read. Five of them match
+  what their desks draw from: Labs and Machine learning (data through Sep 2026, now Dec 2026), Portfolio and Geometry
+  (Aug 2026, now Nov 2026), and the RL panel. Each file is checked against the snapshot's shape and the desk's own
+  test before it replaces the snapshot; a file that fails keeps the snapshot and its dated label, and is listed under
+  the page's problems (`takeDaily`, `sameShape`).
+- **The README's results table is generated.** It was typed by hand on Nov 20 from the Nov 19 run, one run before
+  v0.48's accounting restated the index-short record. It gave that version +17.2% a year and a Sharpe ratio of 0.93;
+  the published record has said about +15.5% and 0.88 since Nov 21. `scripts/memo.py` now writes the table between two
+  markers from the day's files, `--check` fails if it drifts, and the daily run commits it.
+
+- **The memo says a clean pass as one.** The first run to publish the daily-cadence record (Dec 12, under v0.54)
+  wrote "realized volatility was over 20% in none of one-year windows". It now reads "stayed inside 20% in every
+  one-year window". Two tests that assumed a record without that test were failing on the published data and are
+  fixed: one pinned the memo at under 140 lines (it is 142), one checked the v0.52 wording against a record that now
+  takes the v0.53 branch.
+
+That same run was the first under v0.54 and did what v0.54 was written for: the mirror's Dec 11 row had been written
+before the close, the run dropped it, pulled the Dec 11 closes directly, and logged entry 24 on the whole session.
+
+Not fixed, and said so on the page:
+
+- Four desks (Technicals, Statements, Bonds, Reality check) have daily files whose format no longer matches what the
+  desk reads. They keep their snapshot under its dated "not refreshed daily" label. Reading them means reworking the
+  desks.
+- The research desks built from one-off studies keep their dated labels. The snapshot built into the page is still
+  the Nov 5 one; it is now labelled wherever it shows.
+
 Version 0.54: the call no longer waits on two clocks it does not control.
 
 v0.52 fixed one failure and caused another. It made the run wait until the price mirror had published a whole

@@ -523,7 +523,72 @@
     if (changed && current && RENDER[current]) guard(TAB_NAME[current], RENDER[current]);
     if (changed && typeof renderBrief === "function" && $("#brief")) guard("Brief", renderBrief, $("#brief"));   // v0.47: the Do card cited the snapshot's decision
     if (current) guard("Snapshot badge", () => snapBadge(current));
+    LIVE.loaded = true;
+    guard("Snapshot notice", () => staleNotice(!LIVE.book, (typeof B30 === "function" && B30() || {}).asof));
+    if (!LIVE.book && !changed && current && RENDER[current]) guard(TAB_NAME[current], RENDER[current]);      // drawn before the answer was known
   });
+  // v0.55: five library desks drew a snapshot from months before while the daily run wrote their files every day and
+  // the page never read them (the labs, the machine-learning lab, the RL agent, the portfolio engine, the shape of
+  // the market). Each file now replaces its snapshot in place, before the desk is first drawn, if it has every
+  // field the snapshot has and the desk's own check accepts it; otherwise the snapshot stays and its badge says so.
+  // Four more files are written daily in a shape their desks no longer read (technicals, statements, bonds,
+  // reality); those desks keep their snapshot and its date until the desks are reworked.
+  const DAILY = { settled: CORE, took: {}, ready: Promise.resolve() };
+  const sameShape = (snap, d) => !!(d && typeof d === "object" && !Array.isArray(d) && Object.keys(snap).every((k) => k in d && (d[k] === null || snap[k] === null || Array.isArray(d[k]) === Array.isArray(snap[k]) && typeof d[k] === typeof snap[k])));
+  function takeDaily(name, snap, d, ok) {
+    if (!snap || !sameShape(snap, d)) { if (d) LIVE.problems.push(`${name}.json is not in the shape its desk reads; the snapshot stays`); return false; }
+    const old = Object.assign({}, snap);
+    Object.keys(snap).forEach((k) => { delete snap[k]; });
+    Object.assign(snap, d);
+    let fine = false;
+    try { fine = !!ok(); } catch (e) { fine = false; }
+    if (!fine) { Object.keys(snap).forEach((k) => { delete snap[k]; }); Object.assign(snap, old); LIVE.problems.push(`${name}.json failed its desk's check; the snapshot stays`); return false; }
+    LIVE[name] = d; DAILY.took[name] = true;
+    return true;
+  }
+  if (!CORE) {
+    const files = ["labs", "ml", "rl", "portfolio", "geometry"];
+    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo]) => {
+      guard("Daily desks", () => {
+        if (typeof SNAP14 !== "undefined" && SNAP14 && SNAP14.labs) takeDaily("labs", SNAP14.labs, lb, () => labsOk(SNAP14.labs));
+        if (typeof SNAP15 !== "undefined" && SNAP15 && SNAP15.ml) takeDaily("ml", SNAP15.ml, ml, () => mlOk(SNAP15.ml));
+        if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.rl) takeDaily("rl", SNAP16.rl, rl, () => SNAP16.rl.configs && SNAP16.rl.configs[SNAP16.rl.best] && SNAP16.rl.hold && SNAP16.rl.curve);
+        if (typeof SNAP20 !== "undefined" && SNAP20 && SNAP20.portfolio) takeDaily("portfolio", SNAP20.portfolio, pf, () => pfOk());
+        if (typeof SNAP22 !== "undefined" && SNAP22 && SNAP22.geometry) takeDaily("geometry", SNAP22.geometry, geo, () => geoOk());
+      });
+    });
+    DAILY.ready = Promise.race([all, new Promise((res) => setTimeout(res, 7000))]).then(() => { DAILY.settled = true; });
+    ["labs", "ml", "portfolio", "geometry", "analysis"].forEach((v) => {     // these desks draw once; they wait for their file (or for the wait to run out). "analysis" holds the RL panel
+      const draw = RENDER[v];
+      if (typeof draw !== "function") return;
+      RENDER[v] = () => {
+        if (DAILY.settled) { draw(); return; }
+        DAILY.ready.then(() => { if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
+      };
+    });
+  }
+  // v0.55: a copy of the page that could not load the day's files shows the snapshot built into it. It said "prices
+  // through Nov 5" in the same voice as the live site says today's date; now it says what it is.
+  const CALL_OLD_DAYS = 3;         // business days, the mandate's own limit on a call's data (a Friday close is three old on Wednesday)
+  const bdaysOld = (asof, today) => {
+    const a = String(asof || "").slice(0, 10), t = String(today || "").slice(0, 10);
+    if (!/^\d{4}-\d\d-\d\d$/.test(a) || !/^\d{4}-\d\d-\d\d$/.test(t)) return null;
+    let n = 0; const d = new Date(a + "T12:00:00Z"), e = new Date(t + "T12:00:00Z");
+    while (d < e && n < 9999) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) n++; }
+    return n;
+  };
+  function staleNotice(on, asof, today) {
+    let b = $("#stale-note");
+    const age = bdaysOld(asof, today || (typeof nyToday === "function" ? nyToday() : null)), old = !on && age != null && age > CALL_OLD_DAYS;
+    if (!on && !old) { if (b) b.hidden = true; return; }
+    if (!b) { b = h("p", "stale-note"); b.id = "stale-note"; b.setAttribute("role", "status"); const m = $("#main"); if (!m) return; m.prepend(b); }
+    // Two ways a page can be behind: it never loaded the day's files (a saved or previewed copy), or the files it
+    // loaded are old (the daily run has not published, or this is an old copy with its files). Each says which.
+    b.textContent = on
+      ? `This copy could not load the day's files, so it shows the snapshot built into the page${asof ? `: prices through ${isoNice(asof)}` : ""}. It is not today's call. The published site carries the current one.`
+      : `The newest prices here are through ${isoNice(asof)}, ${age} business days ago. Either the daily run has not published since, or this is an old copy of the page. Check the run log before acting on this call.`;
+    b.hidden = false;
+  }
   // v0.47: two library desks said things the daily files contradict (the filings engine "awaiting first run", one of
   // eight data sources reachable). Both files are published every day; the library now reads them.
   const filingsOk = (f) => !!(f && typeof f.built === "string" && Array.isArray(f.tests) && f.tests.length && f.universe && fin(f.universe.tickers_ever) && f.coverage && fin(f.coverage.months) && f.fakes && fin(f.n_hypotheses));

@@ -343,4 +343,4 @@ def test_the_release_is_written_down():
     assert "- v0.54:" in (ROOT / "docs" / "REFERENCE.md").read_text()
     fails = (SRC / "memos.js").read_text()
     assert '{ d: "2026-12-11", v: "v0.54"' in fails and "started it once in a day and a half" in fails
-    assert '<span class="ver">v0.54</span>' in (ROOT / "site" / "core.html").read_text()
+    assert '<span class="ver">v0.5' in (ROOT / "site" / "core.html").read_text()

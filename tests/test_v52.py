@@ -392,6 +392,7 @@ def test_the_memo_states_the_flag_the_bond_position_and_its_own_test():
          "drawdown": {"limit": 0.25, "worst_year": 0.232, "p95_year": 0.216, "median_year": 0.15, "share_above": 0.0, "windows": 95, "whole_record": 0.232, "held": True}}
     if T.get("evaluation"):
         T["evaluation"]["calibration"] = K
+        T.pop("cadence", None)          # v0.55: this is the line for a record with no daily-cadence test; test_v53 holds the other
         text = memo.render(B, T, off)
         assert "**By that test the volatility limit is due for rework.** Realized volatility was over 20% in 11% of one-year windows, at worst 21.4%." in text
         assert "overshot by up to 7%, not as a ceiling" in text and "Volatility was over its limit in the one-year windows ending May 2020 to Feb 2021 (peak 21.4%)." in text

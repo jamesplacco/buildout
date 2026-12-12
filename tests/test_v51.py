@@ -149,7 +149,7 @@ def test_the_memo_is_written_from_the_published_files():
               "## What would change the call", "## Limitations", "## Check it"):
         assert h in text, h
     assert f"Hold **{B['size'] * 100:.0f}% of full size**" in text and f"Prices through {memo.day(B['asof'])}" in text
-    assert text.count("| ") > 60 and len(text.splitlines()) < 140, "tables, and about two pages"
+    assert text.count("| ") > 60 and len(text.splitlines()) < 160, "tables, and about two pages"   # v0.55: 142 lines once the daily-cadence record was published
     for b in (chr(0x2014), "inter" "section", "load" "-bearing"):
         assert b not in text.lower(), b
     for name in ("Nvidia (NVDA)", "SpaceX (SPCX)", "Held in full", "Nasdaq-100"):
