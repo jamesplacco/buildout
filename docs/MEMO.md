@@ -1,6 +1,6 @@
 # Buildout: investment memo
 
-*Prices through Dec 9, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
+*Prices through Dec 10, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
 
 ## Recommendation
 
@@ -8,9 +8,7 @@ Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hol
 
 The size is set by the limit on the loss in a bad year. Fully invested, the book would lose about 51% in a one-in-twenty year, against a limit of 25%. Volatility (34% against 20%) and the loss in a bad month (22% against 12%) are over their limits as well.
 
-Ledger entry 22, made on the Dec 9, 2026 close, in force from Dec 11, 2026.
-
-**This entry is flagged.** It was sized on the Dec 9 row the price mirror wrote at 17:10 UTC (12:10 pm in New York), before that session closed, on a run whose second source did not answer. It stays in the ledger as written. What the whole session gives is computed by the next daily run. From v0.52 a row for a session that has not closed is dropped before the call is sized.
+Ledger entry 23, made on the Dec 10, 2026 close, in force from Dec 15, 2026.
 
 ## What this is
 
@@ -26,11 +24,11 @@ Ledger entry 22, made on the Dec 9, 2026 close, in force from Dec 11, 2026.
 | Amazon (AMZN) | 14% | 11% | 0.87 |
 | Alphabet (GOOGL) | 14% | 10% | 0.81 |
 | Microsoft (MSFT) | 14% | 8% | 0.66 |
-| Meta (META) | 12% | 10% | 0.92 |
-| Tesla (TSLA) | 10% | 13% | 1.58 |
-| SpaceX (SPCX) | 8% | 11% | 1.50 |
-| Broadcom (AVGO) | 8% | 9% | 1.45 |
-| Oracle (ORCL) | 6% | 8% | 1.54 |
+| Meta (META) | 12% | 10% | 0.90 |
+| Tesla (TSLA) | 10% | 13% | 1.54 |
+| SpaceX (SPCX) | 8% | 11% | 1.45 |
+| Broadcom (AVGO) | 8% | 9% | 1.40 |
+| Oracle (ORCL) | 6% | 8% | 1.52 |
 
 Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, and the nine behave like 1.3 independent positions. Measured on daily prices from Jan 4, 2017.
 
@@ -48,18 +46,18 @@ Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, 
 | Volatility (a year) | 20% | 34% | 58% |
 | Loss in a bad month (average of the worst 5%) | 12% | 22% | 54% |
 
-The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.38%).
+The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.36%).
 
 ## Evidence
 
-A simulation, not an account: Feb 1, 2018 to Dec 9, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
+A simulation, not an account: Feb 1, 2018 to Dec 10, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
 
 |  | Return a year | Volatility | Sharpe ratio | Worst loss | 2022 |
 |---|---:|---:|---:|---:|---:|
-| The rule | +15.0% | 16% | 0.77 | 23% | −21% |
+| The rule | +14.8% | 16% | 0.76 | 23% | −21% |
 | The rule with the index short | +15.7% | 14% | 0.89 | 24% | −21% |
-| Held in full | +29.4% | 33% | 0.86 | 52% | −48% |
-| Nasdaq-100 | +17.2% | 24% | 0.66 | 35% | −33% |
+| Held in full | +29.0% | 33% | 0.86 | 52% | −48% |
+| Nasdaq-100 | +16.8% | 24% | 0.65 | 35% | −33% |
 
 ### What the rule adds
 
@@ -67,10 +65,10 @@ Most of the gap to holding in full is that the rule held less. The fair benchmar
 
 |  | Return a year | Sharpe ratio | Worst loss |
 |---|---:|---:|---:|
-| The rule | +15.0% | 0.77 | 23% |
-| A constant 49% of the book | +16.7% | 0.86 | 28% |
-| Difference | −1.8 pts | −0.10 | −4.5 pts |
-| 95% interval | −4.8 pts to +0.8 pts | −0.24 to +0.05 | one history |
+| The rule | +14.8% | 0.76 | 23% |
+| A constant 49% of the book | +16.6% | 0.86 | 28% |
+| Difference | −1.8 pts | −0.09 | −4.5 pts |
+| 95% interval | −4.7 pts to +0.9 pts | −0.23 to +0.06 | one history |
 
 The Sharpe difference is not distinguishable from zero. The timing gave up 1.8 points of return a year. The worst loss was 4.5 points shallower in this history, but when the same days are resampled in a different order the two come out about the same (median difference +1.6 pts), so that advantage depends on how the sell-offs unfolded. **The rule is risk control, not a source of return.**
 
@@ -82,22 +80,26 @@ The Sharpe difference is not distinguishable from zero. The timing gave up 1.8 p
 | Loss in a bad month (average of the worst 5%) | 12% | 8% | 20% (the single worst) | Yes: the limit is on the average |
 | Loss in a bad year (peak to trough) | 25% | 15% | 23% | Yes: no window over |
 
+Volatility was over its limit in the one-year windows ending Mar 2020 to Feb 2021 (peak 21.4%).
+
 Two of the three held over 8.8 years, out of sample. At its worst the rule used 107% of the volatility limit, 69% of the bad-month limit and 93% of the bad-year limit. The sample is a strong market for these stocks; a weaker one would use more.
 
-**Live record.** 22 calls logged since Nov 4, 2026; −4.5% over 25 trading days. Too short to judge, and the only part of the record that cannot be flattered.
+**Live record.** 23 calls logged since Nov 4, 2026; −5.3% over 26 trading days. Too short to judge, and the only part of the record that cannot be flattered.
+
+**Reliability.** A call was logged on 22 of the 27 closes since Nov 3, 2026; none on Nov 30, Dec 1, Dec 2, Dec 7, Dec 8. On a missed close the call before it stayed in force; the cause of each is in the failure log.
 
 ## What would hurt
 
 | Stated scenario | Nasdaq-100 | Book, fully invested | At the call's size (45%) | Fully invested, with the index short |
 |---|---:|---:|---:|---:|
-| AI capex digestion (growth scare) | −15% | −30% | −13% | −15% |
+| AI capex digestion (growth scare) | −15% | −30% | −13% | −16% |
 | AI financing / term-premium shock | −10% | −20% | −9% | −10% |
 | Inflation + hikes (2022 replay) | −20% | −30% | −14% | −11% |
 | AI melt-up, yields up | +10% | +25% | +11% | +15% |
 | Soft landing, cuts | +8% | +13% | +6% | +5% |
 
 - **The limits are forecasts, not stops.** A gap or a jump in correlation can take a real loss past a modelled one.
-- **The size depends on the loss model.** Under seven alternative models of the same limit (fat tails, clustered volatility, no equity premium, today's volatility and others) the allowed size runs from 34% to 46%.
+- **The size depends on the loss model.** Under seven alternative models of the same limit (fat tails, clustered volatility, no equity premium, today's volatility and others) the allowed size runs from 35% to 45%.
 - **The stocks were chosen with hindsight.** The list of sixteen candidates was written in 2026, so companies that failed never appear. Read the record as evidence about the rule, not about the stocks.
 - **The index short is a bet on stock selection.** It removes the market's part of a loss and keeps the part specific to these nine.
 

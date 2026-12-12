@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "version": "0.51.0",
- "run_at": "2026-12-10T01:46:16+00:00",
+ "version": "0.52.0",
+ "run_at": "2026-12-12T04:21:35+00:00",
  "engines": [
   {
    "name": "macro",
@@ -15,7 +15,7 @@
    ],
    "status": "external",
    "outputs": {
-    "macro.json": "9c2786fab2167f63"
+    "macro.json": "964437d2faf735ff"
    }
   },
   {
@@ -30,7 +30,7 @@
    ],
    "status": "external",
    "outputs": {
-    "research.json": "40fad167c73ac57d"
+    "research.json": "6f739a9bfe264ef3"
    }
   },
   {
@@ -62,7 +62,7 @@
    ],
    "status": "external",
    "outputs": {
-    "report.json": "0e435ca23a370aa4"
+    "report.json": "b8a62ff8f4cb982e"
    }
   },
   {
@@ -77,7 +77,7 @@
    ],
    "status": "external",
    "outputs": {
-    "capex.json": "41a78ef4dd5ba03e"
+    "capex.json": "084da4a678034df2"
    }
   },
   {
@@ -92,7 +92,7 @@
    ],
    "status": "external",
    "outputs": {
-    "atlas.json": "7632b563c7786d71"
+    "atlas.json": "fb6c3209bdcdb518"
    }
   },
   {
@@ -107,7 +107,7 @@
    ],
    "status": "external",
    "outputs": {
-    "labs.json": "a2a0a22ba4f7d6b9"
+    "labs.json": "5009c14266361061"
    }
   },
   {
@@ -122,7 +122,7 @@
    ],
    "status": "external",
    "outputs": {
-    "ml.json": "34c1978737c1bc3d"
+    "ml.json": "78b49cf60002d74f"
    }
   },
   {
@@ -139,7 +139,7 @@
    ],
    "status": "external",
    "outputs": {
-    "reality.json": "290f3d7ebbde9472"
+    "reality.json": "306d5c41844661f8"
    }
   },
   {
@@ -154,7 +154,7 @@
    ],
    "status": "external",
    "outputs": {
-    "connections.json": "8054dc62669d3577"
+    "connections.json": "0e315f13d20f49f0"
    }
   },
   {
@@ -170,8 +170,8 @@
    ],
    "status": "external",
    "outputs": {
-    "technicals.json": "7f71dd32cd750453",
-    "statements.json": "b4728fd531b9dd41"
+    "technicals.json": "8a9606cdb1a5a8ec",
+    "statements.json": "a40983a269bceb9b"
    }
   },
   {
@@ -216,7 +216,7 @@
    ],
    "status": "external",
    "outputs": {
-    "geometry.json": "84ad98eccf6f7119"
+    "geometry.json": "27bd687ffe361caa"
    }
   },
   {
@@ -231,7 +231,7 @@
    ],
    "status": "external",
    "outputs": {
-    "decision.json": "e65fc314bb724f95"
+    "decision.json": "0b026eab94a89cff"
    }
   },
   {
@@ -246,7 +246,7 @@
    ],
    "status": "external",
    "outputs": {
-    "bonds.json": "03d8559c70bcb745"
+    "bonds.json": "0c7e3268cf73a60b"
    }
   },
   {
@@ -261,7 +261,7 @@
    ],
    "status": "external",
    "outputs": {
-    "feeds.json": "4111e3d1ffbd3613"
+    "feeds.json": "8a05e55a9f744f8c"
    }
   },
   {
@@ -282,7 +282,7 @@
    ],
    "status": "skipped",
    "outputs": {
-    "reason.json": "9e04b281f683363d"
+    "reason.json": "83c649658cd026cd"
    }
   },
   {
@@ -300,12 +300,12 @@
    ],
    "status": "ok",
    "outputs": {
-    "valuation.json": "c377e6b16a1a52df"
+    "valuation.json": "ba124e8c62e29417"
    },
-   "seconds": 0.935,
+   "seconds": 0.765,
    "inputs": {
-    "capex.json": "41a78ef4dd5ba03e",
-    "macro.json": "9c2786fab2167f63"
+    "capex.json": "084da4a678034df2",
+    "macro.json": "964437d2faf735ff"
    },
    "attempts": 1
   },
@@ -325,7 +325,7 @@
    "outputs": {
     "causal.json": "b0a0f9f939ca883c"
    },
-   "seconds": 0.071,
+   "seconds": 0.049,
    "inputs": {
     "brain.json": "01ceaa67c1105252"
    },
@@ -345,11 +345,11 @@
    ],
    "status": "ok",
    "outputs": {
-    "hedges.json": "9a3abcc181e394c1"
+    "hedges.json": "47ccfa1fafe0d274"
    },
-   "seconds": 0.788,
+   "seconds": 0.612,
    "inputs": {
-    "macro.json": "9c2786fab2167f63"
+    "macro.json": "964437d2faf735ff"
    },
    "attempts": 1
   },
@@ -371,15 +371,15 @@
    ],
    "status": "ok",
    "outputs": {
-    "ooda.json": "2cecf0aa4a2a0fcc"
+    "ooda.json": "6dee808d37d61e87"
    },
-   "seconds": 1.223,
+   "seconds": 0.956,
    "inputs": {
-    "macro.json": "9c2786fab2167f63",
-    "research.json": "40fad167c73ac57d",
+    "macro.json": "964437d2faf735ff",
+    "research.json": "6f739a9bfe264ef3",
     "brain.json": "01ceaa67c1105252",
-    "capex.json": "41a78ef4dd5ba03e",
-    "report.json": "0e435ca23a370aa4"
+    "capex.json": "084da4a678034df2",
+    "report.json": "b8a62ff8f4cb982e"
    },
    "attempts": 1
   },
@@ -454,7 +454,7 @@
    ],
    "status": "skipped",
    "outputs": {
-    "status.json": "6be1c21aaae06d54"
+    "status.json": "4d5c540a20cc1eb7"
    }
   }
  ],
@@ -463,9 +463,9 @@
  "runner": {
   "jobs": 4,
   "isolated": true,
-  "wall_seconds": 2.103,
-  "serial_seconds": 3.017,
-  "speedup": 1.43,
+  "wall_seconds": 1.675,
+  "serial_seconds": 2.382,
+  "speedup": 1.42,
   "levels": [
    [
     "atlas",

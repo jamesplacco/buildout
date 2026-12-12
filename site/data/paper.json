@@ -2,9 +2,9 @@
  "schema": 2,
  "opened": "2026-11-11",
  "start_cash": 100000.0,
- "equity": 95273.84,
+ "equity": 94504.53,
  "cash": 53533.2,
- "marks_asof": "2026-12-09",
+ "marks_asof": "2026-12-10",
  "positions": [
   {
    "symbol": "AMZN",
@@ -103,6 +103,10 @@
   [
    "2026-12-09",
    95273.84
+  ],
+  [
+   "2026-12-10",
+   94504.53
   ]
  ],
  "corrections": [
@@ -272,6 +276,10 @@
   [
    "2026-12-09",
    95273.84
+  ],
+  [
+   "2026-12-10",
+   94504.53
   ]
  ],
  "reconcile": {
@@ -288,7 +296,50 @@
   ]
  ],
  "tickets_filled": 5,
- "resting": [],
+ "resting": [
+  {
+   "symbol": "SPCX",
+   "side": "sell",
+   "quantity": 3.0,
+   "ordered": "2026-12-12T04:22:10+00:00",
+   "fills_in_session": "2026-12-14"
+  },
+  {
+   "symbol": "AVGO",
+   "side": "sell",
+   "quantity": 1.0,
+   "ordered": "2026-12-12T04:22:10+00:00",
+   "fills_in_session": "2026-12-14"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "buy",
+   "quantity": 7.0,
+   "ordered": "2026-12-12T04:22:10+00:00",
+   "fills_in_session": "2026-12-14"
+  },
+  {
+   "symbol": "MSFT",
+   "side": "buy",
+   "quantity": 1.0,
+   "ordered": "2026-12-12T04:22:10+00:00",
+   "fills_in_session": "2026-12-14"
+  },
+  {
+   "symbol": "TSLA",
+   "side": "buy",
+   "quantity": 1.0,
+   "ordered": "2026-12-12T04:22:10+00:00",
+   "fills_in_session": "2026-12-14"
+  },
+  {
+   "symbol": "ORCL",
+   "side": "buy",
+   "quantity": 1.0,
+   "ordered": "2026-12-12T04:22:10+00:00",
+   "fills_in_session": "2026-12-14"
+  }
+ ],
  "timeline": [
   {
    "ticket": "tkt-5c12ef101db360fd",
@@ -368,34 +419,23 @@
   "ok": true,
   "entries": 6
  },
- "passes": 29,
+ "passes": 30,
  "last": {
+  "approval": "autonomous",
   "broker": "paper",
-  "event": "pass",
-  "outcome": "nothing to trade: holdings are within the drift band",
-  "ts_utc": "2026-12-10T01:48:58Z"
+  "decision_id": "23-f5ecbd77",
+  "decision_ts": "2026-12-12T04:22:00Z",
+  "event": "resting",
+  "failures": 0,
+  "fills_in_session": "2026-12-14",
+  "mandate_hash": "b2d64f2e31dfd9af",
+  "mode": "autonomous",
+  "ordered": "2026-12-12T04:22:10Z",
+  "orders": 6,
+  "ticket": "tkt-e3b248501acc7639",
+  "ts_utc": "2026-12-12T04:22:11Z"
  },
  "recent": [
-  {
-   "approval": "autonomous",
-   "broker": "paper",
-   "decision_id": "15-318217bd",
-   "decision_ts": "2026-11-21T18:17:18Z",
-   "equity_after": 96856.98,
-   "event": "executed",
-   "failures": 0,
-   "fill_session": "2026-11-23",
-   "filled_at": "2026-11-23T21:00:00+00:00",
-   "fills": 6,
-   "mandate_hash": "b2d64f2e31dfd9af",
-   "marks_asof": "2026-11-23",
-   "mode": "autonomous",
-   "ordered": "2026-11-21T18:17:22+00:00",
-   "outside_limit": 1,
-   "status": "filled",
-   "ticket": "tkt-1b1ccccdca81ee98",
-   "ts_utc": "2026-11-24T21:31:27Z"
-  },
   {
    "approval": "autonomous",
    "broker": "paper",
@@ -513,6 +553,21 @@
    "event": "pass",
    "outcome": "nothing to trade: holdings are within the drift band",
    "ts_utc": "2026-12-10T01:48:58Z"
+  },
+  {
+   "approval": "autonomous",
+   "broker": "paper",
+   "decision_id": "23-f5ecbd77",
+   "decision_ts": "2026-12-12T04:22:00Z",
+   "event": "resting",
+   "failures": 0,
+   "fills_in_session": "2026-12-14",
+   "mandate_hash": "b2d64f2e31dfd9af",
+   "mode": "autonomous",
+   "ordered": "2026-12-12T04:22:10Z",
+   "orders": 6,
+   "ticket": "tkt-e3b248501acc7639",
+   "ts_utc": "2026-12-12T04:22:11Z"
   }
  ],
  "mode": "paper, autonomous, unhedged, no VIX sleeve (PSQ and VIXY are not in the price mirror)",

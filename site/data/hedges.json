@@ -44,7 +44,7 @@
    ],
    "door": "two-way",
    "note": "Pays from a 5% fall, up to its 10-point maximum at a 15% fall; no more beyond.",
-   "price": 0.029514
+   "price": 0.031909
   },
   {
    "id": "collar",
@@ -66,7 +66,7 @@
    ],
    "door": "two-way",
    "note": "Close to free; gives up gains above 10% in a melt-up.",
-   "price": 0.00304
+   "price": 0.002552
   },
   {
    "id": "gold",
@@ -108,7 +108,7 @@
    ],
    "door": "two-way",
    "note": "Pays as the VIX rises past 25, capped at 15 points; decays in calm quarters.",
-   "price": 2.90813
+   "price": 4.468508
   },
   {
    "id": "beta_short",
@@ -201,7 +201,7 @@
  ],
  "advisor_prior_odds": {
   "combinations": 512,
-  "meets_limit": 184,
+  "meets_limit": 182,
   "loss_limit": 0.15,
   "cheapest_meeting_limit": [
    {
@@ -211,11 +211,11 @@
      "degross",
      "trend"
     ],
-    "ce": 0.018279,
-    "worst": -0.121804,
-    "cost_bp": 31.486145,
+    "ce": 0.018518,
+    "worst": -0.121571,
+    "cost_bp": 29.109683,
     "meets": true,
-    "all_in_bp": 51.486145
+    "all_in_bp": 49.109683
    },
    {
     "on": [
@@ -225,11 +225,11 @@
      "gold",
      "trend"
     ],
-    "ce": 0.018476,
-    "worst": -0.120641,
-    "cost_bp": 29.816145,
+    "ce": 0.018715,
+    "worst": -0.120407,
+    "cost_bp": 27.429683,
     "meets": true,
-    "all_in_bp": 54.816145
+    "all_in_bp": 52.429683
    },
    {
     "on": [
@@ -238,11 +238,11 @@
      "degross",
      "trend"
     ],
-    "ce": 0.01701,
-    "worst": -0.137704,
-    "cost_bp": 40.671145,
+    "ce": 0.017249,
+    "worst": -0.137471,
+    "cost_bp": 38.294683,
     "meets": true,
-    "all_in_bp": 60.671145
+    "all_in_bp": 58.294683
    },
    {
     "on": [
@@ -252,11 +252,11 @@
      "gold",
      "trend"
     ],
-    "ce": 0.017209,
-    "worst": -0.136541,
-    "cost_bp": 39.001145,
+    "ce": 0.017448,
+    "worst": -0.136307,
+    "cost_bp": 36.614683,
     "meets": true,
-    "all_in_bp": 64.001145
+    "all_in_bp": 61.614683
    },
    {
     "on": [
@@ -264,11 +264,11 @@
      "collar",
      "degross"
     ],
-    "ce": 0.015508,
-    "worst": -0.145335,
-    "cost_bp": 49.148361,
+    "ce": 0.015748,
+    "worst": -0.145096,
+    "cost_bp": 46.761274,
     "meets": true,
-    "all_in_bp": 64.148361
+    "all_in_bp": 61.761274
    }
   ],
   "best_growth": [
@@ -279,11 +279,11 @@
      "gold",
      "trend"
     ],
-    "ce": 0.020018,
-    "worst": -0.171041,
-    "cost_bp": -13.323855,
+    "ce": 0.020257,
+    "worst": -0.170807,
+    "cost_bp": -15.710317,
     "meets": false,
-    "all_in_bp": 6.676145
+    "all_in_bp": 4.289683
    },
    {
     "on": [
@@ -291,11 +291,11 @@
      "degross",
      "trend"
     ],
-    "ce": 0.019812,
-    "worst": -0.172204,
-    "cost_bp": -11.653855,
+    "ce": 0.020051,
+    "worst": -0.171971,
+    "cost_bp": -14.030317,
     "meets": false,
-    "all_in_bp": 3.346145
+    "all_in_bp": 0.969683
    },
    {
     "on": [
@@ -305,11 +305,11 @@
      "trend",
      "vix_calls"
     ],
-    "ce": 0.019295,
-    "worst": -0.162922,
-    "cost_bp": 0.285067,
+    "ce": 0.019315,
+    "worst": -0.162346,
+    "cost_bp": -0.225192,
     "meets": false,
-    "all_in_bp": 25.285067
+    "all_in_bp": 24.774808
    },
    {
     "on": [
@@ -318,11 +318,11 @@
      "trend",
      "vix_calls"
     ],
-    "ce": 0.01909,
-    "worst": -0.164085,
-    "cost_bp": 1.955067,
+    "ce": 0.01911,
+    "worst": -0.16351,
+    "cost_bp": 1.454808,
     "meets": false,
-    "all_in_bp": 21.955067
+    "all_in_bp": 21.454808
    },
    {
     "on": [
@@ -330,11 +330,11 @@
      "gold",
      "trend"
     ],
-    "ce": 0.0186,
-    "worst": -0.224826,
-    "cost_bp": -40.133855,
+    "ce": 0.018846,
+    "worst": -0.224587,
+    "cost_bp": -42.570317,
     "meets": false,
-    "all_in_bp": -25.133855
+    "all_in_bp": -27.570317
    }
   ],
   "best_worst_case": [
@@ -349,11 +349,11 @@
      "trend",
      "vix_calls"
     ],
-    "ce": 0.009926,
-    "worst": -0.070978,
-    "cost_bp": 136.118238,
+    "ce": 0.009534,
+    "worst": -0.068998,
+    "cost_bp": 140.083478,
     "meets": true,
-    "all_in_bp": 176.118238
+    "all_in_bp": 180.083478
    },
    {
     "on": [
@@ -365,11 +365,27 @@
      "trend",
      "vix_calls"
     ],
-    "ce": 0.009741,
-    "worst": -0.071741,
-    "cost_bp": 137.788238,
+    "ce": 0.009349,
+    "worst": -0.069762,
+    "cost_bp": 141.763478,
     "meets": true,
-    "all_in_bp": 172.788238
+    "all_in_bp": 176.763478
+   },
+   {
+    "on": [
+     "ai_pair",
+     "beta_short",
+     "collar",
+     "degross",
+     "gold",
+     "put_spread",
+     "trend"
+    ],
+    "ce": 0.010903,
+    "worst": -0.07397,
+    "cost_bp": 124.598353,
+    "meets": true,
+    "all_in_bp": 159.598353
    },
    {
     "on": [
@@ -381,27 +397,11 @@
      "trend",
      "vix_calls"
     ],
-    "ce": 0.007639,
-    "worst": -0.072785,
-    "cost_bp": 156.919877,
+    "ce": 0.00697,
+    "worst": -0.074233,
+    "cost_bp": 163.322204,
     "meets": true,
-    "all_in_bp": 191.919877
-   },
-   {
-    "on": [
-     "ai_pair",
-     "beta_short",
-     "collar",
-     "degross",
-     "gold",
-     "put_spread",
-     "trend"
-    ],
-    "ce": 0.011135,
-    "worst": -0.072907,
-    "cost_bp": 122.509316,
-    "meets": true,
-    "all_in_bp": 157.509316
+    "all_in_bp": 198.322204
    },
    {
     "on": [
@@ -412,11 +412,11 @@
      "put_spread",
      "trend"
     ],
-    "ce": 0.010949,
-    "worst": -0.07367,
-    "cost_bp": 124.179316,
+    "ce": 0.010716,
+    "worst": -0.075134,
+    "cost_bp": 126.278353,
     "meets": true,
-    "all_in_bp": 154.179316
+    "all_in_bp": 156.278353
    }
   ]
  },
@@ -435,26 +435,26 @@
  },
  "inputs": {
   "vix": {
-   "value": 21.83,
-   "date": "2026-12-08",
+   "value": 26.23,
+   "date": "2026-12-10",
    "source": "macro.json: the VIX (FRED VIXCLS)",
    "assumed": false
   },
   "index_vol": {
-   "value": 30.5,
-   "date": "2026-12-08",
+   "value": 34.14,
+   "date": "2026-12-10",
    "source": "macro.json: the Nasdaq-100's implied volatility (VXN)",
    "assumed": false
   },
   "y30": {
-   "value": 0.0538,
-   "date": "2026-12-08",
+   "value": 0.053,
+   "date": "2026-12-10",
    "source": "macro.json: the 30-year Treasury yield (DGS30)",
    "assumed": false
   },
   "rf": {
-   "value": 0.0437,
-   "date": "2026-12-08",
+   "value": 0.0436,
+   "date": "2026-12-10",
    "source": "macro.json: the 3-month Treasury yield (DGS3MO)",
    "assumed": false
   }

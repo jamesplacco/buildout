@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "latest": {
-  "month": "2026-11",
+  "month": "2026-12",
   "cpi_3m_ann": 0.04374,
-  "infl36": 0.033962,
-  "corr36": -0.054855,
-  "brent_vs_5y": 1.149993
+  "infl36": 0.03281,
+  "corr36": -0.180802,
+  "brent_vs_5y": 1.156565
  },
  "selector": {
   "above_line": {
-   "periods": 192,
+   "periods": 193,
    "book_es": 0.091124,
    "rows": [
     {
      "hedge": "Put spread 95/85",
      "on_worst": 0.020887,
      "es_removed": 0.007112,
-     "carry": -0.055484,
-     "per_carry": 0.427239,
+     "carry": -0.055785,
+     "per_carry": 0.424933,
      "hit": 0.9,
-     "periods": 192
+     "periods": 193
     },
     {
      "hedge": "Gold",
      "on_worst": 0.028657,
-     "es_removed": 0.002878,
+     "es_removed": 0.001224,
      "carry": 0.085849,
      "per_carry": null,
      "hit": 0.7,
@@ -34,19 +34,19 @@
      "hedge": "10-year Treasury",
      "on_worst": 0.002978,
      "es_removed": 0.000812,
-     "carry": 0.044393,
+     "carry": 0.043495,
      "per_carry": null,
      "hit": 0.6,
-     "periods": 192
+     "periods": 193
     },
     {
      "hedge": "Brent (spot)",
      "on_worst": 0.004645,
-     "es_removed": -0.022119,
-     "carry": 0.061882,
+     "es_removed": -0.025417,
+     "carry": 0.063628,
      "per_carry": null,
      "hit": 0.4,
-     "periods": 192
+     "periods": 193
     }
    ]
   },
@@ -95,24 +95,24 @@
  },
  "selector_since": "1990-02",
  "tail": {
-  "months": 1870,
+  "months": 1871,
   "alpha": 0.975,
-  "normal": 0.08652,
-  "student_t": 0.101994,
+  "normal": 0.086548,
+  "student_t": 0.102019,
   "historical": 0.126418,
-  "nu": 3.845467,
-  "var_normal": 0.071329,
-  "var_t": 0.066975
+  "nu": 3.847639,
+  "var_normal": 0.071355,
+  "var_t": 0.067009
  },
  "tail_post1990": {
-  "months": 442,
+  "months": 443,
   "alpha": 0.975,
-  "normal": 0.075145,
-  "student_t": 0.092131,
+  "normal": 0.075301,
+  "student_t": 0.092417,
   "historical": 0.115915,
-  "nu": 3.553884,
-  "var_normal": 0.0616,
-  "var_t": 0.057868
+  "nu": 3.551494,
+  "var_normal": 0.061744,
+  "var_t": 0.058062
  },
  "replays": [
   {

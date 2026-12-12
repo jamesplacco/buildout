@@ -34,11 +34,11 @@
   "date": "2026-12",
   "exposure": 1.0,
   "capped": false,
-  "es_1x": 0.083143,
+  "es_1x": 0.083139,
   "feasible_max": 1.4,
-  "var5": 0.060053,
-  "es5": 0.083843,
-  "ce_gain_vs_hold_annual": 0.009678,
+  "var5": 0.060049,
+  "es5": 0.08384,
+  "ce_gain_vs_hold_annual": 0.009646,
   "distribution": {
    "p_below_1": 0.4905,
    "p_above_1": 0.3825,
@@ -49,8 +49,8 @@
    "hist": [
     947,
     0,
-    0,
     16,
+    0,
     0,
     0,
     6,
@@ -3307,9 +3307,9 @@
   "forecasts": {
    "now": {
     "mean": 0.065338,
-    "ridge": 0.007837,
-    "combo": 0.046895,
-    "nn": -0.045432
+    "ridge": 0.008426,
+    "combo": 0.046991,
+    "nn": -0.045823
    },
    "weights": {
     "mean": 0.0,
@@ -3317,15 +3317,15 @@
     "combo": 0.897418,
     "nn": 0.102582
    },
-   "stacked": 0.037424,
-   "nn_sd": 0.200357,
-   "nn_epistemic_sd": 0.104159,
+   "stacked": 0.03747,
+   "nn_sd": 0.20067,
+   "nn_epistemic_sd": 0.104759,
    "nn_members": [
-    -0.124609,
-    0.031009,
-    -0.11869,
-    0.050709,
-    -0.057546
+    -0.126656,
+    0.030951,
+    -0.11876,
+    0.050619,
+    -0.057332
    ],
    "names": {
     "mean": "Historical mean",
@@ -3367,7 +3367,7 @@
    }
   ],
   "flip": {
-   "stacked_now": 0.037424,
+   "stacked_now": 0.03747,
    "raise_if_above": 0.04,
    "cut_if_below": 0.035,
    "curve": {
@@ -3489,7 +3489,7 @@
    }
   },
   "evpi": {
-   "ce_month": 0.007463,
+   "ce_month": 0.007464,
    "by_state": [
     {
      "state": 0,
@@ -3583,7 +3583,7 @@
     ]
    }
   },
-  "tilt": -0.002326,
+  "tilt": -0.002322,
   "gh": {
    "z": [
     -10.077423,
@@ -3750,8 +3750,8 @@
   "inputs": {
    "features": {
     "log_cape": 3.710152,
-    "ecy": 0.007994,
-    "y10": 0.0501,
+    "ecy": 0.008794,
+    "y10": 0.0493,
     "infl12": 0.04134,
     "mom12_1": 0.13649,
     "trend_gap": 0.00757,
@@ -3770,9 +3770,9 @@
      "note": "a dated reading from the knowledge base, not refreshed by the daily run"
     },
     "y10": {
-     "value": 5.01,
+     "value": 4.93,
      "source": "FRED DGS10 (macro.json)",
-     "date": "2026-12-08",
+     "date": "2026-12-10",
      "assumed": false
     }
    },
@@ -8314,6 +8314,6 @@
   "What moves the engine's own choice most: the forecasts (stacked 12-month view) (without it, 1.00x). The optimum would rise if the stacked 12-month real return forecast topped 4%; it would fall if the stacked 12-month real return forecast dropped below 4%; it would fall if the stressed regime's probability passed 50%.",
   "On the regime model's own numbers, knowing the regime for certain would be worth 896 basis points a year in certainty-equivalent terms, yet the gate is shut: the model's confidence in its regimes has not shown up in results, which is the gap between a model's value and its record."
  ],
- "content_sha256": "1cca8bc20e2e441e",
- "computed_utc": "2026-12-10T01:45:36Z"
+ "content_sha256": "7915895b9d4ad508",
+ "computed_utc": "2026-12-12T04:21:01Z"
 }

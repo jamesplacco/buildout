@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "calls": 22,
+ "calls": 23,
  "first_call": "2026-11-03T15:38:15Z",
  "first_effective": "2026-11-04",
  "restated": [
@@ -22,12 +22,26 @@
   }
  ],
  "convention": "a call governs from the session after the first close that follows its writing (ledger.governs_from)",
- "marked_days": 25,
- "last_mark": "2026-12-09",
- "total": -0.0446,
- "total_hedged": -0.045531,
- "book_total": -0.0897,
- "qqq_total": -0.050899,
+ "marked_days": 26,
+ "last_mark": "2026-12-10",
+ "coverage": {
+  "from": "2026-11-03",
+  "through": "2026-12-10",
+  "sessions": 27,
+  "called": 22,
+  "missed": [
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-07",
+   "2026-12-08"
+  ],
+  "share": 0.814815
+ },
+ "total": -0.052799,
+ "total_hedged": -0.037946,
+ "book_total": -0.107309,
+ "qqq_total": -0.076874,
  "series": [
   [
    "2026-11-04",
@@ -199,32 +213,62 @@
   ],
   [
    "2026-12-09",
-   0.9554,
-   0.954469,
-   0.9103,
+   0.956494,
+   0.952046,
+   0.91264,
+   0.4473
+  ],
+  [
+   "2026-12-10",
+   0.947201,
+   0.962054,
+   0.892691,
    0.4473
   ]
  ],
  "stats": {
   "from": "2026-11-04",
-  "to": "2026-12-09",
-  "days": 25,
-  "cagr": -0.368653,
-  "vol": 0.264351,
-  "sharpe": -1.773709,
+  "to": "2026-12-10",
+  "days": 26,
+  "cagr": -0.408889,
+  "vol": 0.260158,
+  "sharpe": -2.056926,
   "maxdd": 0.076782,
   "hit_month": 0.0,
   "months": 2,
   "best_month": -0.020789,
-  "worst_month": -0.024317,
+  "worst_month": -0.03269,
   "y2022": null,
   "turnover_yr": null
  },
+ "flagged": [
+  {
+   "seq": 22,
+   "size": 0.4477,
+   "bond_hedge": "on",
+   "bond_ratio": 0.4444,
+   "governs_from": "2026-12-11",
+   "data_asof": "2026-12-09",
+   "ts_utc": "2026-12-10T01:48:53Z",
+   "mirror_written_utc": "2026-12-09T17:10:05Z",
+   "session_close_utc": "2026-12-09T21:00:00Z",
+   "why": "sized on the Dec 9 row the price mirror wrote at 17:10 UTC (12:10 pm in New York), before that session closed, on a run whose second source did not answer",
+   "whole": {
+    "size": 0.4478,
+    "binding": "drawdown_cap",
+    "bond_hedge": "on",
+    "bond_state": "hedging",
+    "bond_ratio": 0.437,
+    "asof": "2026-12-09",
+    "computed_utc": "2026-12-12T04:22:09Z"
+   }
+  }
+ ],
  "ledger": {
   "ok": true,
-  "entries": 22,
-  "head": "203a4cbc5e8ee6e83e4ee4867f5ad74ea1c8de78b9b66b409537f48bb98ae2c6"
+  "entries": 23,
+  "head": "f5ecbd77f71211dca6d1735dae7b634a7ca174e841a1d4f64d4ec9406752cce3"
  },
- "ledger_head": "203a4cbc5e8ee6e83e4ee4867f5ad74ea1c8de78b9b66b409537f48bb98ae2c6",
- "ledger_entries": 22
+ "ledger_head": "f5ecbd77f71211dca6d1735dae7b634a7ca174e841a1d4f64d4ec9406752cce3",
+ "ledger_entries": 23
 }
