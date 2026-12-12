@@ -47,6 +47,25 @@ def written(name: str = "qqq", get=None) -> datetime | None:
         return None
 
 
+def last_closed(now: datetime | None = None):
+    """The newest session whose close, plus SETTLE, has passed (v0.54). At 22:00 UTC on a trading day that is today's
+    session; the morning after, still that one. This is the session a call made now should be sized on."""
+    t = now or datetime.now(timezone.utc)
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    d = t.astimezone(sessions.NY).date()
+    d = d if sessions.is_session(d) else sessions.prev_session(d)
+    while sessions.close_utc(d) + SETTLE > t:
+        d = sessions.prev_session(d)
+    return d
+
+
+def newest_whole(when: datetime | None):
+    """The newest session the mirror can hold a whole row for, given when it last wrote its files: the last one that
+    had closed and settled by then. None when the write time is not known."""
+    return None if when is None else last_closed(when)
+
+
 def published(session, when: datetime | None) -> bool | None:
     """Was the mirror written after `session` closed (and settled)? None when the write time is not known."""
     if when is None:
@@ -85,26 +104,23 @@ def flags_pending(live_path, flagged_seqs) -> set:
     return set(flagged_seqs) - done
 
 
-def decide(now: datetime, ledger_asof: str | None, when: datetime | None, event: str = "schedule") -> dict:
-    """Should the daily job run? Returns {"needed", "reason", "target", "published"}.
+def decide(now: datetime, ledger_asof: str | None, when: datetime | None = None, event: str = "schedule") -> dict:
+    """Should the daily job run? Returns {"needed", "reason", "target", ...}.
 
-    by hand                       always
-    the call is logged            no: the ledger's newest entry is on the target session or later
-    the mirror has published it   yes
-    its write time is unknown     yes: the run itself checks the rows and waits if they are short
-    not published, overdue        yes: the run will stop on the stale pull and open the alert, which is the point
-    not published yet             no"""
-    tgt = target(now)
-    pub = published(tgt, when)
-    out = {"target": str(tgt), "published": pub, "mirror_written_utc": when.strftime("%Y-%m-%dT%H:%MZ") if when else None, "ledger_asof": ledger_asof}
+    v0.54: yes whenever the newest closed session has no call. v0.52 also asked whether the mirror had published that
+    session and skipped the run when it had not, on the assumption that GitHub would start the job again a few hours
+    later. It does not: after v0.52 the job was started once in a day and a half, landed before the mirror's rebuild,
+    and was skipped. The run no longer needs the mirror to have published (book.download takes the sessions the
+    mirror lacks from a direct pull), so the gate no longer asks.
+
+    by hand                 always
+    the call is logged      no: the ledger's newest entry is on the newest closed session
+    otherwise               yes"""
+    tgt = last_closed(now)
+    out = {"target": str(tgt), "ledger_asof": ledger_asof, "mirror_written_utc": when.strftime("%Y-%m-%dT%H:%MZ") if when else None,
+           "published": published(tgt, when)}
     if event == "workflow_dispatch":
         return {**out, "needed": True, "reason": "started by hand"}
     if ledger_asof and ledger_asof >= str(tgt):
         return {**out, "needed": False, "reason": f"the call on the {tgt} close is already logged"}
-    if pub:
-        return {**out, "needed": True, "reason": f"the mirror published the {tgt} close at {out['mirror_written_utc']} and no call is logged on it"}
-    if pub is None:
-        return {**out, "needed": True, "reason": "the mirror's write time could not be read; the run checks the prices itself"}
-    if now >= sessions.close_utc(tgt) + OVERDUE:
-        return {**out, "needed": True, "reason": f"the mirror has not published the {tgt} close {OVERDUE.total_seconds() / 3600:.0f} hours after it; running so the alert opens"}
-    return {**out, "needed": False, "reason": f"the mirror has not published the {tgt} close yet (last written {out['mirror_written_utc']})"}
+    return {**out, "needed": True, "reason": f"no call is logged on the {tgt} close" + (f" (the ledger's newest is on {ledger_asof})" if ledger_asof else "")}

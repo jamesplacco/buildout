@@ -249,6 +249,13 @@ def build_status(out_dir: str | Path, now: datetime | None = None, ledger_path: 
             st = cc.get("status")
             check("A second source agrees with the call's newest closes", st == "ok",
                   f"{st}: {cc.get('detail', '')}"[:300], FAIL if st == "disagrees" else WARN)
+            if "behind" in val:                 # v0.54: the pull is sized on the newest closed session, from the mirror or a direct pull
+                fl = val.get("filled") if isinstance(val.get("filled"), dict) else None
+                check("The call is sized on the newest closed session", not val.get("behind"),
+                      f"as of {val.get('asof')}, {val.get('behind')} behind {val.get('expected_asof')}" + (f"; {(val.get('fill_tried') or {}).get('detail')}" if val.get("behind") else ""), WARN)
+                check("The newest closes came from the mirror", fl is None,
+                      (f"{', '.join(fl.get('sessions') or [])} appended from a direct pull ({', '.join(fl.get('sources') or [])}): close only, no dividend, until the mirror publishes" if fl else
+                       f"the mirror's newest whole session is {val.get('mirror_whole')}"), WARN)
         if ledger_path is not None:
             last, n, problem = _ledger_tail(Path(ledger_path))
             if problem or last is None:

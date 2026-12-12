@@ -7,7 +7,7 @@ the record says, how the call is produced, how to run it, and its limits.
 
 ## Daily run (GitHub Actions)
 
-`.github/workflows/daily.yml` reads the prior US session's close. Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs
+`.github/workflows/daily.yml` reads the prior US session's close. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs
 from the first session whose prior close came after it was written.
 It can also be started by hand from the Actions tab (Run workflow).
 
@@ -372,6 +372,13 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.54: the pull is sized on the newest closed session by the clock (`book.last_closed`). `book.whole_sessions`
+  drops rows for sessions still open and rows the mirror wrote before their session closed; `book.direct_fill`
+  appends the closed sessions the mirror lacks from `datahub.recent_closes` (every file or none, and only if the
+  direct closes match the mirror on its last sessions); `book.json` `validation` carries `behind`, `mirror_whole`,
+  `filled`, `fill_tried` and `dropped_partial`. One session behind is a warning, more stops the step
+  (`book.MAX_BEHIND`). `freshness.decide` runs the job whenever the newest closed session has no call.
+  `pages.yml` has a build job and a deploy job that tries twice.
 - v0.53: the daily-cadence record. `track.daily_rule_path` sizes the live rule at every close with `book.size_only`
   (the size and nothing else; it shares `book._size` with `build()`), `walk_forward` holds each size the next
   session as the policy `call_daily`, and `evaluate.cadence` writes `track.json` `cadence`: the monthly and the

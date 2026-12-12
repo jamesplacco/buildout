@@ -119,6 +119,9 @@ def _trade(a) -> None:
         print("wrote", write(trader.paper_summary(os.environ["BUILDOUT_TRADER_STATE"]), a.out, "paper.json"))
 
 
+SOFT_WAIT_MINUTES = 30        # how long the book step keeps trying for the newest session before sizing on the one before it
+
+
 def _download_when_fresh(bk, cache, wait_minutes: float, pause: float = 300.0, sleep=None, clock=None):
     """bk.download, waiting for the mirror when the only thing wrong is that it has not been refreshed yet (v0.47).
 
@@ -130,23 +133,34 @@ def _download_when_fresh(bk, cache, wait_minutes: float, pause: float = 300.0, s
     import time as _time
     from pathlib import Path as _P
     sleep, clock = sleep or _time.sleep, clock or _time.monotonic
-    deadline = clock() + max(0.0, wait_minutes) * 60
+    t0 = clock()
+    deadline = t0 + max(0.0, wait_minutes) * 60
+    soft = t0 + min(max(0.0, wait_minutes), SOFT_WAIT_MINUTES) * 60
     while True:
         try:
-            return bk.download(cache)
+            out = bk.download(cache)
+            v = getattr(out, "validation", None) or {}
+            # v0.54: a pull one closed session short is usable, but worth a short wait first: the direct source
+            # that should have supplied the session often answers a few minutes later
+            if not v.get("behind") or clock() >= soft:
+                return out
+            why = f"prices end {v.get('asof')}, one session short of {v.get('expected_asof')}: trying again for the newest session"
+            until = soft
         except ValueError as exc:
             v = dict(bk.LAST_VALIDATION)
             behind = bool(v.get("asof") and v.get("expected_asof") and v["asof"] < v["expected_asof"])
             partial = (v.get("published") or {}).get("verdict") == "partial"      # v0.52: a newest row written before its session closed is not published yet either
             if not (behind or partial) or clock() >= deadline:
                 raise
-            print((f"prices end {v['asof']}, the last completed session is {v['expected_asof']}" if behind else f"the {v['asof']} row is part of a session")
-                  + f": waiting for the mirror ({exc})"[:300], flush=True)
-            if cache:                           # the day's cache would answer the next try with the same short pull
-                for f in _P(cache).glob("*.csv"):
-                    f.unlink(missing_ok=True)
-                (_P(cache) / "cross_check.json").unlink(missing_ok=True)
-            sleep(min(pause, max(1.0, deadline - clock())))
+            why = (f"prices end {v['asof']}, the last completed session is {v['expected_asof']}" if behind else f"the {v['asof']} row is part of a session") + f": waiting ({exc})"
+            until = deadline
+        print(why[:300], flush=True)
+        if cache:                               # the day's cache would answer the next try with the same short pull
+            for f in _P(cache).glob("*.csv"):
+                f.unlink(missing_ok=True)
+            for n in ("cross_check.json", "pull.json"):
+                (_P(cache) / n).unlink(missing_ok=True)
+        sleep(min(pause, max(1.0, until - clock())))
 
 
 def _whole_session(flagged: list, prices, live_path, bk, ledger, build=None) -> list:

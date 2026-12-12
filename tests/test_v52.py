@@ -171,29 +171,32 @@ def test_the_write_time_is_read_from_the_mirrors_commits_and_never_raises(monkey
     assert freshness.published("2026-12-09", None) is None
 
 
-GATE = [  # now, the ledger's newest data date, the mirror's last write, needed, a word of the reason
-    ("2026-12-08T22:26:00Z", "2026-12-04", "2026-12-08T14:46:00Z", True, "published the 2026-12-07 close"),     # the run that failed: a Dec 7 call was there to make
-    ("2026-12-10T01:50:00Z", "2026-12-04", "2026-12-09T17:10:00Z", True, "published the 2026-12-08 close"),     # evening in New York: still the Dec 8 close
-    ("2026-12-10T11:17:00Z", "2026-12-08", "2026-12-09T17:10:00Z", False, "has not published the 2026-12-09 close yet"),
-    ("2026-12-10T19:17:00Z", "2026-12-08", "2026-12-10T18:30:00Z", True, "published the 2026-12-09 close"),
-    ("2026-12-10T23:17:00Z", "2026-12-09", "2026-12-10T18:30:00Z", False, "already logged"),
-    ("2026-12-10T22:59:00Z", "2026-12-08", "2026-12-09T17:10:00Z", False, "not published"),                     # 25h59m after the close: still a wait
-    ("2026-12-10T23:17:00Z", "2026-12-08", "2026-12-09T17:10:00Z", True, "running so the alert opens"),         # overdue: fail loudly
-    ("2026-12-10T19:17:00Z", "2026-12-08", None, True, "could not be read"),                                    # no evidence: the run checks the rows itself
-    ("2026-12-12T15:17:00Z", "2026-12-11", "2026-12-12T12:00:00Z", False, "already logged"),                    # Saturday, Friday's call made
-    ("2026-12-13T15:17:00Z", "2026-12-10", "2026-12-12T12:00:00Z", True, "published the 2026-12-11 close"),     # Sunday: Friday's call still to make
+GATE = [  # now, the ledger's newest data date, needed, a word of the reason (v0.54: the newest closed session by the clock decides)
+    ("2026-12-08T22:26:00Z", "2026-12-04", True, "no call is logged on the 2026-12-08 close"),      # after the bell: today's session is the one to call
+    ("2026-12-08T21:29:00Z", "2026-12-04", True, "no call is logged on the 2026-12-07 close"),      # a minute before the close has settled
+    ("2026-12-10T01:50:00Z", "2026-12-04", True, "no call is logged on the 2026-12-09 close"),
+    ("2026-12-11T15:00:00Z", "2026-12-09", True, "no call is logged on the 2026-12-10 close"),      # the start v0.52's gate skipped: the mirror had not published
+    ("2026-12-10T23:17:00Z", "2026-12-10", False, "already logged"),
+    ("2026-12-11T15:00:00Z", "2026-12-10", False, "already logged"),
+    ("2026-12-12T15:17:00Z", "2026-12-11", False, "already logged"),                                 # Saturday, Friday's call made
+    ("2026-12-13T15:17:00Z", "2026-12-10", True, "no call is logged on the 2026-12-11 close"),      # Sunday: Friday's call still to make
+    ("2026-11-27T18:31:00Z", "2026-11-25", True, "no call is logged on the 2026-11-27 close"),      # the 1 pm close after Thanksgiving
+    ("2026-11-26T20:00:00Z", "2026-11-25", False, "already logged"),                                 # Thanksgiving: nothing closed today
 ]
 
 
-@pytest.mark.parametrize("now,ledger,wrote,needed,word", GATE)
-def test_the_gate_runs_the_job_when_there_is_a_call_to_make(now, ledger, wrote, needed, word):
-    d = freshness.decide(_t(now), ledger, _t(wrote) if wrote else None)
+@pytest.mark.parametrize("now,ledger,needed,word", GATE)
+def test_the_gate_runs_the_job_when_there_is_a_call_to_make(now, ledger, needed, word):
+    d = freshness.decide(_t(now), ledger)
     assert d["needed"] is needed and word in d["reason"], d
+    # what the mirror has or has not published no longer changes the answer (v0.52 skipped the run when it had not)
+    for wrote in (None, "2026-12-01T12:00:00Z", now):
+        assert freshness.decide(_t(now), ledger, _t(wrote) if wrote else None)["needed"] is needed
 
 
 def test_the_gate_by_hand_and_when_it_breaks(tmp_path):
     assert freshness.decide(_t("2026-12-10T23:17:00Z"), "2026-12-09", _t("2026-12-10T18:30:00Z"), event="workflow_dispatch")["needed"] is True
-    assert freshness.decide(_t("2026-12-10T19:17:00Z"), None, _t("2026-12-10T18:30:00Z"))["needed"] is True       # no ledger yet
+    assert freshness.decide(_t("2026-12-10T19:17:00Z"), None)["needed"] is True                                    # no ledger yet
     assert freshness.last_call(ROOT / "ledger" / "calls.jsonl") >= "2026-12-09" and freshness.last_call(tmp_path / "none.jsonl") is None
     # entry 22 was sized on part of Dec 9: until a run has written what the whole session gives, the gate does not count it
     from buildout import ledger
@@ -202,8 +205,8 @@ def test_the_gate_by_hand_and_when_it_breaks(tmp_path):
     live = tmp_path / "live.json"
     assert freshness.flags_pending(live, ledger.PARTIAL_SESSION) == {22}
     assert freshness.last_call(led, skip={22}) == "2026-12-04" and freshness.last_call(led) == "2026-12-09"
-    d = freshness.decide(_t("2026-12-10T19:17:00Z"), freshness.last_call(led, skip={22}), _t("2026-12-10T18:30:00Z"))
-    assert d["needed"] is True and d["target"] == "2026-12-09"
+    d = freshness.decide(_t("2026-12-10T19:17:00Z"), freshness.last_call(led, skip={22}))
+    assert d["needed"] is True and d["target"] == "2026-12-09" and freshness.decide(_t("2026-12-10T19:17:00Z"), freshness.last_call(led))["needed"] is False
     live.write_text(json.dumps({"flagged": [{"seq": 22, "whole": {"size": 0.45}}]}))
     assert freshness.flags_pending(live, ledger.PARTIAL_SESSION) == set()
     assert "import pandas" not in (ROOT / "buildout" / "ledger.py").read_text()          # the gate imports it before anything is installed

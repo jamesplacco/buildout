@@ -1,13 +1,13 @@
 name: daily-run
 
-# v0.52: started four times a day, every day; each start asks a gate first and the full run happens once per session.
-# Neither clock this depends on is fixed. GitHub starts scheduled jobs hours late (these have begun anywhere from 13:47
-# to 22:26 UTC for an 11:17 schedule), and the price mirror the call reads is rebuilt at a time that moves (02:53 UTC
-# on Dec 3, 2026; 17:10 UTC, inside the New York session, on Dec 9). One fixed start therefore missed days. The gate
-# (scripts/gate.py, a few seconds, standard library) says "run" when the mirror has published a session the ledger has
-# no call on, when a call is overdue (so the alert opens), or when the run is started by hand; otherwise the job is
-# skipped. Nothing depends on the start time: the ledger stamps each call when it is written, and a call governs from
-# the first session whose prior close came after that (buildout/ledger.py, governs_from).
+# Started four times a day, every day; each start asks a gate first and the full run happens once per session.
+# GitHub does not start scheduled jobs when asked: an 11:17 schedule has begun anywhere from 13:47 UTC to 01:48 the
+# next day, and of the four starts a day v0.52 asked for it made one in a day and a half. So nothing may depend on
+# when, or how often, a start comes. The gate (scripts/gate.py, a few seconds, standard library) says "run" when the
+# newest closed session has no call in the ledger, or when the run is started by hand. v0.54: it no longer asks
+# whether the price mirror has published that session; the run takes what the mirror lacks from a direct pull
+# (buildout/book.py, direct_fill). The ledger stamps each call when it is written, and a call governs from the
+# first session whose prior close came after that (buildout/ledger.py, governs_from).
 # Steps that need a secret or variable skip themselves cleanly until it is set.
 on:
   schedule:
@@ -237,11 +237,12 @@ jobs:
         env:
           MIRROR_API_TOKEN: ${{ github.token }}     # v0.52: when the mirror's price files were written (buildout/freshness.py)
         run: |
-          # v0.47: prices must reach the last completed session; a run that starts before the mirror has published it
-          # waits (checking every five minutes) rather than failing or sizing on a day-old pull.
-          # v0.52: rows for a session still trading are dropped, and a newest row written before its session closed
-          # counts as not published. Each command runs through scripts/step.py, which records a failure's last line
-          # in site/data/run_log.json, so the reason a call was not made is in the repository and in the alert.
+          # v0.54: the call is sized on the newest closed session. Rows the mirror wrote before their session closed
+          # are dropped, and closed sessions the mirror lacks are appended from a direct pull that must match the
+          # mirror on its last sessions. If that pull does not answer, the step tries again for up to half an hour and
+          # then sizes on the newest whole session it has, with a warning; two sessions short stops it (after up to
+          # --wait-minutes). Each command runs through scripts/step.py, which records a failure's last line in
+          # site/data/run_log.json, so the reason a call was not made is in the repository and in the alert.
           set -e
           python scripts/step.py --reset
           python scripts/step.py ledger -- python -m buildout book --out site/data --wait-minutes 110

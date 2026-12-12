@@ -3,6 +3,44 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.54: the call no longer waits on two clocks it does not control.
+
+v0.52 fixed one failure and caused another. It made the run wait until the price mirror had published a whole
+session, and scheduled four starts a day on the assumption that a start which came too early would be followed by
+another. GitHub started the job once in the day and a half after the release (run 39, Dec 11, twelve seconds),
+before the mirror's rebuild that day; the gate skipped it, and no call was logged on the Dec 10 close. The site had
+a second, older fault: its workflow uploaded the pages and deployed them in one job, seconds apart, and the deploy
+step sometimes asked for the upload before GitHub had indexed it ("No artifacts named github-pages were found").
+That failed 15 of the workflow's first 65 runs, the v0.52 push among them, so the public site kept serving the
+files of the run before v0.52.
+
+- **The call is sized on the newest closed session by the clock** (`book.last_closed`, `freshness.last_closed`):
+  the last session whose close, plus half an hour, has passed. Before, it was "the session before today in New
+  York", so a run after the bell sized on yesterday.
+- **Rows the mirror wrote before their session closed are dropped** (`book.whole_sessions`), by the mirror's commit
+  time, or by volume when that cannot be read. v0.52 stopped and waited on such a row; now it is removed and the
+  pull continues from the last whole session.
+- **Closed sessions the mirror does not hold yet are asked for directly** (`book.direct_fill`; Yahoo, the mirror's
+  own origin, then Stooq, through the fetcher the cross-check has used since v0.47). A row is appended to every
+  file, or to none, and only if the direct closes match the mirror's on its last sessions (at least three, within
+  1%). Appended rows carry the close only: no dividend until the mirror publishes the session. The rows are kept
+  with the day's cache so the book, the record and the marks of one run are priced alike.
+- **One session short is a warning; two stops the step.** If the direct pull does not answer, the book step tries
+  again for up to half an hour, then sizes on the newest whole session it has and says so in `book.json` and
+  `status.json`. It never sizes on the row the mirror wrote mid-session: a test runs forty combinations of start
+  time, mirror write time and direct-source availability against the files as they stood on Dec 9.
+- **The gate runs the job whenever the newest closed session has no call** (`freshness.decide`). It no longer asks
+  whether the mirror has published.
+- **Pages builds and deploys in two jobs**, as GitHub's own workflow does, and tries the deploy a second time after
+  a pause if the first fails.
+- `status.json` gains two warnings: whether the call is on the newest closed session, and whether its newest closes
+  came from the mirror or from a direct pull.
+- The direct pull could not be exercised from the session that wrote this (no route to Yahoo or Stooq); it is
+  tested against stand-ins, and the fetcher itself has run in the daily job's cross-check since v0.47. The first
+  run on GitHub is its real test; `site/data/run_log.json` and `book.json` `validation.fill_tried` will say what
+  happened.
+- No size, limit or cost changed.
+
 Version 0.53: the rule sized at every close, which is how the live call is made.
 
 v0.52 left a question open in the memo itself. On the record, realized volatility was over its 20% limit in 11% of

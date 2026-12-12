@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""The daily workflow's gate (v0.52): is there a call to make? Standard library only; runs before anything installs.
+"""The daily workflow's gate: is there a call to make? Standard library only; runs before anything installs.
 
-The workflow is scheduled several times a day because neither clock it depends on is fixed: GitHub starts scheduled
-jobs hours late, and the price mirror is rebuilt at a time that moves. Each start asks this script first. It answers
-in a few seconds, and the full run (about fifteen minutes) happens only when the mirror has published a session the
-ledger has no call on, when a call is overdue, or when the run was started by hand.
+The workflow is scheduled several times a day because GitHub does not start scheduled jobs when asked: an 11:17 UTC
+schedule has begun anywhere from 13:47 to 01:48 the next day, and after v0.52 asked for four starts a day it got one
+in a day and a half. Each start asks this script first. It answers in a few seconds, and the full run (about half an
+hour) happens when the newest closed session has no call in the ledger, or when the run was started by hand.
+
+v0.54: the gate no longer asks whether the price mirror has published that session. v0.52's gate did, and skipped
+the one start it was given because the mirror's rebuild was still hours away; nothing started the job again. The
+run now takes the sessions the mirror lacks from a direct pull (book.direct_fill), so there is nothing to wait for.
 
 Prints `needed=true|false` and `reason=...` for $GITHUB_OUTPUT, and a line for the job summary. Any error here says
 "needed": a gate that breaks must not be what stops the call.
@@ -26,8 +30,7 @@ def main() -> int:
         event = os.environ.get("EVENT", "schedule")
         # an entry sized on part of a session is not that session's call until a run has seen all of it
         pending = freshness.flags_pending(ROOT / "site" / "data" / "live.json", ledger.PARTIAL_SESSION)
-        when = None if event == "workflow_dispatch" else freshness.written()      # a run started by hand runs whatever the mirror says: nothing to look up
-        d = freshness.decide(datetime.now(timezone.utc), freshness.last_call(ROOT / "ledger" / "calls.jsonl", skip=pending), when, event)
+        d = freshness.decide(datetime.now(timezone.utc), freshness.last_call(ROOT / "ledger" / "calls.jsonl", skip=pending), None, event)
         if pending and d["needed"]:
             d["reason"] += f"; entry {', '.join(str(x) for x in sorted(pending))} was sized on part of a session and the whole of it has not been looked at"
     except Exception as exc:  # noqa: BLE001

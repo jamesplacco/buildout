@@ -823,6 +823,130 @@ def cross_check(prices: dict, names: list[str], fetch=None, tol: float = CROSS_C
             "detail": detail, "names": rows}
 
 
+MAX_BEHIND = 1                  # v0.54: a pull may end one closed session short (the mirror has not published it and no direct
+                                # source answered) and still be sized on, with a warning; two short stops the step
+DIRECT_ORDER = ("yahoo", "stooq")   # where the sessions the mirror lacks are asked for (datahub.recent_closes)
+DIRECT_DAYS = 10
+DIRECT_OVERLAP = 3              # the direct closes must match the mirror's on at least this many of its last sessions
+
+
+def last_closed(now=None) -> pd.Timestamp:
+    """The newest session whose close has passed and settled (freshness.last_closed), as a Timestamp. v0.54: this, not
+    "the session before today in New York", is what a call made now is sized on: a run after the bell uses today."""
+    from datetime import datetime, timezone
+    from . import freshness
+    t = pd.Timestamp(now).to_pydatetime() if now is not None else datetime.now(timezone.utc)
+    return pd.Timestamp(freshness.last_closed(t if t.tzinfo else t.replace(tzinfo=timezone.utc)))
+
+
+def _drop_after(out: dict, day: pd.Timestamp) -> dict:
+    """Drop every row dated after `day`, in place. Returns {"after", "files", "dates"}."""
+    dates, files = set(), 0
+    for k, df in list(out.items()):
+        if not len(df):
+            continue
+        d = pd.to_datetime(df.iloc[:, 0], errors="coerce")
+        late = (d > day).to_numpy()
+        if late.any():
+            files += 1
+            dates |= {x.strftime("%Y-%m-%d") for x in d[late]}
+            out[k] = df.loc[~late].reset_index(drop=True)
+    return {"after": day.strftime("%Y-%m-%d"), "files": files, "dates": sorted(dates)}
+
+
+def whole_sessions(out: dict, clock: pd.Timestamp, written=None) -> dict:
+    """Leave only rows for sessions the mirror holds whole, in place (v0.54). Two cuts:
+        open      rows dated after `clock`, the newest closed session: those sessions have not finished
+        partial   rows the mirror wrote before their session closed. With its write time (freshness.written), every
+                  row after the last session that had closed by then. Without it, the newest row alone, and only if
+                  its volume across the names says so (volume_share under PARTIAL_VOLUME)
+    Returns {"clock", "mirror_whole", "by", "written_utc", "volume_share", "open", "partial"}; mirror_whole is the
+    newest session left, which the direct pull then builds on if it is short of the clock."""
+    from . import freshness, sessions
+    rec = {"clock": clock.strftime("%Y-%m-%d"), "by": None, "written_utc": None, "volume_share": None,
+           "open": _drop_after(out, clock), "partial": {"after": None, "files": 0, "dates": []}}
+    if written is not None:
+        w = pd.Timestamp(written)
+        w = (w.tz_localize("UTC") if w.tzinfo is None else w.tz_convert("UTC")).to_pydatetime()
+        rec.update(by="the mirror's write time", written_utc=w.strftime("%Y-%m-%dT%H:%MZ"))
+        rec["partial"] = _drop_after(out, pd.Timestamp(freshness.newest_whole(w)))
+    else:
+        lasts = [_closes(df).index[-1] for df in out.values() if len(df) and "close" in df and len(_closes(df))]
+        if lasts:
+            n = max(lasts)
+            share = volume_share(out, n)
+            rec["volume_share"] = share
+            floor = PARTIAL_VOLUME_EARLY if sessions.early_close(n.date()) else PARTIAL_VOLUME
+            if share is not None and share < floor:
+                rec["by"] = "volume"
+                rec["partial"] = _drop_after(out, pd.Timestamp(sessions.prev_session(n.date())))
+    lasts = [_closes(df).index[-1] for df in out.values() if len(df) and "close" in df and len(_closes(df))]
+    rec["mirror_whole"] = max(lasts).strftime("%Y-%m-%d") if lasts else None
+    return rec
+
+
+def direct_fill(out: dict, clock: pd.Timestamp, fetch=None, known: dict | None = None, tol: float = None) -> dict:
+    """Append the closed sessions the mirror does not hold yet, from a direct pull (v0.54), in place.
+
+    The mirror is rebuilt once a day at a time that moves; a session can be closed for most of a day before the
+    mirror has it. The same closes can be asked for directly (datahub.recent_closes: Yahoo, the mirror's own origin,
+    then Stooq). A row is appended to every file for each session between the mirror's newest whole one and the
+    clock, only if all of this holds, for every file:
+        the direct source has a close for every one of those sessions
+        on the mirror's last sessions the two agree within the cross-check tolerance (DIRECT_OVERLAP of them at least),
+        which shows the ticker, the split basis and the dates line up
+    All files or none: a book priced to two different days is not a book. The appended rows carry the close only:
+    no volume, and no dividend, so a dividend paid on an appended day is missing from that day's return until the
+    mirror publishes the session (the row is then the mirror's). `known` holds rows from an earlier call in the same
+    run ({file: {date: close}}), reused so that the book, the record and the marks are priced alike.
+    Returns {"ok", "sessions", "sources", "rows", "detail"}; never raises."""
+    from . import datahub, sessions
+    tol = CROSS_CHECK_TOL if tol is None else tol
+    fetch = fetch or (lambda t, n, order: datahub.recent_closes(t, n, order))
+    lasts = {k: _closes(df).index[-1] for k, df in out.items() if len(df) and "close" in df and len(_closes(df))}
+    if not lasts or len(set(lasts.values())) != 1:
+        return {"ok": False, "sessions": [], "sources": [], "rows": {}, "detail": "the files do not end on one day; nothing appended"}
+    base = next(iter(lasts.values()))
+    need, d = [], sessions.next_session(base.date())
+    while pd.Timestamp(d) <= clock:
+        need.append(pd.Timestamp(d))
+        d = sessions.next_session(d)
+    if not need:
+        return {"ok": True, "sessions": [], "sources": [], "rows": {}, "detail": "nothing to append"}
+    rows, used, order = {}, set(), list(DIRECT_ORDER)
+    for f in sorted(out):
+        if known and f in known and all(x.strftime("%Y-%m-%d") in known[f] for x in need):
+            rows[f] = {x.strftime("%Y-%m-%d"): float(known[f][x.strftime("%Y-%m-%d")]) for x in need}
+            continue
+        try:
+            other, src, errs = fetch(f.upper(), DIRECT_DAYS + len(need), tuple(order))
+        except Exception as exc:  # noqa: BLE001 - a source that breaks is a source that did not answer
+            other, src, errs = pd.Series(dtype=float), "none", {"error": f"{type(exc).__name__}: {exc}"[:120]}
+        other = pd.Series(other, dtype=float)
+        other.index = pd.to_datetime(other.index)
+        if src == "none" or not len(other):
+            return {"ok": False, "sessions": [x.strftime("%Y-%m-%d") for x in need], "sources": sorted(used), "rows": {}, "detail": f"no direct source answered for {f} ({errs})"[:240]}
+        if src in order and order[0] != src:                 # the source that answered is asked first for the rest
+            order = [src] + [x for x in order if x != src]
+        lack = [x.strftime("%Y-%m-%d") for x in need if x not in other.index]
+        if lack:
+            return {"ok": False, "sessions": [x.strftime("%Y-%m-%d") for x in need], "sources": sorted(used | {src}), "rows": {},
+                    "detail": f"{src} has no close for {f} on {', '.join(lack)}"}
+        mine = _closes(out[f]).tail(DIRECT_DAYS)
+        both = [x for x in mine.index if x in other.index]
+        off = [f"{x.date()} {mine[x]:.2f} here, {other[x]:.2f} at {src}" for x in both if abs(mine[x] / other[x] - 1.0) > tol]
+        if len(both) < DIRECT_OVERLAP or off:
+            return {"ok": False, "sessions": [x.strftime("%Y-%m-%d") for x in need], "sources": sorted(used | {src}), "rows": {},
+                    "detail": (f"{f}: {src} and the mirror disagree on {'; '.join(off[:3])}" if off else f"{f}: only {len(both)} sessions in common with {src}")[:240]}
+        used.add(src)
+        rows[f] = {x.strftime("%Y-%m-%d"): float(other[x]) for x in need}
+    for f, df in list(out.items()):                         # every file answered: append, all at once
+        add = pd.DataFrame({df.columns[0]: list(rows[f]), "close": list(rows[f].values())})
+        out[f] = pd.concat([df, add], ignore_index=True)
+    return {"ok": True, "sessions": [x.strftime("%Y-%m-%d") for x in need], "sources": sorted(used) or ["this run's earlier pull"], "rows": rows,
+            "detail": f"{len(need)} session{'s' if len(need) != 1 else ''} appended to {len(rows)} files from {', '.join(sorted(used)) or 'the earlier pull of this run'}"}
+
+
 PARTIAL_VOLUME = 0.45           # v0.52: across the names, a newest bar on less than this share of its usual volume is part of a session.
 PARTIAL_VOLUME_EARLY = 0.22     # In ten years of the mirror's history no full session fell under 0.50 (Dec 26, 2025); the early closes run 0.32 to 0.56.
 
@@ -887,7 +1011,8 @@ def publication(out: dict, want: pd.Timestamp, written=None) -> dict:
             "detail": "the mirror's write time could not be read" + (f"; the {day} bars carry {share:.0%} of their usual volume, which a whole session does" if share is not None else "")}
 
 
-def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dict | None = None, written=None, dropped: dict | None = None) -> dict:
+def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dict | None = None, written=None, dropped: dict | None = None,
+                  target=None, clock=None, shape: dict | None = None, fill: dict | None = None) -> dict:
     """Every rule above on one pull. Returns the validation record that book.json publishes (ok, failed, notes,
     dates, the cross-check); `ok` False means the call must not be sized on this pull. Does not raise."""
     from datetime import datetime, timezone
@@ -898,15 +1023,35 @@ def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dic
     failed: dict[str, list[str]] = {r["name"]: [i["kind"] + ": " + i["detail"] for i in r["issues"] if i["kind"] in FATAL] for r in rep["results"] if not r["ok"]}
     notes = [f"{r['name']}: {i['kind'][5:]}: {i['detail']}" for r in rep["results"] for i in r["issues"] if i["kind"].startswith("warn_") and i["kind"] != "warn_columns"]
     lasts = {k: _closes(df).index[-1] for k, df in out.items() if len(df) and "close" in df and len(_closes(df))}
-    want, newest = expected_asof(now), (max(lasts.values()) if lasts else None)
+    # v0.54: `clock` is the newest closed session and `target` the one this pull can be sized on (download works both
+    # out: the mirror's newest whole session, plus what a direct pull appended). Called without them, as the tests of
+    # the older rules do, both are "the session before today in New York".
+    clock = pd.Timestamp(clock) if clock is not None else expected_asof(now)
+    want, newest = (pd.Timestamp(target) if target is not None else clock), (max(lasts.values()) if lasts else None)
     for k, d in sorted(lasts.items()):
         n = sessions.sessions_between(d.date(), want.date())
         if n > 0:
             failed.setdefault(k, []).append(f"stale: ends {d.date()}, {n} session{'s' if n != 1 else ''} before the last completed session ({want.date()})")
         elif d < newest:
             failed.setdefault(k, []).append(f"stale: ends {d.date()}, behind the other names ({newest.date()})")
+    behind = sessions.sessions_between(want.date(), clock.date()) if want < clock else 0
+    if behind:
+        why = (f"the newest whole session in hand is {want.date()}; {behind} session{'s have' if behind != 1 else ' has'} closed since ({clock.date()} the newest), "
+               f"the mirror has not published {'them' if behind != 1 else 'it'} and no direct source supplied {'them' if behind != 1 else 'it'}"
+               + (f" ({fill['detail']})" if fill and not fill.get("ok") and fill.get("detail") else ""))
+        if behind > MAX_BEHIND:
+            failed.setdefault("mirror", []).append("stale: " + why)
+        else:
+            notes.append("one session behind: " + why)
+    filled = bool(fill and fill.get("ok") and fill.get("sessions"))
+    if filled:
+        notes.append(f"appended from a direct pull: {', '.join(fill['sessions'])} ({', '.join(fill['sources'])}); close only, no dividend, until the mirror publishes")
     pub = None
-    if newest is not None and newest == want:               # v0.52: the newest row must be a whole session
+    if filled:
+        pub = {"session": str(want.date()), "verdict": "whole", "by": "a direct pull made after the close", "written_utc": (shape or {}).get("written_utc"),
+               "close_utc": sessions.close_utc(want.date()).strftime("%Y-%m-%dT%H:%MZ"), "volume_share": None,
+               "detail": f"the {want.date()} closes were asked for directly after that session closed"}
+    elif newest is not None and newest == want:             # v0.52: the newest row must be a whole session
         pub = publication(out, want, written)
         if pub["verdict"] == "partial":
             failed.setdefault("mirror", []).append("partial: " + pub["detail"])
@@ -914,6 +1059,9 @@ def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dic
             notes.append("newest session: " + pub["detail"])
     if dropped and dropped.get("files"):
         notes.append(f"dropped the rows dated {', '.join(dropped['dates'])} from {dropped['files']} files: after the last completed session ({dropped['after']}), so not closes yet")
+    if shape and shape["partial"].get("files"):
+        notes.append(f"dropped the rows dated {', '.join(shape['partial']['dates'])} from {shape['partial']['files']} files: the mirror wrote them before those sessions closed"
+                     + (f" (written {shape['written_utc']})" if shape.get("written_utc") else f" (on {shape['volume_share']:.0%} of usual volume)" if shape.get("volume_share") is not None else ""))
     closes = pd.DataFrame({k.upper(): _closes(df) for k, df in out.items() if len(df) and "close" in df})
     for sym, rows in unexplained_jumps(closes).items():
         failed.setdefault(sym.lower(), []).append("jump: " + ", ".join(f"{r['date']} {r['change']:+.0%}" + (f" (a {r['looks_like']} split?)" if r["looks_like"] else "") for r in rows[:5])
@@ -926,17 +1074,21 @@ def validate_pull(out: dict, book: dict[str, float] = BOOK, now=None, check: dic
             notes.append(f"cross-check {check['status']}: {check.get('detail', '')}")
         notes += [f"{f}: the second source's {g['date']} close differs by {g['gap']:+.2%}" for f, r in (check.get("names") or {}).items() for g in r.get("earlier_gaps") or []]
     return {"ok": not failed, "n": len(out), "failed": sorted(failed), "problems": {k: v for k, v in sorted(failed.items())}, "warnings": len(notes), "notes": notes[:40],
-            "asof": newest.strftime("%Y-%m-%d") if newest is not None else None, "expected_asof": want.strftime("%Y-%m-%d"), "source": MIRROR_SOURCE,
+            "asof": newest.strftime("%Y-%m-%d") if newest is not None else None, "expected_asof": clock.strftime("%Y-%m-%d"), "source": MIRROR_SOURCE,
+            "behind": int(behind), "mirror_whole": (shape or {}).get("mirror_whole"),
+            "filled": {"sessions": fill["sessions"], "sources": fill["sources"], "detail": fill["detail"]} if filled else None,
+            "fill_tried": {"ok": bool(fill.get("ok")), "detail": fill.get("detail")} if fill else None,
             "published": pub, "dropped": dropped or {"after": want.strftime("%Y-%m-%d"), "files": 0, "dates": []},
-            "rules": {"completed": "rows dated after the last completed session are dropped; the newest row left must have been written after its session closed",
-                      "stale": "every file ends on the session before today in New York, and on the same day as the others",
+            "dropped_partial": (shape or {}).get("partial"),
+            "rules": {"completed": "rows for a session that has not closed, or that the mirror wrote before it closed, are dropped; closed sessions the mirror lacks are appended from a direct pull that matches the mirror on its last sessions",
+                      "stale": f"every file ends on the same day, at most {MAX_BEHIND} closed session behind the newest",
                       "jump": f"no one-day fall beyond {SPLIT_GUARD_DOWN:.0%} or rise beyond {SPLIT_GUARD_UP:.0%} without a recorded split",
                       "cross_check": f"the newest close within {CROSS_CHECK_TOL:.0%} of a second source"},
             "cross_check": check or {"status": "not_run", "detail": "no second source was asked"},
             "checked_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
-def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate: bool = True, now=None, second_source=None, mirror_time=None) -> dict[str, pd.DataFrame]:
+def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate: bool = True, now=None, second_source=None, mirror_time=None, direct=None) -> dict[str, pd.DataFrame]:
     """The mirror's CSVs, one per name and ETF, cached for a day. One missing file raises: a book without a name is
     a different book. Every pull is validated (validate_pull above) and a pull that fails raises ValueError, so the
     step stops rather than sizing on it. The result carries the validation record (`.validation`), which build()
@@ -945,7 +1097,13 @@ def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate:
     v0.52: rows dated after the last completed session are dropped before anything else reads them, and the newest
     row left must be a whole session (publication above): the mirror is rebuilt at a time that moves, and a rebuild
     inside the New York session leaves part of a day labelled as its close.
-    `now`, `second_source` and `mirror_time` (a time, or a function returning one or None) are for tests."""
+    v0.54: the pull is sized on the newest closed session by the clock (last_closed), not "the session before today
+    in New York". Rows the mirror wrote before their session closed are dropped (whole_sessions), and closed sessions
+    the mirror does not hold yet are appended from a direct pull that must match the mirror on its last sessions
+    (direct_fill). A pull one closed session short is sized on with a warning; two short stops the step. The mirror's
+    rebuild time no longer decides whether a call is made.
+    `now`, `second_source`, `mirror_time` (a time, or a function returning one or None) and `direct` (a fetch
+    function for the direct pull, or False for none) are for tests."""
     from .data import http
     files = sorted({FILE.get(k, k.lower()) for k in book} | set(FACTOR_ETF.values()))
     out, fetched = Prices(), False
@@ -962,18 +1120,46 @@ def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate:
                 tmp.write_text(text)
                 tmp.replace(p)
         out[f] = pd.read_csv(io.StringIO(text))
-    dropped = completed_only(out, expected_asof(now))        # v0.52: whether or not the pull is validated, a session in progress is not data
+    # v0.54: what may be sized on. The newest closed session by the clock; the sessions the mirror holds whole; and,
+    # where the mirror is short of the clock, the closes asked for directly. Done whether or not the pull is validated.
+    clock = last_closed(now)
+    pull_file = Path(cache) / "pull.json" if cache else None
+    prev = {}
+    if pull_file is not None and pull_file.exists():
+        try:
+            prev = json.loads(pull_file.read_text())
+        except (OSError, ValueError):
+            prev = {}
+    if mirror_time is not None:
+        written = mirror_time() if callable(mirror_time) else mirror_time
+    elif fetched:                                            # when the files in hand were written, asked once, when they are fetched
+        from . import freshness
+        written = freshness.written()
+    else:
+        written = pd.Timestamp(prev["written"]) if prev.get("written") else None
+    shape = whole_sessions(out, clock, written)
+    fill = None
+    if direct is not False and shape["mirror_whole"] and pd.Timestamp(shape["mirror_whole"]) < clock:
+        kept = prev.get("fill") or {}
+        # asked of the network only when this call is itself a pull from the network; files read from the day's cache
+        # take the rows the pull that filled the cache was given, so every step of a run is priced alike
+        ask = (direct if callable(direct) else None) if (fetched or callable(direct)) else (
+            lambda t, n, order: (pd.Series(dtype=float), "none", {"skipped": "the prices came from the day's cache; no direct pull was made"}))
+        fill = direct_fill(out, clock, fetch=ask, known=kept.get("rows") if kept.get("base") == shape["mirror_whole"] else None)
+    if pull_file is not None:
+        pull_file.parent.mkdir(parents=True, exist_ok=True)
+        keep = {"written": pd.Timestamp(written).isoformat() if written is not None else None}
+        if fill and fill.get("ok") and fill.get("sessions"):
+            keep["fill"] = {"base": shape["mirror_whole"], "sessions": fill["sessions"], "sources": fill["sources"], "rows": fill["rows"]}
+        elif (prev.get("fill") or {}).get("base") == shape["mirror_whole"] and not fetched:
+            keep["fill"] = prev["fill"]
+        pull_file.write_text(json.dumps(keep))
     if validate:
         names = sorted({FILE.get(k, k.lower()) for k in book} | set(CROSS_CHECK_EXTRA) & set(out))
         lasts = [_closes(df).index[-1] for df in out.values() if len(df) and "close" in df and len(_closes(df))]
         newest = max(lasts).strftime("%Y-%m-%d") if lasts else None
         stored = Path(cache) / "cross_check.json" if cache else None
-        check, written = None, None
-        if fetched and mirror_time is None:                  # when the files in hand were written, asked once, when they are fetched
-            from . import freshness
-            written = freshness.written()
-        elif mirror_time is not None:
-            written = mirror_time() if callable(mirror_time) else mirror_time
+        check = None
         if fetched or second_source is not None:
             try:
                 check = cross_check(out, [n for n in names if n in out and len(out[n]) and "close" in out[n]], fetch=second_source)
@@ -981,18 +1167,16 @@ def download(cache: Path | None = None, book: dict[str, float] = BOOK, validate:
                 check = {"status": "unavailable", "detail": f"the cross-check could not run: {type(exc).__name__}: {exc}"[:200], "names": {}, "tolerance": CROSS_CHECK_TOL}
             if stored is not None:
                 stored.parent.mkdir(parents=True, exist_ok=True)
-                stored.write_text(json.dumps({"asof": newest, "check": check, "written": pd.Timestamp(written).isoformat() if written is not None else None}))
+                stored.write_text(json.dumps({"asof": newest, "check": check}))
         elif stored is not None and stored.exists():
             try:
-                prev = json.loads(stored.read_text())
-                check = prev["check"] if prev.get("asof") == newest else None
-                if written is None and prev.get("asof") == newest and prev.get("written"):
-                    written = pd.Timestamp(prev["written"])
+                was = json.loads(stored.read_text())
+                check = was["check"] if was.get("asof") == newest else None
             except (OSError, ValueError, KeyError):
                 check = None
         if check is None:
             check = {"status": "not_run", "detail": "the prices came from the local cache and no check is stored for this date", "names": {}, "tolerance": CROSS_CHECK_TOL}
-        v = validate_pull(out, book, now=now, check=check, written=written, dropped=dropped)
+        v = validate_pull(out, book, now=now, check=check, written=written, dropped=shape["open"], target=newest, clock=clock, shape=shape, fill=fill)
         out.validation = v
         LAST_VALIDATION.clear(); LAST_VALIDATION.update(v)
         if not v["ok"]:   # v0.38: a bad pull stops the run (and the daily job alerts) rather than sizing on it

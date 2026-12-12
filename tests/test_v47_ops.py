@@ -484,9 +484,14 @@ def test_the_mirror_is_stale_against_the_clock_not_against_itself(tmp_path):
     assert p.validation["ok"] and p.validation["asof"] == p.validation["expected_asof"] == "2026-11-17"
     assert p.validation["cross_check"]["status"] == "not_run" and "MIRROR" not in p.validation["source"] and "Yahoo" in p.validation["source"]
     # every file frozen together: the old rule (stale against the newest date in the pull) passed this for ever
-    with pytest.raises(ValueError, match=r"amzn: stale: ends 2026-11-17, 4 sessions before the last completed session \(2026-11-23\)"):
+    # v0.54: the wording changed with the rule. The pull is measured against the newest closed session, one short is
+    # sized on with a warning, and more than one stops the step as before.
+    with pytest.raises(ValueError, match=r"mirror: stale: the newest whole session in hand is 2026-11-17; 4 sessions have closed since \(2026-11-23 the newest\)"):
         bk.download(tmp_path, now="2026-11-24T19:35:00Z")
-    assert bk.LAST_VALIDATION["ok"] is False and len(bk.LAST_VALIDATION["failed"]) == len(FILES)
+    assert bk.LAST_VALIDATION["ok"] is False and bk.LAST_VALIDATION["failed"] == ["mirror"] and bk.LAST_VALIDATION["behind"] == 4
+    one = bk.download(tmp_path, now="2026-11-19T19:35:00Z")                 # one closed session short: usable, and said
+    assert one.validation["ok"] and one.validation["behind"] == 1 and one.validation["asof"] == "2026-11-17" and one.validation["expected_asof"] == "2026-11-18"
+    assert any(n.startswith("one session behind: the newest whole session in hand is 2026-11-17") for n in one.validation["notes"])
     # holidays are not staleness: on the Friday after Thanksgiving, Wednesday's close is current
     good = pd.read_csv(tmp_path / "msft.csv")
     wed = pd.concat([good, pd.DataFrame({"date": ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25"], "open": 12.0, "high": 12.5,

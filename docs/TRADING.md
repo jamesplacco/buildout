@@ -41,7 +41,7 @@ AI agent places in your account." The trader's modes sit inside those terms.
 
 ## When the daily run happens
 
-Started four times a day; each start checks whether the price source has published a completed session the ledger has no call on, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written.
+Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written.
 
 The paper bot runs one pass with each daily run. Since v0.47 it follows the call: it rebalances when the whole book
 is more than 1% of equity away from the call's size, or any name is outside its 2% band, and then brings every name
