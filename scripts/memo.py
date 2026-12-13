@@ -83,9 +83,21 @@ def hedge_order(B: dict, T: dict, c: dict) -> list[str]:
         c20, p20, c22, p22 = ep(cs, "2020"), ep(ps, "2020"), ep(cs, "2022"), ep(ps, "2022")
         fall = (f" In the 2020 crash the calls were worth {spct(c20)} of NAV at the low and the puts {spct(p20)}; in 2022 they returned {spct(c22)} and {spct(p22)}."
                 if None not in (c20, p20, c22, p22) else "")
+        TR = CV.get("traded") or {}
+        tc, tp = TR.get("vix_call") or {}, TR.get("put") or {}
+        if tc.get("median_year") is not None and tp.get("median_year") is not None:      # v0.57: Cboe's indices, priced from traded options
+            def fall_of(t, k):
+                return next((e["diff"] for e in t.get("episodes", []) if e["name"].startswith(k)), None)
+            t20c, t20p = fall_of(tc, "2020"), fall_of(tp, "2020")
+            crash = f" In the 2020 crash they added {pts(t20c)} and {pts(t20p)}." if None not in (t20c, t20p) else ""
+            tail = (f" In traded prices (Cboe's {tc['index']} and {tp['index']} indices less the S&P 500, a one-month form of the same idea with a larger budget) "
+                    f"a typical year cost {-tc['median_year'] * 100:.1f} points of return for the calls and {-tp['median_year'] * 100:.1f} for the puts.{crash} "
+                    "The sleeve's own prices are still modelled, so it stays out of the sized call.")
+        else:
+            tail = " The option prices are modelled, so it stays out of the sized call until it is tested on traded prices."
         out.append(f"2. **Crash cover is insurance, and is not in the call.** A fixed {pct(CV['budget'])} of NAV a year on VIX calls or Nasdaq-100 puts held two to four "
                    f"months from expiry. In the model a typical year costs {pct(-cs['median_year'], 1)} of NAV.{fall} "
-                   "It covers a fast crash and little else. The option prices are modelled, so it stays out of the sized call until it is tested on traded prices.")
+                   f"It covers a fast crash and little else.{tail}")
     else:
         out.append("2. **Crash cover is insurance, and is not in the call.** A fixed share of NAV a year on VIX calls or Nasdaq-100 puts. "
                    "Its test is written by the daily run and is not in the day's files yet.")

@@ -24,6 +24,14 @@ the S&P 500) plus `skew` for as far as the put is out of the money. Each is repo
 assumption, and a 10% round trip is charged on premium. No listed option quote enters this file, so nothing here is a
 traded result, and the sleeve stays out of the sized call until it is tested on traded prices.
 
+TRADED PRICES (v0.57). Cboe publishes two indices that hold the S&P 500 with this kind of cover and are priced from
+the options that traded: VXTH buys one-month VIX calls each month (bought at the ask), PPUT buys a one-month put
+struck 5% under the index. Each index less the S&P 500's total return is what the cover added. `traded()` reads
+both files in the daily run and sets them beside the model: the cost of a typical year, each named fall, and how
+many typical years of cost the 2020 crash paid back, which does not depend on the size of the budget. They are not
+this sleeve (one-month options, larger budgets, the S&P 500 and not the Nasdaq-100): they test the idea and the
+model's pattern, not this sleeve's exact numbers.
+
 The budget is the design, in Taleb's and Spitznagel's sense: the premium is the most the sleeve can lose in a year,
 it is spent whether or not the market looks calm, and the question the tables answer is what that fixed loss buys.
 """
@@ -58,13 +66,13 @@ EPISODES = [("2008: Lehman to the November low", "2008-09-12", "2008-11-20"), ("
 
 
 # ------------------------------------------------------------------ data
-def _fetch(url: str, path: Path, max_age_days: float) -> str:
+def _fetch(url: str, path: Path, max_age_days: float, user_agent: str | None = None) -> str:
     """A public file, cached; a stale copy is kept if the fetch fails, and the error is the caller's to report."""
     if path.exists() and time.time() - path.stat().st_mtime < max_age_days * 86400:
         return path.read_text()
     from .data import http
     try:
-        text = http.get(url, timeout=60).decode()
+        text = (http.get(url, timeout=60, user_agent=user_agent) if user_agent else http.get(url, timeout=60)).decode()
     except Exception:                                          # noqa: BLE001
         if path.exists():
             return path.read_text()
@@ -306,8 +314,143 @@ def now(level: pd.Series, vix: pd.Series, budget: float = BUDGET) -> dict:
             "monthly_per_million": budget / 12 * 1e6, "put": rows}
 
 
-def build(records: dict[str, pd.Series], qqq_ret: pd.Series, vxf: pd.DataFrame | None = None, vix: pd.Series | None = None) -> dict:
-    """records: daily returns by name (the rule's record, the book held in full). qqq_ret: QQQ's daily total return."""
+# ------------------------------------------------------------------ the same idea in traded prices (Cboe's indices)
+CBOE = "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/{}_History.csv"
+TRADED = {"vix_call": {"index": "VXTH", "name": "Cboe VIX Tail Hedge Index", "first": ("2006-03-31", 100.0), "min_rows": 4000,
+                       "what": "the S&P 500 plus one-month VIX calls, bought each month at the ask in a weight set by the level of VIX futures"},
+          "put": {"index": "PPUT", "name": "Cboe S&P 500 5% Put Protection Index", "first": ("1986-06-30", 100.0), "min_rows": 9000,
+                  "what": "the S&P 500 plus a one-month put struck 5% under the index, rolled every month"}}
+# The S&P 500 with dividends returned -37.0% in 2008 and +32.4% in 2013 (SPY: -36.8% and +32.3%); the price index, which
+# leaves the dividends out, returned -38.5% and +29.6%. A base outside both windows is not the S&P 500 with dividends.
+BASE_YEARS = {2008: (-0.376, -0.362), 2013: (0.317, 0.330)}
+UA = "Mozilla/5.0 (buildout research)"
+
+
+def parse_cboe(text: str, name: str, first: tuple[str, float] | None = None, min_rows: int = 0) -> pd.Series:
+    """A Cboe index history file ("DATE,<NAME>", dates as MM/DD/YYYY) to a level series. Anything else is refused:
+    these figures are published without a person reading them first, so the file has to look exactly as expected."""
+    import io
+    head = text.lstrip("\ufeff").splitlines()[0].strip() if text.strip() else ""
+    if head.replace(" ", "").upper() != f"DATE,{name}":
+        raise ValueError(f"{name}: the file's first line is {head[:40]!r}, not 'DATE,{name}'")
+    d = pd.read_csv(io.StringIO(text.lstrip("\ufeff")), header=0, names=["date", "level"], dtype=str)
+    day = pd.to_datetime(d["date"].str.strip(), format="%m/%d/%Y", errors="coerce")
+    lv = pd.to_numeric(d["level"], errors="coerce")
+    if day.isna().any() or lv.isna().any():
+        raise ValueError(f"{name}: {int(day.isna().sum() + lv.isna().sum())} rows are not a date and a number")
+    s = pd.Series(lv.to_numpy(float), index=pd.DatetimeIndex(day))
+    if not s.index.is_monotonic_increasing or s.index.has_duplicates:
+        raise ValueError(f"{name}: the dates are not in order, each once")
+    if len(s) < min_rows:
+        raise ValueError(f"{name}: {len(s)} rows, fewer than the {min_rows} its history has")
+    if (s <= 0).any() or (s.pct_change().abs() > 0.30).any():
+        raise ValueError(f"{name}: a level at or below zero, or a one-day move over 30%")
+    if first is not None and (str(s.index[0].date()) != first[0] or abs(s.iloc[0] - first[1]) > 0.011):
+        raise ValueError(f"{name}: starts {s.index[0].date()} at {s.iloc[0]:.2f}, not {first[0]} at {first[1]:.0f}")
+    return s
+
+
+def sp500_total_return() -> tuple[pd.Series, str]:
+    """The S&P 500 with dividends, daily, from the first source that answers: the total-return index, then SPY with
+    its dividends put back. Returns the level and the source's name."""
+    from . import datahub
+    errs = []
+    for label, get in (("S&P 500 Total Return index (Yahoo, ^SP500TR)", lambda: datahub.yahoo("%5ESP500TR", years=22)),
+                       ("SPY with dividends (Yahoo)", lambda: datahub.yahoo("SPY", years=22)),
+                       ("SPY with dividends (Stooq)", lambda: datahub.stooq("SPY"))):
+        try:
+            f = get()
+            if len(f) > 4000:
+                return f["close"].astype(float), label
+            errs.append(f"{label}: {len(f)} rows")
+        except Exception as exc:                                # noqa: BLE001
+            errs.append(f"{label}: {type(exc).__name__}")
+    raise RuntimeError("no S&P 500 total return series: " + "; ".join(errs))
+
+
+def _level(s: pd.Series, d: str):
+    v = s.loc[:d]
+    return float(v.iloc[-1]) if len(v) else None
+
+
+def pair_stats(x: pd.Series, base: pd.Series, vix: pd.Series | None = None) -> dict:
+    """An index against its base over the days both have: each calendar year, each named fall, the worst loss of each,
+    and what a typical year of the difference costs. The difference is the cover, as it traded."""
+    idx = x.index[x.index.isin(base.index)]                                # the days both series have
+    x, b = x.reindex(idx), base.reindex(idx)
+    ends_x, ends_b = x.groupby(idx.year).last(), b.groupby(idx.year).last()
+    yx, yb = ends_x.pct_change().dropna(), ends_b.pct_change().dropna()          # full calendar years only: December close to December close
+    last_year = idx[-1].year
+    if idx[-1].month != 12 or idx[-1].day < 28:                                 # the year in progress is not a year
+        yx, yb = yx[yx.index < last_year], yb[yb.index < last_year]
+    diff = yx - yb
+    n = len(idx) / 252
+    dd = lambda s: float((1 - s / s.cummax()).max())
+    out = {"from": str(idx[0].date()), "to": str(idx[-1].date()), "days": int(len(idx)),
+           "cagr": {"index": float((x.iloc[-1] / x.iloc[0]) ** (1 / n) - 1), "base": float((b.iloc[-1] / b.iloc[0]) ** (1 / n) - 1)},
+           "maxdd": {"index": dd(x), "base": dd(b)},
+           "years": [[int(y), float(yx[y]), float(yb[y])] for y in yx.index],
+           "median_year": float(diff.median()) if len(diff) else None, "mean_year": float(diff.mean()) if len(diff) else None,
+           "years_paid": int((diff > 0).sum()), "years_counted": int(len(diff)),
+           "best_year": [int(diff.idxmax()), float(diff.max())] if len(diff) else None, "episodes": []}
+    for name, a, e in EPISODES:
+        if pd.Timestamp(a) < idx[0] or pd.Timestamp(e) > idx[-1]:
+            continue
+        xa, xe, ba, be = _level(x, a), _level(x, e), _level(b, a), _level(b, e)
+        row = {"name": name, "from": a, "to": e, "index": xe / xa - 1, "base": be / ba - 1}
+        row["diff"] = row["index"] - row["base"]
+        if vix is not None and len(vix.loc[a:e]):
+            row["vix_start"], row["vix_high"] = float(vix.loc[a:e].iloc[0]), float(vix.loc[a:e].max())
+        out["episodes"].append(row)
+    covid = next((r["diff"] for r in out["episodes"] if r["name"].startswith("2020")), None)
+    out["covid_in_typical_years"] = float(covid / -out["median_year"]) if covid is not None and out["median_year"] is not None and out["median_year"] < 0 else None
+    return out
+
+
+def traded(model: dict | None = None, texts: dict[str, str] | None = None, base: tuple[pd.Series, str] | None = None,
+           vix: pd.Series | None = None, today: pd.Timestamp | None = None) -> dict:
+    """Cboe's two cover indices against the S&P 500 with dividends, and beside the model's sleeves. `texts` and `base`
+    are for tests; the daily run fetches them. Every check that fails raises: the caller records the reason and the
+    page then says the block is missing, which is the honest state."""
+    cache = ROOT / ".cache" / "cboe"
+    lv, src = base if base is not None else sp500_total_return()
+    lv = lv.dropna()
+    lv.index = pd.DatetimeIndex(lv.index)
+    checked = {}
+    for y, (lo, hi) in BASE_YEARS.items():
+        a, e = _level(lv, f"{y - 1}-12-31"), _level(lv, f"{y}-12-31")
+        ret = e / a - 1 if a and e and lv.index[0] <= pd.Timestamp(f"{y - 1}-12-31") else None
+        if ret is None or not lo <= ret <= hi:
+            raise ValueError(f"the base's {y} return is {ret if ret is None else round(ret, 4)}, not the S&P 500's total return")
+        checked[y] = float(ret)
+    today = today or pd.Timestamp.now().normalize()
+    out = {"source": "Cboe index history files (cdn-api.cboe.com), priced by Cboe from traded options", "base": src,
+           "base_2008": checked[2008], "base_2013": checked[2013]}
+    for k, spec in TRADED.items():
+        text = texts[k] if texts is not None else _fetch(CBOE.format(spec["index"]), cache / f"{spec['index']}.csv", 0.5, UA)
+        s = parse_cboe(text, spec["index"], spec["first"], spec["min_rows"])
+        st = pair_stats(s, lv, vix)
+        m = s.resample("ME").last().pct_change().dropna()
+        mb = lv.reindex(s.index).ffill().resample("ME").last().pct_change().dropna()
+        corr = float(m.corr(mb.reindex(m.index)))
+        if st["days"] < 3000 or not corr > 0.3:
+            raise ValueError(f"{spec['index']}: {st['days']} days in common with the base, monthly correlation {corr:.2f}")
+        st.update({"index": spec["index"], "name": spec["name"], "what": spec["what"], "stale_days": int((today - s.index[-1]).days)})
+        if model and model.get(k, {}).get("sleeve"):
+            ms = model[k]["sleeve"]
+            mc = next((e["sleeve"] for e in ms.get("episodes", []) if e["name"].startswith("2020")), None)
+            st["model_covid_in_typical_years"] = float(mc / -ms["median_year"]) if mc is not None and ms.get("median_year") and ms["median_year"] < 0 else None
+            both = [(e["name"], e["sleeve"], t["diff"]) for e in ms.get("episodes", []) for t in st["episodes"] if t["name"] == e["name"]]
+            st["agreement"] = {"falls": len(both), "same_direction": int(sum((a > 0) == (b > 0) for _, a, b in both)),
+                               "differ": [n for n, a, b in both if (a > 0) != (b > 0)]}
+        out[k] = st
+    return out
+
+
+def build(records: dict[str, pd.Series], qqq_ret: pd.Series, vxf: pd.DataFrame | None = None, vix: pd.Series | None = None,
+          traded_data: dict | None | bool = None) -> dict:
+    """records: daily returns by name (the rule's record, the book held in full). qqq_ret: QQQ's daily total return.
+    traded_data: None fetches Cboe's indices (the daily run), False skips them, a dict supplies them (tests)."""
     vxf = vxf if vxf is not None else vix_futures()
     vix = vix if vix is not None else vix_index()
     q = qqq_ret.dropna()
@@ -326,4 +469,9 @@ def build(records: dict[str, pd.Series], qqq_ret: pd.Series, vxf: pd.DataFrame |
                   "book": on_book(records, lambda b: put_sleeve(level, vix, budget=b)),
                   "sensitivity": _sensitivity(lambda s: put_sleeve(level, vix, skew=s), SKEWS, "skew", q)}
     out["now"] = now(level, vix)
+    if traded_data is not False:
+        try:                                                    # v0.57: the same idea in traded prices; a failure here costs only this block
+            out["traded"] = traded(out, vix=vix, **(traded_data or {}))
+        except Exception as exc:                                # noqa: BLE001
+            out["traded_error"] = f"{type(exc).__name__}: {exc}"[:240]
     return out

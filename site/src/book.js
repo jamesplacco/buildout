@@ -408,7 +408,13 @@
       t1.append(a); t2.append(b);
       const rd = h("p", "prose"); rd.id = "bk-cover-read";
       const nt = h("p", "hint"); nt.id = "bk-cover-note";
-      sec.append(head, ol, sub, cp, t1, rd, t2, nt);
+      const th = h("h3", "hedge-sub", "The same idea in traded prices"); th.id = "bk-traded-h";
+      const tp = h("p", "prose"); tp.id = "bk-traded-p";
+      const t3 = h("div", "tablewrap"), c = h("table", "data"); c.id = "bk-traded";
+      t3.append(c);
+      const tr = h("p", "prose"); tr.id = "bk-traded-read";
+      const tn = h("p", "hint"); tn.id = "bk-traded-note";
+      sec.append(head, ol, sub, cp, t1, rd, t2, nt, th, tp, t3, tr, tn);
       anchor.after(sec);
     }
     const P = (B.hedges || {}).policies || {}, none = P.none || {}, nq = P.nasdaq_beta || {}, bd = P.bond_when_it_hedges || {};
@@ -424,9 +430,12 @@
       ? `The call's second row: hold all nine stocks and short the index${hi && fin(hi.short) && hi.short > 0 ? `, today worth ${p0(hi.short)} of NAV` : ""}. On the book's own days a short at the book's beta cut its volatility from ${p0(none.vol)} to ${p0(nq.vol)} and held the worst loss to ${p0(nq.max_drawdown)} (${p0(none.max_drawdown)} unhedged). In 2022 the hedged book returned ${b30S(nq.y2022, 0)} against ${b30S(none.y2022, 0)}. It gave up the index's return, ${p0(-nq.leg_mean_ann)} a year over this record, and it leaves the part of a loss that is specific to these nine stocks.`
       : "The call's second row: hold all nine stocks and short the index. The test of it is not in this file.";
     const cs = CV && CV.vix_call.sleeve, ps = CV && CV.put.sleeve;
+    // v0.57: Cboe's two cover indices against the S&P 500, priced from traded options (cover.traded). Used only whole.
+    const okT = (x) => !!x && typeof x === "object" && Array.isArray(x.episodes) && Array.isArray(x.years) && fin(x.median_year) && typeof x.index === "string" && !!x.maxdd && fin(x.maxdd.index) && fin(x.maxdd.base);
+    const TR = CV && CV.traded && typeof CV.traded === "object" && okT(CV.traded.vix_call) && okT(CV.traded.put) ? CV.traded : null;
     const ep = (s, k) => { const e = s && (s.episodes || []).find((x) => x && typeof x.name === "string" && x.name.startsWith(k)); return e ? e.sleeve : null; };
     const two = CV
-      ? `A fixed ${b30P(CV.budget, 0)} of NAV a year spent on options held two to four months from expiry: calls on the VIX, or puts on the Nasdaq-100. In the model a typical year costs ${b30P(-cs.median_year, 1)} of NAV. In the 2020 crash the calls were worth ${nav(ep(cs, "2020"))} at the low and the puts ${nav(ep(ps, "2020"))}; in 2022 they returned ${nav(ep(cs, "2022"))} and ${nav(ep(ps, "2022"))}. It covers a fast crash and little else. The option prices are modelled, so it stays out of the sized call until it is tested on traded prices.`
+      ? `A fixed ${b30P(CV.budget, 0)} of NAV a year spent on options held two to four months from expiry: calls on the VIX, or puts on the Nasdaq-100. In the model a typical year costs ${b30P(-cs.median_year, 1)} of NAV. In the 2020 crash the calls were worth ${nav(ep(cs, "2020"))} at the low and the puts ${nav(ep(ps, "2020"))}; in 2022 they returned ${nav(ep(cs, "2022"))} and ${nav(ep(ps, "2022"))}. It covers a fast crash and little else. ${TR ? "Its own option prices are modelled, so it stays out of the sized call; Cboe's traded indices, below, test the same idea in its one-month form." : "The option prices are modelled, so it stays out of the sized call until it is tested on traded prices."}`
       : "A fixed share of NAV a year spent on options that pay many times their cost in a fast fall: calls on the VIX, or puts on the Nasdaq-100. The test of it is written by the daily run and is not in this copy of the page.";
     const state = lc && typeof lc.bond_state === "string" ? lc.bond_state.replace(/_/g, " ") : null;
     const three = fin(bd.vol) && fin(none.vol)
@@ -434,6 +443,8 @@
       : "Long 20-year Treasuries, held only when their correlation with the book says they hedge. The test of it is not in this file.";
     $("#bk-order").replaceChildren(item(1, "Nasdaq-100 short", "In the call", one, "in-call"), item(2, "Crash cover", "Insurance, not in the call", two), item(3, "Treasuries", "Tested, left the call", three));
     ["#bk-cover-h", "#bk-cover-p", "#bk-cover-read", "#bk-cover-note"].forEach((q) => { $(q).hidden = !CV; });
+    ["#bk-traded-h", "#bk-traded-p", "#bk-traded-read", "#bk-traded-note"].forEach((q) => { $(q).hidden = !TR; });
+    $("#bk-traded").parentElement.hidden = !TR;
     $("#bk-cover-ep").parentElement.hidden = !CV;
     $("#bk-cover-book").parentElement.hidden = true;
     if (!CV) return;
@@ -459,6 +470,25 @@
     $("#bk-cover-book").parentElement.hidden = !rows.length;
     if (rows.length) fillTable($("#bk-cover-book"), ["The rule's record, with the sleeve added", "Return a year", "Worst loss", "Feb 19 to Mar 23, 2020", "2022"], rows, 1);
     $("#bk-cover-note").textContent = `${rows.length ? "" : "The sleeve's effect on the rule's own record is computed by the daily run and is not in this file yet. "}${N && mid ? `Today the budget is $${Math.round(N.monthly_per_million).toLocaleString("en-US")} a month for each $1m of NAV. With the VIX at ${fx(N.vix, 1)} on ${isoNice(N.date)}, higher than on ${p0(N.vix_pct_since_1990)} of days since 1990, the model prices the put at ${b30P(mid.premium, 1)} of the amount covered, so two open purchases would cover about ${p0(mid.notional_covered)} of the book${cov.length > 1 ? ` (${p0(Math.min(...cov))} to ${p0(Math.max(...cov))} across the skew assumptions)` : ""}. ` : ""}Modelled: Black-76 on the VIX future at an assumed volatility of ${(((CV.assumptions || {}).vovs) || []).filter(fin).map((v) => fx(v, 1)).join(", ") || "three levels"}; Black-Scholes on the index at the VIX times ${fin((CV.assumptions || {}).ndx_over_vix) ? fx(CV.assumptions.ndx_over_vix, 2) : "a fixed multiple"} plus a skew; a ${b30P(CV.spread, 0)} round trip on premium. No listed option price enters these figures.`;
+    if (!TR) {
+      if (typeof CV.traded_error === "string" && CV.traded_error) { const n = $("#bk-traded-note"); n.hidden = false; n.textContent = "The comparison with Cboe's traded indices could not be read in today's run, so it is left out and not estimated."; }
+      return;
+    }
+    const tc = TR.vix_call, tpu = TR.put, tnames = [];
+    const teps = (s) => (s.episodes || []).filter((e) => e && typeof e.name === "string" && typeof e.from === "string" && fin(e.diff));
+    [tc, tpu].forEach((s) => teps(s).forEach((e) => { if (!tnames.includes(e.name)) tnames.push(e.name); }));
+    const tfind = (s, n) => teps(s).find((e) => e.name === n);
+    tnames.sort((a, b) => ((tfind(tc, a) || tfind(tpu, a)).from < (tfind(tc, b) || tfind(tpu, b)).from ? -1 : 1));
+    const pts = (v) => (fin(v) ? `${v < 0 ? "\u2212" : "+"}${fx(Math.abs(v) * 100, 1)} pts` : "n/a");
+    $("#bk-traded-p").textContent = `Cboe publishes two indices that hold the S&P 500 with this kind of cover, priced from the options that traded. ${tc.index} is ${tc.what}. ${tpu.index} is ${tpu.what}. Each index less the S&P 500 with dividends is what the cover added, in points of return. They are not this sleeve: one-month options, larger budgets, the S&P 500 and not the Nasdaq-100. Compare the pattern, not the size.`;
+    fillTable($("#bk-traded"), ["Fall", "Dates", "S&P 500", `${tc.index} less the S&P 500`, `${tpu.index} less the S&P 500`],
+      tnames.map((n) => { const a = tfind(tc, n), b = tfind(tpu, n), e = a || b; return [n, `${isoNice(e.from)} to ${isoNice(e.to)}`, b30S(e.base, 0), a ? pts(a.diff) : "n/a", b ? pts(b.diff) : "n/a"]; }), 2);
+    const yrs = (x) => (fin(x) ? `${fx(x, 1)} typical years of cost` : null);
+    const agree = (t) => (t.agreement && fin(t.agreement.falls) && t.agreement.falls ? `${t.agreement.same_direction} of ${t.agreement.falls}` : null);
+    const line = (t, what) => { const r = yrs(t.covid_in_typical_years), m = yrs(t.model_covid_in_typical_years); return `${what} cost ${pts(t.median_year).replace(/^[+\u2212]/, "")} in a typical year and paid in ${t.years_paid} of ${t.years_counted} years${r ? `; the 2020 crash paid back ${r}${m ? `, where the model's sleeve gives ${m.replace(" typical years of cost", "")}` : ""}` : ""}.`; };
+    const ag = [agree(tc), agree(tpu)];
+    $("#bk-traded-read").textContent = `${line(tc, "In traded prices the VIX calls")} ${line(tpu, "The puts")}${ag[0] || ag[1] ? ` The model and the traded index point the same way in ${ag[0] ? `${ag[0]} falls for the calls` : ""}${ag[0] && ag[1] ? " and " : ""}${ag[1] ? `${ag[1]} for the puts` : ""}.` : ""} Over the whole record the worst loss was ${p0(tc.maxdd.index)} for ${tc.index} and ${p0(tpu.maxdd.index)} for ${tpu.index}, against ${p0(tc.maxdd.base)} for the S&P 500 alone.`;
+    $("#bk-traded-note").textContent = `Source: Cboe's index history files, ${tc.index} ${isoNice(tc.from)} to ${isoNice(tc.to)} and ${tpu.index} ${isoNice(tpu.from)} to ${isoNice(tpu.to)}; the S&P 500 with dividends from ${TR.base || "a second source"}. A typical year is the median calendar year of the index less the S&P 500.`;
   }
 
   /* v0.51: WHAT WOULD HURT. The stated scenarios and the past episodes, at full size, at the call's size, and at

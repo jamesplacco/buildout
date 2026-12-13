@@ -372,6 +372,10 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.57: `cover.traded` reads Cboe's VXTH and PPUT history files (`CBOE`, `parse_cboe`) and the S&P 500 with dividends
+  (`sp500_total_return`: ^SP500TR, then SPY), and reports each index less the base (`pair_stats`) beside the model's
+  sleeves. `BASE_YEARS` holds the two anchor years the base must match. `cover.build(..., traded_data=False)` skips
+  it; a failure is recorded as `traded_error` and costs only that block. `renderHedgeOrder` draws it under the model.
 - v0.56: `buildout/cover.py` tests crash cover on a fixed premium budget (`BUDGET` 1% of NAV a year; `vix_call_sleeve`
   on each contract's own price via `contracts`, `put_sleeve` on QQQ's level and the VIX; `_run` holds the accounting:
   a twelfth of the budget a month, held `HOLD_MONTHS`, half of `SPREAD` each way). Prices are modelled (`VOVS`, `SKEWS`).

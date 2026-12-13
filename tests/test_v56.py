@@ -167,7 +167,8 @@ def block():
     idx = _days()
     r = _index(idx)
     rule = 0.5 * r + pd.Series(np.random.default_rng(56).normal(0, 0.002, len(idx)), index=idx)
-    return cover.build({"rule": rule, "hold": 2.0 * rule}, r, _vxf(_spike(idx)), _spike(idx, base=15.0, top=60.0, peak="2020-03-23"))
+    return cover.build({"rule": rule, "hold": 2.0 * rule}, r, _vxf(_spike(idx)), _spike(idx, base=15.0, top=60.0, peak="2020-03-23"),
+                       traded_data=False)                               # v0.57: the traded block needs the network; test_v57 covers it
 
 
 def test_the_block_says_what_it_is_and_what_the_budget_bought(block):
@@ -351,7 +352,7 @@ def test_the_section_fits_a_phone_and_the_library_carries_it_too(built):
 # ---------------------------------------------------------------- 6. the notes
 def test_the_release_is_written_down():
     import buildout
-    assert buildout.__version__ == "0.56.0"
+    assert buildout.__version__ >= "0.56.0"
     assert '["v0.56", "Dec 13, 2026"' in (SRC / "reference.js").read_text() and "Version 0.56:" in (ROOT / "CHANGELOG.md").read_text()
     assert "- v0.56:" in (ROOT / "docs" / "REFERENCE.md").read_text()
     fails = (SRC / "memos.js").read_text()

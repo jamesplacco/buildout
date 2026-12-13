@@ -3,6 +3,33 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.57: the crash cover, beside traded prices.
+
+v0.56 tested the cover with modelled option prices and kept it out of the call for that reason. This version adds
+the nearest thing to it that has a traded-price record.
+
+- **Two Cboe indices, read by the daily run.** VXTH holds the S&P 500 and buys one-month VIX calls each month at the
+  ask. PPUT holds the S&P 500 and buys a one-month put struck 5% under the index at its traded average price. Cboe
+  computes both from the options that traded. Each index less the S&P 500 with dividends is what the cover added
+  (`cover.traded`, `pair_stats`; `track.json` `cover.traded`).
+- **What is compared with the model.** Each named fall, the cost of a typical year (the median calendar year of the
+  difference), and how many typical years of cost the 2020 crash paid back. The last does not depend on the size of
+  the budget, so it can be set beside the model's own figure. The page also counts the falls in which the model and
+  the traded index point the same way.
+- **What it does not test.** The indices use one-month options, larger budgets and the S&P 500; the sleeve uses two-
+  to-four-month options, 1% a year and the Nasdaq-100. They test the idea and the model's pattern. The sleeve's own
+  prices are still modelled, and it stays out of the sized call.
+- **Nobody reads these figures before they are published, so the checks refuse.** A Cboe file must open with
+  `DATE,<NAME>`, start on its base date at 100, hold its whole history in order with no gaps in format and no
+  one-day move over 30%. The base must return what the S&P 500 with dividends returned in 2008 (-37.0%) and in 2013
+  (+32.4%); the price index, which leaves the dividends out, fails both. Any failure publishes no traded block, and
+  the page says the comparison could not be read. It is never drawn in part.
+- **The base** comes from the first source that answers: the S&P 500 Total Return index, then SPY with its
+  dividends put back.
+
+Not exercised here: this session cannot reach Cboe or the base's sources, so the first real figures are the daily
+run's. The file format was confirmed by reading both files through a web reader.
+
 Version 0.56: the hedge, restated in the order the book relies on it.
 
 The call named two hedges, the index short and a bond leg, and tested a third (the VIX) only in a release snapshot.
