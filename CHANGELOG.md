@@ -38,6 +38,12 @@ same voice as a current one.
   and the status line on Today's call drop it. Each decision still names the session it was sized on, the library
   keeps its fuller line, and the placeholder "Data through Oct 23, 2026" that sat in the markup is gone.
 
+- **The name left the top and the footer is two links** (Dec 13). Home's top line is gone from the summary. The
+  site footer keeps "Source code" and "LinkedIn" and drops the line beside them (name, version tag, one-line
+  disclaimer). Home's opening paragraph drops "A model book: not personal positions, not investment advice." The
+  headline still says "model portfolio", the version is still in the changelog on How it works, and the memo and
+  the library keep their own lines. On a narrow screen the two links sit clear of the desk bar.
+
 That same run was the first under v0.54 and did what v0.54 was written for: the mirror's Dec 11 row had been written
 before the close, the run dropped it, pulled the Dec 11 closes directly, and logged entry 24 on the whole session.
 

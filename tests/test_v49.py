@@ -200,7 +200,7 @@ def test_version_and_notes():
     import buildout
     assert buildout.__version__ >= "0.49.0"
     assert '["v0.49", "Nov 20, 2026"' in (SRC / "reference.js").read_text() and "Version 0.49:" in (ROOT / "CHANGELOG.md").read_text()
-    assert re.search(r'<span class="ver">v0\.(49|[5-9]\d)[\d.]*</span>', (SRC / "body.html").read_text())
+    assert re.search(r'\["v0\.(49|[5-9]\d)', (SRC / "reference.js").read_text())   # the footer's version tag left on Dec 13; the changelog carries it
     for p in ("tests/test_v49.py", "README.md", "site/src/explain.js"):
         low = (ROOT / p).read_text().lower()
         for b in (chr(0x2014), "inter" "section", "load" "-bearing"):

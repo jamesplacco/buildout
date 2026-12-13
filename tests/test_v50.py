@@ -34,8 +34,8 @@ def test_the_header_is_a_name_links_and_a_search_button():
     assert "function setMath" not in boot and "toggleMath" not in boot + (SRC / "views.js").read_text() + (SRC / "keys.js").read_text()
     assert 'document.documentElement.classList.toggle("math-on", !CORE);' in boot and "bo-math" not in boot
     assert "function wireNav()" in boot and '["Menu", wireNav]' in boot
-    # one footer for the site, with the version that left the header
-    assert re.search(r'<footer class="site-foot">\s*<p><strong>Buildout</strong> <span class="ver">v0\.\d+(\.\d+)?</span>', body)
+    # one footer for the site; since Dec 13 it is the two links and nothing else
+    assert re.search(r'<footer class="site-foot">\s*<p><a href="https://github.com/jamesplacco/buildout"[^>]*>Source code</a> · <a href="https://www.linkedin.com/in/james-placco/"[^>]*>LinkedIn</a></p>\s*</footer>', body)
     assert 'placeholder="Search the site"' in body
 
 

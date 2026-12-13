@@ -274,7 +274,7 @@
     const bindPlain = head && head.call && head.call.binding ? BRIEF_LIMIT[head.call.binding] : BC ? BRIEF_LIMIT[BC.binding] : null;
     if (BUILD_CORE) {            // v0.49: the brief's wording, and what the book is in one paragraph
       const dek = document.querySelector("#view-home .hm-dek");
-      if (dek && BC) dek.textContent = `Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside a ${pctPlain(BC.B.limits.max_drawdown, 0)} loss limit. Every call is recorded before it takes effect. A model book: not personal positions, not investment advice.`;
+      if (dek && BC) dek.textContent = `Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside a ${pctPlain(BC.B.limits.max_drawdown, 0)} loss limit. Every call is recorded before it takes effect.`;
       $("#hm-why").textContent = BC ? `${(bindPlain || "the tightest risk limit").replace(/^the /, "The ")} sets the size, not a market forecast. ${bondOff ? `Bonds are out: ${bstate === "hedging" ? "they have not hedged this book reliably" : bstate === "neutral" ? "they are not reliably moving opposite to stocks" : "they have been moving with stocks, not against them"}.` : "Bonds are in as a hedge: they are moving opposite to stocks."}` : "";
     } else
     $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. ${bondTxt}` : "";
@@ -315,7 +315,8 @@
     // The summary's top line carries no date: the page is rebuilt every day, and the notice across the top
     // (staleNotice) speaks up when the prices are old or the day's files did not load. The call box below still
     // names the session each decision was sized on, which is a fact about the decision, not about the page.
-    $("#hm-asof").hidden = BUILD_CORE;
+    // Dec 13: the name left this line too, so on the summary the whole line is gone; the library still uses it.
+    $(".hm-kicker").hidden = BUILD_CORE;
     if (!BUILD_CORE) $("#hm-asof").textContent = `Call on prices through ${B ? isoNice(B.asof) : "n/a"} · walk-forward record through ${isoNice(T.asof)}${typeof DX19 !== "undefined" && DX19 && DX19.end ? ` · monthly model through ${monthNice(String(DX19.end).slice(0, 7) + "-01")}` : ""}`;
     const fig = (v, k, note) => { const d = h("div"); d.append(h("dt", null, k), h("dd", null, v), h("p", null, note)); return d; };
     if (BUILD_CORE) {            // v0.49: the brief leads with what the rule is for (smaller losses), then what it costs

@@ -347,7 +347,7 @@ def test_page_ships_v15_desks_keys_and_no_banned_text():
     page = (ROOT / "site" / "page.html").read_text()
     for id_ in ("view-ml", "view-reality", "view-edge", "md-net", "ky-bar", "ky-mode", "rt-sr", "ed-erp-cy", "ed-dcf-g", "ml-ret", "rt-map"):
         assert f'id="{id_}"' in page, id_
-    assert "const SNAP15 =" in page and "function wireKeys" in page and 'class="ver">v0.' in page
+    assert "const SNAP15 =" in page and "function wireKeys" in page
     low = page.lower()
     assert chr(0x2014) not in page and ("inter" "section") not in low and ("load" "-bearing") not in low
     assert "DATABENTO_API_KEY=" not in page

@@ -215,7 +215,7 @@ def test_the_summary_carries_no_date_at_the_top(built):
         pg.goto(f"{built}/index.html")
         pg.wait_for_selector("#hm-when", state="attached", timeout=20000)
         pg.wait_for_timeout(4000)
-        top = pg.evaluate("() => ({ kicker: document.querySelector('.hm-kicker').innerText, shown: document.querySelector('#hm-asof').offsetParent !== null, when: document.querySelector('#hm-when').innerText })")
+        top = pg.evaluate("() => ({ kicker: document.querySelector('.hm-kicker').innerText, line: document.querySelector('.hm-kicker').offsetParent !== null, foot: document.querySelector('.site-foot').innerText, shown: document.querySelector('#hm-asof').offsetParent !== null, when: document.querySelector('#hm-when').innerText })")
         pg.goto(f"{built}/index.html#today")
         pg.wait_for_timeout(4000)
         status = pg.evaluate("() => document.querySelector('#t7-status').innerText")
@@ -223,11 +223,14 @@ def test_the_summary_carries_no_date_at_the_top(built):
         pg.wait_for_timeout(5000)
         lib = pg.evaluate("() => { const e = document.querySelector('#hm-asof'); return e && e.offsetParent !== null ? e.innerText : null; }")
         b.close()
-    assert top["kicker"].strip().lower() == "james placco" and not top["shown"], top
+    assert top["kicker"].strip() == "" and not top["shown"] and not top["line"], top      # Dec 13: the name left too
     assert "prices through" in top["when"].lower()                   # the decision still names the session it was sized on
     assert "rices through" not in status and "data checks pass" in status, status
     assert lib is None or "prices through" in lib.lower()
-    assert 'id="hm-asof" hidden></span>' in (SRC / "body.html").read_text()   # and no stale placeholder before the script runs
+    assert top["foot"].strip() == "Source code · LinkedIn", top     # the footer is the two links
+    body = (SRC / "body.html").read_text()
+    assert '<p class="hm-kicker" hidden><span id="hm-asof"></span></p>' in body   # no name, and no stale placeholder before the script runs
+    assert 'class="ver"' not in body and 'class="hm-who"' not in body
 
 
 # ---------------------------------------------------------------- 4. the notes
@@ -238,4 +241,3 @@ def test_the_release_is_written_down():
     assert "- v0.55:" in (ROOT / "docs" / "REFERENCE.md").read_text()
     fails = (SRC / "memos.js").read_text()
     assert '{ d: "2026-12-12", v: "v0.55"' in fails and "in the voice of current ones" in fails
-    assert '<span class="ver">v0.55</span>' in (ROOT / "site" / "core.html").read_text()

@@ -430,4 +430,4 @@ def test_the_release_is_written_down():
         t = p.read_text()
         assert "Scheduled for 11:17 UTC" not in t and "Started four times a day" in t, p
     page = (ROOT / "site" / "core.html").read_text()
-    assert '<span class="ver">v0.5' in page and "DATABENTO_API_KEY=" not in page
+    assert "DATABENTO_API_KEY=" not in page
