@@ -2713,7 +2713,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
 <section class="view" id="view-home" data-guide="off" hidden aria-labelledby="hm-title">
   <header class="hm-hero">
    <div class="hm-lead">
-    <p class="hm-kicker"><span class="hm-who">James Placco</span><span id="hm-asof">Data through Oct 23, 2026</span></p>
+    <p class="hm-kicker"><span class="hm-who">James Placco</span><span id="hm-asof" hidden></span></p>
     <h1 id="hm-title">A model portfolio of nine AI stocks, sized each day by its risk limits.</h1>
     <p class="hm-dek">Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside its loss limit. Every call is recorded before it takes effect. A model book: not personal positions, not investment advice.</p>
     <div class="hm-cta"><a class="btn" href="#desk">Today's call and why</a><a class="btn ghost" href="#track">Track record</a><a class="btn ghost" id="hm-memo" href="https://github.com/jamesplacco/buildout/blob/main/docs/MEMO.md" target="_blank" rel="noopener">Investment memo</a><button type="button" class="btn ghost" id="hm-pdf">Tear sheet (PDF)</button></div>
@@ -16837,8 +16837,11 @@ The reader's question: ${q}`;
     if (!T) { box.replaceChildren(h("p", "empty", "The track record is not in this build.")); return; }
     const W = T.pit, C = W.policies.call, Hd = W.policies.hold.net, Q = W.bench, L = T.live, E = (T.ledger && T.ledger.entries) || [];
     // v0.42.5: three cadences, three dates. One "data through" could not describe a daily call, a per-release record and a monthly model.
-    if (BUILD_CORE) $("#hm-asof").textContent = `Prices through ${B ? isoNice(B.asof) : "n/a"}`; else
-    $("#hm-asof").textContent = `Call on prices through ${B ? isoNice(B.asof) : "n/a"} · walk-forward record through ${isoNice(T.asof)}${typeof DX19 !== "undefined" && DX19 && DX19.end ? ` · monthly model through ${monthNice(String(DX19.end).slice(0, 7) + "-01")}` : ""}`;
+    // The summary's top line carries no date: the page is rebuilt every day, and the notice across the top
+    // (staleNotice) speaks up when the prices are old or the day's files did not load. The call box below still
+    // names the session each decision was sized on, which is a fact about the decision, not about the page.
+    $("#hm-asof").hidden = BUILD_CORE;
+    if (!BUILD_CORE) $("#hm-asof").textContent = `Call on prices through ${B ? isoNice(B.asof) : "n/a"} · walk-forward record through ${isoNice(T.asof)}${typeof DX19 !== "undefined" && DX19 && DX19.end ? ` · monthly model through ${monthNice(String(DX19.end).slice(0, 7) + "-01")}` : ""}`;
     const fig = (v, k, note) => { const d = h("div"); d.append(h("dt", null, k), h("dd", null, v), h("p", null, note)); return d; };
     if (BUILD_CORE) {            // v0.49: the brief leads with what the rule is for (smaller losses), then what it costs
       const ht = $("#hm-figs-t");
@@ -17049,7 +17052,7 @@ The reader's question: ${q}`;
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
   const TEST_FILES = 89;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1229;     // the shipped test count (the chip and the hood tile read it)
+  const TESTS_PASSING = 1230;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -17947,7 +17950,7 @@ The reader's question: ${q}`;
     const dNew = BC && BC.decision, dNow = typeof decisionInForce === "function" ? decisionInForce(nyToday()) : null;
     const inForce = !dNew ? "" : dNew.governs_from > nyToday() ? `decision ${dNew.id} takes effect ${isoNice(dNew.governs_from)}${dNow ? `; in force today: decision ${dNow.id} (${xx(dNow.call.size)})` : ""} · ` : `decision ${dNew.id}, in force since ${isoNice(dNew.governs_from)} · `;
     const chk = LIVE.status && Array.isArray(LIVE.status.checks) ? LIVE.status.checks : null, failing = chk ? chk.filter((c) => !c.ok && c.level !== "warn") : [], warned = chk ? chk.filter((c) => !c.ok && c.level === "warn") : [];
-    if (BUILD_CORE) $("#t7-status").textContent = `${Bs && Bs.asof ? `Prices through ${isoNice(Bs.asof)} · ` : ""}${!dNew ? "" : dNew.governs_from > nyToday() ? `decision ${dNew.id} takes effect ${isoNice(dNew.governs_from)}${dNow ? ` (in force today: ${pct0(dNow.call.size)} of full size)` : ""} · ` : `decision ${dNew.id}, in force since ${isoNice(dNew.governs_from)} · `}${chk ? `${chk.length - failing.length - warned.length} of ${chk.length} data checks pass${failing.length ? `, ${failing.length} failing` : ""}` : ""}`.replace(/ · $/, ""); else
+    if (BUILD_CORE) $("#t7-status").textContent = `${!dNew ? "" : dNew.governs_from > nyToday() ? `decision ${dNew.id} takes effect ${isoNice(dNew.governs_from)}${dNow ? ` (in force today: ${pct0(dNow.call.size)} of full size)` : ""} · ` : `decision ${dNew.id}, in force since ${isoNice(dNew.governs_from)} · `}${chk ? `${chk.length - failing.length - warned.length} of ${chk.length} data checks pass${failing.length ? `, ${failing.length} failing` : ""}` : ""}`.replace(/ · $/, ""); else
     $("#t7-status").textContent = `${Bs && Bs.asof ? `Call on prices through ${isoNice(Bs.asof)} · ` : ""}${inForce}market data to ${isoNice(latestDataDate())}${chk ? ` · ${chk.length - failing.length - warned.length} of ${chk.length} data checks pass${failing.length ? ` (failing: ${failing.map((c) => c.name).join("; ")})` : ""}${warned.length ? `${failing.length ? "," : " ·"} ${warned.length} warning${warned.length === 1 ? "" : "s"}` : ""}` : ""}`;
     // one governing size, and the other rules named as cross-checks so the desks cannot seem to disagree
     const sz = $("#t7-sizing");

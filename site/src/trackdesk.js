@@ -312,8 +312,11 @@
     if (!T) { box.replaceChildren(h("p", "empty", "The track record is not in this build.")); return; }
     const W = T.pit, C = W.policies.call, Hd = W.policies.hold.net, Q = W.bench, L = T.live, E = (T.ledger && T.ledger.entries) || [];
     // v0.42.5: three cadences, three dates. One "data through" could not describe a daily call, a per-release record and a monthly model.
-    if (BUILD_CORE) $("#hm-asof").textContent = `Prices through ${B ? isoNice(B.asof) : "n/a"}`; else
-    $("#hm-asof").textContent = `Call on prices through ${B ? isoNice(B.asof) : "n/a"} · walk-forward record through ${isoNice(T.asof)}${typeof DX19 !== "undefined" && DX19 && DX19.end ? ` · monthly model through ${monthNice(String(DX19.end).slice(0, 7) + "-01")}` : ""}`;
+    // The summary's top line carries no date: the page is rebuilt every day, and the notice across the top
+    // (staleNotice) speaks up when the prices are old or the day's files did not load. The call box below still
+    // names the session each decision was sized on, which is a fact about the decision, not about the page.
+    $("#hm-asof").hidden = BUILD_CORE;
+    if (!BUILD_CORE) $("#hm-asof").textContent = `Call on prices through ${B ? isoNice(B.asof) : "n/a"} · walk-forward record through ${isoNice(T.asof)}${typeof DX19 !== "undefined" && DX19 && DX19.end ? ` · monthly model through ${monthNice(String(DX19.end).slice(0, 7) + "-01")}` : ""}`;
     const fig = (v, k, note) => { const d = h("div"); d.append(h("dt", null, k), h("dd", null, v), h("p", null, note)); return d; };
     if (BUILD_CORE) {            // v0.49: the brief leads with what the rule is for (smaller losses), then what it costs
       const ht = $("#hm-figs-t");

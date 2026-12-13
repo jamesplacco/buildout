@@ -33,6 +33,11 @@ same voice as a current one.
   fixed: one pinned the memo at under 140 lines (it is 142), one checked the v0.52 wording against a record that now
   takes the v0.53 branch.
 
+- **The summary no longer prints "Prices through" at its top** (Dec 13). The page is rebuilt every day, so the date
+  read as a caveat on a current page; the notice above is what speaks when the page is not current. Home's top line
+  and the status line on Today's call drop it. Each decision still names the session it was sized on, the library
+  keeps its fuller line, and the placeholder "Data through Oct 23, 2026" that sat in the markup is gone.
+
 That same run was the first under v0.54 and did what v0.54 was written for: the mirror's Dec 11 row had been written
 before the close, the run dropped it, pulled the Dec 11 closes directly, and logged entry 24 on the whole session.
 

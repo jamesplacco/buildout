@@ -205,6 +205,31 @@ def test_the_labs_desk_reads_its_file_and_keeps_the_snapshot_when_the_file_does_
     assert junk["errs"] == [] and any(b.startswith("Snapshot of Sep 2026") for b in junk["badges"]), junk
 
 
+def test_the_summary_carries_no_date_at_the_top(built):
+    """The top of the summary does not print "Prices through <date>": the page is rebuilt daily, and the notice is what
+    speaks when it is not current. The library keeps its fuller provenance line, and each decision keeps its own date."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1280, "height": 900})
+        pg.goto(f"{built}/index.html")
+        pg.wait_for_selector("#hm-when", state="attached", timeout=20000)
+        pg.wait_for_timeout(4000)
+        top = pg.evaluate("() => ({ kicker: document.querySelector('.hm-kicker').innerText, shown: document.querySelector('#hm-asof').offsetParent !== null, when: document.querySelector('#hm-when').innerText })")
+        pg.goto(f"{built}/index.html#today")
+        pg.wait_for_timeout(4000)
+        status = pg.evaluate("() => document.querySelector('#t7-status').innerText")
+        pg.goto(f"{built}/library.html")
+        pg.wait_for_timeout(5000)
+        lib = pg.evaluate("() => { const e = document.querySelector('#hm-asof'); return e && e.offsetParent !== null ? e.innerText : null; }")
+        b.close()
+    assert top["kicker"].strip().lower() == "james placco" and not top["shown"], top
+    assert "prices through" in top["when"].lower()                   # the decision still names the session it was sized on
+    assert "rices through" not in status and "data checks pass" in status, status
+    assert lib is None or "prices through" in lib.lower()
+    assert 'id="hm-asof" hidden></span>' in (SRC / "body.html").read_text()   # and no stale placeholder before the script runs
+
+
 # ---------------------------------------------------------------- 4. the notes
 def test_the_release_is_written_down():
     import buildout
