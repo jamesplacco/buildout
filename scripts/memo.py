@@ -63,11 +63,46 @@ def table(head: list[str], rows: list[list[str]]) -> str:
     return "\n".join(out + ["| " + " | ".join(r) + " |" for r in rows])
 
 
+def hedge_order(B: dict, T: dict, c: dict) -> list[str]:
+    """The three hedges in the order the book relies on them, each with what its test says (v0.56). Every figure is
+    read from the day's files; a block the files do not carry is said to be missing, never filled in."""
+    P = (B.get("hedges") or {}).get("policies") or {}
+    none, nq, bd = P.get("none") or {}, P.get("nasdaq_beta") or {}, P.get("bond_when_it_hedges") or {}
+    out = []
+    if nq and none:
+        out.append(f"1. **The Nasdaq-100 short is the hedge in the call.** On the book's own days a short at the book's beta cut its volatility from {pct(none['vol'])} "
+                   f"to {pct(nq['vol'])} and held the worst loss to {pct(nq['max_drawdown'])} ({pct(none['max_drawdown'])} unhedged). "
+                   f"It gave up the index's return, {pct(-nq['leg_mean_ann'])} a year, and it leaves the part of a loss that is specific to these nine stocks.")
+    else:
+        out.append("1. **The Nasdaq-100 short is the hedge in the call.** Its test is not in the day's files.")
+    CV = T.get("cover") or {}
+    cs, ps = (CV.get("vix_call") or {}).get("sleeve"), (CV.get("put") or {}).get("sleeve")
+    if cs and ps:
+        def ep(s, k):
+            return next((e["sleeve"] for e in s.get("episodes", []) if e["name"].startswith(k)), None)
+        c20, p20, c22, p22 = ep(cs, "2020"), ep(ps, "2020"), ep(cs, "2022"), ep(ps, "2022")
+        fall = (f" In the 2020 crash the calls were worth {spct(c20)} of NAV at the low and the puts {spct(p20)}; in 2022 they returned {spct(c22)} and {spct(p22)}."
+                if None not in (c20, p20, c22, p22) else "")
+        out.append(f"2. **Crash cover is insurance, and is not in the call.** A fixed {pct(CV['budget'])} of NAV a year on VIX calls or Nasdaq-100 puts held two to four "
+                   f"months from expiry. In the model a typical year costs {pct(-cs['median_year'], 1)} of NAV.{fall} "
+                   "It covers a fast crash and little else. The option prices are modelled, so it stays out of the sized call until it is tested on traded prices.")
+    else:
+        out.append("2. **Crash cover is insurance, and is not in the call.** A fixed share of NAV a year on VIX calls or Nasdaq-100 puts. "
+                   "Its test is written by the daily run and is not in the day's files yet.")
+    if bd and none:
+        reading = f" Today's reading: {c.get('bond_hedge', 'off')}." if c else ""
+        out.append(f"3. **Treasuries are a tested method that left the call.** Held only when their correlation says they hedge, long 20-year Treasuries barely moved the "
+                   f"book's volatility ({pct(bd['vol'], 1)} against {pct(none['vol'], 1)}); the worst loss was {pct(bd['max_drawdown'])} against {pct(none['max_drawdown'])} unhedged. "
+                   f"The bond leg was named in each call but never counted in the record.{reading}")
+    else:
+        out.append("3. **Treasuries are a tested method that left the call.** Its test is not in the day's files.")
+    return out
+
+
 def render(B: dict, T: dict, call_row: dict | None) -> str:
     L, S, R = B["limits"], B["sizes"], B["risk"]
     size, full = B["size"], next((r for r in B.get("frontier", []) if abs(r["gross"] - 1.0) < 1e-9), None)
     c = (call_row or {}).get("call") or {}
-    bond_off = c.get("bond_hedge", "off") == "off"
     W = T["pit"]
     P, Q = W["policies"], W["bench"]
     C, Hd = P["call"]["net"], P["hold"]["net"]
@@ -83,10 +118,9 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
     add("## Recommendation")
     add("")
     alt = f", or hold all of it and short Nasdaq-100 futures worth **{pct(full['short'])} of NAV**" if full and full.get("short") else ""
-    bond = ("No bond hedge." if bond_off else
-            f"Bond hedge on: long 20-year Treasuries worth {pct(c['bond_ratio'])} of the stock position, for as long as bonds move opposite to stocks."
-            if isinstance(c.get("bond_ratio"), (int, float)) else "Bond hedge on.")
-    add(f"Hold **{pct(size)} of full size** in the nine-stock AI book and the rest in cash{alt}. {bond}")
+    # v0.56: the index short is the call's hedge. The bond leg was named here and never counted in the record; it is
+    # now a reading in "Hedges, in order" below, beside the crash cover.
+    add(f"Hold **{pct(size)} of full size** in the nine-stock AI book and the rest in cash{alt}." + (" The index short is the call's only hedge." if alt else ""))
     add("")
     add(f"The size is set by {LIMIT.get(B['binding'], B['binding'])}. Fully invested, the book would lose about {pct(B['at_full']['drawdown95'])} in a one-in-twenty year, "
         f"against a limit of {pct(L['max_drawdown'])}. Volatility ({pct(R['vol'])} against {pct(L['vol_target'])}) and the loss in a bad month "
@@ -99,8 +133,9 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
             w = fl.get("whole") or {}
             add("")
             add(f"**This entry is flagged.** It was {fl['why']}. It stays in the ledger as written. "
-                + (f"On the whole session the same engine gives {pct(w['size'], 1)} of full size with the bond hedge {w.get('bond_hedge', 'off')} "
-                   f"(logged: {pct(fl['size'], 1)}, bond hedge {fl.get('bond_hedge', 'off')})." if w.get("size") is not None else
+                + (f"On the whole session the same engine gives {pct(w['size'], 1)} of full size (logged: {pct(fl['size'], 1)})"
+                   + (f", and reads the bond hedge {w.get('bond_hedge', 'off')} where the entry logged {fl.get('bond_hedge', 'off')}." if w.get("bond_hedge", "off") != fl.get("bond_hedge", "off") else ".")
+                   if w.get("size") is not None else
                    "What the whole session gives is computed by the next daily run.")
                 + " From v0.52 a row for a session that has not closed is dropped before the call is sized.")
     add("")
@@ -231,11 +266,16 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
     add("- **The stocks were chosen with hindsight.** The list of sixteen candidates was written in 2026, so companies that failed never appear. Read the record as evidence about the rule, not about the stocks.")
     add("- **The index short is a bet on stock selection.** It removes the market's part of a loss and keeps the part specific to these nine.")
     add("")
+    add("## Hedges, in order")
+    add("")
+    for line in hedge_order(B, T, c):
+        add(line)
+    add("")
     add("## What would change the call")
     add("")
     add("- **Size up** when the book's measured risk falls back inside its limits.")
-    add("- **Bonds return** as the hedge when they move opposite to stocks again and inflation cools." if bond_off else
-        "- **The bond hedge comes off** when bonds stop moving opposite to stocks (the 63-day correlation the call reads).")
+    add("- **Crash cover enters the call** if a test on traded option prices confirms what the model shows.")
+    add("- **Treasuries return** if the bond leg starts removing risk on the book's own days.")
     add("- **The rule itself is reworked** if a limit is breached in more than one in twenty one-year windows, or if the comparison with the constant-exposure benchmark turns distinguishably negative.")
     Kc = (EV or {}).get("calibration") or {}
     CDr = T.get("cadence") or {}

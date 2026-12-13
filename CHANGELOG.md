@@ -3,6 +3,38 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.56: the hedge, restated in the order the book relies on it.
+
+The call named two hedges, the index short and a bond leg, and tested a third (the VIX) only in a release snapshot.
+The bond leg's own test never supported its place in the headline. This version puts the three in order and says
+what each test found.
+
+- **The Nasdaq-100 short is the hedge in the call, and the only one.** On the book's own days a short at the book's
+  beta removed 90% of the variance and held the worst loss to 24% (47% unhedged). It costs the index's return and
+  leaves the part of a loss that is specific to the nine stocks. Nothing about its sizing changes.
+- **Treasuries left the call's words.** Held only when their correlation said they hedged, long 20-year Treasuries
+  removed 3% of the book's variance; the worst loss was 50% against 47% unhedged, and 2022 was worse with them. The
+  bond leg was named in every call since Nov 4 and was never counted in the record or held in the paper account, so
+  no published figure moves. The ledger still logs the reading with every entry (`bond_hedge`, `bond_state`,
+  `bond_ratio`), now with `bond_in_call: false`. It returns to the call if it starts removing risk on the book's days.
+- **Crash cover is new, and is not in the call** (`buildout/cover.py`). A fixed 1% of NAV a year, a twelfth each
+  month, on options bought about four months from expiry and sold at about two: calls on the VIX struck 50% over
+  the future, or puts on the Nasdaq-100 struck 20% under the index. The premium is the most the sleeve can lose. The
+  record step runs it every day beside the rule's record and the book held in full (`track.json` `cover`).
+- **What the model says the budget bought.** A typical year costs 0.8% of NAV. In the 2020 crash the calls were worth
+  3.4% of NAV at the low (2.2% to 6.7% across the three volatility assumptions) and the puts 1.5%; sold on schedule
+  instead of at the low, the calls kept 0.8% for the year. In 2022 neither paid. Eight purchases in ten lost most of
+  their premium. It covers a fast crash and little else; a slow fall is the index short's job.
+- **The option prices are modelled, and the page says so wherever a figure appears.** The VIX futures are real
+  (pysystemtrade's record, Feb 2006 to Mar 2024), as are the index and the VIX. Black-76 at an assumed volatility of
+  0.7, 0.9 and 1.1; Black-Scholes at the VIX times 1.25 plus a skew; a 10% round trip on premium. The first draft
+  priced the calls off the future's realized volatility, which made a far call nearly free in a calm year and the
+  March 2020 payoff 500 times its cost; it was replaced before anything was published. The sleeve stays out of the
+  sized call until it is tested on traded option prices, which the current data plan does not carry.
+- **Book risk shows the three in order** ("Three hedges, in the order the book relies on them"), on the summary and
+  the library, with the named falls beside the sleeve and its effect on the rule's record once the daily run has
+  written it. Home, Today's call, the memo and the tear sheet no longer state a bond hedge with the call.
+
 Version 0.55: old figures no longer pass as current ones.
 
 An audit for stale data, run by crawling all 73 views of both pages twice: once with the day's files and once with

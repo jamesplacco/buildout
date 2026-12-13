@@ -74,22 +74,22 @@
       .sort((a, b) => { const ga = governsFrom(a), gb = governsFrom(b); return ga === gb ? a.seq - b.seq : ga < gb ? -1 : 1; });
     return decisionOf(ok.pop());
   }
-  // a logged call in words: the unhedged size, the full-size alternative with its short, and the bond hedge, as the ledger holds them
+  // a logged call in words: the unhedged size and the full-size alternative with its short, as the ledger holds them.
+  // v0.56: the bond hedge is no longer said with the call. The ledger still records the reading (bond_hedge,
+  // bond_state, bond_ratio); the hedge order under Book risk says what it is worth and why it left.
   // v0.49: the brief's words for the limits and for the call. A reader who knows finance but not this engine reads
   // "53% of full size" faster than "0.53x of the book", and "the bad-year loss limit" faster than "the drawdown cap".
   const BRIEF_LIMIT = { es_budget: "the bad-month loss limit", vol_target: "the volatility limit", drawdown_cap: "the bad-year loss limit", gross_cap: "the leverage limit" };
   function callPlain(c) {
     if (!c) return "";
-    const bond = c.bond_hedge && c.bond_hedge !== "off" ? (Number.isFinite(c.bond_ratio) ? `Bond hedge on: long 20-year Treasuries worth ${pct0(c.bond_ratio)} of the stock position.` : "Bond hedge on.") : "No bond hedge.";
     return c.menu_low && c.menu_high
-      ? `Hold ${pct0(c.menu_low.gross)} of full size${c.menu_low.short ? ` with a ${pct0(c.menu_low.short)} Nasdaq-100 short` : ""}, or hold ${c.menu_high.gross >= 1 - 1e-9 ? "all of it" : pct0(c.menu_high.gross)} and short Nasdaq-100 futures worth ${pct0(c.menu_high.short)} of NAV. ${bond}`
-      : `Hold ${pct0(c.size)} of full size. ${bond}`;
+      ? `Hold ${pct0(c.menu_low.gross)} of full size${c.menu_low.short ? ` with a ${pct0(c.menu_low.short)} Nasdaq-100 short` : ""}, or hold ${c.menu_high.gross >= 1 - 1e-9 ? "all of it" : pct0(c.menu_high.gross)} and short Nasdaq-100 futures worth ${pct0(c.menu_high.short)} of NAV.`
+      : `Hold ${pct0(c.size)} of full size.`;
   }
   function callWords(c) {
     if (!c) return "";
     if (BUILD_CORE) return callPlain(c);
-    const bond = c.bond_hedge && c.bond_hedge !== "off" ? "Bond hedge on." : "No bond hedge.";
-    return c.menu_low && c.menu_high ? `Hold ${xx(c.menu_low.gross)} of the book, or ${xx(c.menu_high.gross)} with ${pct0(c.menu_high.short)} of NAV short Nasdaq-100 futures. ${bond}` : `Hold ${xx(c.size)} of the book. ${bond}`;
+    return c.menu_low && c.menu_high ? `Hold ${xx(c.menu_low.gross)} of the book, or ${xx(c.menu_high.gross)} with ${pct0(c.menu_high.short)} of NAV short Nasdaq-100 futures.` : `Hold ${xx(c.size)} of the book.`;
   }
   // v0.44: how sure is the size. The drawdown cap binds and comes from one model; this shows the same number under
   // other defensible models (sensitivity.py), what the walk-forward did against the cap (track.window_drawdowns),
@@ -379,6 +379,86 @@
     $("#bk-hold-p").textContent = `The weights are set by the model book and do not change with the call: the call scales all nine together. Risk is less even than the weights. ${co(top.name)} is ${b30P(top.weight, 0)} of the money and ${b30P(top.share, 0)} of the risk.`;
     fillTable($("#bk-hold"), ["Stock", "Ticker", "Weight", "Share of the book's risk", "Beta to the Nasdaq-100"],
       rows.map((r) => [co(r.name), r.name, b30P(r.weight, 0), b30P(r.share, 0), fin(beta[r.name]) ? fx(beta[r.name], 2) : "n/a"]), 2);
+  }
+
+  /* v0.56: THE HEDGE ORDER. Three hedges in the order the book relies on them, each with what its test says:
+       1. the Nasdaq-100 short, the hedge in the call (book.json hedges, measured on the book's own days);
+       2. crash cover on a fixed premium budget (track.json cover; option prices modelled, so not in the sized call);
+       3. Treasuries, a tested method that left the call (its reading is still logged with every entry).
+     Drawn after the menu on both sites. Every figure is read from the day's files; a file without the block says so. */
+  function renderHedgeOrder() {
+    const view = $("#view-book"), B = B30();
+    if (!view || !B) return;
+    let sec = $("#bk-order-s");
+    if (!sec) {
+      const anchor = view.querySelector('section.section[aria-labelledby="bk-front-t"]');
+      if (!anchor) return;
+      sec = h("section", "section");
+      sec.id = "bk-order-s";
+      sec.setAttribute("aria-labelledby", "bk-order-t");
+      const head = h("div", "section-head"), h2 = h("h2", null, "Three hedges, in the order the book relies on them");
+      h2.id = "bk-order-t";
+      const pr = h("p", "prose"); pr.id = "bk-order-p";
+      head.append(h("p", "eyebrow", "Hedges"), h2, pr);
+      const ol = h("ol", "hedge-order"); ol.id = "bk-order";
+      const sub = h("h3", "hedge-sub", "What the crash-cover budget bought"); sub.id = "bk-cover-h";
+      const cp = h("p", "prose"); cp.id = "bk-cover-p";
+      const t1 = h("div", "tablewrap"), a = h("table", "data"); a.id = "bk-cover-ep";
+      const t2 = h("div", "tablewrap"), b = h("table", "data"); b.id = "bk-cover-book";
+      t1.append(a); t2.append(b);
+      const rd = h("p", "prose"); rd.id = "bk-cover-read";
+      const nt = h("p", "hint"); nt.id = "bk-cover-note";
+      sec.append(head, ol, sub, cp, t1, rd, t2, nt);
+      anchor.after(sec);
+    }
+    const P = (B.hedges || {}).policies || {}, none = P.none || {}, nq = P.nasdaq_beta || {}, bd = P.bond_when_it_hedges || {};
+    const T = typeof SNAP38 !== "undefined" && SNAP38 ? SNAP38 : null, CVraw = T && T.cover, okS = (x) => !!x && typeof x === "object" && !!x.sleeve && Array.isArray(x.sleeve.episodes) && Array.isArray(x.sleeve.years),
+      CV = CVraw && typeof CVraw === "object" && okS(CVraw.vix_call) && okS(CVraw.put) && fin(CVraw.budget) ? CVraw : null;
+    const dec = typeof decisionFor === "function" ? decisionFor(B.asof) : null, lc = dec && dec.call ? dec.call : null;
+    const FR = (B.frontier || []).filter((r) => r.meets);
+    const hi = lc && lc.menu_high ? lc.menu_high : FR.length ? FR[FR.length - 1] : null;
+    const p0 = (v) => b30P(v, 0), nav = (v) => (fin(v) ? `${pct(v, 1)} of NAV` : "n/a");
+    $("#bk-order-p").textContent = "The call sizes the book and offers one hedge with it. Two more are tested beside it and are not in the call. Each row says what the test found and what the hedge costs.";
+    const item = (n, name, role, text, cls) => { const li = h("li", cls || null), hd = h("div"); hd.append(h("h3", null, `${n}. ${name}`), h("p", "role", role)); li.append(hd, h("p", null, text)); return li; };
+    const one = fin(nq.vol) && fin(none.vol)
+      ? `The call's second row: hold all nine stocks and short the index${hi && fin(hi.short) && hi.short > 0 ? `, today worth ${p0(hi.short)} of NAV` : ""}. On the book's own days a short at the book's beta cut its volatility from ${p0(none.vol)} to ${p0(nq.vol)} and held the worst loss to ${p0(nq.max_drawdown)} (${p0(none.max_drawdown)} unhedged). In 2022 the hedged book returned ${b30S(nq.y2022, 0)} against ${b30S(none.y2022, 0)}. It gave up the index's return, ${p0(-nq.leg_mean_ann)} a year over this record, and it leaves the part of a loss that is specific to these nine stocks.`
+      : "The call's second row: hold all nine stocks and short the index. The test of it is not in this file.";
+    const cs = CV && CV.vix_call.sleeve, ps = CV && CV.put.sleeve;
+    const ep = (s, k) => { const e = s && (s.episodes || []).find((x) => x && typeof x.name === "string" && x.name.startsWith(k)); return e ? e.sleeve : null; };
+    const two = CV
+      ? `A fixed ${b30P(CV.budget, 0)} of NAV a year spent on options held two to four months from expiry: calls on the VIX, or puts on the Nasdaq-100. In the model a typical year costs ${b30P(-cs.median_year, 1)} of NAV. In the 2020 crash the calls were worth ${nav(ep(cs, "2020"))} at the low and the puts ${nav(ep(ps, "2020"))}; in 2022 they returned ${nav(ep(cs, "2022"))} and ${nav(ep(ps, "2022"))}. It covers a fast crash and little else. The option prices are modelled, so it stays out of the sized call until it is tested on traded prices.`
+      : "A fixed share of NAV a year spent on options that pay many times their cost in a fast fall: calls on the VIX, or puts on the Nasdaq-100. The test of it is written by the daily run and is not in this copy of the page.";
+    const state = lc && typeof lc.bond_state === "string" ? lc.bond_state.replace(/_/g, " ") : null;
+    const three = fin(bd.vol) && fin(none.vol)
+      ? `Long 20-year Treasuries, held only when their correlation with the book says they hedge, barely moved its volatility (${b30P(bd.vol, 1)} against ${b30P(none.vol, 1)}). The worst loss was ${p0(bd.max_drawdown)} against ${p0(none.max_drawdown)} unhedged, and 2022 was ${b30S(bd.y2022, 0)} against ${b30S(none.y2022, 0)}. The bond leg was named in each call but never counted in the record. The reading is still logged every day${lc ? ` (today: ${lc.bond_hedge === "on" ? "on" : "off"}${state ? `, the stock-bond state is ${state}` : ""})` : ""}, and it returns to the call if it starts removing risk on the book's own days.`
+      : "Long 20-year Treasuries, held only when their correlation with the book says they hedge. The test of it is not in this file.";
+    $("#bk-order").replaceChildren(item(1, "Nasdaq-100 short", "In the call", one, "in-call"), item(2, "Crash cover", "Insurance, not in the call", two), item(3, "Treasuries", "Tested, left the call", three));
+    ["#bk-cover-h", "#bk-cover-p", "#bk-cover-read", "#bk-cover-note"].forEach((q) => { $(q).hidden = !CV; });
+    $("#bk-cover-ep").parentElement.hidden = !CV;
+    $("#bk-cover-book").parentElement.hidden = true;
+    if (!CV) return;
+    const names = [];
+    const eps = (s) => (s.episodes || []).filter((e) => e && typeof e.name === "string" && typeof e.from === "string");
+    [cs, ps].forEach((s) => eps(s).forEach((e) => { if (!names.includes(e.name)) names.push(e.name); }));
+    const order = eps(cs).concat(eps(ps)).reduce((m, e) => (m[e.name] = m[e.name] || e, m), {});
+    names.sort((a, b) => (order[a].from < order[b].from ? -1 : 1));
+    const get = (s, n) => (s.episodes || []).find((e) => e && e.name === n);
+    $("#bk-cover-p").textContent = `Per ${b30P(CV.budget, 0)} of NAV a year, in the named falls. Each purchase is a twelfth of the budget, bought about four months from expiry and sold at about two. The VIX futures are real and end on ${isoNice(cs.to)}; the Nasdaq-100 and the VIX run to ${isoNice(ps.to)}. A dash means the record does not cover that fall.`;
+    fillTable($("#bk-cover-ep"), ["Fall", "Dates", "Nasdaq-100", "VIX, start to high", "VIX calls, share of NAV", "Nasdaq-100 puts, share of NAV"],
+      names.map((n) => { const c = get(cs, n), p = get(ps, n), e = c || p; return [n, `${isoNice(e.from)} to ${isoNice(e.to)}`, fin(e.index) ? b30S(e.index, 0) : (p && fin(p.index) ? b30S(p.index, 0) : "n/a"), fin(e.vix_start) ? `${fx(e.vix_start, 0)} to ${fx(e.vix_high, 0)}` : "n/a", c ? pct(c.sleeve, 1) : "n/a", p ? pct(p.sleeve, 1) : "n/a"]; }), 2);
+    const yr = (s, y) => { const r = (s.years || []).find((x) => Array.isArray(x) && x[0] === y); return r ? r[1] : null; };
+    const sens = (rows) => { const v = (rows || []).map((r) => r.covid).filter(fin); return v.length ? `${pct(Math.min(...v), 1)} to ${pct(Math.max(...v), 1)}` : null; };
+    const sc = sens(CV.vix_call.sensitivity), sp = sens(CV.put.sensitivity), kept = yr(cs, 2020);
+    $("#bk-cover-read").textContent = `Read it as insurance. ${p0(cs.lost_most)} of the call purchases and ${p0(ps.lost_most)} of the put purchases lost most of their premium, and the calls paid in ${cs.years_paid} of ${cs.years_counted} full years. The 2020 figure depends on the assumed option prices (${sc ? `calls ${sc}` : ""}${sc && sp ? ", " : ""}${sp ? `puts ${sp}` : ""} of NAV across the three assumptions)${fin(kept) ? `, and on taking the gain: sold on schedule instead of at the low, the calls kept ${pct(kept, 1)} of NAV for 2020` : ""}. A slow fall like 2022 is the index short's job, not this sleeve's.`;
+    const N = CV.now, pr = N && Array.isArray(N.put) ? N.put : [], mid = pr[Math.floor(pr.length / 2)], cov = pr.map((r) => r.notional_covered).filter(fin);
+    const rows = [];
+    [["VIX calls", CV.vix_call.book], ["Nasdaq-100 puts", CV.put.book]].forEach(([nm, bk]) => {
+      const R = ((bk && bk.rows) || []).filter((r) => r.record === "rule");
+      R.forEach((r) => rows.push([r.budget ? `${nm}, ${b30P(r.budget, r.budget < 0.01 ? 1 : 0)} a year` : `No cover (${isoNice(bk.from)} to ${isoNice(bk.to)})`, b30S(r.cagr, 1), b30P(r.maxdd, 1), b30S(r.y2020, 1), b30S(r.y2022, 1)]));
+    });
+    $("#bk-cover-book").parentElement.hidden = !rows.length;
+    if (rows.length) fillTable($("#bk-cover-book"), ["The rule's record, with the sleeve added", "Return a year", "Worst loss", "Feb 19 to Mar 23, 2020", "2022"], rows, 1);
+    $("#bk-cover-note").textContent = `${rows.length ? "" : "The sleeve's effect on the rule's own record is computed by the daily run and is not in this file yet. "}${N && mid ? `Today the budget is $${Math.round(N.monthly_per_million).toLocaleString("en-US")} a month for each $1m of NAV. With the VIX at ${fx(N.vix, 1)} on ${isoNice(N.date)}, higher than on ${p0(N.vix_pct_since_1990)} of days since 1990, the model prices the put at ${b30P(mid.premium, 1)} of the amount covered, so two open purchases would cover about ${p0(mid.notional_covered)} of the book${cov.length > 1 ? ` (${p0(Math.min(...cov))} to ${p0(Math.max(...cov))} across the skew assumptions)` : ""}. ` : ""}Modelled: Black-76 on the VIX future at an assumed volatility of ${(((CV.assumptions || {}).vovs) || []).filter(fin).map((v) => fx(v, 1)).join(", ") || "three levels"}; Black-Scholes on the index at the VIX times ${fin((CV.assumptions || {}).ndx_over_vix) ? fx(CV.assumptions.ndx_over_vix, 2) : "a fixed multiple"} plus a skew; a ${b30P(CV.spread, 0)} round trip on premium. No listed option price enters these figures.`;
   }
 
   /* v0.51: WHAT WOULD HURT. The stated scenarios and the past episodes, at full size, at the call's size, and at

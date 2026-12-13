@@ -261,7 +261,7 @@ def make_entry(book: dict, version: str, prev: dict | None, ts: str | None = Non
     call = {"size": round(float(book["size"]), 4), "binding": book["binding"],
             "menu_low": {"gross": round(fr[0]["gross"], 4), "short": fr[0]["short"]} if fr else None,
             "menu_high": {"gross": round(fr[-1]["gross"], 4), "short": fr[-1]["short"]} if fr else None,
-            **bond_call(book),
+            **bond_call(book), "bond_in_call": False,        # v0.56: a reading beside the call; the hedge in the call is the index short
             "vol_rule_reads": (book.get("vol_rule") or {}).get("book", {}).get("headline", {}).get("exposure_now")}
     # a call governs from the session after the first close that follows its writing, never from the day after its
     # data: a call logged late is not backdated, and one logged after a close does not govern the return that began there

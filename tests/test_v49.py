@@ -47,7 +47,7 @@ def test_what_each_desk_keeps_exists_and_the_rest_is_hidden_not_deleted():
     boot, body, head = (SRC / "boot.js").read_text(), (SRC / "body.html").read_text(), (SRC / "head.html").read_text()
     keep = {k: json.loads("[" + v + "]") for k, v in re.findall(r"(\w+): \[([^\]]*)\]", _obj("BRIEF_KEEP", boot))}
     assert set(keep) == {"book", "track", "explained", "desk"}
-    made = {"hw-call-title", "bk-hold-t", "bk-hurt-t", "tr-val-t", "tr-cal-t", "tr-cad-t"}          # written on the brief by explain.js renderBriefMethod and book.js renderBriefHoldings
+    made = {"hw-call-title", "bk-hold-t", "bk-hurt-t", "bk-order-t", "tr-val-t", "tr-cal-t", "tr-cad-t"}          # written on the brief by explain.js renderBriefMethod and book.js renderBriefHoldings
     for v, ids in keep.items():
         for i in ids:
             assert i in made or f'id="{i}"' in body, (v, i)
@@ -178,7 +178,7 @@ def test_the_words_stay_plain(pages):
     assert text.lower().count("walk-forward") <= 2 and text.lower().count("drawdown") <= 1 and text.lower().count("expected shortfall") <= 1, "each term of art is given once, beside its plain name"
     # the method page is how the call is made, in six steps
     ex = pages["views"]["explained"]["text"]
-    assert "Six steps, repeated every trading day" in ex and all(s in ex for s in ("Measure the risk.", "Apply the limits.", "Offer the hedged alternative.", "Hedge with bonds only when bonds are hedging.", "Let a forecast move the size only if it has earned it.", "Record the call before it takes effect."))
+    assert "Six steps, repeated every trading day" in ex and all(s in ex for s in ("Measure the risk.", "Apply the limits.", "Offer the hedged alternative.", "Test the other hedges beside the call.", "Let a forecast move the size only if it has earned it.", "Record the call before it takes effect."))
     for term in ("Full size", "NAV", "Volatility", "Loss in a bad month", "Loss in a bad year", "Beta", "Sharpe ratio"):
         assert term in ex, term
     # honest about what it is: a simulation on stocks picked with hindsight, with the mistakes one link away

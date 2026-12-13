@@ -377,13 +377,16 @@ def test_the_memo_states_the_flag_the_bond_position_and_its_own_test():
     T["live"] = {**(T.get("live") or {}), "flagged": ledger.flagged()}
     text = memo.render(B, T, row)
     assert "**This entry is flagged.** It was sized on the Dec 9 row the price mirror wrote at 17:10 UTC" in text and "computed by the next daily run" in text
-    assert "Bond hedge on: long 20-year Treasuries worth 44% of the stock position" in text and "**The bond hedge comes off**" in text
+    # v0.56: the bond leg left the call's words; the memo names it in "Hedges, in order" and says when it would return
+    assert "Bond hedge on:" not in text and "The index short is the call's only hedge." in text and "**Treasuries return**" in text
     T["live"]["flagged"][0]["whole"] = {"size": 0.4512, "bond_hedge": "off"}
-    assert "On the whole session the same engine gives 45.1% of full size with the bond hedge off (logged: 44.8%, bond hedge on)." in memo.render(B, T, row)
+    assert "On the whole session the same engine gives 45.1% of full size (logged: 44.8%), and reads the bond hedge off where the entry logged on." in memo.render(B, T, row)
+    T["live"]["flagged"][0]["whole"] = {"size": 0.4512, "bond_hedge": "on"}
+    assert "gives 45.1% of full size (logged: 44.8%). From v0.52" in memo.render(B, T, row)      # the same reading is not worth a clause
     off = json.loads(json.dumps(row))
     off["seq"], off["call"]["bond_hedge"] = 23, "off"
     plain = memo.render(B, T, off)
-    assert "This entry is flagged" not in plain and "No bond hedge." in plain and "**Bonds return**" in plain
+    assert "This entry is flagged" not in plain and "Today's reading: off." in plain
     # the memo's line for rework, applied to what the record gives
     K = {"days": 2226, "years": 8.8, "held": False, "held_count": 2, "budget_used": {"vol": 1.07, "month": 0.69, "drawdown": 0.93},
          "vol": {"limit": 0.20, "realized": 0.16, "worst_year": 0.214, "median_year": 0.16, "share_above": 0.112, "windows": 1975, "held": False,
@@ -414,7 +417,7 @@ def test_the_evaluation_says_when_a_limit_was_exceeded():
     assert calm["vol"]["episodes"] == [] and calm["vol"]["held"]
     js = (SRC / "trackdesk.js").read_text()
     assert "function calEpisodes(v)" in js and "function flaggedTxt(L)" in js and "not as a ceiling" in js
-    assert "Bond hedge on: long 20-year Treasuries worth ${pct0(c.bond_ratio)} of the stock position." in (SRC / "book.js").read_text()
+    assert "Bond hedge on:" not in (SRC / "book.js").read_text()      # v0.56: the call's words carry the index short and nothing else
 
 
 # ---------------------------------------------------------------- 7. the notes

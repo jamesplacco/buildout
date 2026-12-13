@@ -372,6 +372,12 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.56: `buildout/cover.py` tests crash cover on a fixed premium budget (`BUDGET` 1% of NAV a year; `vix_call_sleeve`
+  on each contract's own price via `contracts`, `put_sleeve` on QQQ's level and the VIX; `_run` holds the accounting:
+  a twelfth of the budget a month, held `HOLD_MONTHS`, half of `SPREAD` each way). Prices are modelled (`VOVS`, `SKEWS`).
+  `track.build` writes it to `track.json` as `cover` (or `cover_error`). `renderHedgeOrder` (book.js) draws the three
+  hedges under Book risk; `callPlain`/`callWords` and `scripts/memo.py` (`hedge_order`) no longer state a bond hedge.
+  New ledger entries carry `bond_in_call: false` beside the bond reading.
 - v0.55: `staleNotice` (boot.js) puts one notice on every view when the page is on its built-in snapshot, or when its
   newest prices are more than `CALL_OLD_DAYS` (3) business days old. `takeDaily` replaces a snapshot with the day's
   file in place when `sameShape` and the desk's own test pass; `labs`, `ml`, `rl`, `portfolio` and `geometry` are read

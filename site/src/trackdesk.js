@@ -263,7 +263,7 @@
     const pending = !!(shown && shown.governs_from > today), head = pending && now ? now : shown;
     const day = (d) => isoNice(d).replace(/, \d{4}$/, "");
     $("#hm-call").textContent = head && head.call ? callWords(head.call)
-      : BC && BC.menu ? `Hold ${xx(BC.menu.lo.gross)} of the book, or ${xx(BC.menu.hi.gross)} with ${pct0(BC.menu.hi.short)} of NAV short Nasdaq-100 futures. No bond hedge.` : "The call is on the Today's call desk.";
+      : BC && BC.menu ? `Hold ${xx(BC.menu.lo.gross)} of the book, or ${xx(BC.menu.hi.gross)} with ${pct0(BC.menu.hi.short)} of NAV short Nasdaq-100 futures.` : "The call is on the Today's call desk.";
     const bind = head && head.call && head.call.binding ? (B30_LIMIT_LC[head.call.binding] || head.call.binding.replace(/_/g, " ")) : BC ? BC.bindingName : null;
     const hc = head && head.call, bondOff = !(hc && hc.bond_hedge && hc.bond_hedge !== "off");
     // v0.47: why bonds are off is read from the logged call (bond_state), not written into the page
@@ -275,9 +275,9 @@
     if (BUILD_CORE) {            // v0.49: the brief's wording, and what the book is in one paragraph
       const dek = document.querySelector("#view-home .hm-dek");
       if (dek && BC) dek.textContent = `Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside a ${pctPlain(BC.B.limits.max_drawdown, 0)} loss limit. Every call is recorded before it takes effect.`;
-      $("#hm-why").textContent = BC ? `${(bindPlain || "the tightest risk limit").replace(/^the /, "The ")} sets the size, not a market forecast. ${bondOff ? `Bonds are out: ${bstate === "hedging" ? "they have not hedged this book reliably" : bstate === "neutral" ? "they are not reliably moving opposite to stocks" : "they have been moving with stocks, not against them"}.` : "Bonds are in as a hedge: they are moving opposite to stocks."}` : "";
+      $("#hm-why").textContent = BC ? `${(bindPlain || "the tightest risk limit").replace(/^the /, "The ")} sets the size, not a market forecast. The Nasdaq-100 short is the call's only hedge.` : "";
     } else
-    $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. ${bondTxt}` : "";
+    $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. The index short is the call's only hedge; beside it, as a reading: ${bondTxt.replace(/^The /, "the ")}` : "";
     const wh = $("#hm-when");
     if (wh && B) {
       const bits = head ? [`Decision ${head.id}`, `prices through ${day(head.data_asof)}`, head.governs_from > today ? `takes effect ${day(head.governs_from)}` : `in force since ${day(head.governs_from)}`]
@@ -301,7 +301,7 @@
       const FL = (T && T.live && Array.isArray(T.live.flagged) ? T.live.flagged : []).filter((x) => (shown && x.seq === shown.seq) || (head && x.seq === head.seq));
       let fg = $("#hm-flag");
       if (!fg) { fg = h("p", "hm-when hm-flag"); fg.id = "hm-flag"; bh.after(fg); }
-      fg.textContent = FL.length ? `Entry ${FL[0].seq} is flagged: it was sized on prices written before the ${day(FL[0].data_asof)} session closed.${FL[0].whole && fin(FL[0].whole.size) ? ` The whole session gives ${tP(FL[0].whole.size, 1)} of full size, bond hedge ${FL[0].whole.bond_hedge || "off"}.` : ""} The Track record has the detail.` : "";
+      fg.textContent = FL.length ? `Entry ${FL[0].seq} is flagged: it was sized on prices written before the ${day(FL[0].data_asof)} session closed.${FL[0].whole && fin(FL[0].whole.size) ? ` The whole session gives ${tP(FL[0].whole.size, 1)} of full size${(FL[0].whole.bond_hedge || "off") !== (FL[0].bond_hedge || "off") ? `, and reads the bond hedge ${FL[0].whole.bond_hedge || "off"} where the entry logged ${FL[0].bond_hedge || "off"}` : ""}.` : ""} The Track record has the detail.` : "";
       fg.hidden = !FL.length;
     }
     const ct = $("#hm-contact");

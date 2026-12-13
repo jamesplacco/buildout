@@ -747,6 +747,12 @@ def build(prices: dict[str, pd.DataFrame], ust: pd.DataFrame, frames: dict | Non
                               "long_bond": {"corr": float(rm.corr(bm)), "down": float(bm[down].mean()), "mean_ann": float(bm.mean() * 12)}}
     except Exception as exc:                                   # the long-history pieces need public data; the record does not
         out["hedge_study_error"] = f"{type(exc).__name__}: {exc}"[:200]
+    try:                                                       # v0.56: crash cover on a fixed premium budget (cover.py); option prices are modelled
+        from . import cover
+        pp = recs["pit"]["policies"]
+        out["cover"] = cover.build({"rule": pp["call"][1], "hold": pp["hold"][1]}, P["E"]["QQQ"])
+    except Exception as exc:                                   # noqa: BLE001 - it needs two public files; the record does not
+        out["cover_error"] = f"{type(exc).__name__}: {exc}"[:200]
     # leverage against realized vol, for the sizing page
     D = recs["pit"]["decisions"]
     out["sizing_path"] = [{"date": str(d.date()), "sigma": float(r["sigma"]), "vol_target": float(min(r["vol_target"], bk.MAX_GROSS)), "kelly": float(min(r["kelly"], bk.MAX_GROSS)),

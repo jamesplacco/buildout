@@ -2351,6 +2351,17 @@ h3.sub { margin: 22px 0 8px; font: 600 var(--t-md)/1.3 var(--f-display); color: 
 /* v0.55: a copy showing the built-in snapshot says so across the top */
 .stale-note { margin: 16px 0 18px; padding: 10px 14px; border: 1px solid var(--warn); border-radius: 6px; background: var(--zone-warn); color: var(--ink); font: 500 var(--t-sm)/1.5 var(--f-body); max-width: 78ch; }
 .stale-note[hidden] { display: none; }
+/* v0.56: the hedge order under Book risk. A numbered list because the order is the content: which hedge the book
+   relies on first. The row in the call is marked by its label's colour, the other two by nothing. */
+.hedge-order { list-style: none; margin: 4px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.hedge-order li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 6px 32px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.hedge-order li > * { min-width: 0; }
+.hedge-order h3 { margin: 0; font: 600 var(--t-xl)/1.1 var(--f-display); letter-spacing: 0.005em; }
+.hedge-order .role { margin: 6px 0 0; font: 600 var(--t-xs)/1.4 var(--f-body); color: var(--muted); }
+.hedge-order .in-call .role { color: var(--accent); }
+.hedge-order li > p { margin: 0; max-width: 72ch; color: var(--ink-2); }
+.hedge-sub { margin: 28px 0 0; font: 600 var(--t-lg)/1.2 var(--f-display); }
+@media (max-width: 760px) { .hedge-order li { grid-template-columns: 1fr; } }
 .hm-next { margin-top: 4px; color: var(--ink-2); }
 /* v0.47: one badge for every desk drawn from a snapshot built into the page */
 .snap-badge { display: inline-block; margin: 10px 0 0; padding: 4px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--zone-warn, #fbf3dc); color: var(--warn-ink, #6b4e00); font: 500 var(--t-xs)/1.3 var(--f-mono); letter-spacing: 0.01em; max-width: 100%; }
@@ -4966,7 +4977,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 41,000 lines of engine code and 89 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 41,000 lines of engine code and 90 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">
@@ -9137,6 +9148,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
   ];
 
   const CHANGELOG = [
+    ["v0.56", "Dec 13, 2026", "The hedge, restated in the order the book relies on it. The Nasdaq-100 short is the hedge in the call, and the only one. Crash cover is new: a fixed 1% of NAV a year on two-to-four-month VIX calls or Nasdaq-100 puts, tested every day beside the rule's record; its option prices are modelled at three assumptions, so it is published and kept out of the sized call. Treasuries left the call's words: on the book's own days the bond leg removed 3% of the variance and deepened the worst loss, and it was never counted in the record. Its reading is still logged with every entry. Book risk carries the three in order with what each test found; the memo and the tear sheet say the same."],
     ["v0.55", "Dec 12, 2026", "Old figures no longer pass as current ones. A copy of the page that cannot load the day's files says, across the top, that it is showing the snapshot built into it; a page whose newest prices are more than three business days old says that too. Five library desks (Labs, Machine learning, the RL panel, Portfolio, Geometry) now read the files the daily run already wrote for them, after checking each file against the shape the desk expects. The README's results table is written from the day's files by the memo step. Found by a crawl of all 73 views with and without the daily files. Not fixed: four desks whose daily files have drifted from what the desk reads, and the research snapshots that carry a dated label."],
     ["v0.54", "Dec 11, 2026", "The call no longer waits on two clocks it does not control. v0.52 made the run wait until the price source had published a whole session, and counted on GitHub starting the job again if a start came too early. GitHub started it once in a day and a half, before that day's rebuild, and no call was logged on the Dec 10 close. Now the call is sized on the newest closed session by the clock, whenever the run starts. Rows the source wrote before their session closed are dropped. A closed session the source does not hold yet is asked for directly, and is used only if every name answers and the direct closes match the source on the days both have; those rows carry the close and no dividend until the source catches up. If the direct pull does not answer, the call is sized on the newest whole session in hand, one day short, and the status says so. The site's own publishing step had been failing about one run in four since November, because it deployed the pages seconds after uploading them; it now builds and deploys in two jobs and tries twice. The failure log has both."],
     ["v0.53", "Dec 10, 2026", "The rule sized at every close, which is how the live call is made. The record sets the size once a month; on it, realized volatility was over its 20% limit in more one-year windows than this page allows before a limit is reworked, and the record could not say whether that was the rule or the monthly cadence. The same rule is now also sized on the data to every close and held the next session, on the same days and costs, and the Track record shows the two side by side: the three limits out of sample, return, Sharpe ratio and trading, with intervals on the differences. The memo applies its own test to the daily version. If the limit is still exceeded there, the page says by how much every size would have had to be smaller, as a number read off the sample and not a setting. The headline record stays the monthly one for now. Sizing every close uses a lean path that is the full engine's own arithmetic, held equal to it by a test."],
@@ -12177,7 +12189,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
         ? (() => { const BC = typeof bookCall === "function" ? bookCall(DX19.now) : null;
             // v0.47: the Do cell is the logged call and nothing else (size, the short alternative, the bond hedge). The
             // put, credit and inflation rules are research readings, lower on the desk and labeled as not logged.
-            const lc = BC && BC.decision && BC.decision.call, bondTxt = lc ? (lc.bond_hedge && lc.bond_hedge !== "off" ? "Bond hedge on." : "No bond hedge.") : (dur.level === 2 ? "No bond hedge." : "Bond hedge on.");
+            const bondTxt = "The index short is the only hedge in the call.";      // v0.56: the bond reading sits in the hedge order, not in the call
             return BC ? cell("Do", BC.menu ? `Cut to ${xx(BC.menu.lo.gross)}, or keep ${xx(BC.menu.hi.gross)} and short ${pct0(BC.menu.hi.short)} of NAV in Nasdaq-100 futures. ${bondTxt}` : `Run the book at ${xx(BC.size)}. ${bondTxt}`, `${BC.menu ? `Every mix between meets the limits${fin(BC.menu.hi.vol) ? ` at about ${pctPlain(BC.menu.hi.vol, 0)} volatility` : ""}; the menu is on the Book risk desk. ` : BC.keep != null ? `Or keep every name and short ${pct0(BC.keep)} of NAV in Nasdaq-100 futures. ` : ""}${BC.decision ? `Logged as decision ${BC.decision.id}.` : "Not yet in the ledger."}`, "#book", "Book risk")
               : cell("Do", `Hold ${xx(DX19.now.exposure)} equity. ${dur.level === 2 ? "No bond hedge." : "Bond hedge on."}`, `The engine's gated call governs; the volatility rule's ${xx(g.vol)} is a cross-check. ${tail.act}; ${lower(cr.act)}.`, "#decide", "The seven decisions"); })()
         : cell("Do", `${g.act}. ${dur.level === 2 ? "No bond hedge." : "Bond hedge on."}`, `${tail.act}; ${lower(cr.act)}.`, "#decide", "The seven decisions")),
@@ -22069,7 +22081,7 @@ Quotes: ${JSON.stringify(cands)}`;
       ["Measure the risk.", "Each day the nine stocks' own prices give three readings for the book held in full: how far it swings in a typical year, how much it loses in a bad month, and how far it would fall in a bad year."],
       ["Apply the limits.", `Volatility no higher than ${lim(L.vol_target, "20%")}. Loss in a bad month no higher than ${lim(L.es_budget, "12%")}. Loss in a bad year no higher than ${lim(L.max_drawdown, "25%")}. Each limit allows some share of the book, and the call is the smallest of the three.`],
       ["Offer the hedged alternative.", `The book can instead be held in full with a Nasdaq-100 futures short big enough to meet the same limits${fin(L.max_total_gross) ? `, as long as long plus short stays within ${pct0(L.max_total_gross)} of NAV` : ""}. Less of the book is a smaller bet on the market. The short is a bet that these stocks beat the index.`],
-      ["Hedge with bonds only when bonds are hedging.", "Treasuries are added only while they move opposite to stocks and inflation is low enough for that to last. When they move with stocks, as in 2022, they add risk and stay out."],
+      ["Test the other hedges beside the call.", "Two more hedges are measured every day and kept out of the call. Crash cover is a small fixed budget for options that pay in a fast fall. Treasuries protected this book too little to keep their place. Each can enter the call when its own test says so."],
       ["Let a forecast move the size only if it has earned it.", `A separate model reads 156 years of market history and proposes a size. Its proposal counts only as far as it has beaten simply holding since 1940, after a discount for every version tried.${gate ? ` Today that weight is ${gate}.` : ""}`],
       ["Record the call before it takes effect.", `Each call is written to a tamper-evident log before the session it applies to, so the record cannot be edited afterward. A paper account follows the calls${Lv.first_effective ? ` and has since ${isoNice(Lv.first_effective)}` : ""}. Mistakes found later are published, not erased.`]];
     const ol = $("#hw-call-steps");
@@ -23052,22 +23064,22 @@ Quotes: ${JSON.stringify(cands)}`;
       .sort((a, b) => { const ga = governsFrom(a), gb = governsFrom(b); return ga === gb ? a.seq - b.seq : ga < gb ? -1 : 1; });
     return decisionOf(ok.pop());
   }
-  // a logged call in words: the unhedged size, the full-size alternative with its short, and the bond hedge, as the ledger holds them
+  // a logged call in words: the unhedged size and the full-size alternative with its short, as the ledger holds them.
+  // v0.56: the bond hedge is no longer said with the call. The ledger still records the reading (bond_hedge,
+  // bond_state, bond_ratio); the hedge order under Book risk says what it is worth and why it left.
   // v0.49: the brief's words for the limits and for the call. A reader who knows finance but not this engine reads
   // "53% of full size" faster than "0.53x of the book", and "the bad-year loss limit" faster than "the drawdown cap".
   const BRIEF_LIMIT = { es_budget: "the bad-month loss limit", vol_target: "the volatility limit", drawdown_cap: "the bad-year loss limit", gross_cap: "the leverage limit" };
   function callPlain(c) {
     if (!c) return "";
-    const bond = c.bond_hedge && c.bond_hedge !== "off" ? (Number.isFinite(c.bond_ratio) ? `Bond hedge on: long 20-year Treasuries worth ${pct0(c.bond_ratio)} of the stock position.` : "Bond hedge on.") : "No bond hedge.";
     return c.menu_low && c.menu_high
-      ? `Hold ${pct0(c.menu_low.gross)} of full size${c.menu_low.short ? ` with a ${pct0(c.menu_low.short)} Nasdaq-100 short` : ""}, or hold ${c.menu_high.gross >= 1 - 1e-9 ? "all of it" : pct0(c.menu_high.gross)} and short Nasdaq-100 futures worth ${pct0(c.menu_high.short)} of NAV. ${bond}`
-      : `Hold ${pct0(c.size)} of full size. ${bond}`;
+      ? `Hold ${pct0(c.menu_low.gross)} of full size${c.menu_low.short ? ` with a ${pct0(c.menu_low.short)} Nasdaq-100 short` : ""}, or hold ${c.menu_high.gross >= 1 - 1e-9 ? "all of it" : pct0(c.menu_high.gross)} and short Nasdaq-100 futures worth ${pct0(c.menu_high.short)} of NAV.`
+      : `Hold ${pct0(c.size)} of full size.`;
   }
   function callWords(c) {
     if (!c) return "";
     if (BUILD_CORE) return callPlain(c);
-    const bond = c.bond_hedge && c.bond_hedge !== "off" ? "Bond hedge on." : "No bond hedge.";
-    return c.menu_low && c.menu_high ? `Hold ${xx(c.menu_low.gross)} of the book, or ${xx(c.menu_high.gross)} with ${pct0(c.menu_high.short)} of NAV short Nasdaq-100 futures. ${bond}` : `Hold ${xx(c.size)} of the book. ${bond}`;
+    return c.menu_low && c.menu_high ? `Hold ${xx(c.menu_low.gross)} of the book, or ${xx(c.menu_high.gross)} with ${pct0(c.menu_high.short)} of NAV short Nasdaq-100 futures.` : `Hold ${xx(c.size)} of the book.`;
   }
   // v0.44: how sure is the size. The drawdown cap binds and comes from one model; this shows the same number under
   // other defensible models (sensitivity.py), what the walk-forward did against the cap (track.window_drawdowns),
@@ -23357,6 +23369,86 @@ Quotes: ${JSON.stringify(cands)}`;
     $("#bk-hold-p").textContent = `The weights are set by the model book and do not change with the call: the call scales all nine together. Risk is less even than the weights. ${co(top.name)} is ${b30P(top.weight, 0)} of the money and ${b30P(top.share, 0)} of the risk.`;
     fillTable($("#bk-hold"), ["Stock", "Ticker", "Weight", "Share of the book's risk", "Beta to the Nasdaq-100"],
       rows.map((r) => [co(r.name), r.name, b30P(r.weight, 0), b30P(r.share, 0), fin(beta[r.name]) ? fx(beta[r.name], 2) : "n/a"]), 2);
+  }
+
+  /* v0.56: THE HEDGE ORDER. Three hedges in the order the book relies on them, each with what its test says:
+       1. the Nasdaq-100 short, the hedge in the call (book.json hedges, measured on the book's own days);
+       2. crash cover on a fixed premium budget (track.json cover; option prices modelled, so not in the sized call);
+       3. Treasuries, a tested method that left the call (its reading is still logged with every entry).
+     Drawn after the menu on both sites. Every figure is read from the day's files; a file without the block says so. */
+  function renderHedgeOrder() {
+    const view = $("#view-book"), B = B30();
+    if (!view || !B) return;
+    let sec = $("#bk-order-s");
+    if (!sec) {
+      const anchor = view.querySelector('section.section[aria-labelledby="bk-front-t"]');
+      if (!anchor) return;
+      sec = h("section", "section");
+      sec.id = "bk-order-s";
+      sec.setAttribute("aria-labelledby", "bk-order-t");
+      const head = h("div", "section-head"), h2 = h("h2", null, "Three hedges, in the order the book relies on them");
+      h2.id = "bk-order-t";
+      const pr = h("p", "prose"); pr.id = "bk-order-p";
+      head.append(h("p", "eyebrow", "Hedges"), h2, pr);
+      const ol = h("ol", "hedge-order"); ol.id = "bk-order";
+      const sub = h("h3", "hedge-sub", "What the crash-cover budget bought"); sub.id = "bk-cover-h";
+      const cp = h("p", "prose"); cp.id = "bk-cover-p";
+      const t1 = h("div", "tablewrap"), a = h("table", "data"); a.id = "bk-cover-ep";
+      const t2 = h("div", "tablewrap"), b = h("table", "data"); b.id = "bk-cover-book";
+      t1.append(a); t2.append(b);
+      const rd = h("p", "prose"); rd.id = "bk-cover-read";
+      const nt = h("p", "hint"); nt.id = "bk-cover-note";
+      sec.append(head, ol, sub, cp, t1, rd, t2, nt);
+      anchor.after(sec);
+    }
+    const P = (B.hedges || {}).policies || {}, none = P.none || {}, nq = P.nasdaq_beta || {}, bd = P.bond_when_it_hedges || {};
+    const T = typeof SNAP38 !== "undefined" && SNAP38 ? SNAP38 : null, CVraw = T && T.cover, okS = (x) => !!x && typeof x === "object" && !!x.sleeve && Array.isArray(x.sleeve.episodes) && Array.isArray(x.sleeve.years),
+      CV = CVraw && typeof CVraw === "object" && okS(CVraw.vix_call) && okS(CVraw.put) && fin(CVraw.budget) ? CVraw : null;
+    const dec = typeof decisionFor === "function" ? decisionFor(B.asof) : null, lc = dec && dec.call ? dec.call : null;
+    const FR = (B.frontier || []).filter((r) => r.meets);
+    const hi = lc && lc.menu_high ? lc.menu_high : FR.length ? FR[FR.length - 1] : null;
+    const p0 = (v) => b30P(v, 0), nav = (v) => (fin(v) ? `${pct(v, 1)} of NAV` : "n/a");
+    $("#bk-order-p").textContent = "The call sizes the book and offers one hedge with it. Two more are tested beside it and are not in the call. Each row says what the test found and what the hedge costs.";
+    const item = (n, name, role, text, cls) => { const li = h("li", cls || null), hd = h("div"); hd.append(h("h3", null, `${n}. ${name}`), h("p", "role", role)); li.append(hd, h("p", null, text)); return li; };
+    const one = fin(nq.vol) && fin(none.vol)
+      ? `The call's second row: hold all nine stocks and short the index${hi && fin(hi.short) && hi.short > 0 ? `, today worth ${p0(hi.short)} of NAV` : ""}. On the book's own days a short at the book's beta cut its volatility from ${p0(none.vol)} to ${p0(nq.vol)} and held the worst loss to ${p0(nq.max_drawdown)} (${p0(none.max_drawdown)} unhedged). In 2022 the hedged book returned ${b30S(nq.y2022, 0)} against ${b30S(none.y2022, 0)}. It gave up the index's return, ${p0(-nq.leg_mean_ann)} a year over this record, and it leaves the part of a loss that is specific to these nine stocks.`
+      : "The call's second row: hold all nine stocks and short the index. The test of it is not in this file.";
+    const cs = CV && CV.vix_call.sleeve, ps = CV && CV.put.sleeve;
+    const ep = (s, k) => { const e = s && (s.episodes || []).find((x) => x && typeof x.name === "string" && x.name.startsWith(k)); return e ? e.sleeve : null; };
+    const two = CV
+      ? `A fixed ${b30P(CV.budget, 0)} of NAV a year spent on options held two to four months from expiry: calls on the VIX, or puts on the Nasdaq-100. In the model a typical year costs ${b30P(-cs.median_year, 1)} of NAV. In the 2020 crash the calls were worth ${nav(ep(cs, "2020"))} at the low and the puts ${nav(ep(ps, "2020"))}; in 2022 they returned ${nav(ep(cs, "2022"))} and ${nav(ep(ps, "2022"))}. It covers a fast crash and little else. The option prices are modelled, so it stays out of the sized call until it is tested on traded prices.`
+      : "A fixed share of NAV a year spent on options that pay many times their cost in a fast fall: calls on the VIX, or puts on the Nasdaq-100. The test of it is written by the daily run and is not in this copy of the page.";
+    const state = lc && typeof lc.bond_state === "string" ? lc.bond_state.replace(/_/g, " ") : null;
+    const three = fin(bd.vol) && fin(none.vol)
+      ? `Long 20-year Treasuries, held only when their correlation with the book says they hedge, barely moved its volatility (${b30P(bd.vol, 1)} against ${b30P(none.vol, 1)}). The worst loss was ${p0(bd.max_drawdown)} against ${p0(none.max_drawdown)} unhedged, and 2022 was ${b30S(bd.y2022, 0)} against ${b30S(none.y2022, 0)}. The bond leg was named in each call but never counted in the record. The reading is still logged every day${lc ? ` (today: ${lc.bond_hedge === "on" ? "on" : "off"}${state ? `, the stock-bond state is ${state}` : ""})` : ""}, and it returns to the call if it starts removing risk on the book's own days.`
+      : "Long 20-year Treasuries, held only when their correlation with the book says they hedge. The test of it is not in this file.";
+    $("#bk-order").replaceChildren(item(1, "Nasdaq-100 short", "In the call", one, "in-call"), item(2, "Crash cover", "Insurance, not in the call", two), item(3, "Treasuries", "Tested, left the call", three));
+    ["#bk-cover-h", "#bk-cover-p", "#bk-cover-read", "#bk-cover-note"].forEach((q) => { $(q).hidden = !CV; });
+    $("#bk-cover-ep").parentElement.hidden = !CV;
+    $("#bk-cover-book").parentElement.hidden = true;
+    if (!CV) return;
+    const names = [];
+    const eps = (s) => (s.episodes || []).filter((e) => e && typeof e.name === "string" && typeof e.from === "string");
+    [cs, ps].forEach((s) => eps(s).forEach((e) => { if (!names.includes(e.name)) names.push(e.name); }));
+    const order = eps(cs).concat(eps(ps)).reduce((m, e) => (m[e.name] = m[e.name] || e, m), {});
+    names.sort((a, b) => (order[a].from < order[b].from ? -1 : 1));
+    const get = (s, n) => (s.episodes || []).find((e) => e && e.name === n);
+    $("#bk-cover-p").textContent = `Per ${b30P(CV.budget, 0)} of NAV a year, in the named falls. Each purchase is a twelfth of the budget, bought about four months from expiry and sold at about two. The VIX futures are real and end on ${isoNice(cs.to)}; the Nasdaq-100 and the VIX run to ${isoNice(ps.to)}. A dash means the record does not cover that fall.`;
+    fillTable($("#bk-cover-ep"), ["Fall", "Dates", "Nasdaq-100", "VIX, start to high", "VIX calls, share of NAV", "Nasdaq-100 puts, share of NAV"],
+      names.map((n) => { const c = get(cs, n), p = get(ps, n), e = c || p; return [n, `${isoNice(e.from)} to ${isoNice(e.to)}`, fin(e.index) ? b30S(e.index, 0) : (p && fin(p.index) ? b30S(p.index, 0) : "n/a"), fin(e.vix_start) ? `${fx(e.vix_start, 0)} to ${fx(e.vix_high, 0)}` : "n/a", c ? pct(c.sleeve, 1) : "n/a", p ? pct(p.sleeve, 1) : "n/a"]; }), 2);
+    const yr = (s, y) => { const r = (s.years || []).find((x) => Array.isArray(x) && x[0] === y); return r ? r[1] : null; };
+    const sens = (rows) => { const v = (rows || []).map((r) => r.covid).filter(fin); return v.length ? `${pct(Math.min(...v), 1)} to ${pct(Math.max(...v), 1)}` : null; };
+    const sc = sens(CV.vix_call.sensitivity), sp = sens(CV.put.sensitivity), kept = yr(cs, 2020);
+    $("#bk-cover-read").textContent = `Read it as insurance. ${p0(cs.lost_most)} of the call purchases and ${p0(ps.lost_most)} of the put purchases lost most of their premium, and the calls paid in ${cs.years_paid} of ${cs.years_counted} full years. The 2020 figure depends on the assumed option prices (${sc ? `calls ${sc}` : ""}${sc && sp ? ", " : ""}${sp ? `puts ${sp}` : ""} of NAV across the three assumptions)${fin(kept) ? `, and on taking the gain: sold on schedule instead of at the low, the calls kept ${pct(kept, 1)} of NAV for 2020` : ""}. A slow fall like 2022 is the index short's job, not this sleeve's.`;
+    const N = CV.now, pr = N && Array.isArray(N.put) ? N.put : [], mid = pr[Math.floor(pr.length / 2)], cov = pr.map((r) => r.notional_covered).filter(fin);
+    const rows = [];
+    [["VIX calls", CV.vix_call.book], ["Nasdaq-100 puts", CV.put.book]].forEach(([nm, bk]) => {
+      const R = ((bk && bk.rows) || []).filter((r) => r.record === "rule");
+      R.forEach((r) => rows.push([r.budget ? `${nm}, ${b30P(r.budget, r.budget < 0.01 ? 1 : 0)} a year` : `No cover (${isoNice(bk.from)} to ${isoNice(bk.to)})`, b30S(r.cagr, 1), b30P(r.maxdd, 1), b30S(r.y2020, 1), b30S(r.y2022, 1)]));
+    });
+    $("#bk-cover-book").parentElement.hidden = !rows.length;
+    if (rows.length) fillTable($("#bk-cover-book"), ["The rule's record, with the sleeve added", "Return a year", "Worst loss", "Feb 19 to Mar 23, 2020", "2022"], rows, 1);
+    $("#bk-cover-note").textContent = `${rows.length ? "" : "The sleeve's effect on the rule's own record is computed by the daily run and is not in this file yet. "}${N && mid ? `Today the budget is $${Math.round(N.monthly_per_million).toLocaleString("en-US")} a month for each $1m of NAV. With the VIX at ${fx(N.vix, 1)} on ${isoNice(N.date)}, higher than on ${p0(N.vix_pct_since_1990)} of days since 1990, the model prices the put at ${b30P(mid.premium, 1)} of the amount covered, so two open purchases would cover about ${p0(mid.notional_covered)} of the book${cov.length > 1 ? ` (${p0(Math.min(...cov))} to ${p0(Math.max(...cov))} across the skew assumptions)` : ""}. ` : ""}Modelled: Black-76 on the VIX future at an assumed volatility of ${(((CV.assumptions || {}).vovs) || []).filter(fin).map((v) => fx(v, 1)).join(", ") || "three levels"}; Black-Scholes on the index at the VIX times ${fin((CV.assumptions || {}).ndx_over_vix) ? fx(CV.assumptions.ndx_over_vix, 2) : "a fixed multiple"} plus a skew; a ${b30P(CV.spread, 0)} round trip on premium. No listed option price enters these figures.`;
   }
 
   /* v0.51: WHAT WOULD HURT. The stated scenarios and the past episodes, at full size, at the call's size, and at
@@ -23908,7 +24000,7 @@ Quotes: ${JSON.stringify(cands)}`;
     const pending = !!(shown && shown.governs_from > today), head = pending && now ? now : shown;
     const day = (d) => isoNice(d).replace(/, \d{4}$/, "");
     $("#hm-call").textContent = head && head.call ? callWords(head.call)
-      : BC && BC.menu ? `Hold ${xx(BC.menu.lo.gross)} of the book, or ${xx(BC.menu.hi.gross)} with ${pct0(BC.menu.hi.short)} of NAV short Nasdaq-100 futures. No bond hedge.` : "The call is on the Today's call desk.";
+      : BC && BC.menu ? `Hold ${xx(BC.menu.lo.gross)} of the book, or ${xx(BC.menu.hi.gross)} with ${pct0(BC.menu.hi.short)} of NAV short Nasdaq-100 futures.` : "The call is on the Today's call desk.";
     const bind = head && head.call && head.call.binding ? (B30_LIMIT_LC[head.call.binding] || head.call.binding.replace(/_/g, " ")) : BC ? BC.bindingName : null;
     const hc = head && head.call, bondOff = !(hc && hc.bond_hedge && hc.bond_hedge !== "off");
     // v0.47: why bonds are off is read from the logged call (bond_state), not written into the page
@@ -23920,9 +24012,9 @@ Quotes: ${JSON.stringify(cands)}`;
     if (BUILD_CORE) {            // v0.49: the brief's wording, and what the book is in one paragraph
       const dek = document.querySelector("#view-home .hm-dek");
       if (dek && BC) dek.textContent = `Microsoft, Amazon, Alphabet, Nvidia, Meta, Tesla, Broadcom, Oracle and SpaceX. Each trading day a rule sets how much of the book to hold and how to hedge it, so that a bad year stays inside a ${pctPlain(BC.B.limits.max_drawdown, 0)} loss limit. Every call is recorded before it takes effect.`;
-      $("#hm-why").textContent = BC ? `${(bindPlain || "the tightest risk limit").replace(/^the /, "The ")} sets the size, not a market forecast. ${bondOff ? `Bonds are out: ${bstate === "hedging" ? "they have not hedged this book reliably" : bstate === "neutral" ? "they are not reliably moving opposite to stocks" : "they have been moving with stocks, not against them"}.` : "Bonds are in as a hedge: they are moving opposite to stocks."}` : "";
+      $("#hm-why").textContent = BC ? `${(bindPlain || "the tightest risk limit").replace(/^the /, "The ")} sets the size, not a market forecast. The Nasdaq-100 short is the call's only hedge.` : "";
     } else
-    $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. ${bondTxt}` : "";
+    $("#hm-why").textContent = BC ? `${(bind || "the binding limit").replace(/^the /, "The ")} sets the size, measured on the nine names' own risk; the forecast has not earned the right to move it. The index short is the call's only hedge; beside it, as a reading: ${bondTxt.replace(/^The /, "the ")}` : "";
     const wh = $("#hm-when");
     if (wh && B) {
       const bits = head ? [`Decision ${head.id}`, `prices through ${day(head.data_asof)}`, head.governs_from > today ? `takes effect ${day(head.governs_from)}` : `in force since ${day(head.governs_from)}`]
@@ -23946,7 +24038,7 @@ Quotes: ${JSON.stringify(cands)}`;
       const FL = (T && T.live && Array.isArray(T.live.flagged) ? T.live.flagged : []).filter((x) => (shown && x.seq === shown.seq) || (head && x.seq === head.seq));
       let fg = $("#hm-flag");
       if (!fg) { fg = h("p", "hm-when hm-flag"); fg.id = "hm-flag"; bh.after(fg); }
-      fg.textContent = FL.length ? `Entry ${FL[0].seq} is flagged: it was sized on prices written before the ${day(FL[0].data_asof)} session closed.${FL[0].whole && fin(FL[0].whole.size) ? ` The whole session gives ${tP(FL[0].whole.size, 1)} of full size, bond hedge ${FL[0].whole.bond_hedge || "off"}.` : ""} The Track record has the detail.` : "";
+      fg.textContent = FL.length ? `Entry ${FL[0].seq} is flagged: it was sized on prices written before the ${day(FL[0].data_asof)} session closed.${FL[0].whole && fin(FL[0].whole.size) ? ` The whole session gives ${tP(FL[0].whole.size, 1)} of full size${(FL[0].whole.bond_hedge || "off") !== (FL[0].bond_hedge || "off") ? `, and reads the bond hedge ${FL[0].whole.bond_hedge || "off"} where the entry logged ${FL[0].bond_hedge || "off"}` : ""}.` : ""} The Track record has the detail.` : "";
       fg.hidden = !FL.length;
     }
     const ct = $("#hm-contact");
@@ -24225,6 +24317,7 @@ Quotes: ${JSON.stringify(cands)}`;
   ];
 
   const FAILURES = [
+    { d: "2026-12-13", v: "v0.56", what: "Every call since Nov 4 named a bond hedge beside the size (\"Bond hedge on: long 20-year Treasuries worth 44% of the stock position\"), and the bond leg was never counted in the record or held in the paper account. The engine's own test on the book's days, published in the library the whole time, said the leg removed 3% of the variance and deepened the worst loss (50% against 47% unhedged). The call's headline and its evidence disagreed. Separately, the first draft of the crash-cover test priced far VIX calls off the future's own realized volatility: in a calm year that made them nearly free, and the March 2020 payoff came out at 500 times the premium.", cost: "No published figure changes: the record never included the bond leg. A reader of the call was told to hold a hedge the record did not test and the evidence did not support. The mispriced draft was caught before anything was published.", fix: "The call's only hedge is the Nasdaq-100 short. The bond reading is still logged with every entry (marked as not in the call) and sits third in a hedge order under Book risk, with its test beside it. Crash cover is second: a fixed premium budget on two-to-four-month VIX calls or Nasdaq-100 puts, priced at an assumed volatility shown at three values, published every day, and kept out of the sized call until it is tested on traded option prices." },
     { d: "2026-12-12", v: "v0.55", what: "Three places reported old figures in the voice of current ones. A copy of the page that cannot load the day's files (a preview, a saved page) shows the snapshot built into it, and said \"prices through Nov 5\" and named its call exactly as the published site names today's. Five library desks (Labs, Machine learning, the RL panel, Portfolio, Geometry) drew data ending in August and September while the daily run wrote a newer file for each one every day; nothing read those files. And the results table at the top of the README was typed by hand on Nov 20 from the Nov 19 run, one run before v0.48's accounting restated the index-short record, so it gave that version +17.2% a year and a Sharpe ratio of 0.93 where the published record has said about +15.5% and 0.88 since Nov 21.", cost: "No call or ledger entry was affected. A reader of the preview saw a call five weeks old with nothing to say so. A reader of the README saw the index-short version overstated by about 1.5 points a year for three weeks. Five desks were three months behind files that already existed.", fix: "A page on its built-in snapshot says so across the top, and so does a page whose newest prices are more than three business days old, on every view of both sites. The five desks read their daily files, and check each against the shape the desk expects before using it. The README table is written from the day's files by the same step that writes the memo, and a test fails if it drifts. Four more desks (Technicals, Statements, Bonds, Reality check) have files whose format no longer matches what the desk reads; they keep their dated snapshot label until the desks are reworked." },
     { d: "2026-12-11", v: "v0.54", what: "The fix for the last failure stopped the call. v0.52 made the run wait until the price mirror had published a whole session, and assumed GitHub would start the job again a few hours later if it had not. GitHub started it once in a day and a half, on Dec 11 before the mirror's rebuild, and the gate skipped that start. Separately, the site did not update: the workflow that publishes it uploaded the pages and deployed them seconds apart, and the deploy sometimes asked for the upload before GitHub had indexed it. It had failed that way in 15 of its first 65 runs, the v0.52 push among them, and nothing here counted it.", cost: "No call on the Dec 10 close; entry 22, sized on part of the Dec 9 session, stayed the newest call. The public site kept serving the files of the run before v0.52 for two days.", fix: "The call is sized on the newest closed session by the clock, whenever the run starts. Rows the mirror wrote before their session closed are dropped; closed sessions it does not hold yet are appended from a direct pull that must match the mirror on its last sessions; a pull one session short is sized on with a warning and two short stops it. The gate runs the job whenever the newest closed session has no call. The site is built and deployed in two jobs and the deploy is tried twice (tests/test_v54.py)." },
     { d: "2026-12-10", v: "v0.52", what: "A call was sized on part of a session, and two days earlier the call stopped for a reason the engine could not see. The prices come from a mirror that a third party rebuilds once a day, at a time that moves. On Dec 8 it was rebuilt sixteen minutes after New York opened, so its newest row was a quarter of an hour of trading labelled as that day's close, and the run that evening wrote no call. On Dec 9 it was rebuilt at 12:10 pm in New York. The run that started at 8:48 pm asked a second source to confirm that row, got no answer, and sized on it: ledger entry 22 says the Dec 9 close and is less than three hours of that session. Nothing in the engine dropped a row for a session still trading, and nothing knew when the mirror's files were written. The reason for the first stop was in GitHub's log and nowhere in the repository.", cost: "No call on the closes of Dec 7 and Dec 8. Entry 22 governs from Dec 11 until the next call takes over. Its size (44.8% of full size) is within a rounding of the call before it, but it turns the bond hedge on for the first time in the live record, on a partial day. The live record's mark for Dec 9 and the walk-forward's last day were computed on the same row; the next run recomputes both. Entries 1 to 21 were checked against the times the mirror was written: each was sized on a whole session.", fix: "Rows dated after the last completed session are dropped before anything reads them. The newest row left must have been written after its session closed (the mirror's commit time; volume when that cannot be read), or the run waits. Entry 22 stays in the ledger and is flagged on the Track record beside what the whole session gives. The job starts four times a day and a gate runs it only when the mirror has published a session with no call on it. A failed command leaves its last line in run_log.json, in status.json and in the alert (tests/test_v52.py)." },
@@ -24660,8 +24753,8 @@ Quotes: ${JSON.stringify(cands)}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 89;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1230;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 90;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1246;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -25815,7 +25908,7 @@ Quotes: ${JSON.stringify(cands)}`;
   // a link into a hidden part opens the library there. BRIEF_KEEP lists sections by aria-labelledby; BRIEF_HIDE
   // lists anything else on the desk that the short page drops.
   const BRIEF_KEEP = {
-    book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],
+    book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-order-t", "bk-hurt-t"],
     track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-cad-t", "tr-surv-t"],
     explained: ["hw-call-title", "hw-words-title", "hw-not-title"],
     desk: [],
@@ -25920,7 +26013,7 @@ Quotes: ${JSON.stringify(cands)}`;
     field: () => guard("Field compare", renderFieldCompare, $("#fd-ev")),
     ooda: () => { guard("Decision loop", renderOODA, $("#oo-strip")); guard("Decision record", wireOODA); guard("Correlation gauge", renderGauge, $("#gauge")); },
     positions: () => guard("Positions", renderPositions, $("#ps-grid")),
-    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) { guard("Holdings", renderBriefHoldings, $("#bk-tiles")); guard("Stress", renderBriefStress, $("#bk-tiles")); } },
+    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) { guard("Holdings", renderBriefHoldings, $("#bk-tiles")); guard("Stress", renderBriefStress, $("#bk-tiles")); } guard("Hedge order", renderHedgeOrder, $("#bk-tiles")); },
     credit: () => guard("Private credit", renderCredit, $("#pc-tiles")),
     reading: () => guard("Reading room", renderReading, $("#rr-list")),
     home: () => guard("Home", renderHome, $("#hm-perf")),
@@ -26213,7 +26306,7 @@ Quotes: ${JSON.stringify(cands)}`;
       const was = T.asof, keptPol = Object.keys(T.pit.policies).filter((k) => !tk.pit.policies[k]);
       const pit = Object.assign({}, tk.pit, { policies: Object.assign({}, tk.pit.policies), curve: Object.assign({}, tk.pit.curve) });
       keptPol.forEach((k) => { pit.policies[k] = T.pit.policies[k]; if (T.pit.curve && T.pit.curve[k] && !pit.curve[k]) pit.curve[k] = T.pit.curve[k]; });
-      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation", "cadence", "daily_rule"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
+      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation", "cadence", "daily_rule", "cover"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
       T.policy_name = Object.assign({}, T.policy_name, tk.policy_name);
       T.pit = pit; T.asof = tk.asof;
       T.kept = { asof: was, policies: keptPol, blocks: ["universe", "deeprl", "deeprl_book", "vix", "alternatives", "restated", "regime_walk"].filter((k) => T[k] != null) };

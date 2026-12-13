@@ -4,7 +4,7 @@
 
 ## Recommendation
 
-Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hold all of it and short Nasdaq-100 futures worth **100% of NAV**. Bond hedge on: long 20-year Treasuries worth 39% of the stock position, for as long as bonds move opposite to stocks.
+Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hold all of it and short Nasdaq-100 futures worth **100% of NAV**. The index short is the call's only hedge.
 
 The size is set by the limit on the loss in a bad year. Fully invested, the book would lose about 51% in a one-in-twenty year, against a limit of 25%. Volatility (34% against 20%) and the loss in a bad month (22% against 12%) are over their limits as well.
 
@@ -114,10 +114,17 @@ Daily sizing changed the return by âˆ’0.4 pts a year after costs (95% interval â
 - **The stocks were chosen with hindsight.** The list of sixteen candidates was written in 2026, so companies that failed never appear. Read the record as evidence about the rule, not about the stocks.
 - **The index short is a bet on stock selection.** It removes the market's part of a loss and keeps the part specific to these nine.
 
+## Hedges, in order
+
+1. **The Nasdaq-100 short is the hedge in the call.** On the book's own days a short at the book's beta cut its volatility from 30% to 9% and held the worst loss to 24% (47% unhedged). It gave up the index's return, 21% a year, and it leaves the part of a loss that is specific to these nine stocks.
+2. **Crash cover is insurance, and is not in the call.** A fixed share of NAV a year on VIX calls or Nasdaq-100 puts. Its test is written by the daily run and is not in the day's files yet.
+3. **Treasuries are a tested method that left the call.** Held only when their correlation says they hedge, long 20-year Treasuries barely moved the book's volatility (29.5% against 29.9%); the worst loss was 50% against 47% unhedged. The bond leg was named in each call but never counted in the record. Today's reading: on.
+
 ## What would change the call
 
 - **Size up** when the book's measured risk falls back inside its limits.
-- **The bond hedge comes off** when bonds stop moving opposite to stocks (the 63-day correlation the call reads).
+- **Crash cover enters the call** if a test on traded option prices confirms what the model shows.
+- **Treasuries return** if the bond leg starts removing risk on the book's own days.
 - **The rule itself is reworked** if a limit is breached in more than one in twenty one-year windows, or if the comparison with the constant-exposure benchmark turns distinguishably negative.
 - **The volatility limit passes that test at the cadence the call is made.** Sized every day, realized volatility stayed inside 20% in every one-year window, at worst 19.0%. The monthly record is outside the line (11% of windows, 21.4%) because it holds a size for a month while volatility rises.
 

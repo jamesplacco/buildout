@@ -196,7 +196,7 @@ def tearsheet_pdf(T: dict, out: Path, generated: str | None = None) -> bytes:
         pdf.savefig(fig); plt.close(fig)
         # ------------------------------------------------------------------ page 2
         fig = plt.figure(figsize=(8.5, 11))
-        fig.text(L, 0.955, "Drawdowns, months and the bond hedge", fontsize=14, weight="bold", color=ink)
+        fig.text(L, 0.955, "Drawdowns, months, and stocks against bonds", fontsize=14, weight="bold", color=ink)
         fig.text(L, 0.940, f"Walk-forward, net of costs, {_nice(call['from'])} to {_nice(call['to'])}.", fontsize=7.6, color=muted)
         fig.lines.append(plt.Line2D([L, R_], [0.929, 0.929], color=ink, lw=1.0, transform=fig.transFigure))
         ax = fig.add_axes([L + 0.035, 0.778, R_ - L - 0.035, 0.118])
@@ -248,7 +248,7 @@ def tearsheet_pdf(T: dict, out: Path, generated: str | None = None) -> bytes:
             t[r, 13].set_text_props(weight="bold")
         note = f"{years[0]} starts in {_nice(first_key)}." + (f" * {_nice(last_key)} is a part month, through {_nice(call['to'])}." if part else "")
         fig.text(L, 0.462, note, fontsize=6.2, color=muted)
-        # stocks against bonds by regime: why the bond hedge is off
+        # stocks against bonds by regime: why the bond leg is not in the call
         Rg = (T.get("regimes") or {}).get("rows", [])
         if Rg:
             fig.text(L, 0.425, "When bonds hedge: stocks against 10-year Treasuries by regime", fontsize=8.6, weight="bold", color=ink)
@@ -259,7 +259,7 @@ def tearsheet_pdf(T: dict, out: Path, generated: str | None = None) -> bytes:
                           colWidths=[0.34, 0.10, 0.14, 0.14, 0.14, 0.14])
             style(t, header_h=1.7); t.set_fontsize(6.9); t.scale(1, 1.36)
             para(fig, L, 0.118, "Inflation direction from CPI against a year earlier. Best weight is the minimum-variance bond weight, floored at zero. Selloffs are months when stocks fell more than 5%. "
-                 "The call turns the bond hedge on only when the book's own stock-bond correlation reads hedging.",
+                 "The call carries no bond leg: its hedge is the Nasdaq-100 short, and the bond reading is logged beside it.",
                  width=168, size=6.2, color=muted, lead=0.0108)
         footer(fig, 2)
         pdf.savefig(fig); plt.close(fig)

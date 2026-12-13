@@ -94,7 +94,7 @@
   // a link into a hidden part opens the library there. BRIEF_KEEP lists sections by aria-labelledby; BRIEF_HIDE
   // lists anything else on the desk that the short page drops.
   const BRIEF_KEEP = {
-    book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-hurt-t"],
+    book: ["bk-hold-t", "bk-size-t", "bk-front-t", "bk-order-t", "bk-hurt-t"],
     track: ["tr-three-t", "tr-wf-t", "tr-val-t", "tr-cal-t", "tr-cad-t", "tr-surv-t"],
     explained: ["hw-call-title", "hw-words-title", "hw-not-title"],
     desk: [],
@@ -199,7 +199,7 @@
     field: () => guard("Field compare", renderFieldCompare, $("#fd-ev")),
     ooda: () => { guard("Decision loop", renderOODA, $("#oo-strip")); guard("Decision record", wireOODA); guard("Correlation gauge", renderGauge, $("#gauge")); },
     positions: () => guard("Positions", renderPositions, $("#ps-grid")),
-    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) { guard("Holdings", renderBriefHoldings, $("#bk-tiles")); guard("Stress", renderBriefStress, $("#bk-tiles")); } },
+    book: () => { guard("Book risk", renderBookRisk, $("#bk-tiles")); if (CORE) { guard("Holdings", renderBriefHoldings, $("#bk-tiles")); guard("Stress", renderBriefStress, $("#bk-tiles")); } guard("Hedge order", renderHedgeOrder, $("#bk-tiles")); },
     credit: () => guard("Private credit", renderCredit, $("#pc-tiles")),
     reading: () => guard("Reading room", renderReading, $("#rr-list")),
     home: () => guard("Home", renderHome, $("#hm-perf")),
@@ -492,7 +492,7 @@
       const was = T.asof, keptPol = Object.keys(T.pit.policies).filter((k) => !tk.pit.policies[k]);
       const pit = Object.assign({}, tk.pit, { policies: Object.assign({}, tk.pit.policies), curve: Object.assign({}, tk.pit.curve) });
       keptPol.forEach((k) => { pit.policies[k] = T.pit.policies[k]; if (T.pit.curve && T.pit.curve[k] && !pit.curve[k]) pit.curve[k] = T.pit.curve[k]; });
-      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation", "cadence", "daily_rule"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
+      ["hindsight", "backtest", "survivorship", "weeks", "sizing_path", "live_rule", "members", "regimes", "book_hedges", "cost", "evaluation", "cadence", "daily_rule", "cover"].forEach((k) => { if (tk[k] != null) T[k] = tk[k]; });      // v0.51: evaluation
       T.policy_name = Object.assign({}, T.policy_name, tk.policy_name);
       T.pit = pit; T.asof = tk.asof;
       T.kept = { asof: was, policies: keptPol, blocks: ["universe", "deeprl", "deeprl_book", "vix", "alternatives", "restated", "regime_walk"].filter((k) => T[k] != null) };

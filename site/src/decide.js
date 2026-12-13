@@ -492,7 +492,7 @@
         ? (() => { const BC = typeof bookCall === "function" ? bookCall(DX19.now) : null;
             // v0.47: the Do cell is the logged call and nothing else (size, the short alternative, the bond hedge). The
             // put, credit and inflation rules are research readings, lower on the desk and labeled as not logged.
-            const lc = BC && BC.decision && BC.decision.call, bondTxt = lc ? (lc.bond_hedge && lc.bond_hedge !== "off" ? "Bond hedge on." : "No bond hedge.") : (dur.level === 2 ? "No bond hedge." : "Bond hedge on.");
+            const bondTxt = "The index short is the only hedge in the call.";      // v0.56: the bond reading sits in the hedge order, not in the call
             return BC ? cell("Do", BC.menu ? `Cut to ${xx(BC.menu.lo.gross)}, or keep ${xx(BC.menu.hi.gross)} and short ${pct0(BC.menu.hi.short)} of NAV in Nasdaq-100 futures. ${bondTxt}` : `Run the book at ${xx(BC.size)}. ${bondTxt}`, `${BC.menu ? `Every mix between meets the limits${fin(BC.menu.hi.vol) ? ` at about ${pctPlain(BC.menu.hi.vol, 0)} volatility` : ""}; the menu is on the Book risk desk. ` : BC.keep != null ? `Or keep every name and short ${pct0(BC.keep)} of NAV in Nasdaq-100 futures. ` : ""}${BC.decision ? `Logged as decision ${BC.decision.id}.` : "Not yet in the ledger."}`, "#book", "Book risk")
               : cell("Do", `Hold ${xx(DX19.now.exposure)} equity. ${dur.level === 2 ? "No bond hedge." : "Bond hedge on."}`, `The engine's gated call governs; the volatility rule's ${xx(g.vol)} is a cross-check. ${tail.act}; ${lower(cr.act)}.`, "#decide", "The seven decisions"); })()
         : cell("Do", `${g.act}. ${dur.level === 2 ? "No bond hedge." : "Bond hedge on."}`, `${tail.act}; ${lower(cr.act)}.`, "#decide", "The seven decisions")),
