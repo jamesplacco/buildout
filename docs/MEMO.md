@@ -1,14 +1,14 @@
 # Buildout: investment memo
 
-*Prices through Dec 11, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
+*Prices through Dec 14, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
 
 ## Recommendation
 
 Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hold all of it and short Nasdaq-100 futures worth **100% of NAV**. The index short is the call's only hedge.
 
-The size is set by the limit on the loss in a bad year. Fully invested, the book would lose about 51% in a one-in-twenty year, against a limit of 25%. Volatility (34% against 20%) and the loss in a bad month (22% against 12%) are over their limits as well.
+The size is set by the limit on the loss in a bad year. Fully invested, the book would lose about 50% in a one-in-twenty year, against a limit of 25%. Volatility (34% against 20%) and the loss in a bad month (22% against 12%) are over their limits as well.
 
-Ledger entry 24, made on the Dec 11, 2026 close, in force from Dec 15, 2026.
+Ledger entry 25, made on the Dec 14, 2026 close, in force from Dec 16, 2026.
 
 ## What this is
 
@@ -23,12 +23,12 @@ Ledger entry 24, made on the Dec 11, 2026 close, in force from Dec 15, 2026.
 | Nvidia (NVDA) | 14% | 21% | 1.73 |
 | Amazon (AMZN) | 14% | 11% | 0.87 |
 | Alphabet (GOOGL) | 14% | 10% | 0.81 |
-| Microsoft (MSFT) | 14% | 8% | 0.66 |
-| Meta (META) | 12% | 10% | 0.91 |
-| Tesla (TSLA) | 10% | 13% | 1.53 |
-| SpaceX (SPCX) | 8% | 11% | 1.45 |
-| Broadcom (AVGO) | 8% | 9% | 1.42 |
-| Oracle (ORCL) | 6% | 8% | 1.52 |
+| Microsoft (MSFT) | 14% | 8% | 0.67 |
+| Meta (META) | 12% | 10% | 0.92 |
+| Tesla (TSLA) | 10% | 13% | 1.52 |
+| SpaceX (SPCX) | 8% | 11% | 1.44 |
+| Broadcom (AVGO) | 8% | 9% | 1.41 |
+| Oracle (ORCL) | 6% | 8% | 1.51 |
 
 Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, and the nine behave like 1.3 independent positions. Measured on daily prices from Jan 4, 2017.
 
@@ -42,22 +42,22 @@ Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, 
 
 | Measure | Limit | Fully invested today | Share it allows |
 |---|---:|---:|---:|
-| Loss in a bad year (one-in-twenty, peak to trough) | 25% | 51% | 45% |
-| Volatility (a year) | 20% | 34% | 58% |
+| Loss in a bad year (one-in-twenty, peak to trough) | 25% | 50% | 45% |
+| Volatility (a year) | 20% | 34% | 59% |
 | Loss in a bad month (average of the worst 5%) | 12% | 22% | 54% |
 
-The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.37%).
+The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.39%).
 
 ## Evidence
 
-A simulation, not an account: Feb 1, 2018 to Dec 11, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
+A simulation, not an account: Feb 1, 2018 to Dec 14, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
 
 |  | Return a year | Volatility | Sharpe ratio | Worst loss | 2022 |
 |---|---:|---:|---:|---:|---:|
-| The rule | +14.9% | 16% | 0.77 | 23% | −21% |
+| The rule | +14.8% | 16% | 0.76 | 23% | −21% |
 | The rule with the index short | +15.8% | 14% | 0.90 | 24% | −21% |
-| Held in full | +29.3% | 33% | 0.86 | 52% | −48% |
-| Nasdaq-100 | +17.0% | 24% | 0.65 | 35% | −33% |
+| Held in full | +29.0% | 33% | 0.86 | 52% | −48% |
+| Nasdaq-100 | +16.8% | 24% | 0.65 | 35% | −33% |
 
 ### What the rule adds
 
@@ -65,12 +65,12 @@ Most of the gap to holding in full is that the rule held less. The fair benchmar
 
 |  | Return a year | Sharpe ratio | Worst loss |
 |---|---:|---:|---:|
-| The rule | +14.9% | 0.77 | 23% |
-| A constant 49% of the book | +16.7% | 0.86 | 28% |
+| The rule | +14.8% | 0.76 | 23% |
+| A constant 49% of the book | +16.6% | 0.86 | 28% |
 | Difference | −1.8 pts | −0.09 | −4.5 pts |
-| 95% interval | −4.6 pts to +0.8 pts | −0.23 to +0.05 | one history |
+| 95% interval | −4.6 pts to +1.1 pts | −0.23 to +0.07 | one history |
 
-The Sharpe difference is not distinguishable from zero. The timing gave up 1.8 points of return a year. The worst loss was 4.5 points shallower in this history, but when the same days are resampled in a different order the two come out about the same (median difference +1.6 pts), so that advantage depends on how the sell-offs unfolded. **The rule is risk control, not a source of return.**
+The Sharpe difference is not distinguishable from zero. The timing gave up 1.8 points of return a year. The worst loss was 4.5 points shallower in this history, but when the same days are resampled in a different order the two come out about the same (median difference +1.5 pts), so that advantage depends on how the sell-offs unfolded. **The rule is risk control, not a source of return.**
 
 ### Did the limits hold
 
@@ -90,21 +90,21 @@ The record above sets the size once a month and holds it; the live call sets it 
 
 | Sized | Volatility, worst year | Windows over 20% | Bad month (worst 5%) | Worst fall in a year | Return a year | Sharpe | Trading a year |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Once a month (the record) | 21.4% | 11% | 8.3% | 23.2% | +14.9% | 0.77 | 2.3x NAV |
-| Every day (the live call) | 19.0% | none | 8.1% | 23.7% | +14.5% | 0.77 | 2.1x NAV |
+| Once a month (the record) | 21.4% | 11% | 8.3% | 23.2% | +14.8% | 0.76 | 2.3x NAV |
+| Every day (the live call) | 19.0% | none | 8.1% | 23.7% | +14.4% | 0.77 | 2.1x NAV |
 
-Daily sizing changed the return by −0.4 pts a year after costs (95% interval −1.5 pts to +0.5 pts) and the Sharpe ratio by +0.01 (−0.06 to +0.08), not distinguishable from zero. The headline record stays the monthly one for now; they are the same rule.
+Daily sizing changed the return by −0.4 pts a year after costs (95% interval −1.4 pts to +0.5 pts) and the Sharpe ratio by +0.01 (−0.06 to +0.08), not distinguishable from zero. The headline record stays the monthly one for now; they are the same rule.
 
-**Live record.** 24 calls logged since Nov 4, 2026; −4.5% over 27 trading days. Too short to judge, and the only part of the record that cannot be flattered.
+**Live record.** 25 calls logged since Nov 4, 2026; −4.8% over 28 trading days. Too short to judge, and the only part of the record that cannot be flattered.
 
-**Reliability.** A call was logged on 23 of the 28 closes since Nov 3, 2026; none on Nov 30, Dec 1, Dec 2, Dec 7, Dec 8. On a missed close the call before it stayed in force; the cause of each is in the failure log.
+**Reliability.** A call was logged on 24 of the 29 closes since Nov 3, 2026; none on Nov 30, Dec 1, Dec 2, Dec 7, Dec 8. On a missed close the call before it stayed in force; the cause of each is in the failure log.
 
 ## What would hurt
 
 | Stated scenario | Nasdaq-100 | Book, fully invested | At the call's size (45%) | Fully invested, with the index short |
 |---|---:|---:|---:|---:|
 | AI capex digestion (growth scare) | −15% | −30% | −13% | −16% |
-| AI financing / term-premium shock | −10% | −20% | −9% | −10% |
+| AI financing / term-premium shock | −10% | −20% | −9% | −11% |
 | Inflation + hikes (2022 replay) | −20% | −30% | −14% | −11% |
 | AI melt-up, yields up | +10% | +25% | +11% | +15% |
 | Soft landing, cuts | +8% | +13% | +6% | +5% |
@@ -117,7 +117,7 @@ Daily sizing changed the return by −0.4 pts a year after costs (95% interval �
 ## Hedges, in order
 
 1. **The Nasdaq-100 short is the hedge in the call.** On the book's own days a short at the book's beta cut its volatility from 30% to 9% and held the worst loss to 24% (47% unhedged). It gave up the index's return, 21% a year, and it leaves the part of a loss that is specific to these nine stocks.
-2. **Crash cover is insurance, and is not in the call.** A fixed share of NAV a year on VIX calls or Nasdaq-100 puts. Its test is written by the daily run and is not in the day's files yet.
+2. **Crash cover is insurance, and is not in the call.** A fixed 1% of NAV a year on VIX calls or Nasdaq-100 puts held two to four months from expiry. In the model a typical year costs 0.8% of NAV. In the 2020 crash the calls were worth +3.4% of NAV at the low and the puts +1.5%; in 2022 they returned −0.6% and +0.0%. It covers a fast crash and little else. The option prices are modelled, so it stays out of the sized call until it is tested on traded prices.
 3. **Treasuries are a tested method that left the call.** Held only when their correlation says they hedge, long 20-year Treasuries barely moved the book's volatility (29.5% against 29.9%); the worst loss was 50% against 47% unhedged. The bond leg was named in each call but never counted in the record. Today's reading: on.
 
 ## What would change the call

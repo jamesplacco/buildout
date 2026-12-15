@@ -17,8 +17,8 @@
   "y30": 0.0485,
   "rf": 0.042,
   "borrow_spread": 0.01,
-  "vix": 26.23,
-  "index_vol": 34.14,
+  "vix": 23.25,
+  "index_vol": 31.02,
   "skew_pts": 3.0,
   "horizon": 0.25,
   "max_loss": 0.15,
@@ -259,26 +259,26 @@
  "alternatives": {
   "keep": {
    "port": [
-    0.447309,
+    0.460876,
     0.0,
     0.0,
     0.0
    ],
    "rets": [
-    0.045614,
-    0.055231,
-    0.112263,
-    -0.062188,
-    -0.109602,
-    -0.098196,
-    -0.143151
+    0.046679,
+    0.056588,
+    0.115349,
+    -0.064392,
+    -0.113245,
+    -0.101493,
+    -0.147811
    ],
-   "elog": -0.003063,
-   "ce": -0.003059,
-   "worst": -0.143151,
-   "mean": 0.000153,
+   "elog": -0.00358,
+   "ce": -0.003574,
+   "worst": -0.147811,
+   "mean": -0.000161,
    "feasible": true,
-   "max_regret": 0.148601
+   "max_regret": 0.153261
   },
   "reduce": {
    "port": [
@@ -347,7 +347,7 @@
    "worst": 0.00545,
    "mean": 0.011219,
    "feasible": true,
-   "max_regret": 0.103425
+   "max_regret": 0.105899
   },
   "minimax_regret": "optimal"
  },
@@ -382,7 +382,7 @@
   ]
  },
  "value_of_info": {
-  "evpi_bp": 397.961953,
+  "evpi_bp": 414.128736,
   "signals": [
    {
     "id": "vix",
@@ -408,7 +408,7 @@
     "id": "hy",
     "name": "High-yield spread at or above 4.5%",
     "p_on": 0.326074,
-    "evsi_bp": 34.192459,
+    "evsi_bp": 27.431255,
     "observed": false,
     "flip_changes_choice": true,
     "choice_if_on": [
@@ -428,7 +428,7 @@
     "id": "curve",
     "name": "2s10s curve inverted",
     "p_on": 0.306291,
-    "evsi_bp": 6.031048,
+    "evsi_bp": 10.527479,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
@@ -448,7 +448,7 @@
     "id": "oil",
     "name": "Brent at or above 1.3x its 5-year average",
     "p_on": 0.20721,
-    "evsi_bp": 5.062638,
+    "evsi_bp": 8.163229,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
@@ -508,13 +508,13 @@
     "id": "corr",
     "name": "Stocks and bonds moving together (correlation above 0)",
     "p_on": 0.542235,
-    "evsi_bp": -2.211555,
+    "evsi_bp": -6.232702,
     "observed": false,
-    "flip_changes_choice": false,
+    "flip_changes_choice": true,
     "choice_if_on": [
      0.0,
      0.0,
-     0.0,
+     0.0125,
      0.1
     ],
     "choice_if_off": [
@@ -529,27 +529,27 @@
  "reverse_stress": {
   "low_inflation": {
    "shock": [
-    -0.072896,
-    -0.251508,
-    -0.000693,
-    -0.042964,
-    0.00646
+    -0.07075,
+    -0.244104,
+    -0.000672,
+    -0.041699,
+    0.00627
    ],
-   "sigmas": 2.323313,
-   "p_normal": 0.010081,
-   "port_sd": 0.064563
+   "sigmas": 2.25492,
+   "p_normal": 0.012069,
+   "port_sd": 0.066521
   },
   "inflation": {
    "shock": [
-    -0.066185,
-    -0.259226,
-    0.001391,
-    0.035353,
-    -0.011085
+    -0.065433,
+    -0.25022,
+    0.001209,
+    0.020203,
+    -0.014807
    ],
-   "sigmas": 2.35869,
-   "p_normal": 0.00917,
-   "port_sd": 0.063595
+   "sigmas": 2.282991,
+   "p_normal": 0.011215,
+   "port_sd": 0.065703
   }
  },
  "factor_cov": {
@@ -603,14 +603,14 @@
     ]
    },
    "inflation": {
-    "months": 58,
+    "months": 59,
     "cov": [
      [
-      0.003469,
+      0.003553,
       0.0,
-      -7.292e-05,
-      -0.001853,
-      0.000581
+      -6.563e-05,
+      -0.001097,
+      0.000804
      ],
      [
       0.0,
@@ -620,25 +620,25 @@
       0.0
      ],
      [
-      -7.292e-05,
+      -6.563e-05,
       0.0,
-      1.492e-05,
-      0.000168,
-      -8.249e-05
+      1.491e-05,
+      0.000196,
+      -7.132e-05
      ],
      [
-      -0.001853,
+      -0.001097,
       0.0,
-      0.000168,
-      0.028676,
-      0.000204
+      0.000196,
+      0.031826,
+      0.001371
      ],
      [
-      0.000581,
+      0.000804,
       0.0,
-      -8.249e-05,
-      0.000204,
-      0.004909
+      -7.132e-05,
+      0.001371,
+      0.0052
      ]
     ]
    }

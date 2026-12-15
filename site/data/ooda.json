@@ -1,48 +1,48 @@
 {
  "schema": 1,
- "as_of": "2026-12-12",
+ "as_of": "2026-12-15",
  "observe": {
   "readings": {
-   "oil": 1.882143,
-   "cpi": 0.534724,
-   "y10": 1.269805,
-   "eq": 0.156676,
-   "vix": -0.035027,
-   "gold": -0.121784
+   "oil": 0.185377,
+   "cpi": -0.448551,
+   "y10": 0.71832,
+   "eq": -0.919568,
+   "vix": 1.684531,
+   "gold": -2.338154
   },
   "moved": [
    {
-    "node": "oil",
-    "z": 1.882143
+    "node": "gold",
+    "z": -2.338154
    },
    {
-    "node": "y10",
-    "z": 1.269805
-   },
-   {
-    "node": "cpi",
-    "z": 0.534724
+    "node": "vix",
+    "z": 1.684531
    },
    {
     "node": "eq",
-    "z": 0.156676
+    "z": -0.919568
+   },
+   {
+    "node": "y10",
+    "z": 0.71832
    }
   ],
   "surprise": {
-   "p": 0.340264,
-   "maha2": 6.79457,
+   "p": 0.001371,
+   "maha2": 21.701224,
    "worst_predicted": [
     {
-     "node": "y10",
-     "z": 1.656479
+     "node": "gold",
+     "z": -3.861136
     },
     {
-     "node": "oil",
-     "z": 1.533451
+     "node": "vix",
+     "z": 1.652327
     },
     {
-     "node": "cpi",
-     "z": -1.130118
+     "node": "eq",
+     "z": 1.128604
     }
    ]
   },
@@ -55,75 +55,75 @@
     1.0
    ],
    "p": [
-    0.350676,
-    0.268961,
-    0.186773,
-    0.120237,
-    0.073352
+    0.039853,
+    0.074208,
+    0.139027,
+    0.260677,
+    0.486236
    ],
-   "mean_blend": 0.324157
+   "mean_blend": 0.769809
   },
   "inputs": {
    "brain": "brain.json",
    "fundamentals": "TTM through each company's latest report, collected Oct 21, 2026",
    "prices": "Oct 26, 2026 close (StockTitan rankings, data through Oct 26)",
-   "report": "2026-12-11"
+   "report": "2026-12-14"
   }
  },
  "orient": {
   "explanations": [
    {
-    "cause": "oil",
-    "p": 0.61377,
-    "size": 1.216608
+    "cause": "fed",
+    "p": 0.986913,
+    "size": 2.352289
    },
    {
-    "cause": "hormuz",
-    "p": 0.359262,
-    "size": 1.712103
+    "cause": "pods",
+    "p": 0.008123,
+    "size": 1.866084
    },
    {
-    "cause": "fiscal",
-    "p": 0.003967,
-    "size": 0.737259
+    "cause": "aidemand",
+    "p": 0.001184,
+    "size": -1.471228
    },
    {
-    "cause": "capex",
-    "p": 0.003498,
-    "size": 0.516793
+    "cause": "pcredit",
+    "p": 0.000866,
+    "size": 1.33926
    }
   ],
   "joint": [
    {
-    "cause": "oil",
-    "sd": 0.993904
-   },
-   {
-    "cause": "pods",
-    "sd": -0.645876
-   },
-   {
-    "cause": "hormuz",
-    "sd": 0.633899
+    "cause": "fed",
+    "sd": 2.021793
    },
    {
     "cause": "fiscal",
-    "sd": 0.446414
+    "sd": 0.562558
+   },
+   {
+    "cause": "pods",
+    "sd": 0.411659
+   },
+   {
+    "cause": "aidemand",
+    "sd": -0.185534
    }
   ],
-  "explained": 0.795431,
-  "book_implied": -0.002369,
+  "explained": 0.56948,
+  "book_implied": -0.79269,
   "book_sd": 0.253891,
   "key_link": {
    "name": "10-year yield to stocks",
    "regimes": {
     "low_inflation": {
      "n": 383,
-     "ols": 0.113035,
-     "se": 0.053345,
-     "t": 2.118929,
-     "hac_t": 1.370778,
-     "huber": 0.053459,
+     "ols": 0.112837,
+     "se": 0.053251,
+     "t": 2.118955,
+     "hac_t": 1.370801,
+     "huber": 0.053358,
      "downweighted": 85,
      "months_to_flip": 7,
      "flip_share": 0.018277,
@@ -139,28 +139,28 @@
      "most_influential": [
       {
        "month": "2008-10",
-       "delta": 0.030849
+       "delta": 0.030794
       },
       {
        "month": "2011-08",
-       "delta": -0.025516
+       "delta": -0.025471
       },
       {
        "month": "2020-03",
-       "delta": -0.020361
+       "delta": -0.020325
       }
      ]
     },
     "inflation": {
-     "n": 58,
-     "ols": -0.221459,
-     "se": 0.123525,
-     "t": -1.792819,
-     "hac_t": -1.455899,
-     "huber": -0.226677,
-     "downweighted": 12,
+     "n": 59,
+     "ols": -0.213123,
+     "se": 0.127329,
+     "t": -1.673791,
+     "hac_t": -1.414796,
+     "huber": -0.225138,
+     "downweighted": 14,
      "months_to_flip": 3,
-     "flip_share": 0.051724,
+     "flip_share": 0.050847,
      "flip_months": [
       "2022-09",
       "2023-10",
@@ -169,38 +169,38 @@
      "most_influential": [
       {
        "month": "2022-09",
-       "delta": 0.117345
+       "delta": 0.110087
+      },
+      {
+       "month": "2025-03",
+       "delta": -0.039996
       },
       {
        "month": "2023-10",
-       "delta": 0.042335
-      },
-      {
-       "month": "2024-08",
-       "delta": -0.042084
+       "delta": 0.039725
       }
      ]
     }
    }
   },
   "crisis_behaviour": {
-   "regime": "low_inflation",
+   "regime": "inflation",
    "in_stocks_worst_months": {
-    "oil": -0.310031,
-    "cpi": -0.252769,
-    "y10": -0.652095,
-    "vix": 1.495941,
-    "gold": 0.31721
+    "oil": -0.543717,
+    "cpi": 0.716683,
+    "y10": 0.556467,
+    "vix": 1.358667,
+    "gold": -0.455417
    }
   },
   "positions": {
    "NVDA": {
     "verdict": {
      "code": "extreme",
-     "text": "The price needs about 22% a year of revenue growth for ten years (19% real). Only 0.4% of companies this size ever did that."
+     "text": "The price needs about 22% a year of revenue growth for ten years (19% real). Only 0.5% of companies this size ever did that."
     },
-    "implied_growth": 0.21674,
-    "p_achieve": 0.004471,
+    "implied_growth": 0.215794,
+    "p_achieve": 0.004641,
     "quality": "low",
     "flags": [
      {
@@ -217,32 +217,32 @@
     "why": [
      {
       "driver": "base_rate",
-      "points": 17.98023,
-      "text": "Outside view: only 0.4% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade."
+      "points": 17.885653,
+      "text": "Outside view: only 0.5% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 4.968262,
+      "points": 4.964541,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (27% instead of 41%), the growth required rises 5.0 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      }
     ],
     "pe": 23.071211,
     "ev_sales": 14.344394,
     "owner_fcf_yield": 0.027021,
-    "price_to_p90_value": 2.099191
+    "price_to_p90_value": 2.087444
    },
    "MSFT": {
     "verdict": {
      "code": "within",
      "text": "The price implies about 12% a year (10% real), inside the range companies this size have achieved (5% did at least that)."
     },
-    "implied_growth": 0.122461,
-    "p_achieve": 0.050556,
+    "implied_growth": 0.12125,
+    "p_achieve": 0.054709,
     "quality": "mixed",
     "flags": [
      {
@@ -254,32 +254,32 @@
     "why": [
      {
       "driver": "depreciation",
-      "points": 11.003339,
+      "points": 10.990424,
       "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 11.0 points higher. The price may be capitalizing earnings the build will absorb."
      },
      {
       "driver": "base_rate",
-      "points": 8.552365,
-      "text": "Outside view: only 5.1% of companies with sales above $50 billion grew at least 10% a year in real terms for a decade."
+      "points": 8.431196,
+      "text": "Outside view: only 5.5% of companies with sales above $50 billion grew at least 10% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 4.819571,
+      "points": 4.813747,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (26% instead of 39%), the growth required rises 4.8 points."
      }
     ],
     "pe": 27.693839,
     "ev_sales": 11.282131,
     "owner_fcf_yield": 0.012,
-    "price_to_p90_value": 1.121313
+    "price_to_p90_value": 1.110719
    },
    "GOOGL": {
     "verdict": {
      "code": "exuberant",
      "text": "The price needs about 16% a year for ten years (13% real), achieved by about 2.2% of companies this size."
     },
-    "implied_growth": 0.158703,
-    "p_achieve": 0.021702,
+    "implied_growth": 0.157531,
+    "p_achieve": 0.022403,
     "quality": "low",
     "flags": [
      {
@@ -301,32 +301,32 @@
     "why": [
      {
       "driver": "depreciation",
-      "points": 23.959241,
-      "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 24.0 points higher. The price may be capitalizing earnings the build will absorb."
+      "points": 23.929792,
+      "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 23.9 points higher. The price may be capitalizing earnings the build will absorb."
      },
      {
       "driver": "base_rate",
-      "points": 12.176555,
+      "points": 12.059361,
       "text": "Outside view: only 2.2% of companies with sales above $50 billion grew at least 13% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.157029,
+      "points": 5.150654,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (17% instead of 26%), the growth required rises 5.2 points."
      }
     ],
     "pe": 16.419595,
     "ev_sales": 7.965706,
     "owner_fcf_yield": -0.002755,
-    "price_to_p90_value": 1.49554
+    "price_to_p90_value": 1.482289
    },
    "AMZN": {
     "verdict": {
      "code": "extreme",
-     "text": "The price needs about 22% a year of revenue growth for ten years (20% real). Only 0.3% of companies this size ever did that."
+     "text": "The price needs about 22% a year of revenue growth for ten years (20% real). Only 0.4% of companies this size ever did that."
     },
-    "implied_growth": 0.22231,
-    "p_achieve": 0.003472,
+    "implied_growth": 0.221102,
+    "p_achieve": 0.003689,
     "quality": "low",
     "flags": [
      {
@@ -348,27 +348,27 @@
      },
      {
       "driver": "base_rate",
-      "points": 18.537222,
-      "text": "Outside view: only 0.3% of companies with sales above $50 billion grew at least 20% a year in real terms for a decade."
+      "points": 18.416405,
+      "text": "Outside view: only 0.4% of companies with sales above $50 billion grew at least 20% a year in real terms for a decade."
      },
      {
       "driver": "expectations",
-      "points": 6.461005,
+      "points": 6.340188,
       "text": "Expectations: the price needs 22% a year for a decade, faster than the 16% the company grew last year."
      }
     ],
     "pe": 19.958599,
     "ev_sales": 3.445836,
     "owner_fcf_yield": -0.02482,
-    "price_to_p90_value": 2.905737
+    "price_to_p90_value": 2.873132
    },
    "META": {
     "verdict": {
      "code": "exuberant",
-     "text": "The price needs about 15% a year for ten years (13% real), achieved by about 2.7% of companies this size."
+     "text": "The price needs about 15% a year for ten years (12% real), achieved by about 2.7% of companies this size."
     },
-    "implied_growth": 0.150371,
-    "p_achieve": 0.026684,
+    "implied_growth": 0.14931,
+    "p_achieve": 0.027319,
     "quality": "low",
     "flags": [
      {
@@ -395,27 +395,27 @@
      },
      {
       "driver": "base_rate",
-      "points": 11.343306,
-      "text": "Outside view: only 2.7% of companies with sales above $50 billion grew at least 13% a year in real terms for a decade."
+      "points": 11.237183,
+      "text": "Outside view: only 2.7% of companies with sales above $50 billion grew at least 12% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.154556,
-      "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 27%), the growth required rises 5.2 points."
+      "points": 5.148726,
+      "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 27%), the growth required rises 5.1 points."
      }
     ],
     "pe": 21.395633,
     "ev_sales": 6.657422,
     "owner_fcf_yield": -0.001129,
-    "price_to_p90_value": 1.410329
+    "price_to_p90_value": 1.398627
    },
    "AVGO": {
     "verdict": {
      "code": "extreme",
      "text": "The price needs about 31% a year of revenue growth for ten years (29% real). Only 0.2% of companies this size ever did that."
     },
-    "implied_growth": 0.312482,
-    "p_achieve": 0.002118,
+    "implied_growth": 0.311468,
+    "p_achieve": 0.002128,
     "quality": "mixed",
     "flags": [
      {
@@ -427,31 +427,31 @@
     "why": [
      {
       "driver": "base_rate",
-      "points": 27.554371,
+      "points": 27.452972,
       "text": "Outside view: only 0.2% of companies with sales above $50 billion grew at least 29% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.240013,
+      "points": 5.236377,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 26%), the growth required rises 5.2 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      }
     ],
     "pe": 41.029662,
     "ev_sales": 18.017642,
     "owner_fcf_yield": 0.019695,
-    "price_to_p90_value": 4.122269
+    "price_to_p90_value": 4.098893
    },
    "TSLA": {
     "verdict": {
      "code": "extreme",
      "text": "The price needs about 70% a year of revenue growth for ten years (68% real). Fewer than 1 in 1,000 of companies this size ever did that."
     },
-    "implied_growth": 0.70346,
+    "implied_growth": 0.702147,
     "p_achieve": 0.0,
     "quality": "mixed",
     "flags": [
@@ -464,12 +464,12 @@
     "why": [
      {
       "driver": "base_rate",
-      "points": 66.652212,
+      "points": 66.520889,
       "text": "Outside view: fewer than 1 in 1,000 of companies with sales above $50 billion grew at least 68% a year in real terms for a decade."
      },
      {
       "driver": "expectations",
-      "points": 62.045995,
+      "points": 61.914672,
       "text": "Expectations: the price needs 70% a year for a decade, faster than the 8% the company grew last year."
      },
      {
@@ -481,15 +481,15 @@
     "pe": 481.665631,
     "ev_sales": 14.618866,
     "owner_fcf_yield": -0.000643,
-    "price_to_p90_value": 25.830883
+    "price_to_p90_value": 25.759012
    },
    "ORCL": {
     "verdict": {
      "code": "extreme",
      "text": "The price needs about 20% a year of revenue growth for ten years (17% real). Only 0.8% of companies this size ever did that."
     },
-    "implied_growth": 0.198661,
-    "p_achieve": 0.007714,
+    "implied_growth": 0.197558,
+    "p_achieve": 0.007912,
     "quality": "low",
     "flags": [
      {
@@ -526,19 +526,19 @@
      },
      {
       "driver": "base_rate",
-      "points": 16.172355,
+      "points": 16.062016,
       "text": "Outside view: only 0.8% of companies with sales above $50 billion grew at least 17% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 6.213464,
+      "points": 6.204471,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (19% instead of 28%), the growth required rises 6.2 points."
      }
     ],
     "pe": 20.198203,
     "ev_sales": 6.553862,
     "owner_fcf_yield": -0.087751,
-    "price_to_p90_value": 4.22072
+    "price_to_p90_value": 4.118246
    },
    "SPCX": {
     "verdict": {
@@ -576,9 +576,7 @@
    "low_inflation: 9 of 30 directed pairs Granger-predict at 5%: oil>cpi (p=0.000), vix>cpi (p=0.000), eq>cpi (p=0.000), eq>y10 (p=0.000), vix>oil (p=0.001), cpi>gold (p=0.004)",
    "low_inflation: oil correlates +0.08 with stocks normally but +0.50 in stocks' worst months",
    "low_inflation: cpi correlates -0.05 with stocks normally but +0.32 in stocks' worst months",
-   "inflation: oil correlates -0.23 with stocks normally but +0.59 in stocks' worst months",
-   "inflation: cpi correlates -0.19 with stocks normally but +0.44 in stocks' worst months",
-   "inflation: vix correlates -0.69 with stocks normally but -0.22 in stocks' worst months"
+   "inflation: vix correlates -0.71 with stocks normally but -0.22 in stocks' worst months"
   ]
  },
  "decide": {
@@ -621,20 +619,20 @@
    }
   },
   "hedges": {
-   "equity": 0.447309,
+   "equity": 0.460876,
    "on": [],
    "current": {
-    "ce": 0.003225,
-    "worst": -0.143151,
+    "ce": 0.002906,
+    "worst": -0.147811,
     "cost_bp": 0.0,
     "rets": [
-     0.045614,
-     0.055231,
-     0.112263,
-     -0.062188,
-     -0.109602,
-     -0.098196,
-     -0.143151
+     0.046679,
+     0.056588,
+     0.115349,
+     -0.064392,
+     -0.113245,
+     -0.101493,
+     -0.147811
     ]
    },
    "advisor": {
@@ -645,11 +643,11 @@
        "degross",
        "trend"
       ],
-      "ce": 0.008469,
-      "worst": -0.071426,
-      "cost_bp": -35.334026,
+      "ce": 0.008365,
+      "worst": -0.073911,
+      "cost_bp": -36.405717,
       "meets": true,
-      "all_in_bp": -20.334026
+      "all_in_bp": -21.405717
      },
      {
       "on": [
@@ -658,22 +656,22 @@
        "gold",
        "trend"
       ],
-      "ce": 0.008734,
-      "worst": -0.070246,
-      "cost_bp": -37.776758,
+      "ce": 0.008631,
+      "worst": -0.072731,
+      "cost_bp": -38.848448,
       "meets": true,
-      "all_in_bp": -17.776758
+      "all_in_bp": -18.848448
      },
      {
       "on": [
        "collar",
        "trend"
       ],
-      "ce": 0.006704,
-      "worst": -0.095446,
-      "cost_bp": -26.86504,
+      "ce": 0.006516,
+      "worst": -0.09866,
+      "cost_bp": -27.679864,
       "meets": true,
-      "all_in_bp": -16.86504
+      "all_in_bp": -17.679864
      }
     ],
     "best_growth": [
@@ -685,11 +683,11 @@
        "gold",
        "trend"
       ],
-      "ce": 0.009925,
-      "worst": -0.020802,
-      "cost_bp": -38.480803,
+      "ce": 0.009873,
+      "worst": -0.022658,
+      "cost_bp": -39.552493,
       "meets": true,
-      "all_in_bp": -13.480803
+      "all_in_bp": -14.552493
      },
      {
       "on": [
@@ -698,11 +696,11 @@
        "degross",
        "trend"
       ],
-      "ce": 0.009671,
-      "worst": -0.021582,
-      "cost_bp": -36.038071,
+      "ce": 0.009619,
+      "worst": -0.023511,
+      "cost_bp": -37.109762,
       "meets": true,
-      "all_in_bp": -16.038071
+      "all_in_bp": -17.109762
      },
      {
       "on": [
@@ -713,11 +711,11 @@
        "trend",
        "vix_calls"
       ],
-      "ce": 0.009457,
-      "worst": -0.016369,
-      "cost_bp": -32.952593,
+      "ce": 0.009515,
+      "worst": -0.019644,
+      "cost_bp": -35.086396,
       "meets": true,
-      "all_in_bp": -2.952593
+      "all_in_bp": -5.086396
      }
     ],
     "best_worst_case": [
@@ -730,11 +728,11 @@
        "put_spread",
        "vix_calls"
       ],
-      "ce": 0.005123,
-      "worst": -0.001138,
-      "cost_bp": 11.047597,
+      "ce": 0.005106,
+      "worst": -0.004009,
+      "cost_bp": 9.913959,
       "meets": true,
-      "all_in_bp": 41.047597
+      "all_in_bp": 39.913959
      },
      {
       "on": [
@@ -744,11 +742,11 @@
        "put_spread",
        "vix_calls"
       ],
-      "ce": 0.00488,
-      "worst": -0.001918,
-      "cost_bp": 13.490329,
+      "ce": 0.004862,
+      "worst": -0.004789,
+      "cost_bp": 12.35669,
       "meets": true,
-      "all_in_bp": 38.490329
+      "all_in_bp": 37.35669
      },
      {
       "on": [
@@ -760,15 +758,15 @@
        "put_spread",
        "vix_calls"
       ],
-      "ce": 0.006238,
-      "worst": -0.001933,
-      "cost_bp": -0.569292,
+      "ce": 0.006254,
+      "worst": -0.004829,
+      "cost_bp": -2.055274,
       "meets": true,
-      "all_in_bp": 34.430708
+      "all_in_bp": 32.944726
      }
     ]
    },
-   "meets_limit": 511,
+   "meets_limit": 510,
    "combinations": 512,
    "loss_limit": 0.15
   },
@@ -782,10 +780,10 @@
     "verdict": "within",
     "quality": "mixed",
     "frameworks": {
-     "outside_view": "Only 5.1% of companies with sales above $50 billion achieved the 12% a year the price requires.",
+     "outside_view": "Only 5.5% of companies with sales above $50 billion achieved the 12% a year the price requires.",
      "inside_view": "Revenue grew 18% last year. Accounting quality mixed: if depreciation caught up with today's capex, operating income would be 60% lower.",
      "pre_mortem": "Most likely way this goes wrong: Depreciation catch-up: if D&A rose to today's capex the growth required would be 11.0 points higher. The price may be capitalizing earnings the build will absorb.",
-     "margin_of_safety": "Price is 1.12x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "margin_of_safety": "Price is 1.11x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Re-check if the price moves outside the base rates either way, or a quality flag turns red."
     }
@@ -799,10 +797,10 @@
     "verdict": "extreme",
     "quality": "low",
     "frameworks": {
-     "outside_view": "Only 0.3% of companies with sales above $50 billion achieved the 22% a year the price requires.",
+     "outside_view": "Only 0.4% of companies with sales above $50 billion achieved the 22% a year the price requires.",
      "inside_view": "Revenue grew 16% last year. Accounting quality low: 37% of net income is not from operations (gains on investments): quality is judged on operating earnings.",
      "pre_mortem": "Most likely way this goes wrong: Depreciation catch-up: once D&A reaches today's capex, operating income turns negative. The price assumes the build slows or pays off.",
-     "margin_of_safety": "Price is 2.91x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "margin_of_safety": "Price is 2.87x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Reverse if revenue growth stays above 22% for four quarters with clean cash conversion."
     }
@@ -818,8 +816,8 @@
     "frameworks": {
      "outside_view": "Only 2.2% of companies with sales above $50 billion achieved the 16% a year the price requires.",
      "inside_view": "Revenue grew 20% last year. Accounting quality low: 45% of net income is not from operations (gains on investments): quality is judged on operating earnings.",
-     "pre_mortem": "Most likely way this goes wrong: Depreciation catch-up: if D&A rose to today's capex the growth required would be 24.0 points higher. The price may be capitalizing earnings the build will absorb.",
-     "margin_of_safety": "Price is 1.50x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "pre_mortem": "Most likely way this goes wrong: Depreciation catch-up: if D&A rose to today's capex the growth required would be 23.9 points higher. The price may be capitalizing earnings the build will absorb.",
+     "margin_of_safety": "Price is 1.48x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Remove the hedge if the price falls back inside the base rates (implied growth below 12%)."
     }
@@ -836,7 +834,7 @@
      "outside_view": "Only 2.7% of companies with sales above $50 billion achieved the 15% a year the price requires.",
      "inside_view": "Revenue grew 28% last year. Accounting quality low: operating cash flow runs 7 points of revenue above operating earnings (customer prepayments, deferred taxes from accelerated depreciation, interest on cash, or other timing): the steady state uses operating earnings, since that lift does not last once capex settles.",
      "pre_mortem": "Most likely way this goes wrong: Depreciation catch-up: once D&A reaches today's capex, operating income turns negative. The price assumes the build slows or pays off.",
-     "margin_of_safety": "Price is 1.41x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "margin_of_safety": "Price is 1.40x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Remove the hedge if the price falls back inside the base rates (implied growth below 12%)."
     }
@@ -850,10 +848,10 @@
     "verdict": "extreme",
     "quality": "low",
     "frameworks": {
-     "outside_view": "Only 0.4% of companies with sales above $50 billion achieved the 22% a year the price requires.",
+     "outside_view": "Only 0.5% of companies with sales above $50 billion achieved the 22% a year the price requires.",
      "inside_view": "Revenue grew 83% last year. Accounting quality low: operating cash flow is 70% of net income.",
-     "pre_mortem": "Most likely way this goes wrong: Outside view: only 0.4% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade.",
-     "margin_of_safety": "Price is 2.10x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "pre_mortem": "Most likely way this goes wrong: Outside view: only 0.5% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade.",
+     "margin_of_safety": "Price is 2.09x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Reverse if revenue growth stays above 22% for four quarters with clean cash conversion."
     }
@@ -870,7 +868,7 @@
      "outside_view": "Only 0.2% of companies with sales above $50 billion achieved the 31% a year the price requires.",
      "inside_view": "Revenue grew 49% last year. Accounting quality mixed: stock pay is 9.5% of revenue: a real cost free cash flow leaves out.",
      "pre_mortem": "Most likely way this goes wrong: Outside view: only 0.2% of companies with sales above $50 billion grew at least 29% a year in real terms for a decade.",
-     "margin_of_safety": "Price is 4.12x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "margin_of_safety": "Price is 4.10x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Reverse if revenue growth stays above 31% for four quarters with clean cash conversion."
     }
@@ -887,7 +885,7 @@
      "outside_view": "Fewer than 1 in 1,000 of companies with sales above $50 billion achieved the 70% a year the price requires.",
      "inside_view": "Revenue grew 8% last year. Accounting quality mixed: if depreciation caught up with today's capex, operating income would be 258% lower.",
      "pre_mortem": "Most likely way this goes wrong: Outside view: fewer than 1 in 1,000 of companies with sales above $50 billion grew at least 68% a year in real terms for a decade.",
-     "margin_of_safety": "Price is 25.83x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "margin_of_safety": "Price is 25.76x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Reverse if revenue growth stays above 70% for four quarters with clean cash conversion."
     }
@@ -921,7 +919,7 @@
      "outside_view": "Only 0.8% of companies with sales above $50 billion achieved the 20% a year the price requires.",
      "inside_view": "Revenue grew 22% last year. Accounting quality low: operating cash flow runs 17 points of revenue above operating earnings (customer prepayments, deferred taxes from accelerated depreciation, interest on cash, or other timing): the steady state uses operating earnings, since that lift does not last once capex settles.",
      "pre_mortem": "Most likely way this goes wrong: Depreciation catch-up: once D&A reaches today's capex, operating income turns negative. The price assumes the build slows or pays off.",
-     "margin_of_safety": "Price is 4.22x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
+     "margin_of_safety": "Price is 4.12x the value at a 90th-percentile growth outcome for its size (no margin of safety).",
      "reversibility": "Two-way door: a trim or add can be reversed next quarter at the cost of spreads and taxes.",
      "kill_criteria": "Reverse if revenue growth stays above 20% for four quarters with clean cash conversion."
     }
@@ -1008,22 +1006,22 @@
   ],
   "watch": [
    {
-    "node": "hormuz",
+    "node": "fed",
     "why": "the unobserved node that best separates the leading explanations",
-    "information_nats": 0.473015
+    "information_nats": 0.046498
    },
    {
-    "node": "book",
+    "node": "pods",
     "why": "the unobserved node that best separates the leading explanations",
-    "information_nats": 0.007404
+    "information_nats": 0.028708
    },
    {
-    "node": "NVDA",
+    "node": "dollar",
     "why": "the unobserved node that best separates the leading explanations",
-    "information_nats": 0.007143
+    "information_nats": 0.013049
    }
   ],
-  "review_by": "2026-12-26",
+  "review_by": "2026-12-29",
   "note": "Proposals for a person to review; the engine places no orders."
  },
  "valuation": {
@@ -1075,7 +1073,7 @@
      "quality_grade": "low"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 1.87,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1085,7 +1083,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 5189.902,
-    "discount_rate": 0.132937,
+    "discount_rate": 0.132438,
     "m0": 0.389843,
     "m_star": 0.406288,
     "pe": 23.071211,
@@ -1093,32 +1091,32 @@
     "ev_ebit": 21.706988,
     "fcf_yield": 0.028491,
     "owner_fcf_yield": 0.027021,
-    "implied_growth": 0.21674,
-    "implied_real_pct": 19.174013,
-    "terminal_share": 0.578544,
+    "implied_growth": 0.215794,
+    "implied_real_pct": 19.079436,
+    "terminal_share": 0.57941,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.004471,
-    "p_at_or_below": 0.995529,
+    "p_achieve": 0.004641,
+    "p_at_or_below": 0.995359,
     "own_growth": 0.8338,
     "verdict": {
      "code": "extreme",
-     "text": "The price needs about 22% a year of revenue growth for ten years (19% real). Only 0.4% of companies this size ever did that."
+     "text": "The price needs about 22% a year of revenue growth for ten years (19% real). Only 0.5% of companies this size ever did that."
     },
     "why": [
      {
       "driver": "base_rate",
-      "points": 17.98023,
-      "text": "Outside view: only 0.4% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade."
+      "points": 17.885653,
+      "text": "Outside view: only 0.5% of companies with sales above $50 billion grew at least 19% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 4.968262,
+      "points": 4.964541,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (27% instead of 41%), the growth required rises 5.0 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      },
      {
       "driver": "quality_accruals",
@@ -1134,22 +1132,22 @@
     "why_right": [
      {
       "driver": "momentum",
-      "points": 61.705987,
+      "points": 61.800564,
       "text": "Momentum: revenue grew 83% last year; the price only needs it to average 22%. It already assumes a slowdown."
      },
      {
       "driver": "margin_expansion",
-      "points": 4.737395,
+      "points": 4.733541,
       "text": "Margins: if the steady-state free cash flow margin rose to 60% from 41% (mix shift, operating leverage), the growth required falls 4.7 points."
      },
      {
       "driver": "discount_rate",
-      "points": 1.934342,
+      "points": 1.938787,
       "text": "Rates: 58% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 1.9 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 2486.672116,
-    "price_to_p90_value": 2.099191
+    "value_at_p90_growth": 2500.666309,
+    "price_to_p90_value": 2.087444
    },
    "MSFT": {
     "ticker": "MSFT",
@@ -1193,7 +1191,7 @@
      "quality_grade": "mixed"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 1.0,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1203,7 +1201,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 3908.638,
-    "discount_rate": 0.093908,
+    "discount_rate": 0.093409,
     "m0": 0.136821,
     "m_star": 0.386256,
     "pe": 27.693839,
@@ -1211,12 +1209,12 @@
     "ev_ebit": 23.951309,
     "fcf_yield": 0.015179,
     "owner_fcf_yield": 0.012,
-    "implied_growth": 0.122461,
-    "implied_real_pct": 9.746148,
-    "terminal_share": 0.713959,
+    "implied_growth": 0.12125,
+    "implied_real_pct": 9.624979,
+    "terminal_share": 0.715106,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.050556,
-    "p_at_or_below": 0.949444,
+    "p_achieve": 0.054709,
+    "p_at_or_below": 0.945291,
     "own_growth": 0.1779,
     "verdict": {
      "code": "within",
@@ -1225,44 +1223,44 @@
     "why": [
      {
       "driver": "depreciation",
-      "points": 11.003339,
+      "points": 10.990424,
       "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 11.0 points higher. The price may be capitalizing earnings the build will absorb."
      },
      {
       "driver": "base_rate",
-      "points": 8.552365,
-      "text": "Outside view: only 5.1% of companies with sales above $50 billion grew at least 10% a year in real terms for a decade."
+      "points": 8.431196,
+      "text": "Outside view: only 5.5% of companies with sales above $50 billion grew at least 10% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 4.819571,
+      "points": 4.813747,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (26% instead of 39%), the growth required rises 4.8 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      }
     ],
     "why_right": [
      {
       "driver": "momentum",
-      "points": 5.543852,
+      "points": 5.665021,
       "text": "Momentum: revenue grew 18% last year; the price only needs it to average 12%. It already assumes a slowdown."
      },
      {
       "driver": "margin_expansion",
-      "points": 4.706128,
+      "points": 4.700209,
       "text": "Margins: if the steady-state free cash flow margin rose to 58% from 39% (mix shift, operating leverage), the growth required falls 4.7 points."
      },
      {
       "driver": "discount_rate",
-      "points": 2.540418,
-      "text": "Rates: 71% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.5 points. A buyer here is partly betting on rates or the risk premium falling."
+      "points": 2.553062,
+      "text": "Rates: 72% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.6 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 3522.656916,
-    "price_to_p90_value": 1.121313
+    "value_at_p90_growth": 3556.255386,
+    "price_to_p90_value": 1.110719
    },
    "GOOGL": {
     "ticker": "GOOGL",
@@ -1316,7 +1314,7 @@
      "quality_grade": "low"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 1.21,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1326,7 +1324,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 3752.628,
-    "discount_rate": 0.102075,
+    "discount_rate": 0.101578,
     "m0": -0.022632,
     "m_star": 0.257159,
     "pe": 16.419595,
@@ -1334,12 +1332,12 @@
     "ev_ebit": 23.905744,
     "fcf_yield": 0.005103,
     "owner_fcf_yield": -0.002755,
-    "implied_growth": 0.158703,
-    "implied_real_pct": 13.370338,
-    "terminal_share": 0.761446,
+    "implied_growth": 0.157531,
+    "implied_real_pct": 13.253144,
+    "terminal_share": 0.762448,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.021702,
-    "p_at_or_below": 0.978298,
+    "p_achieve": 0.022403,
+    "p_at_or_below": 0.977597,
     "own_growth": 0.2005,
     "verdict": {
      "code": "exuberant",
@@ -1348,23 +1346,23 @@
     "why": [
      {
       "driver": "depreciation",
-      "points": 23.959241,
-      "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 24.0 points higher. The price may be capitalizing earnings the build will absorb."
+      "points": 23.929792,
+      "text": "Depreciation catch-up: if D&A rose to today's capex the growth required would be 23.9 points higher. The price may be capitalizing earnings the build will absorb."
      },
      {
       "driver": "base_rate",
-      "points": 12.176555,
+      "points": 12.059361,
       "text": "Outside view: only 2.2% of companies with sales above $50 billion grew at least 13% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.157029,
+      "points": 5.150654,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (17% instead of 26%), the growth required rises 5.2 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      },
      {
       "driver": "quality_nonoperating",
@@ -1380,22 +1378,22 @@
     "why_right": [
      {
       "driver": "margin_expansion",
-      "points": 4.994002,
+      "points": 4.987762,
       "text": "Margins: if the steady-state free cash flow margin rose to 39% from 26% (mix shift, operating leverage), the growth required falls 5.0 points."
      },
      {
       "driver": "momentum",
-      "points": 4.179662,
+      "points": 4.296856,
       "text": "Momentum: revenue grew 20% last year; the price only needs it to average 16%. It already assumes a slowdown."
      },
      {
       "driver": "discount_rate",
-      "points": 2.447521,
-      "text": "Rates: 76% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.4 points. A buyer here is partly betting on rates or the risk premium falling."
+      "points": 2.457499,
+      "text": "Rates: 76% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.5 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 2587.694935,
-    "price_to_p90_value": 1.49554
+    "value_at_p90_growth": 2610.826369,
+    "price_to_p90_value": 1.482289
    },
    "AMZN": {
     "ticker": "AMZN",
@@ -1444,7 +1442,7 @@
      "quality_grade": "low"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 1.4,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1454,7 +1452,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 2747.899,
-    "discount_rate": 0.108391,
+    "discount_rate": 0.107897,
     "m0": -0.083723,
     "m_star": 0.086618,
     "pe": 19.958599,
@@ -1462,16 +1460,16 @@
     "ev_ebit": 26.329446,
     "fcf_yield": -0.017432,
     "owner_fcf_yield": -0.02482,
-    "implied_growth": 0.22231,
-    "implied_real_pct": 19.731005,
-    "terminal_share": 0.878547,
+    "implied_growth": 0.221102,
+    "implied_real_pct": 19.610188,
+    "terminal_share": 0.879336,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.003472,
-    "p_at_or_below": 0.996528,
+    "p_achieve": 0.003689,
+    "p_at_or_below": 0.996311,
     "own_growth": 0.1577,
     "verdict": {
      "code": "extreme",
-     "text": "The price needs about 22% a year of revenue growth for ten years (20% real). Only 0.3% of companies this size ever did that."
+     "text": "The price needs about 22% a year of revenue growth for ten years (20% real). Only 0.4% of companies this size ever did that."
     },
     "why": [
      {
@@ -1481,23 +1479,23 @@
      },
      {
       "driver": "base_rate",
-      "points": 18.537222,
-      "text": "Outside view: only 0.3% of companies with sales above $50 billion grew at least 20% a year in real terms for a decade."
+      "points": 18.416405,
+      "text": "Outside view: only 0.4% of companies with sales above $50 billion grew at least 20% a year in real terms for a decade."
      },
      {
       "driver": "expectations",
-      "points": 6.461005,
+      "points": 6.340188,
       "text": "Expectations: the price needs 22% a year for a decade, faster than the 16% the company grew last year."
      },
      {
       "driver": "margin",
-      "points": 5.758916,
+      "points": 5.751062,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (6% instead of 9%), the growth required rises 5.8 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      },
      {
       "driver": "quality_nonoperating",
@@ -1508,17 +1506,17 @@
     "why_right": [
      {
       "driver": "margin_expansion",
-      "points": 5.486464,
+      "points": 5.479205,
       "text": "Margins: if the steady-state free cash flow margin rose to 13% from 9% (mix shift, operating leverage), the growth required falls 5.5 points."
      },
      {
       "driver": "discount_rate",
-      "points": 2.524975,
+      "points": 2.533811,
       "text": "Rates: 88% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.5 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 925.754777,
-    "price_to_p90_value": 2.905737
+    "value_at_p90_growth": 936.260443,
+    "price_to_p90_value": 2.873132
    },
    "META": {
     "ticker": "META",
@@ -1572,7 +1570,7 @@
      "quality_grade": "low"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 1.45,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1582,7 +1580,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 1608.473,
-    "discount_rate": 0.111474,
+    "discount_rate": 0.110978,
     "m0": -0.007521,
     "m_star": 0.269409,
     "pe": 21.395633,
@@ -1590,16 +1588,16 @@
     "ev_ebit": 20.263206,
     "fcf_yield": 0.015606,
     "owner_fcf_yield": -0.001129,
-    "implied_growth": 0.150371,
-    "implied_real_pct": 12.537089,
-    "terminal_share": 0.721628,
+    "implied_growth": 0.14931,
+    "implied_real_pct": 12.430966,
+    "terminal_share": 0.722592,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.026684,
-    "p_at_or_below": 0.973316,
+    "p_achieve": 0.027319,
+    "p_at_or_below": 0.972681,
     "own_growth": 0.2752,
     "verdict": {
      "code": "exuberant",
-     "text": "The price needs about 15% a year for ten years (13% real), achieved by about 2.7% of companies this size."
+     "text": "The price needs about 15% a year for ten years (12% real), achieved by about 2.7% of companies this size."
     },
     "why": [
      {
@@ -1609,18 +1607,18 @@
      },
      {
       "driver": "base_rate",
-      "points": 11.343306,
-      "text": "Outside view: only 2.7% of companies with sales above $50 billion grew at least 13% a year in real terms for a decade."
+      "points": 11.237183,
+      "text": "Outside view: only 2.7% of companies with sales above $50 billion grew at least 12% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.154556,
-      "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 27%), the growth required rises 5.2 points."
+      "points": 5.148726,
+      "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 27%), the growth required rises 5.1 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      },
      {
       "driver": "quality_sbc",
@@ -1631,22 +1629,22 @@
     "why_right": [
      {
       "driver": "momentum",
-      "points": 12.482911,
+      "points": 12.589034,
       "text": "Momentum: revenue grew 28% last year; the price only needs it to average 15%. It already assumes a slowdown."
      },
      {
       "driver": "margin_expansion",
-      "points": 5.00588,
+      "points": 5.000133,
       "text": "Margins: if the steady-state free cash flow margin rose to 40% from 27% (mix shift, operating leverage), the growth required falls 5.0 points."
      },
      {
       "driver": "discount_rate",
-      "points": 2.208583,
+      "points": 2.215986,
       "text": "Rates: 72% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.2 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 1141.577245,
-    "price_to_p90_value": 1.410329
+    "value_at_p90_growth": 1151.129193,
+    "price_to_p90_value": 1.398627
    },
    "AVGO": {
     "ticker": "AVGO",
@@ -1690,7 +1688,7 @@
      "quality_grade": "mixed"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 1.98,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1700,7 +1698,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 1605.444,
-    "discount_rate": 0.135186,
+    "discount_rate": 0.134689,
     "m0": 0.347021,
     "m_star": 0.262693,
     "pe": 41.029662,
@@ -1708,12 +1706,12 @@
     "ev_ebit": 36.910153,
     "fcf_yield": 0.025097,
     "owner_fcf_yield": 0.019695,
-    "implied_growth": 0.312482,
-    "implied_real_pct": 28.748154,
-    "terminal_share": 0.609384,
+    "implied_growth": 0.311468,
+    "implied_real_pct": 28.646755,
+    "terminal_share": 0.610226,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.002118,
-    "p_at_or_below": 0.997882,
+    "p_achieve": 0.002128,
+    "p_at_or_below": 0.997872,
     "own_growth": 0.4869,
     "verdict": {
      "code": "extreme",
@@ -1722,18 +1720,18 @@
     "why": [
      {
       "driver": "base_rate",
-      "points": 27.554371,
+      "points": 27.452972,
       "text": "Outside view: only 0.2% of companies with sales above $50 billion grew at least 29% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 5.240013,
+      "points": 5.236377,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (18% instead of 26%), the growth required rises 5.2 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      },
      {
       "driver": "quality_sbc",
@@ -1744,22 +1742,22 @@
     "why_right": [
      {
       "driver": "momentum",
-      "points": 17.441846,
+      "points": 17.543245,
       "text": "Momentum: revenue grew 49% last year; the price only needs it to average 31%. It already assumes a slowdown."
      },
      {
       "driver": "margin_expansion",
-      "points": 5.188227,
+      "points": 5.184277,
       "text": "Margins: if the steady-state free cash flow margin rose to 39% from 26% (mix shift, operating leverage), the growth required falls 5.2 points."
      },
      {
       "driver": "discount_rate",
-      "points": 2.083693,
+      "points": 2.088281,
       "text": "Rates: 61% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.1 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 380.85819,
-    "price_to_p90_value": 4.122269
+    "value_at_p90_growth": 383.030217,
+    "price_to_p90_value": 4.098893
    },
    "TSLA": {
     "ticker": "TSLA",
@@ -1803,7 +1801,7 @@
      "quality_grade": "mixed"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 2.26,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1813,7 +1811,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 1514.076,
-    "discount_rate": 0.150385,
+    "discount_rate": 0.149885,
     "m0": -0.009626,
     "m_star": 0.026697,
     "pe": 481.665631,
@@ -1821,9 +1819,9 @@
     "ev_ebit": 449.014235,
     "fcf_yield": 0.002131,
     "owner_fcf_yield": -0.000643,
-    "implied_growth": 0.70346,
-    "implied_real_pct": 67.845995,
-    "terminal_share": 0.791966,
+    "implied_growth": 0.702147,
+    "implied_real_pct": 67.714672,
+    "terminal_share": 0.79259,
     "base_rate_bucket": "over_50b",
     "p_achieve": 0.0,
     "p_at_or_below": 1.0,
@@ -1835,12 +1833,12 @@
     "why": [
      {
       "driver": "base_rate",
-      "points": 66.652212,
+      "points": 66.520889,
       "text": "Outside view: fewer than 1 in 1,000 of companies with sales above $50 billion grew at least 68% a year in real terms for a decade."
      },
      {
       "driver": "expectations",
-      "points": 62.045995,
+      "points": 61.914672,
       "text": "Expectations: the price needs 70% a year for a decade, faster than the 8% the company grew last year."
      },
      {
@@ -1850,29 +1848,29 @@
      },
      {
       "driver": "margin",
-      "points": 7.353201,
-      "text": "Margins: if the steady-state free cash flow margin settled a third lower (2% instead of 3%), the growth required rises 7.4 points."
+      "points": 7.346818,
+      "text": "Margins: if the steady-state free cash flow margin settled a third lower (2% instead of 3%), the growth required rises 7.3 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      }
     ],
     "why_right": [
      {
       "driver": "margin_expansion",
-      "points": 7.054491,
-      "text": "Margins: if the steady-state free cash flow margin rose to 4% from 3% (mix shift, operating leverage), the growth required falls 7.1 points."
+      "points": 7.048402,
+      "text": "Margins: if the steady-state free cash flow margin rose to 4% from 3% (mix shift, operating leverage), the growth required falls 7.0 points."
      },
      {
       "driver": "discount_rate",
-      "points": 2.671942,
+      "points": 2.676562,
       "text": "Rates: 79% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.7 points. A buyer here is partly betting on rates or the risk premium falling."
      }
     ],
-    "value_at_p90_growth": 60.005691,
-    "price_to_p90_value": 25.830883
+    "value_at_p90_growth": 60.173115,
+    "price_to_p90_value": 25.759012
    },
    "ORCL": {
     "ticker": "ORCL",
@@ -1936,7 +1934,7 @@
      "quality_grade": "low"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 1.99,
      "erp": 0.045,
      "inflation": 0.025,
@@ -1946,7 +1944,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 470.41,
-    "discount_rate": 0.116972,
+    "discount_rate": 0.116494,
     "m0": -0.467204,
     "m_star": 0.28103,
     "pe": 20.198203,
@@ -1954,12 +1952,12 @@
     "ev_ebit": 19.123135,
     "fcf_yield": -0.075154,
     "owner_fcf_yield": -0.087751,
-    "implied_growth": 0.198661,
-    "implied_real_pct": 17.366138,
-    "terminal_share": 1.028622,
+    "implied_growth": 0.197558,
+    "implied_real_pct": 17.2558,
+    "terminal_share": 1.029216,
     "base_rate_bucket": "over_50b",
-    "p_achieve": 0.007714,
-    "p_at_or_below": 0.992286,
+    "p_achieve": 0.007912,
+    "p_at_or_below": 0.992088,
     "own_growth": 0.2162,
     "verdict": {
      "code": "extreme",
@@ -1973,18 +1971,18 @@
      },
      {
       "driver": "base_rate",
-      "points": 16.172355,
+      "points": 16.062016,
       "text": "Outside view: only 0.8% of companies with sales above $50 billion grew at least 17% a year in real terms for a decade."
      },
      {
       "driver": "margin",
-      "points": 6.213464,
+      "points": 6.204471,
       "text": "Margins: if the steady-state free cash flow margin settled a third lower (19% instead of 28%), the growth required rises 6.2 points."
      },
      {
       "driver": "crowding",
-      "points": 3.227231,
-      "text": "Positioning: the brain reads pod crowding at -0.6 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
+      "points": 4.354087,
+      "text": "Positioning: the brain reads pod crowding at +0.9 sigma, so flows rather than fundamentals may be setting the marginal price (Hypothesis)."
      },
      {
       "driver": "quality_sbc",
@@ -2005,22 +2003,22 @@
     "why_right": [
      {
       "driver": "margin_expansion",
-      "points": 5.831787,
+      "points": 5.823814,
       "text": "Margins: if the steady-state free cash flow margin rose to 42% from 28% (mix shift, operating leverage), the growth required falls 5.8 points."
      },
      {
       "driver": "discount_rate",
-      "points": 2.373967,
+      "points": 2.380728,
       "text": "Rates: 103% of value lies beyond year ten; a 1-point lower discount rate cuts the growth required by 2.4 points. A buyer here is partly betting on rates or the risk premium falling."
      },
      {
       "driver": "momentum",
-      "points": 1.753862,
+      "points": 1.8642,
       "text": "Momentum: revenue grew 22% last year; the price only needs it to average 20%. It already assumes a slowdown."
      }
     ],
-    "value_at_p90_growth": 90.541418,
-    "price_to_p90_value": 4.22072
+    "value_at_p90_growth": 92.794349,
+    "price_to_p90_value": 4.118246
    },
    "SPCX": {
     "ticker": "SPCX",
@@ -2074,7 +2072,7 @@
      "quality_grade": "low"
     },
     "inputs": {
-     "rf": 0.0493,
+     "rf": 0.0488,
      "beta": 2.73,
      "erp": 0.045,
      "inflation": 0.025,
@@ -2084,7 +2082,7 @@
      "cost_of_debt_spread": 0.012
     },
     "ev": 1948.989,
-    "discount_rate": 0.169828,
+    "discount_rate": 0.16933,
     "m0": -1.376369,
     "m_star": null,
     "pe": -724.637681,
@@ -2372,7 +2370,7 @@
    "years": 10,
    "cost_of_debt_spread": 0.012
   },
-  "rf": 0.0493,
+  "rf": 0.0488,
   "labels": {
    "inputs": "Observed (filings, prices)",
    "discount_rate": "Assumed (CAPM with a stated ERP)",
@@ -2395,182 +2393,182 @@
     "months": 383,
     "granger": {
      "oil>cpi": {
-      "F": 14.915371,
-      "p": 5.841e-07,
+      "F": 14.916231,
+      "p": 5.836e-07,
       "lags": 2,
       "n": 381
      },
      "oil>y10": {
-      "F": 0.886769,
-      "p": 0.412844,
+      "F": 0.886802,
+      "p": 0.412831,
       "lags": 2,
       "n": 381
      },
      "oil>eq": {
-      "F": 0.183985,
-      "p": 0.832023,
+      "F": 0.184006,
+      "p": 0.832005,
       "lags": 2,
       "n": 381
      },
      "oil>vix": {
-      "F": 0.148612,
-      "p": 0.861954,
+      "F": 0.148561,
+      "p": 0.861998,
       "lags": 2,
       "n": 381
      },
      "oil>gold": {
-      "F": 0.832777,
-      "p": 0.43564,
+      "F": 0.832769,
+      "p": 0.435644,
       "lags": 2,
       "n": 381
      },
      "cpi>oil": {
-      "F": 0.232704,
-      "p": 0.792502,
+      "F": 0.232663,
+      "p": 0.792535,
       "lags": 2,
       "n": 381
      },
      "cpi>y10": {
-      "F": 4.254361,
-      "p": 0.014892,
+      "F": 4.254302,
+      "p": 0.014893,
       "lags": 2,
       "n": 381
      },
      "cpi>eq": {
-      "F": 0.202983,
-      "p": 0.816381,
+      "F": 0.203043,
+      "p": 0.816332,
       "lags": 2,
       "n": 381
      },
      "cpi>vix": {
-      "F": 0.221138,
-      "p": 0.80171,
+      "F": 0.221077,
+      "p": 0.801759,
       "lags": 2,
       "n": 381
      },
      "cpi>gold": {
-      "F": 5.613112,
-      "p": 0.003962,
+      "F": 5.613312,
+      "p": 0.003961,
       "lags": 2,
       "n": 381
      },
      "y10>oil": {
-      "F": 0.948036,
-      "p": 0.388425,
+      "F": 0.947998,
+      "p": 0.38844,
       "lags": 2,
       "n": 381
      },
      "y10>cpi": {
-      "F": 1.28859,
-      "p": 0.276874,
+      "F": 1.288558,
+      "p": 0.276882,
       "lags": 2,
       "n": 381
      },
      "y10>eq": {
-      "F": 0.641942,
-      "p": 0.526845,
+      "F": 0.641931,
+      "p": 0.526851,
       "lags": 2,
       "n": 381
      },
      "y10>vix": {
-      "F": 0.129585,
-      "p": 0.878499,
+      "F": 0.129554,
+      "p": 0.878526,
       "lags": 2,
       "n": 381
      },
      "y10>gold": {
-      "F": 1.342703,
-      "p": 0.262388,
+      "F": 1.342566,
+      "p": 0.262424,
       "lags": 2,
       "n": 381
      },
      "eq>oil": {
-      "F": 3.565346,
+      "F": 3.565313,
       "p": 0.029248,
       "lags": 2,
       "n": 381
      },
      "eq>cpi": {
-      "F": 9.331484,
+      "F": 9.33132,
       "p": 0.000111,
       "lags": 2,
       "n": 381
      },
      "eq>y10": {
-      "F": 8.517645,
+      "F": 8.517934,
       "p": 0.000241,
       "lags": 2,
       "n": 381
      },
      "eq>vix": {
-      "F": 4.122474,
-      "p": 0.016943,
+      "F": 4.122576,
+      "p": 0.016941,
       "lags": 2,
       "n": 381
      },
      "eq>gold": {
-      "F": 0.795888,
-      "p": 0.451939,
+      "F": 0.795967,
+      "p": 0.451903,
       "lags": 2,
       "n": 381
      },
      "vix>oil": {
-      "F": 6.714872,
+      "F": 6.715129,
       "p": 0.001363,
       "lags": 2,
       "n": 381
      },
      "vix>cpi": {
-      "F": 14.615219,
-      "p": 7.715e-07,
+      "F": 14.615424,
+      "p": 7.713e-07,
       "lags": 2,
       "n": 381
      },
      "vix>y10": {
-      "F": 2.723423,
-      "p": 0.066945,
+      "F": 2.72358,
+      "p": 0.066935,
       "lags": 2,
       "n": 381
      },
      "vix>eq": {
-      "F": 1.379724,
-      "p": 0.252919,
+      "F": 1.379635,
+      "p": 0.252941,
       "lags": 2,
       "n": 381
      },
      "vix>gold": {
-      "F": 0.523596,
-      "p": 0.592818,
+      "F": 0.523735,
+      "p": 0.592736,
       "lags": 2,
       "n": 381
      },
      "gold>oil": {
-      "F": 2.283074,
-      "p": 0.103382,
+      "F": 2.283034,
+      "p": 0.103386,
       "lags": 2,
       "n": 381
      },
      "gold>cpi": {
-      "F": 0.194583,
-      "p": 0.823261,
+      "F": 0.194534,
+      "p": 0.823301,
       "lags": 2,
       "n": 381
      },
      "gold>y10": {
-      "F": 0.569081,
-      "p": 0.566532,
+      "F": 0.569069,
+      "p": 0.566539,
       "lags": 2,
       "n": 381
      },
      "gold>eq": {
-      "F": 0.384966,
-      "p": 0.680741,
+      "F": 0.384948,
+      "p": 0.680754,
       "lags": 2,
       "n": 381
      },
      "gold>vix": {
-      "F": 0.159537,
-      "p": 0.852596,
+      "F": 0.159532,
+      "p": 0.852601,
       "lags": 2,
       "n": 381
      }
@@ -2627,33 +2625,33 @@
     ],
     "crisis": {
      "oil": {
-      "crisis_mean": -0.310031,
-      "normal_corr": 0.082009,
-      "all_corr": 0.208791,
-      "crisis_corr": 0.503124
+      "crisis_mean": -0.302241,
+      "normal_corr": 0.082007,
+      "all_corr": 0.208788,
+      "crisis_corr": 0.503114
      },
      "cpi": {
-      "crisis_mean": -0.252769,
-      "normal_corr": -0.050274,
-      "all_corr": 0.078517,
-      "crisis_corr": 0.316903
+      "crisis_mean": -0.247587,
+      "normal_corr": -0.050271,
+      "all_corr": 0.078521,
+      "crisis_corr": 0.316906
      },
      "y10": {
-      "crisis_mean": -0.652095,
+      "crisis_mean": -0.650874,
       "normal_corr": -0.013856,
-      "all_corr": 0.160605,
-      "crisis_corr": 0.184642
+      "all_corr": 0.160606,
+      "crisis_corr": 0.18464
      },
      "vix": {
-      "crisis_mean": 1.495941,
-      "normal_corr": -0.537452,
-      "all_corr": -0.713488,
-      "crisis_corr": -0.721959
+      "crisis_mean": 1.485533,
+      "normal_corr": -0.537457,
+      "all_corr": -0.71349,
+      "crisis_corr": -0.721951
      },
      "gold": {
-      "crisis_mean": 0.31721,
-      "normal_corr": -0.02757,
-      "all_corr": -0.092355,
+      "crisis_mean": 0.320764,
+      "normal_corr": -0.027568,
+      "all_corr": -0.092353,
       "crisis_corr": 0.059858
      }
     },
@@ -2676,830 +2674,830 @@
     },
     "lead_lag": {
      "oil>cpi": {
-      "-3": -0.040484,
-      "-2": -0.022997,
-      "-1": 0.078804,
-      "0": 0.503253,
-      "1": 0.467513,
+      "-3": -0.040487,
+      "-2": -0.022999,
+      "-1": 0.078806,
+      "0": 0.503254,
+      "1": 0.467517,
       "2": 0.129892,
-      "3": -0.026681
+      "3": -0.026678
      },
      "oil>y10": {
-      "-3": -0.005764,
-      "-2": 0.026113,
-      "-1": 0.134635,
-      "0": 0.291694,
-      "1": 0.129074,
-      "2": 0.044647,
-      "3": -0.015184
+      "-3": -0.005762,
+      "-2": 0.026117,
+      "-1": 0.134634,
+      "0": 0.291696,
+      "1": 0.129077,
+      "2": 0.044645,
+      "3": -0.015181
      },
      "oil>eq": {
-      "-3": -0.046449,
+      "-3": -0.046451,
       "-2": 0.053476,
-      "-1": 0.190385,
-      "0": 0.208791,
-      "1": 0.011164,
+      "-1": 0.190384,
+      "0": 0.208788,
+      "1": 0.011162,
       "2": 0.005518,
-      "3": 0.003308
+      "3": 0.003311
      },
      "oil>vix": {
-      "-3": 0.019917,
-      "-2": -0.054141,
-      "-1": -0.240867,
-      "0": -0.202968,
-      "1": 0.06471,
-      "2": 0.028182,
-      "3": 0.064396
+      "-3": 0.019919,
+      "-2": -0.054149,
+      "-1": -0.24087,
+      "0": -0.202971,
+      "1": 0.064704,
+      "2": 0.028178,
+      "3": 0.064397
      },
      "oil>gold": {
       "-3": 0.061353,
-      "-2": -0.007376,
+      "-2": -0.007377,
       "-1": 0.124913,
-      "0": 0.121293,
-      "1": 0.044163,
-      "2": -0.048846,
-      "3": -0.047847
+      "0": 0.121298,
+      "1": 0.044164,
+      "2": -0.048845,
+      "3": -0.047845
      },
      "cpi>oil": {
-      "-3": -0.026681,
+      "-3": -0.026678,
       "-2": 0.129892,
-      "-1": 0.467513,
-      "0": 0.503253,
-      "1": 0.078804,
-      "2": -0.022997,
-      "3": -0.040484
+      "-1": 0.467517,
+      "0": 0.503254,
+      "1": 0.078806,
+      "2": -0.022999,
+      "3": -0.040487
      },
      "cpi>y10": {
-      "-3": 0.014025,
-      "-2": 0.051661,
-      "-1": 0.142681,
-      "0": 0.184949,
+      "-3": 0.014027,
+      "-2": 0.051663,
+      "-1": 0.142683,
+      "0": 0.184952,
       "1": 0.164565,
-      "2": 0.031507,
+      "2": 0.031506,
       "3": -0.087434
      },
      "cpi>eq": {
-      "-3": 0.043446,
-      "-2": 0.162787,
-      "-1": 0.230793,
-      "0": 0.078517,
-      "1": -0.008467,
-      "2": 0.011966,
+      "-3": 0.043438,
+      "-2": 0.162783,
+      "-1": 0.230794,
+      "0": 0.078521,
+      "1": -0.008468,
+      "2": 0.011969,
       "3": 0.011528
      },
      "cpi>vix": {
-      "-3": -0.066781,
-      "-2": -0.171663,
-      "-1": -0.23312,
-      "0": 0.012128,
-      "1": 0.066896,
-      "2": 0.019047,
-      "3": 0.038747
+      "-3": -0.066785,
+      "-2": -0.171668,
+      "-1": -0.233123,
+      "0": 0.012123,
+      "1": 0.066892,
+      "2": 0.019043,
+      "3": 0.03875
      },
      "cpi>gold": {
-      "-3": 0.013605,
-      "-2": 0.022074,
-      "-1": 0.130591,
-      "0": 0.160003,
-      "1": -0.075515,
-      "2": -0.190523,
-      "3": -0.08679
+      "-3": 0.013608,
+      "-2": 0.022075,
+      "-1": 0.130592,
+      "0": 0.160008,
+      "1": -0.075518,
+      "2": -0.190527,
+      "3": -0.086789
      },
      "y10>oil": {
-      "-3": -0.015184,
-      "-2": 0.044647,
-      "-1": 0.129074,
-      "0": 0.291694,
-      "1": 0.134635,
-      "2": 0.026113,
-      "3": -0.005764
+      "-3": -0.015181,
+      "-2": 0.044645,
+      "-1": 0.129077,
+      "0": 0.291696,
+      "1": 0.134634,
+      "2": 0.026117,
+      "3": -0.005762
      },
      "y10>cpi": {
       "-3": -0.087434,
-      "-2": 0.031507,
+      "-2": 0.031506,
       "-1": 0.164565,
-      "0": 0.184949,
-      "1": 0.142681,
-      "2": 0.051661,
-      "3": 0.014025
+      "0": 0.184952,
+      "1": 0.142683,
+      "2": 0.051663,
+      "3": 0.014027
      },
      "y10>eq": {
-      "-3": 0.033335,
-      "-2": 0.189688,
-      "-1": 0.201647,
-      "0": 0.160605,
-      "1": -0.016403,
-      "2": 0.012607,
-      "3": 0.008679
+      "-3": 0.033336,
+      "-2": 0.189689,
+      "-1": 0.201653,
+      "0": 0.160606,
+      "1": -0.016402,
+      "2": 0.012609,
+      "3": 0.008678
      },
      "y10>vix": {
-      "-3": -0.04186,
-      "-2": -0.115236,
-      "-1": -0.086172,
-      "0": -0.161867,
-      "1": 0.028556,
-      "2": 0.011921,
+      "-3": -0.041861,
+      "-2": -0.115239,
+      "-1": -0.086177,
+      "0": -0.161873,
+      "1": 0.028555,
+      "2": 0.011925,
       "3": 0.036224
      },
      "y10>gold": {
       "-3": 0.050483,
-      "-2": -0.022611,
-      "-1": -0.011351,
-      "0": -0.158907,
-      "1": -0.037254,
-      "2": -0.072001,
-      "3": -0.058783
+      "-2": -0.022614,
+      "-1": -0.011355,
+      "0": -0.15891,
+      "1": -0.03725,
+      "2": -0.071995,
+      "3": -0.058785
      },
      "eq>oil": {
-      "-3": 0.003308,
+      "-3": 0.003311,
       "-2": 0.005518,
-      "-1": 0.011164,
-      "0": 0.208791,
-      "1": 0.190385,
+      "-1": 0.011162,
+      "0": 0.208788,
+      "1": 0.190384,
       "2": 0.053476,
-      "3": -0.046449
+      "3": -0.046451
      },
      "eq>cpi": {
       "-3": 0.011528,
-      "-2": 0.011966,
-      "-1": -0.008467,
-      "0": 0.078517,
-      "1": 0.230793,
-      "2": 0.162787,
-      "3": 0.043446
+      "-2": 0.011969,
+      "-1": -0.008468,
+      "0": 0.078521,
+      "1": 0.230794,
+      "2": 0.162783,
+      "3": 0.043438
      },
      "eq>y10": {
-      "-3": 0.008679,
-      "-2": 0.012607,
-      "-1": -0.016403,
-      "0": 0.160605,
-      "1": 0.201647,
-      "2": 0.189688,
-      "3": 0.033335
+      "-3": 0.008678,
+      "-2": 0.012609,
+      "-1": -0.016402,
+      "0": 0.160606,
+      "1": 0.201653,
+      "2": 0.189689,
+      "3": 0.033336
      },
      "eq>vix": {
-      "-3": 0.045864,
-      "-2": 0.023856,
-      "-1": -0.202695,
-      "0": -0.713488,
-      "1": 0.130214,
-      "2": 0.166095,
-      "3": 0.070064
+      "-3": 0.045868,
+      "-2": 0.023852,
+      "-1": -0.202698,
+      "0": -0.71349,
+      "1": 0.130213,
+      "2": 0.166094,
+      "3": 0.070061
      },
      "eq>gold": {
-      "-3": 0.021414,
-      "-2": 0.034146,
-      "-1": -0.038436,
-      "0": -0.092355,
-      "1": 0.022154,
-      "2": -0.038194,
-      "3": -0.044955
+      "-3": 0.021415,
+      "-2": 0.034145,
+      "-1": -0.038435,
+      "0": -0.092353,
+      "1": 0.022155,
+      "2": -0.038197,
+      "3": -0.044956
      },
      "vix>oil": {
-      "-3": 0.064396,
-      "-2": 0.028182,
-      "-1": 0.06471,
-      "0": -0.202968,
-      "1": -0.240867,
-      "2": -0.054141,
-      "3": 0.019917
+      "-3": 0.064397,
+      "-2": 0.028178,
+      "-1": 0.064704,
+      "0": -0.202971,
+      "1": -0.24087,
+      "2": -0.054149,
+      "3": 0.019919
      },
      "vix>cpi": {
-      "-3": 0.038747,
-      "-2": 0.019047,
-      "-1": 0.066896,
-      "0": 0.012128,
-      "1": -0.23312,
-      "2": -0.171663,
-      "3": -0.066781
+      "-3": 0.03875,
+      "-2": 0.019043,
+      "-1": 0.066892,
+      "0": 0.012123,
+      "1": -0.233123,
+      "2": -0.171668,
+      "3": -0.066785
      },
      "vix>y10": {
       "-3": 0.036224,
-      "-2": 0.011921,
-      "-1": 0.028556,
-      "0": -0.161867,
-      "1": -0.086172,
-      "2": -0.115236,
-      "3": -0.04186
+      "-2": 0.011925,
+      "-1": 0.028555,
+      "0": -0.161873,
+      "1": -0.086177,
+      "2": -0.115239,
+      "3": -0.041861
      },
      "vix>eq": {
-      "-3": 0.070064,
-      "-2": 0.166095,
-      "-1": 0.130214,
-      "0": -0.713488,
-      "1": -0.202695,
-      "2": 0.023856,
-      "3": 0.045864
+      "-3": 0.070061,
+      "-2": 0.166094,
+      "-1": 0.130213,
+      "0": -0.71349,
+      "1": -0.202698,
+      "2": 0.023852,
+      "3": 0.045868
      },
      "vix>gold": {
-      "-3": -0.036352,
-      "-2": -0.03438,
-      "-1": 0.01646,
-      "0": 0.06007,
-      "1": -0.043512,
-      "2": -0.00901,
-      "3": 0.02732
+      "-3": -0.036351,
+      "-2": -0.034383,
+      "-1": 0.016452,
+      "0": 0.060063,
+      "1": -0.043519,
+      "2": -0.009008,
+      "3": 0.027318
      },
      "gold>oil": {
-      "-3": -0.047847,
-      "-2": -0.048846,
-      "-1": 0.044163,
-      "0": 0.121293,
+      "-3": -0.047845,
+      "-2": -0.048845,
+      "-1": 0.044164,
+      "0": 0.121298,
       "1": 0.124913,
-      "2": -0.007376,
+      "2": -0.007377,
       "3": 0.061353
      },
      "gold>cpi": {
-      "-3": -0.08679,
-      "-2": -0.190523,
-      "-1": -0.075515,
-      "0": 0.160003,
-      "1": 0.130591,
-      "2": 0.022074,
-      "3": 0.013605
+      "-3": -0.086789,
+      "-2": -0.190527,
+      "-1": -0.075518,
+      "0": 0.160008,
+      "1": 0.130592,
+      "2": 0.022075,
+      "3": 0.013608
      },
      "gold>y10": {
-      "-3": -0.058783,
-      "-2": -0.072001,
-      "-1": -0.037254,
-      "0": -0.158907,
-      "1": -0.011351,
-      "2": -0.022611,
+      "-3": -0.058785,
+      "-2": -0.071995,
+      "-1": -0.03725,
+      "0": -0.15891,
+      "1": -0.011355,
+      "2": -0.022614,
       "3": 0.050483
      },
      "gold>eq": {
-      "-3": -0.044955,
-      "-2": -0.038194,
-      "-1": 0.022154,
-      "0": -0.092355,
-      "1": -0.038436,
-      "2": 0.034146,
-      "3": 0.021414
+      "-3": -0.044956,
+      "-2": -0.038197,
+      "-1": 0.022155,
+      "0": -0.092353,
+      "1": -0.038435,
+      "2": 0.034145,
+      "3": 0.021415
      },
      "gold>vix": {
-      "-3": 0.02732,
-      "-2": -0.00901,
-      "-1": -0.043512,
-      "0": 0.06007,
-      "1": 0.01646,
-      "2": -0.03438,
-      "3": -0.036352
+      "-3": 0.027318,
+      "-2": -0.009008,
+      "-1": -0.043519,
+      "0": 0.060063,
+      "1": 0.016452,
+      "2": -0.034383,
+      "3": -0.036351
      }
     }
    },
    "inflation": {
-    "months": 58,
+    "months": 59,
     "granger": {
      "oil>cpi": {
-      "F": 0.189837,
-      "p": 0.827676,
+      "F": 0.239502,
+      "p": 0.787883,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "oil>y10": {
-      "F": 0.547042,
-      "p": 0.582016,
+      "F": 0.655033,
+      "p": 0.523657,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "oil>eq": {
-      "F": 0.403179,
-      "p": 0.670303,
+      "F": 0.772404,
+      "p": 0.467128,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "oil>vix": {
-      "F": 0.057746,
-      "p": 0.943951,
+      "F": 0.436444,
+      "p": 0.648676,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "oil>gold": {
-      "F": 1.893899,
-      "p": 0.160917,
+      "F": 2.740667,
+      "p": 0.073857,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "cpi>oil": {
-      "F": 0.506083,
-      "p": 0.605848,
+      "F": 0.302193,
+      "p": 0.740484,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "cpi>y10": {
-      "F": 0.750079,
-      "p": 0.477468,
+      "F": 0.855401,
+      "p": 0.431007,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "cpi>eq": {
-      "F": 1.068174,
-      "p": 0.351197,
+      "F": 1.178821,
+      "p": 0.315727,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "cpi>vix": {
-      "F": 0.037342,
-      "p": 0.963372,
+      "F": 0.030301,
+      "p": 0.97017,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "cpi>gold": {
-      "F": 2.665675,
-      "p": 0.079234,
+      "F": 2.463296,
+      "p": 0.095037,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "y10>oil": {
-      "F": 0.202706,
-      "p": 0.817173,
+      "F": 0.128535,
+      "p": 0.879662,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "y10>cpi": {
-      "F": 0.158779,
-      "p": 0.853605,
+      "F": 0.205919,
+      "p": 0.81456,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "y10>eq": {
-      "F": 0.999455,
-      "p": 0.375174,
+      "F": 1.225303,
+      "p": 0.302007,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "y10>vix": {
-      "F": 0.654868,
-      "p": 0.523824,
+      "F": 0.384239,
+      "p": 0.682886,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "y10>gold": {
-      "F": 1.270285,
-      "p": 0.289483,
+      "F": 1.124975,
+      "p": 0.332433,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "eq>oil": {
-      "F": 1.012859,
-      "p": 0.370367,
+      "F": 0.895107,
+      "p": 0.414765,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "eq>cpi": {
-      "F": 2.249237,
-      "p": 0.115844,
+      "F": 2.232264,
+      "p": 0.117468,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "eq>y10": {
-      "F": 0.10933,
-      "p": 0.896644,
+      "F": 0.119328,
+      "p": 0.887759,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "eq>vix": {
-      "F": 0.950966,
-      "p": 0.393111,
+      "F": 0.814908,
+      "p": 0.448253,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "eq>gold": {
-      "F": 0.903028,
-      "p": 0.411722,
+      "F": 1.00105,
+      "p": 0.374464,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "vix>oil": {
-      "F": 0.025606,
-      "p": 0.974731,
+      "F": 0.001014,
+      "p": 0.998987,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "vix>cpi": {
-      "F": 0.833134,
-      "p": 0.440514,
+      "F": 0.791303,
+      "p": 0.458635,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "vix>y10": {
-      "F": 0.123084,
-      "p": 0.884451,
+      "F": 0.144984,
+      "p": 0.865385,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "vix>eq": {
-      "F": 0.368294,
-      "p": 0.693739,
+      "F": 0.305686,
+      "p": 0.737933,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "vix>gold": {
-      "F": 0.639553,
-      "p": 0.531706,
+      "F": 0.438325,
+      "p": 0.647478,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "gold>oil": {
-      "F": 1.26861,
-      "p": 0.289945,
+      "F": 1.71076,
+      "p": 0.190743,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "gold>cpi": {
-      "F": 0.842663,
-      "p": 0.436468,
+      "F": 0.902533,
+      "p": 0.411798,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "gold>y10": {
-      "F": 0.454133,
-      "p": 0.637541,
+      "F": 0.390872,
+      "p": 0.678437,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "gold>eq": {
-      "F": 0.300111,
-      "p": 0.742035,
+      "F": 0.117439,
+      "p": 0.88943,
       "lags": 2,
-      "n": 56
+      "n": 57
      },
      "gold>vix": {
-      "F": 1.097707,
-      "p": 0.341387,
+      "F": 0.381535,
+      "p": 0.684708,
       "lags": 2,
-      "n": 56
+      "n": 57
      }
     },
     "partial": [
      [
       1.0,
-      0.6392,
-      0.0642,
-      0.1945,
-      0.2273,
-      0.0132
+      0.662,
+      0.102,
+      0.1962,
+      0.1821,
+      0.0837
      ],
      [
-      0.6392,
+      0.662,
       1.0,
-      0.184,
-      -0.2782,
-      -0.193,
-      0.0748
+      0.1894,
+      -0.2787,
+      -0.2044,
+      0.0845
      ],
      [
-      0.0642,
-      0.184,
+      0.102,
+      0.1894,
       1.0,
-      -0.1582,
-      -0.0289,
-      -0.282
+      -0.1623,
+      -0.0674,
+      -0.253
      ],
      [
-      0.1945,
-      -0.2782,
-      -0.1582,
+      0.1962,
+      -0.2787,
+      -0.1623,
       1.0,
-      -0.7499,
-      0.1995
+      -0.7689,
+      0.2034
      ],
      [
-      0.2273,
-      -0.193,
-      -0.0289,
-      -0.7499,
+      0.1821,
+      -0.2044,
+      -0.0674,
+      -0.7689,
       1.0,
-      0.2089
+      0.1509
      ],
      [
-      0.0132,
-      0.0748,
-      -0.282,
-      0.1995,
-      0.2089,
+      0.0837,
+      0.0845,
+      -0.253,
+      0.2034,
+      0.1509,
       1.0
      ]
     ],
     "crisis": {
      "oil": {
-      "crisis_mean": 0.486567,
-      "normal_corr": -0.226902,
-      "all_corr": -0.185791,
-      "crisis_corr": 0.590225
+      "crisis_mean": -0.543717,
+      "normal_corr": -0.324979,
+      "all_corr": -0.103172,
+      "crisis_corr": -0.180206
      },
      "cpi": {
-      "crisis_mean": 1.444783,
-      "normal_corr": -0.187697,
-      "all_corr": -0.315416,
-      "crisis_corr": 0.436402
+      "crisis_mean": 0.716683,
+      "normal_corr": -0.252212,
+      "all_corr": -0.246629,
+      "crisis_corr": -0.047197
      },
      "y10": {
-      "crisis_mean": 0.769667,
-      "normal_corr": -0.307854,
-      "all_corr": -0.320543,
-      "crisis_corr": -0.258703
+      "crisis_mean": 0.556467,
+      "normal_corr": -0.307944,
+      "all_corr": -0.285099,
+      "crisis_corr": -0.396809
      },
      "vix": {
-      "crisis_mean": 1.314967,
-      "normal_corr": -0.686314,
-      "all_corr": -0.739129,
-      "crisis_corr": -0.216626
+      "crisis_mean": 1.358667,
+      "normal_corr": -0.710514,
+      "all_corr": -0.751449,
+      "crisis_corr": -0.218846
      },
      "gold": {
-      "crisis_mean": -0.282583,
-      "normal_corr": 0.02446,
-      "all_corr": 0.140809,
-      "crisis_corr": 0.242783
+      "crisis_mean": -0.455417,
+      "normal_corr": 0.069482,
+      "all_corr": 0.186949,
+      "crisis_corr": 0.172928
      }
     },
     "tail": {
-     "oil~cpi": 0.344828,
-     "oil~y10": 0.172414,
-     "oil~eq": 0.172414,
+     "oil~cpi": 0.508475,
+     "oil~y10": 0.169492,
+     "oil~eq": 0.338983,
      "oil~vix": 0.0,
-     "oil~gold": 0.344828,
-     "cpi~y10": 0.344828,
-     "cpi~eq": 0.0,
-     "cpi~vix": 0.344828,
-     "cpi~gold": 0.172414,
+     "oil~gold": 0.508475,
+     "cpi~y10": 0.338983,
+     "cpi~eq": 0.169492,
+     "cpi~vix": 0.169492,
+     "cpi~gold": 0.338983,
      "y10~eq": 0.0,
-     "y10~vix": 0.172414,
-     "y10~gold": 0.172414,
+     "y10~vix": 0.169492,
+     "y10~gold": 0.169492,
      "eq~vix": 0.0,
-     "eq~gold": 0.344828,
+     "eq~gold": 0.508475,
      "vix~gold": 0.0
     },
     "lead_lag": {
      "oil>cpi": {
-      "-3": -0.329472,
-      "-2": -0.205155,
-      "-1": 0.105516,
-      "0": 0.662538,
-      "1": 0.338843,
-      "2": 0.131635,
-      "3": 0.019887
+      "-3": -0.307415,
+      "-2": -0.222519,
+      "-1": 0.118386,
+      "0": 0.689627,
+      "1": 0.299712,
+      "2": 0.042888,
+      "3": -0.012567
      },
      "oil>y10": {
-      "-3": -0.180816,
-      "-2": 0.055653,
-      "-1": 0.116213,
-      "0": 0.257247,
-      "1": 0.163794,
-      "2": -0.064534,
-      "3": 0.099838
+      "-3": -0.174203,
+      "-2": 0.000648,
+      "-1": 0.093368,
+      "0": 0.28409,
+      "1": 0.148683,
+      "2": -0.09952,
+      "3": 0.083696
      },
      "oil>eq": {
-      "-3": 0.179468,
-      "-2": 0.137192,
-      "-1": -0.157134,
-      "0": -0.185791,
-      "1": 0.024504,
-      "2": -0.052626,
-      "3": -0.09962
+      "-3": 0.138204,
+      "-2": 0.147731,
+      "-1": -0.146032,
+      "0": -0.103172,
+      "1": 0.003399,
+      "2": -0.111935,
+      "3": -0.121125
      },
      "oil>vix": {
-      "-3": -0.182586,
-      "-2": -0.019604,
-      "-1": 0.11551,
-      "0": 0.224921,
-      "1": -0.044584,
-      "2": -0.004965,
-      "3": 0.03814
+      "-3": -0.138579,
+      "-2": -0.029976,
+      "-1": 0.087764,
+      "0": 0.112439,
+      "1": -0.015493,
+      "2": 0.077668,
+      "3": 0.068159
      },
      "oil>gold": {
-      "-3": 0.210578,
-      "-2": 0.209052,
-      "-1": 0.059406,
-      "0": 0.017211,
-      "1": -0.110683,
-      "2": -0.265253,
-      "3": -0.188928
+      "-3": 0.116817,
+      "-2": 0.237237,
+      "-1": 0.127991,
+      "0": 0.106598,
+      "1": -0.132983,
+      "2": -0.324286,
+      "3": -0.211732
      },
      "cpi>oil": {
-      "-3": 0.019887,
-      "-2": 0.131635,
-      "-1": 0.338843,
-      "0": 0.662538,
-      "1": 0.105516,
-      "2": -0.205155,
-      "3": -0.329472
+      "-3": -0.012567,
+      "-2": 0.042888,
+      "-1": 0.299712,
+      "0": 0.689627,
+      "1": 0.118386,
+      "2": -0.222519,
+      "3": -0.307415
      },
      "cpi>y10": {
-      "-3": -0.023432,
-      "-2": 0.009594,
-      "-1": 0.10769,
-      "0": 0.352829,
-      "1": 0.233526,
-      "2": 0.005202,
-      "3": 0.161602
+      "-3": -0.026304,
+      "-2": -0.029747,
+      "-1": 0.09196,
+      "0": 0.371581,
+      "1": 0.238526,
+      "2": -0.006303,
+      "3": 0.160746
      },
      "cpi>eq": {
-      "-3": 0.02126,
-      "-2": 0.054875,
-      "-1": -0.308363,
-      "0": -0.315416,
-      "1": -0.124324,
-      "2": -0.146702,
-      "3": -0.144775
+      "-3": -0.002625,
+      "-2": 0.067393,
+      "-1": -0.296591,
+      "0": -0.246629,
+      "1": -0.109889,
+      "2": -0.16156,
+      "3": -0.140729
      },
      "cpi>vix": {
-      "-3": -0.098427,
-      "-2": -0.071373,
-      "-1": 0.18694,
-      "0": 0.190595,
-      "1": -0.015736,
-      "2": -0.033618,
-      "3": -0.115663
+      "-3": -0.069371,
+      "-2": -0.077669,
+      "-1": 0.164608,
+      "0": 0.107678,
+      "1": -0.030538,
+      "2": -0.007745,
+      "3": -0.112203
      },
      "cpi>gold": {
-      "-3": 0.265803,
-      "-2": 0.121873,
-      "-1": -0.022703,
-      "0": -0.033319,
-      "1": -0.270342,
-      "2": -0.308018,
-      "3": -0.267306
+      "-3": 0.190211,
+      "-2": 0.149012,
+      "-1": 0.034306,
+      "0": 0.038346,
+      "1": -0.244705,
+      "2": -0.319456,
+      "3": -0.256524
      },
      "y10>oil": {
-      "-3": 0.099838,
-      "-2": -0.064534,
-      "-1": 0.163794,
-      "0": 0.257247,
-      "1": 0.116213,
-      "2": 0.055653,
-      "3": -0.180816
+      "-3": 0.083696,
+      "-2": -0.09952,
+      "-1": 0.148683,
+      "0": 0.28409,
+      "1": 0.093368,
+      "2": 0.000648,
+      "3": -0.174203
      },
      "y10>cpi": {
-      "-3": 0.161602,
-      "-2": 0.005202,
-      "-1": 0.233526,
-      "0": 0.352829,
-      "1": 0.10769,
-      "2": 0.009594,
-      "3": -0.023432
+      "-3": 0.160746,
+      "-2": -0.006303,
+      "-1": 0.238526,
+      "0": 0.371581,
+      "1": 0.09196,
+      "2": -0.029747,
+      "3": -0.026304
      },
      "y10>eq": {
-      "-3": 0.009148,
-      "-2": 0.104101,
-      "-1": -0.085948,
-      "0": -0.320543,
-      "1": -0.210755,
-      "2": -0.092123,
-      "3": -0.235147
+      "-3": -0.001636,
+      "-2": 0.110204,
+      "-1": -0.08461,
+      "0": -0.285099,
+      "1": -0.215501,
+      "2": -0.120294,
+      "3": -0.232723
      },
      "y10>vix": {
-      "-3": 0.072048,
-      "-2": -0.07453,
-      "-1": 0.082221,
-      "0": 0.175438,
-      "1": -0.148985,
-      "2": -0.136833,
-      "3": 0.090792
+      "-3": 0.08275,
+      "-2": -0.078192,
+      "-1": 0.073589,
+      "0": 0.132316,
+      "1": -0.130698,
+      "2": -0.089285,
+      "3": 0.091074
      },
      "y10>gold": {
-      "-3": -0.02029,
-      "-2": -0.062087,
-      "-1": -0.07516,
-      "0": -0.304848,
-      "1": -0.28307,
-      "2": -0.040014,
-      "3": -0.090373
+      "-3": -0.047241,
+      "-2": -0.045254,
+      "-1": -0.044999,
+      "0": -0.256077,
+      "1": -0.284738,
+      "2": -0.078101,
+      "3": -0.09074
      },
      "eq>oil": {
-      "-3": -0.09962,
-      "-2": -0.052626,
-      "-1": 0.024504,
-      "0": -0.185791,
-      "1": -0.157134,
-      "2": 0.137192,
-      "3": 0.179468
+      "-3": -0.121125,
+      "-2": -0.111935,
+      "-1": 0.003399,
+      "0": -0.103172,
+      "1": -0.146032,
+      "2": 0.147731,
+      "3": 0.138204
      },
      "eq>cpi": {
-      "-3": -0.144775,
-      "-2": -0.146702,
-      "-1": -0.124324,
-      "0": -0.315416,
-      "1": -0.308363,
-      "2": 0.054875,
-      "3": 0.02126
+      "-3": -0.140729,
+      "-2": -0.16156,
+      "-1": -0.109889,
+      "0": -0.246629,
+      "1": -0.296591,
+      "2": 0.067393,
+      "3": -0.002625
      },
      "eq>y10": {
-      "-3": -0.235147,
-      "-2": -0.092123,
-      "-1": -0.210755,
-      "0": -0.320543,
-      "1": -0.085948,
-      "2": 0.104101,
-      "3": 0.009148
+      "-3": -0.232723,
+      "-2": -0.120294,
+      "-1": -0.215501,
+      "0": -0.285099,
+      "1": -0.08461,
+      "2": 0.110204,
+      "3": -0.001636
      },
      "eq>vix": {
-      "-3": 0.099067,
-      "-2": 0.177796,
-      "-1": -0.112826,
-      "0": -0.739129,
-      "1": 0.168805,
-      "2": 0.270667,
-      "3": 0.051175
+      "-3": 0.115664,
+      "-2": 0.166682,
+      "-1": -0.122589,
+      "0": -0.751449,
+      "1": 0.161135,
+      "2": 0.244649,
+      "3": 0.072134
      },
      "eq>gold": {
-      "-3": 0.22742,
-      "-2": -0.028914,
-      "-1": -0.056658,
-      "0": 0.140809,
-      "1": -0.077032,
-      "2": 0.018077,
-      "3": 0.244522
+      "-3": 0.171093,
+      "-2": -0.002152,
+      "-1": -0.010163,
+      "0": 0.186949,
+      "1": -0.072894,
+      "2": 0.032302,
+      "3": 0.212194
      },
      "vix>oil": {
-      "-3": 0.03814,
-      "-2": -0.004965,
-      "-1": -0.044584,
-      "0": 0.224921,
-      "1": 0.11551,
-      "2": -0.019604,
-      "3": -0.182586
+      "-3": 0.068159,
+      "-2": 0.077668,
+      "-1": -0.015493,
+      "0": 0.112439,
+      "1": 0.087764,
+      "2": -0.029976,
+      "3": -0.138579
      },
      "vix>cpi": {
-      "-3": -0.115663,
-      "-2": -0.033618,
-      "-1": -0.015736,
-      "0": 0.190595,
-      "1": 0.18694,
-      "2": -0.071373,
-      "3": -0.098427
+      "-3": -0.112203,
+      "-2": -0.007745,
+      "-1": -0.030538,
+      "0": 0.107678,
+      "1": 0.164608,
+      "2": -0.077669,
+      "3": -0.069371
      },
      "vix>y10": {
-      "-3": 0.090792,
-      "-2": -0.136833,
-      "-1": -0.148985,
-      "0": 0.175438,
-      "1": 0.082221,
-      "2": -0.07453,
-      "3": 0.072048
+      "-3": 0.091074,
+      "-2": -0.089285,
+      "-1": -0.130698,
+      "0": 0.132316,
+      "1": 0.073589,
+      "2": -0.078192,
+      "3": 0.08275
      },
      "vix>eq": {
-      "-3": 0.051175,
-      "-2": 0.270667,
-      "-1": 0.168805,
-      "0": -0.739129,
-      "1": -0.112826,
-      "2": 0.177796,
-      "3": 0.099067
+      "-3": 0.072134,
+      "-2": 0.244649,
+      "-1": 0.161135,
+      "0": -0.751449,
+      "1": -0.122589,
+      "2": 0.166682,
+      "3": 0.115664
      },
      "vix>gold": {
-      "-3": -0.162914,
-      "-2": 0.051878,
-      "-1": 0.157814,
-      "0": 0.049155,
-      "1": 0.097485,
-      "2": 0.127589,
-      "3": -0.035951
+      "-3": -0.093225,
+      "-2": 0.015623,
+      "-1": 0.089875,
+      "0": -0.02703,
+      "1": 0.077493,
+      "2": 0.113769,
+      "3": -0.010082
      },
      "gold>oil": {
-      "-3": -0.188928,
-      "-2": -0.265253,
-      "-1": -0.110683,
-      "0": 0.017211,
-      "1": 0.059406,
-      "2": 0.209052,
-      "3": 0.210578
+      "-3": -0.211732,
+      "-2": -0.324286,
+      "-1": -0.132983,
+      "0": 0.106598,
+      "1": 0.127991,
+      "2": 0.237237,
+      "3": 0.116817
      },
      "gold>cpi": {
-      "-3": -0.267306,
-      "-2": -0.308018,
-      "-1": -0.270342,
-      "0": -0.033319,
-      "1": -0.022703,
-      "2": 0.121873,
-      "3": 0.265803
+      "-3": -0.256524,
+      "-2": -0.319456,
+      "-1": -0.244705,
+      "0": 0.038346,
+      "1": 0.034306,
+      "2": 0.149012,
+      "3": 0.190211
      },
      "gold>y10": {
-      "-3": -0.090373,
-      "-2": -0.040014,
-      "-1": -0.28307,
-      "0": -0.304848,
-      "1": -0.07516,
-      "2": -0.062087,
-      "3": -0.02029
+      "-3": -0.09074,
+      "-2": -0.078101,
+      "-1": -0.284738,
+      "0": -0.256077,
+      "1": -0.044999,
+      "2": -0.045254,
+      "3": -0.047241
      },
      "gold>eq": {
-      "-3": 0.244522,
-      "-2": 0.018077,
-      "-1": -0.077032,
-      "0": 0.140809,
-      "1": -0.056658,
-      "2": -0.028914,
-      "3": 0.22742
+      "-3": 0.212194,
+      "-2": 0.032302,
+      "-1": -0.072894,
+      "0": 0.186949,
+      "1": -0.010163,
+      "2": -0.002152,
+      "3": 0.171093
      },
      "gold>vix": {
-      "-3": -0.035951,
-      "-2": 0.127589,
-      "-1": 0.097485,
-      "0": 0.049155,
-      "1": 0.157814,
-      "2": 0.051878,
-      "3": -0.162914
+      "-3": -0.010082,
+      "-2": 0.113769,
+      "-1": 0.077493,
+      "0": -0.02703,
+      "1": 0.089875,
+      "2": 0.015623,
+      "3": -0.093225
      }
     }
    }
@@ -3613,7 +3611,7 @@
    ],
    "door": "two-way",
    "note": "Pays as the VIX rises past 25, capped at 15 points; decays in calm quarters.",
-   "price": 4.468508
+   "price": 3.4006
   },
   {
    "id": "beta_short",
