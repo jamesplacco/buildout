@@ -17,8 +17,8 @@
   "y30": 0.0485,
   "rf": 0.042,
   "borrow_spread": 0.01,
-  "vix": 25.4,
-  "index_vol": 32.04,
+  "vix": 23.77,
+  "index_vol": 30.5,
   "skew_pts": 3.0,
   "horizon": 0.25,
   "max_loss": 0.15,
@@ -260,7 +260,7 @@
   "keep": {
    "port": [
     0.47626,
-    0.360668,
+    0.36066,
     0.0,
     0.0
    ],
@@ -268,17 +268,17 @@
     0.045362,
     0.073349,
     0.108286,
-    -0.086131,
-    -0.098978,
+    -0.08613,
+    -0.098979,
     -0.130202,
-    -0.159709
+    -0.159708
    ],
    "elog": -0.007933,
    "ce": -0.007901,
-   "worst": -0.159709,
+   "worst": -0.159708,
    "mean": -0.004178,
    "feasible": false,
-   "max_regret": 0.165159
+   "max_regret": 0.165158
   },
   "reduce": {
    "port": [
@@ -314,17 +314,17 @@
     0.042121,
     0.053871,
     0.115621,
-    -0.069018,
-    -0.111204,
-    -0.089093,
-    -0.149343
+    -0.068755,
+    -0.110591,
+    -0.088217,
+    -0.148467
    ],
-   "elog": -0.005193,
-   "ce": -0.00518,
-   "worst": -0.149343,
-   "mean": -0.001916,
+   "elog": -0.004954,
+   "ce": -0.004941,
+   "worst": -0.148467,
+   "mean": -0.001702,
    "feasible": true,
-   "max_regret": 0.154793
+   "max_regret": 0.153917
   },
   "optimal": {
    "port": [
@@ -382,7 +382,7 @@
   ]
  },
  "value_of_info": {
-  "evpi_bp": 404.234065,
+  "evpi_bp": 415.98481,
   "signals": [
    {
     "id": "vix",
@@ -408,7 +408,7 @@
     "id": "hy",
     "name": "High-yield spread at or above 4.5%",
     "p_on": 0.326074,
-    "evsi_bp": 29.826982,
+    "evsi_bp": 26.129857,
     "observed": false,
     "flip_changes_choice": true,
     "choice_if_on": [
@@ -428,7 +428,7 @@
     "id": "curve",
     "name": "2s10s curve inverted",
     "p_on": 0.306291,
-    "evsi_bp": 8.93434,
+    "evsi_bp": 11.392851,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
@@ -448,7 +448,7 @@
     "id": "oil",
     "name": "Brent at or above 1.3x its 5-year average",
     "p_on": 0.20721,
-    "evsi_bp": 7.064729,
+    "evsi_bp": 8.759884,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
@@ -508,13 +508,13 @@
     "id": "corr",
     "name": "Stocks and bonds moving together (correlation above 0)",
     "p_on": 0.542235,
-    "evsi_bp": -3.053679,
+    "evsi_bp": -7.648973,
     "observed": false,
-    "flip_changes_choice": false,
+    "flip_changes_choice": true,
     "choice_if_on": [
      0.0,
      0.0,
-     0.0,
+     0.02,
      0.1
     ],
     "choice_if_off": [
@@ -532,24 +532,24 @@
     -0.065174,
     -0.236494,
     0.00059,
-    -0.023105,
+    -0.023106,
     0.002873
    ],
-   "sigmas": 2.183349,
+   "sigmas": 2.18335,
    "p_normal": 0.014505,
    "port_sd": 0.068702
   },
   "inflation": {
    "shock": [
     -0.064822,
-    -0.226258,
+    -0.226259,
     0.002378,
     0.035158,
     -0.019535
    ],
-   "sigmas": 2.13558,
+   "sigmas": 2.135582,
    "p_normal": 0.016357,
-   "port_sd": 0.070239
+   "port_sd": 0.070238
   }
  },
  "factor_cov": {

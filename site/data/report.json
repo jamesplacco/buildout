@@ -48,9 +48,9 @@
    "diagnostics": {
     "equs_summary": {
      "start": "2024-07-02",
-     "end": "2026-12-16"
+     "end": "2026-12-17"
     },
-    "ohlcv_1h_cost_usd": 0.5486,
+    "ohlcv_1h_cost_usd": 0.5489,
     "ohlcv_1d_cost_usd": 0.0404
    },
    "note": "public split table; stock dividends excluded (price return); bond-fund income estimated from Treasury yields",
@@ -58,7 +58,7 @@
     "TLT": {
      "series": "DGS20",
      "expense_ratio": 0.0015,
-     "avg_income_ann": 0.032676
+     "avg_income_ann": 0.032677
     },
     "IEF": {
      "series": "DGS7",
@@ -69,8 +69,8 @@
    "evidence": "Estimated"
   },
   "regime_now": "hedging",
-  "stock_bond_corr_now": -0.112552,
-  "hedge_ratio_now": 0.360668,
+  "stock_bond_corr_now": -0.112549,
+  "hedge_ratio_now": 0.36066,
   "book_vol_ewma": 0.419939,
   "book_vol_garch_next": 0.378343,
   "vol_target_scale": 0.47626,
@@ -88,9 +88,9 @@
   "exposure": {
    "policy": "limits.portfolio.v1",
    "equity": 0.47626,
-   "bond": 0.171772,
-   "total_gross": 0.648032,
-   "net_long": 0.648032,
+   "bond": 0.171768,
+   "total_gross": 0.648028,
+   "net_long": 0.648028,
    "premium": 0.0,
    "scaled_by": 1.0,
    "binding": []
@@ -1006,7 +1006,7 @@
     -0.022145,
     -0.071453,
     -0.088754,
-    -0.112552
+    -0.112549
    ]
   },
   "label_episodes": [
@@ -1179,7 +1179,7 @@
    {
     "index": "hedging",
     "days": 831.0,
-    "corr": -0.196555,
+    "corr": -0.196554,
     "hindsight_ratio": 0.426443,
     "variance_reduction_at_ratio": 0.038634,
     "tail_days": 54.0,
@@ -1212,7 +1212,7 @@
     "variance_reduction": 0.024525,
     "worst_days_avg": -0.043845,
     "worst_days_saved": 0.001289,
-    "ann_return_drag": 0.002235,
+    "ann_return_drag": 0.002236,
     "ann_financing": 0.014043,
     "avg_ratio": 0.455192
    }
@@ -2096,7 +2096,7 @@
     0.0,
     0.0,
     0.0,
-    0.360668
+    0.36066
    ]
   },
   "financing": "the overlay is financed at the cash rate + 100bp; ann_return_drag is after it, ann_financing is it"
@@ -2105,48 +2105,48 @@
   {
    "index": "MSFT",
    "market": 0.434775,
-   "ai": 0.30136,
-   "rates": -0.14727,
+   "ai": 0.301359,
+   "rates": -0.147272,
    "n_obs": 2169.0,
    "resid_vol_ann": 0.268633
   },
   {
    "index": "AMZN",
    "market": 0.835638,
-   "ai": 0.297568,
-   "rates": -0.103098,
+   "ai": 0.297567,
+   "rates": -0.103104,
    "n_obs": 2169.0,
    "resid_vol_ann": 0.304265
   },
   {
    "index": "GOOGL",
    "market": 0.78954,
-   "ai": 0.162301,
-   "rates": -0.019793,
+   "ai": 0.162302,
+   "rates": -0.019792,
    "n_obs": 2169.0,
    "resid_vol_ann": 0.286708
   },
   {
    "index": "META",
-   "market": 0.926764,
+   "market": 0.926763,
    "ai": 0.143936,
-   "rates": 0.095155,
+   "rates": 0.095159,
    "n_obs": 2169.0,
    "resid_vol_ann": 0.365408
   },
   {
    "index": "NVDA",
-   "market": 1.733139,
-   "ai": -0.120457,
-   "rates": -0.41115,
+   "market": 1.73314,
+   "ai": -0.120458,
+   "rates": -0.411149,
    "n_obs": 2169.0,
-   "resid_vol_ann": 0.396222
+   "resid_vol_ann": 0.396223
   },
   {
    "index": "AVGO",
    "market": 1.628763,
    "ai": -0.117098,
-   "rates": -0.254228,
+   "rates": -0.254229,
    "n_obs": 2169.0,
    "resid_vol_ann": 0.363407
   },
@@ -2154,23 +2154,23 @@
    "index": "TSLA",
    "market": 1.444464,
    "ai": -0.049474,
-   "rates": 0.057661,
+   "rates": 0.057651,
    "n_obs": 2169.0,
    "resid_vol_ann": 0.396652
   },
   {
    "index": "SPCX",
-   "market": 1.355407,
+   "market": 1.355406,
    "ai": 0.294394,
-   "rates": 0.038669,
+   "rates": 0.038652,
    "n_obs": 129.0,
    "resid_vol_ann": 0.583177
   },
   {
    "index": "ORCL",
    "market": 1.448918,
-   "ai": 0.739206,
-   "rates": 0.172585,
+   "ai": 0.739207,
+   "rates": 0.172591,
    "n_obs": 2169.0,
    "resid_vol_ann": 0.48623
   }
@@ -2302,15 +2302,15 @@
     "book": -0.282048,
     "hedge": 0.0,
     "net": -0.282048,
-    "long_bond": 0.126177,
+    "long_bond": 0.126181,
     "hedge_ratio": 0.0
    },
    {
     "scenario": "AI capex digestion (growth scare)",
     "book": -0.282048,
-    "hedge": 0.037853,
-    "net": -0.244195,
-    "long_bond": 0.126177,
+    "hedge": 0.037854,
+    "net": -0.244194,
+    "long_bond": 0.126181,
     "hedge_ratio": 0.3
    },
    {
@@ -2318,87 +2318,87 @@
     "book": -0.282048,
     "hedge": 0.045508,
     "net": -0.23654,
-    "long_bond": 0.126177,
-    "hedge_ratio": 0.360668
+    "long_bond": 0.126181,
+    "hedge_ratio": 0.36066
    },
    {
     "scenario": "AI financing / term-premium shock",
     "book": -0.184811,
     "hedge": -0.0,
     "net": -0.184811,
-    "long_bond": -0.107443,
+    "long_bond": -0.10744,
     "hedge_ratio": 0.0
    },
    {
     "scenario": "AI financing / term-premium shock",
     "book": -0.184811,
-    "hedge": -0.032233,
-    "net": -0.217044,
-    "long_bond": -0.107443,
+    "hedge": -0.032232,
+    "net": -0.217043,
+    "long_bond": -0.10744,
     "hedge_ratio": 0.3
    },
    {
     "scenario": "AI financing / term-premium shock",
     "book": -0.184811,
-    "hedge": -0.038751,
-    "net": -0.223562,
-    "long_bond": -0.107443,
-    "hedge_ratio": 0.360668
+    "hedge": -0.038749,
+    "net": -0.22356,
+    "long_bond": -0.10744,
+    "hedge_ratio": 0.36066
    },
    {
     "scenario": "Inflation + hikes (2022 replay)",
     "book": -0.280387,
     "hedge": -0.0,
     "net": -0.280387,
-    "long_bond": -0.170202,
+    "long_bond": -0.170194,
     "hedge_ratio": 0.0
    },
    {
     "scenario": "Inflation + hikes (2022 replay)",
     "book": -0.280387,
-    "hedge": -0.051061,
-    "net": -0.331448,
-    "long_bond": -0.170202,
+    "hedge": -0.051058,
+    "net": -0.331445,
+    "long_bond": -0.170194,
     "hedge_ratio": 0.3
    },
    {
     "scenario": "Inflation + hikes (2022 replay)",
     "book": -0.280387,
-    "hedge": -0.061386,
-    "net": -0.341773,
-    "long_bond": -0.170202,
-    "hedge_ratio": 0.360668
+    "hedge": -0.061382,
+    "net": -0.341769,
+    "long_bond": -0.170194,
+    "hedge_ratio": 0.36066
    },
    {
     "scenario": "AI melt-up, yields up",
     "book": 0.232847,
     "hedge": -0.0,
     "net": 0.232847,
-    "long_bond": -0.073509,
+    "long_bond": -0.073508,
     "hedge_ratio": 0.0
    },
    {
     "scenario": "AI melt-up, yields up",
     "book": 0.232847,
-    "hedge": -0.022053,
+    "hedge": -0.022052,
     "net": 0.210794,
-    "long_bond": -0.073509,
+    "long_bond": -0.073508,
     "hedge_ratio": 0.3
    },
    {
     "scenario": "AI melt-up, yields up",
     "book": 0.232847,
-    "hedge": -0.026512,
-    "net": 0.206334,
-    "long_bond": -0.073509,
-    "hedge_ratio": 0.360668
+    "hedge": -0.026511,
+    "net": 0.206335,
+    "long_bond": -0.073508,
+    "hedge_ratio": 0.36066
    },
    {
     "scenario": "Soft landing, cuts",
     "book": 0.120922,
     "hedge": 0.0,
     "net": 0.120922,
-    "long_bond": 0.081822,
+    "long_bond": 0.081824,
     "hedge_ratio": 0.0
    },
    {
@@ -2406,7 +2406,7 @@
     "book": 0.120922,
     "hedge": 0.024547,
     "net": 0.145469,
-    "long_bond": 0.081822,
+    "long_bond": 0.081824,
     "hedge_ratio": 0.3
    },
    {
@@ -2414,14 +2414,14 @@
     "book": 0.120922,
     "hedge": 0.029511,
     "net": 0.150433,
-    "long_bond": 0.081822,
-    "hedge_ratio": 0.360668
+    "long_bond": 0.081824,
+    "hedge_ratio": 0.36066
    }
   ],
   "scenario_loadings": {
    "market": 0.966313,
    "ai": 0.899862,
-   "rates": -0.016814
+   "rates": -0.016815
   },
   "method": "market leg: each name's loading on the market proxy; AI leg: its loading on the AI basket's return less the market's, the basket including the name (the scenario's own definition of the AI move); rates leg: its loading on the long bond's return times the bond's repriced return"
  },
@@ -2457,7 +2457,7 @@
     "cagr": 0.279173,
     "vol": 0.31431,
     "sharpe": 0.84977,
-    "sortino": 1.239831,
+    "sortino": 1.239832,
     "max_drawdown": -0.53389,
     "calmar": 0.522903,
     "skew": 0.125496,
@@ -2470,12 +2470,12 @@
     "sr_per_period": 0.05353,
     "n": 2106,
     "years": 8.357143,
-    "final_equity": 7.827488,
+    "final_equity": 7.827493,
     "cash_cagr": 0.028957,
     "avg_turnover_ann": 2.126527,
     "cost_drag_ann": 0.000425,
     "financing_ann": -0.011534,
-    "nav_final": 7.827488,
+    "nav_final": 7.827493,
     "start": "2018-07-31",
     "dsr": 0.987541
    },
@@ -4320,7 +4320,7 @@
      8.025089,
      7.733681,
      7.790592,
-     7.827488
+     7.827493
     ]
    },
    "Book + regime-gated TLT": {
@@ -7090,7 +7090,7 @@
   },
   "inputs": {
    "corr63": {
-    "value": -0.112552,
+    "value": -0.112549,
     "date": "2026-12-16"
    },
    "infl36": {
@@ -7107,7 +7107,7 @@
    "policy": "hedge.tlt.v2",
    "status": "ok",
    "on": true,
-   "ratio": 0.360668,
+   "ratio": 0.36066,
    "gates": {
     "state": {
      "value": "hedging",
@@ -7142,9 +7142,9 @@
   "limits": {
    "policy": "limits.portfolio.v1",
    "equity": 0.47626,
-   "bond": 0.171772,
-   "total_gross": 0.648032,
-   "net_long": 0.648032,
+   "bond": 0.171768,
+   "total_gross": 0.648028,
+   "net_long": 0.648028,
    "premium": 0.0,
    "scaled_by": 1.0,
    "binding": []
@@ -7180,7 +7180,7 @@
      "hedge": "IEF",
      "on_worst": 0.002652,
      "es_removed": 0.000706,
-     "carry": 0.026198,
+     "carry": 0.026199,
      "per_carry": null,
      "hit": 0.714286,
      "periods": 831
@@ -7271,7 +7271,7 @@
     "Book + 30% TLT always": {
      "sharpe": [
       0.32288,
-      0.863644,
+      0.863645,
       1.431441
      ],
      "cagr": [
