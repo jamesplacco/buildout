@@ -28,6 +28,9 @@ WARN, FAIL = "warn", "fail"
 POSTERIOR_TOL = 1e-4
 
 
+# Files whose modified time is the checkout's: nothing the daily run does may write them (see build(), v0.58).
+CHECKOUT_REFS = ("pyproject.toml", "site/page.html", "site/core.html", "site/src/body.html", "buildout/__init__.py")
+
 def weekdays_since(as_of: str | None, now: datetime) -> int | None:
     """Weekdays strictly after `as_of` up to and including today (matches weekdaysSince in the page)."""
     if not as_of:
@@ -315,9 +318,13 @@ def build_status(out_dir: str | Path, now: datetime | None = None, ledger_path: 
         check("Every file comes from the same run day", stamps[0] == stamps[-1], f"{stamps[0]} to {stamps[-1]}")
     # v0.44.1: in CI every file carries the checkout's time, so the dates above always agree. A file this run did not
     # rewrite still has that time; the checkout's time is read from a file no step writes.
+    # v0.58: README.md was on this list. From v0.55 the memo step rewrites its record table, so on any day the table
+    # moved the "checkout time" became the memo step's time and every file written before it read as kept from an
+    # earlier run. The check failed, and with it the run, on every day from Dec 15 to Dec 22 with nothing wrong.
+    # CHECKOUT_REFS holds only files that no step of the daily run writes (tests/test_v58.py reads the workflow).
     if os.environ.get("GITHUB_ACTIONS"):
         root = Path(__file__).resolve().parents[1]
-        refs = [root / n for n in ("pyproject.toml", "README.md", "site/page.html", "site/core.html", "site/src/body.html")]
+        refs = [root / n for n in CHECKOUT_REFS]
         refs = [r for r in refs if r.exists()]          # a checkout takes seconds: the latest of several files no step writes
         if refs:
             t0 = max(r.stat().st_mtime for r in refs) + 1.0

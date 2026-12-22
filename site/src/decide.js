@@ -140,7 +140,7 @@
       ins: [["Capex ÷ cash flow, inside it", `MSFT ${pctOf(get("MSFT").capex_to_ocf)} · META ${pctOf(get("META").capex_to_ocf)} · GOOGL ${pctOf(get("GOOGL").capex_to_ocf)}`, "SEC, last twelve months"],
         ["Capex ÷ cash flow, above it", `AMZN ${pctOf(get("AMZN").capex_to_ocf)} · ORCL ${pctOf(get("ORCL").capex_to_ocf)} · CRWV ${pctOf(get("CRWV").capex_to_ocf)}`, "the build needs new money"],
         ["Pre-tax income from marks", `GOOGL ${pctOf(get("GOOGL").nonop_share)} · AMZN ${pctOf(get("AMZN").nonop_share)} · MSFT ${pctOf(get("MSFT").nonop_share)}`, "non-operating share"],
-        ["Debt growth, one year", `AMZN +${pctOf(get("AMZN").debt_yoy)} · CRWV +${pctOf(get("CRWV").debt_yoy)}`, "SEC balance sheets"]],
+        ["Debt growth, one year", ["AMZN", "CRWV"].map((t) => { const v = get(t).debt_yoy; return `${t} ${fin(v) && v > 0 ? "+" : ""}${pctOf(v)}`; }).join(" · "), "SEC balance sheets"]],      // v0.58: a missing figure read "+n/a"
       rule: "Overweight builders in hedge finance with little paper profit; size marks-heavy names on operating income; underweight speculative finance; avoid Ponzi-edge credit.",
       act: "Favor MSFT and META; size GOOGL and AMZN on operating income; underweight ORCL; avoid CRWV credit", sub: "This call rests on four uncertain assumptions, so its confidence is the lowest on the board: tilt, do not bet.",
       flip: `Upgrade Amazon when capex falls back under cash flow (now <strong>${pctOf(get("AMZN").capex_to_ocf)}</strong>); Oracle when free cash flow turns positive (now <strong>${B$(get("ORCL").fcf)}</strong>).`,

@@ -448,7 +448,7 @@
       <p class="hint">Blue is a gain, red a loss, against today's price. The diagonal is "both go to the same yield". Click a cell to set the sliders.</p></div>
   </section>
   <section class="section" aria-labelledby="bd-tape-title">
-    <div class="section-head"><p class="eyebrow">Today's tape · October 22, 2026, intraday</p><h2 id="bd-tape-title">October 22: AI equities sold off while long bonds rallied</h2><p class="prose" id="bd-tape-read"></p></div>
+    <div class="section-head"><p class="eyebrow">One day's tape · October 22, 2026, intraday</p><h2 id="bd-tape-title">October 22: AI equities sold off while long bonds rallied</h2><p class="prose" id="bd-tape-read"></p></div>
     <div class="panel"><span class="panel-title">Did the model see it?</span><div id="bd-check"></div></div>
     <div class="panel"><span class="panel-title">The moves, with their times</span><div class="tablewrap"><table id="bd-tape"></table></div></div>
   </section>
@@ -2458,7 +2458,7 @@
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 41,000 lines of engine code and 91 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 41,000 lines of engine code and 92 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">

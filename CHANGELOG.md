@@ -3,6 +3,41 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.58: a run that failed with nothing wrong, and desks that did not show what they said.
+
+A pass over everything the daily run has published since v0.55, looking for recorded errors. It found two faults
+that v0.55 introduced and closed most of what that version left open.
+
+- **The daily run was marked failed from Dec 15 to Dec 22, falsely.** One status check, "Every file was rewritten
+  by this run", reads the time of the checkout from files no step writes. README.md was on that list, and v0.55
+  made the memo step rewrite the README's results table. On any day the table moved, the README became the newest
+  file in the run and all fourteen tracked files read as "kept from an earlier run". The calls, the ledger and the
+  figures were right and were committed every day; the run's red mark and its alert were not. `status.CHECKOUT_REFS`
+  now holds only files the run never writes, and a test reads the workflow's commit step to keep it so.
+- **A direct link to a daily desk showed old figures without their label.** The five desks wired in v0.55 draw
+  once, so they wait for their file. The wait was installed after the first view had been drawn: a page opened
+  straight on Labs, Machine learning, Portfolio or Geometry drew the snapshot, and when the file arrived the
+  "Snapshot of" label came off while the August or September figures stayed. The wait is now in place before
+  anything is drawn. The tests open each desk by direct link with its file arriving late and check the figures.
+- **Technicals and Statements read their daily files.** The snapshot's technicals were oil, gas and the VIX as of
+  Oct 27, on a desk whose own tile says "every holding in the daily run". Field by field, the daily files hold
+  everything the snapshot's entries hold and more; they now replace it when every asset and company passes that
+  comparison. The desk's selectors were also added twice when its sources table arrived; they are rebuilt instead.
+- **The daily Reality check gets its two missing inputs.** The command passed neither the newest stock-bond
+  correlation nor the series for the correlations in stocks' worst months, so its file lacked both and the desk
+  could not use it. It now reads them from the same run's research.json and brain.json (`cli.reality_inputs`). The
+  desk takes the file once it is whole, which is from the next run.
+- **The Bonds desk no longer calls October 22 "today".** Its case study is labelled as one day's tape.
+- **A missing figure carries no sign.** The Decide desk printed "CRWV +n/a" for a debt-growth figure the filings do
+  not give. Found by a crawl of all 71 views with and without the day's files, which reported no page errors.
+
+Not fixed, and labelled on the page: Bonds keeps its snapshot. Its daily file carries the day's Treasury curve but
+fund prices from October, and a desk that reprices funds from their prices must not mix the two.
+
+Also read in this pass and left alone: two early months of the walk-forward use the simple limits (disclosed on
+Track record); four feed sources fail or are skipped out of twenty-four (reported in the status); the Databento
+adjustment-factor request is refused by the plan (reported).
+
 Version 0.57: the crash cover, beside traded prices.
 
 v0.56 tested the cover with modelled option prices and kept it out of the call for that reason. This version adds

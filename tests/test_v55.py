@@ -96,14 +96,13 @@ def test_the_daily_run_commits_the_readme():
 # ---------------------------------------------------------------- 2. the page's own code
 def test_the_five_desks_read_their_files_and_drop_the_snapshot_label_only_then():
     boot, badges = (SRC / "boot.js").read_text(), (SRC / "badges.js").read_text()
-    assert 'const files = ["labs", "ml", "rl", "portfolio", "geometry"];' in boot and "files.map((n) => loadJSON(`data/${n}.json`" in boot
+    assert 'const files = ["labs", "ml", "rl", "portfolio", "geometry", ' in boot and "files.map((n) => loadJSON(`data/${n}.json`" in boot      # v0.58 added three more
     for name, snap in [("labs", "SNAP14.labs"), ("ml", "SNAP15.ml"), ("rl", "SNAP16.rl"), ("portfolio", "SNAP20.portfolio"), ("geometry", "SNAP22.geometry")]:
         assert f'takeDaily("{name}", {snap}, ' in boot
     for name in ("labs", "ml", "portfolio", "geometry"):
         assert f"{name}: () => (LIVE.{name} ? null : " in badges
-    # the four whose files have drifted from what the desk reads keep their label
-    for line in ("analysis: () => SNAP16.technicals.as_of", "bonds: () => SNAP17.bonds.curve_meta.as_of", "reality: () => SNAP15.reality.checks.correlation.now.month"):
-        assert line in badges
+    # v0.58: technicals, statements and reality read their files too; Bonds still keeps its label (test_v58.py)
+    assert "bonds: () => SNAP17.bonds.curve_meta.as_of" in badges
     assert "is not in the shape its desk reads; the snapshot stays" in boot
 
 

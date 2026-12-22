@@ -192,7 +192,7 @@
     const why = ["tp-why-ai", "tp-why-yields"].map((k) => by[k]).filter(Boolean);
     const eq = BONDS17.equity || {}, now = eq.now, r = now && eq[now.regime];
     $("#bd-tape-read").textContent = (why.length ? why.map((x) => x.text).join(" ") + " " : "")
-      + (r ? `Read through the history: with inflation at ${pct(now.infl36, 1, false)} a year over three years, the middle band, stocks have tended to fall when yields rise (${pct(r.per_point)} per point). Today ran the other way: yields fell while stocks fell, the pattern of a growth or earnings scare with a flight to safety, when long bonds do hedge. On the reported reasons, the selloff moved rates rather than rates moving stocks.` : "");
+      + (r ? `Read through the history: with inflation at ${pct(now.infl36, 1, false)} a year over three years${now.regime === "middle_inflation" ? ", the middle band" : now.regime === "high_inflation" ? ", the high band" : now.regime === "low_inflation" ? ", the low band" : ""}, stocks have tended to ${r.per_point < 0 ? "fall" : "rise"} when yields rise (${pct(r.per_point)} per point). October 22 ran the other way: yields fell while stocks fell, the pattern of a growth or earnings scare with a flight to safety, when long bonds do hedge. On the reported reasons, the selloff moved rates rather than rates moving stocks.` : "");
     const ck = BONDS17.today, box = $("#bd-check");
     box.replaceChildren();
     if (ck) {

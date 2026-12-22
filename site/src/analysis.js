@@ -29,7 +29,8 @@
   }
   function anAssetSeg() {
     const seg = $("#an-seg"), keys = Object.keys(TA_SNAP.assets);
-    AN.asset = AN.asset || keys[0];
+    seg.replaceChildren();                                     // v0.58: the desk is drawn again when its sources table arrives; the buttons were added twice
+    AN.asset = keys.includes(AN.asset) ? AN.asset : keys[0];
     keys.forEach((k) => { const b = h("button", null, TA_SNAP.assets[k].name.split(" (")[0]); b.type = "button"; b.dataset.k = k; b.addEventListener("click", () => { AN.asset = k; anAsset(); }); seg.append(b); });
     anAsset();
   }
@@ -58,7 +59,8 @@
   }
   function anCompanySeg() {
     const seg = $("#an-co-seg"), C = FA_SNAP.companies, keys = Object.keys(C).filter((k) => C[k].ok);
-    AN.co = AN.co || keys[0];
+    seg.replaceChildren();
+    AN.co = keys.includes(AN.co) ? AN.co : keys[0];
     keys.forEach((k) => { const b = h("button", null, k); b.type = "button"; b.dataset.k = k; b.addEventListener("click", () => { AN.co = k; anCompany(); }); seg.append(b); });
     anCompany();
     const last = (c) => c.ratios[c.ratios.length - 1];

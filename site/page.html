@@ -2967,7 +2967,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
       <p class="hint">Blue is a gain, red a loss, against today's price. The diagonal is "both go to the same yield". Click a cell to set the sliders.</p></div>
   </section>
   <section class="section" aria-labelledby="bd-tape-title">
-    <div class="section-head"><p class="eyebrow">Today's tape · October 22, 2026, intraday</p><h2 id="bd-tape-title">October 22: AI equities sold off while long bonds rallied</h2><p class="prose" id="bd-tape-read"></p></div>
+    <div class="section-head"><p class="eyebrow">One day's tape · October 22, 2026, intraday</p><h2 id="bd-tape-title">October 22: AI equities sold off while long bonds rallied</h2><p class="prose" id="bd-tape-read"></p></div>
     <div class="panel"><span class="panel-title">Did the model see it?</span><div id="bd-check"></div></div>
     <div class="panel"><span class="panel-title">The moves, with their times</span><div class="tablewrap"><table id="bd-tape"></table></div></div>
   </section>
@@ -4977,7 +4977,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 41,000 lines of engine code and 91 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 41,000 lines of engine code and 92 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">
@@ -9148,6 +9148,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
   ];
 
   const CHANGELOG = [
+    ["v0.58", "Dec 22, 2026", "Two faults from v0.55 corrected, and three more desks on daily data. The daily run had been marked failed since Dec 15 by a status check that read the checkout's time from the README, a file the run itself rewrites; the calls and the published figures were right throughout. A library page opened straight on a daily desk drew the built-in snapshot and then lost its \"Snapshot of\" label when the file arrived; the wait is now in place before anything is drawn. Technicals and Statements read their daily files (every holding, where the snapshot showed oil, gas and the VIX from October). The daily Reality check is passed the newest stock-bond correlation and the series for the worst-months table, so its file is whole from the next run. Bonds stays on its labelled snapshot until its fund prices are refreshed with the curve."],
     ["v0.57", "Dec 13, 2026", "The crash cover, beside traded prices. Cboe publishes two indices that hold the S&P 500 with this kind of cover and price it from the options that traded: VXTH (one-month VIX calls, bought at the ask) and PPUT (a one-month put struck 5% under the index, bought at its traded average price). The daily run reads both, takes the S&P 500 with dividends off each, and Book risk shows the result under the model: each named fall, the cost of a typical year, and how many typical years of cost the 2020 crash paid back, beside the model's figure. They are a one-month form of the idea on the S&P 500 with a larger budget, so they test the pattern, not this sleeve's numbers. A file or a base that is not exactly as expected publishes nothing."],
     ["v0.56", "Dec 13, 2026", "The hedge, restated in the order the book relies on it. The Nasdaq-100 short is the hedge in the call, and the only one. Crash cover is new: a fixed 1% of NAV a year on two-to-four-month VIX calls or Nasdaq-100 puts, tested every day beside the rule's record; its option prices are modelled at three assumptions, so it is published and kept out of the sized call. Treasuries left the call's words: on the book's own days the bond leg removed 3% of the variance and deepened the worst loss, and it was never counted in the record. Its reading is still logged with every entry. Book risk carries the three in order with what each test found; the memo and the tear sheet say the same."],
     ["v0.55", "Dec 12, 2026", "Old figures no longer pass as current ones. A copy of the page that cannot load the day's files says, across the top, that it is showing the snapshot built into it; a page whose newest prices are more than three business days old says that too. Five library desks (Labs, Machine learning, the RL panel, Portfolio, Geometry) now read the files the daily run already wrote for them, after checking each file against the shape the desk expects. The README's results table is written from the day's files by the memo step. Found by a crawl of all 73 views with and without the daily files. Not fixed: four desks whose daily files have drifted from what the desk reads, and the research snapshots that carry a dated label."],
@@ -11838,7 +11839,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
       ins: [["Capex ÷ cash flow, inside it", `MSFT ${pctOf(get("MSFT").capex_to_ocf)} · META ${pctOf(get("META").capex_to_ocf)} · GOOGL ${pctOf(get("GOOGL").capex_to_ocf)}`, "SEC, last twelve months"],
         ["Capex ÷ cash flow, above it", `AMZN ${pctOf(get("AMZN").capex_to_ocf)} · ORCL ${pctOf(get("ORCL").capex_to_ocf)} · CRWV ${pctOf(get("CRWV").capex_to_ocf)}`, "the build needs new money"],
         ["Pre-tax income from marks", `GOOGL ${pctOf(get("GOOGL").nonop_share)} · AMZN ${pctOf(get("AMZN").nonop_share)} · MSFT ${pctOf(get("MSFT").nonop_share)}`, "non-operating share"],
-        ["Debt growth, one year", `AMZN +${pctOf(get("AMZN").debt_yoy)} · CRWV +${pctOf(get("CRWV").debt_yoy)}`, "SEC balance sheets"]],
+        ["Debt growth, one year", ["AMZN", "CRWV"].map((t) => { const v = get(t).debt_yoy; return `${t} ${fin(v) && v > 0 ? "+" : ""}${pctOf(v)}`; }).join(" · "), "SEC balance sheets"]],      // v0.58: a missing figure read "+n/a"
       rule: "Overweight builders in hedge finance with little paper profit; size marks-heavy names on operating income; underweight speculative finance; avoid Ponzi-edge credit.",
       act: "Favor MSFT and META; size GOOGL and AMZN on operating income; underweight ORCL; avoid CRWV credit", sub: "This call rests on four uncertain assumptions, so its confidence is the lowest on the board: tilt, do not bet.",
       flip: `Upgrade Amazon when capex falls back under cash flow (now <strong>${pctOf(get("AMZN").capex_to_ocf)}</strong>); Oracle when free cash flow turns positive (now <strong>${B$(get("ORCL").fcf)}</strong>).`,
@@ -20313,7 +20314,9 @@ Quotes: ${JSON.stringify(cands)}`;
     fillTable($("#rt-worlds"), ["In resampled 50-year histories", `All months (${W.n})`, `Inflationary months only`],
       [rw("trend_sharpe", "Trend rule beats holding on Sharpe"), rw("trend_dd", "Trend rule has the smaller worst drawdown"), rw("mix_sharpe", "60/40 beats all stocks on Sharpe"), rw("mix_dd", "60/40 has the smaller worst drawdown"),
         ["Median stock-bond correlation", fx(W.all.corr_median, 2), fx(W.inflation.corr_median, 2)]], 1);
-    const CC = C.crisis ? C.crisis.series : {}, CN = { oil: "Oil", cpi: "Inflation", y10: "10-year yield", vix: "VIX", gold: "Gold" };
+    const CC = C.crisis && C.crisis.series ? C.crisis.series : {}, CN = { oil: "Oil", cpi: "Inflation", y10: "10-year yield", vix: "VIX", gold: "Gold" };
+    const cpanel = $("#rt-crisis").closest(".panel");
+    if (cpanel) cpanel.hidden = !Object.keys(CC).length;            // v0.58: a file without the block shows no empty table
     fillTable($("#rt-crisis"), ["Correlation with stocks", "All months", "Worst months for stocks", "Shift"], Object.entries(CC).map(([k, v]) => [CN[k] || k, fx(v.all, 2), fx(v.worst, 2), (v.worst - v.all >= 0 ? "+" : MINUS) + fx(Math.abs(v.worst - v.all), 2)]), 1);
     const D = C.dependence, S = C.stability, R = C.correlation, KL = C.kelly;
     fillTable($("#rt-tests"), ["Assumption", "Test", "Result", "Status"], [
@@ -20534,7 +20537,8 @@ Quotes: ${JSON.stringify(cands)}`;
   }
   function anAssetSeg() {
     const seg = $("#an-seg"), keys = Object.keys(TA_SNAP.assets);
-    AN.asset = AN.asset || keys[0];
+    seg.replaceChildren();                                     // v0.58: the desk is drawn again when its sources table arrives; the buttons were added twice
+    AN.asset = keys.includes(AN.asset) ? AN.asset : keys[0];
     keys.forEach((k) => { const b = h("button", null, TA_SNAP.assets[k].name.split(" (")[0]); b.type = "button"; b.dataset.k = k; b.addEventListener("click", () => { AN.asset = k; anAsset(); }); seg.append(b); });
     anAsset();
   }
@@ -20563,7 +20567,8 @@ Quotes: ${JSON.stringify(cands)}`;
   }
   function anCompanySeg() {
     const seg = $("#an-co-seg"), C = FA_SNAP.companies, keys = Object.keys(C).filter((k) => C[k].ok);
-    AN.co = AN.co || keys[0];
+    seg.replaceChildren();
+    AN.co = keys.includes(AN.co) ? AN.co : keys[0];
     keys.forEach((k) => { const b = h("button", null, k); b.type = "button"; b.dataset.k = k; b.addEventListener("click", () => { AN.co = k; anCompany(); }); seg.append(b); });
     anCompany();
     const last = (c) => c.ratios[c.ratios.length - 1];
@@ -21017,7 +21022,7 @@ Quotes: ${JSON.stringify(cands)}`;
     const why = ["tp-why-ai", "tp-why-yields"].map((k) => by[k]).filter(Boolean);
     const eq = BONDS17.equity || {}, now = eq.now, r = now && eq[now.regime];
     $("#bd-tape-read").textContent = (why.length ? why.map((x) => x.text).join(" ") + " " : "")
-      + (r ? `Read through the history: with inflation at ${pct(now.infl36, 1, false)} a year over three years, the middle band, stocks have tended to fall when yields rise (${pct(r.per_point)} per point). Today ran the other way: yields fell while stocks fell, the pattern of a growth or earnings scare with a flight to safety, when long bonds do hedge. On the reported reasons, the selloff moved rates rather than rates moving stocks.` : "");
+      + (r ? `Read through the history: with inflation at ${pct(now.infl36, 1, false)} a year over three years${now.regime === "middle_inflation" ? ", the middle band" : now.regime === "high_inflation" ? ", the high band" : now.regime === "low_inflation" ? ", the low band" : ""}, stocks have tended to ${r.per_point < 0 ? "fall" : "rise"} when yields rise (${pct(r.per_point)} per point). October 22 ran the other way: yields fell while stocks fell, the pattern of a growth or earnings scare with a flight to safety, when long bonds do hedge. On the reported reasons, the selloff moved rates rather than rates moving stocks.` : "");
     const ck = BONDS17.today, box = $("#bd-check");
     box.replaceChildren();
     if (ck) {
@@ -24348,6 +24353,7 @@ Quotes: ${JSON.stringify(cands)}`;
   ];
 
   const FAILURES = [
+    { d: "2026-12-22", v: "v0.58", what: "Two faults from v0.55, both mine, found on Dec 22. First, every daily run from Dec 15 to Dec 22 was marked failed by one status check, \"Every file was rewritten by this run\", with nothing wrong. The check reads the time of the checkout from files no step writes; README.md was on that list, and v0.55 made the memo step rewrite the README's results table. On any day the table moved, the README became the newest file in the run and all fourteen tracked files read as kept from an earlier run. Second, a library page opened straight on a desk that reads a daily file (a link to it, or a reload) drew the snapshot built into the page; when the file arrived, the \"Snapshot of\" label came off and the old figures stayed. The wait for the file was installed after the first view had already been drawn.", cost: "The calls, the ledger and every published figure were right; the files were written and committed each day. The run reported failure on six runs in a row, so a real failure in that week would have looked the same as the false one. On Labs, Machine learning, Portfolio and Geometry, a reader who arrived by a direct link saw figures from August or September with no label saying so; arriving from another page showed the day's figures.", fix: "The checkout's time is read only from files the run never writes, and a test reads the workflow's own commit step to keep it so. The wait for the daily files is installed before anything is drawn, and tests open each desk by direct link with its file arriving late and check the figures, not only the label. Technicals and Statements now read their daily files too (every holding, where the snapshot showed oil, gas and the VIX from October), and the daily Reality check is passed the two inputs it was missing. Bonds stays on its labelled snapshot: its daily file has the day's Treasury curve but fund prices from October." },
     { d: "2026-12-13", v: "v0.56", what: "Every call since Nov 4 named a bond hedge beside the size (\"Bond hedge on: long 20-year Treasuries worth 44% of the stock position\"), and the bond leg was never counted in the record or held in the paper account. The engine's own test on the book's days, published in the library the whole time, said the leg removed 3% of the variance and deepened the worst loss (50% against 47% unhedged). The call's headline and its evidence disagreed. Separately, the first draft of the crash-cover test priced far VIX calls off the future's own realized volatility: in a calm year that made them nearly free, and the March 2020 payoff came out at 500 times the premium.", cost: "No published figure changes: the record never included the bond leg. A reader of the call was told to hold a hedge the record did not test and the evidence did not support. The mispriced draft was caught before anything was published.", fix: "The call's only hedge is the Nasdaq-100 short. The bond reading is still logged with every entry (marked as not in the call) and sits third in a hedge order under Book risk, with its test beside it. Crash cover is second: a fixed premium budget on two-to-four-month VIX calls or Nasdaq-100 puts, priced at an assumed volatility shown at three values, published every day, and kept out of the sized call until it is tested on traded option prices." },
     { d: "2026-12-12", v: "v0.55", what: "Three places reported old figures in the voice of current ones. A copy of the page that cannot load the day's files (a preview, a saved page) shows the snapshot built into it, and said \"prices through Nov 5\" and named its call exactly as the published site names today's. Five library desks (Labs, Machine learning, the RL panel, Portfolio, Geometry) drew data ending in August and September while the daily run wrote a newer file for each one every day; nothing read those files. And the results table at the top of the README was typed by hand on Nov 20 from the Nov 19 run, one run before v0.48's accounting restated the index-short record, so it gave that version +17.2% a year and a Sharpe ratio of 0.93 where the published record has said about +15.5% and 0.88 since Nov 21.", cost: "No call or ledger entry was affected. A reader of the preview saw a call five weeks old with nothing to say so. A reader of the README saw the index-short version overstated by about 1.5 points a year for three weeks. Five desks were three months behind files that already existed.", fix: "A page on its built-in snapshot says so across the top, and so does a page whose newest prices are more than three business days old, on every view of both sites. The five desks read their daily files, and check each against the shape the desk expects before using it. The README table is written from the day's files by the same step that writes the memo, and a test fails if it drifts. Four more desks (Technicals, Statements, Bonds, Reality check) have files whose format no longer matches what the desk reads; they keep their dated snapshot label until the desks are reworked." },
     { d: "2026-12-11", v: "v0.54", what: "The fix for the last failure stopped the call. v0.52 made the run wait until the price mirror had published a whole session, and assumed GitHub would start the job again a few hours later if it had not. GitHub started it once in a day and a half, on Dec 11 before the mirror's rebuild, and the gate skipped that start. Separately, the site did not update: the workflow that publishes it uploaded the pages and deployed them seconds apart, and the deploy sometimes asked for the upload before GitHub had indexed it. It had failed that way in 15 of its first 65 runs, the v0.52 push among them, and nothing here counted it.", cost: "No call on the Dec 10 close; entry 22, sized on part of the Dec 9 session, stayed the newest call. The public site kept serving the files of the run before v0.52 for two days.", fix: "The call is sized on the newest closed session by the clock, whenever the run starts. Rows the mirror wrote before their session closed are dropped; closed sessions it does not hold yet are appended from a direct pull that must match the mirror on its last sessions; a pull one session short is sized on with a warning and two short stops it. The gate runs the job whenever the newest closed session has no call. The site is built and deployed in two jobs and the deploy is tried twice (tests/test_v54.py)." },
@@ -24784,8 +24790,8 @@ Quotes: ${JSON.stringify(cands)}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 91;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1267;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 92;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1280;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -25438,10 +25444,10 @@ Quotes: ${JSON.stringify(cands)}`;
       nowcast: () => SNAP27.nowcast.data_through,
       futures: () => SNAP29.futures.runs.pysystemtrade.built,
       labs: () => (LIVE.labs ? null : SNAP14.labs.trend.now.date),
-      analysis: () => SNAP16.technicals.as_of,
+      analysis: () => (LIVE.technicals && LIVE.statements ? null : SNAP16.technicals.as_of),
       ml: () => (LIVE.ml ? null : SNAP15.ml.today.notes.date),
       deeprl: () => SNAP38.deeprl.data.to,
-      reality: () => SNAP15.reality.checks.correlation.now.month,
+      reality: () => (LIVE.reality ? null : SNAP15.reality.checks.correlation.now.month),
       edge: () => BUILT.snap15,
       levers: () => LEVERS_DATA.asof,
       portfolio: () => (LIVE.portfolio ? null : SNAP20.portfolio.end),
@@ -26114,7 +26120,9 @@ Quotes: ${JSON.stringify(cands)}`;
     try { t = decodeURIComponent(token); } catch (e) { t = ""; }
     const { view } = resolve(t);
     if (scroll && current && view !== current && typeof document.startViewTransition === "function" && !calm() && !document.body.classList.contains("printing")) {
-      try { document.startViewTransition(() => showNow(token, scroll)); return; } catch (e) { /* fall through */ }
+      // v0.58: a second navigation before the first transition has run skips it, and the browser rejects the
+      // skipped transition's promises. The view is still shown; the rejection was left unhandled and reached the console.
+      try { const vt = document.startViewTransition(() => showNow(token, scroll)); [vt && vt.ready, vt && vt.finished, vt && vt.updateCallbackDone].forEach((pr) => { if (pr && typeof pr.catch === "function") pr.catch(() => {}); }); return; } catch (e) { /* fall through */ }
     }
     showNow(token, scroll);
   }
@@ -26254,6 +26262,25 @@ Quotes: ${JSON.stringify(cands)}`;
   document.querySelectorAll("form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
   [["Bond calculator", updateBond], ["Curve trade", updateCurveTrade], ["Option pricer", updateBS], ["Hedge lab", updateHedge], ["Sizing lab", () => labelsSize(sizeState())], ["Futures hedge", updateFutures], ["Payoff builder", updatePayoff]]
     .forEach(([name, fn]) => guard(name, fn));
+  // v0.58: the desks that read a daily file draw once, so they must not draw before the file is in. The wait used to
+  // be installed further down, after this first show(): a page opened straight on one of those desks (a deep link, a
+  // reload) drew the built-in snapshot, and when the file arrived the "Snapshot of" label came off while the old
+  // figures stayed. The wait is installed here, before anything is drawn; the files are fetched below.
+  const DAILY = { settled: CORE, took: {}, ready: Promise.resolve(), done: () => {}, waiting: {} };
+  const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality"];      // "analysis" holds technicals, statements and the RL panel
+  if (!CORE) {
+    DAILY.ready = new Promise((res) => { DAILY.done = () => { DAILY.settled = true; res(); }; });
+    DAILY_VIEWS.forEach((v) => {
+      const draw = RENDER[v];
+      if (typeof draw !== "function") return;
+      RENDER[v] = () => {
+        if (DAILY.settled) { draw(); return; }
+        if (DAILY.waiting[v]) return;
+        DAILY.waiting[v] = true;
+        DAILY.ready.then(() => { DAILY.waiting[v] = false; if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
+      };
+    });
+  }
   show(location.hash.slice(1), false);
   window.addEventListener("hashchange", () => show(location.hash.slice(1), true));
   idle(lazyDrain);
@@ -26376,12 +26403,23 @@ Quotes: ${JSON.stringify(cands)}`;
   // the page never read them (the labs, the machine-learning lab, the RL agent, the portfolio engine, the shape of
   // the market). Each file now replaces its snapshot in place, before the desk is first drawn, if it has every
   // field the snapshot has and the desk's own check accepts it; otherwise the snapshot stays and its badge says so.
-  // Four more files are written daily in a shape their desks no longer read (technicals, statements, bonds,
-  // reality); those desks keep their snapshot and its date until the desks are reworked.
-  const DAILY = { settled: CORE, took: {}, ready: Promise.resolve() };
-  const sameShape = (snap, d) => !!(d && typeof d === "object" && !Array.isArray(d) && Object.keys(snap).every((k) => k in d && (d[k] === null || snap[k] === null || Array.isArray(d[k]) === Array.isArray(snap[k]) && typeof d[k] === typeof snap[k])));
-  function takeDaily(name, snap, d, ok) {
-    if (!snap || !sameShape(snap, d)) { if (d) LIVE.problems.push(`${name}.json is not in the shape its desk reads; the snapshot stays`); return false; }
+  // v0.58: three of the other four (technicals, statements, reality) are read too. Compared field by field, the daily
+  // technicals and statements files hold everything the snapshot's entries hold and more; what differed was which
+  // names they cover (the snapshot's technicals were oil, gas and the VIX, on a desk whose tile says "every holding")
+  // and a top-level note nothing reads. Reality lacked two blocks the daily run now writes (cli.py reality_inputs).
+  // Bonds stays on its snapshot: its daily file carries the day's Treasury curve but fund prices from October, and
+  // a desk that reprices funds from their prices must not mix the two. It needs the run to refresh the prices first.
+  const sameShape = (snap, d, skip) => !!(d && typeof d === "object" && !Array.isArray(d) && Object.keys(snap).filter((k) => !(skip || []).includes(k)).every((k) => k in d && (d[k] === null || snap[k] === null || Array.isArray(d[k]) === Array.isArray(snap[k]) && typeof d[k] === typeof snap[k])));
+  // every entry of a keyed table (assets, companies) is an object holding each field of a snapshot entry, in the same kind
+  const entriesLike = (map, tpl, when) => {
+    if (!map || typeof map !== "object" || Array.isArray(map) || !tpl) return false;
+    const rows = Object.values(map).filter((r) => (when ? r && when(r) : true));
+    return rows.length > 0 && rows.every((r) => r && typeof r === "object" && !Array.isArray(r) && sameShape(tpl, r));
+  };
+  // opt.optional: top-level keys the desk does not read, which the file may leave out
+  function takeDaily(name, snap, d, ok, opt) {
+    const optional = (opt && opt.optional) || [];
+    if (!snap || !sameShape(snap, d, optional)) { if (d) LIVE.problems.push(`${name}.json is not in the shape its desk reads; the snapshot stays`); return false; }
     const old = Object.assign({}, snap);
     Object.keys(snap).forEach((k) => { delete snap[k]; });
     Object.assign(snap, d);
@@ -26392,9 +26430,19 @@ Quotes: ${JSON.stringify(cands)}`;
     return true;
   }
   if (!CORE) {
-    const files = ["labs", "ml", "rl", "portfolio", "geometry"];
-    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo]) => {
+    const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality"];
+    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo, ta, fa, rt]) => {
       guard("Daily desks", () => {
+        if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.technicals && SNAP16.technicals.assets) {
+          const tpl = Object.values(SNAP16.technicals.assets)[0];
+          takeDaily("technicals", SNAP16.technicals, ta, () => typeof SNAP16.technicals.as_of === "string" && entriesLike(SNAP16.technicals.assets, tpl), { optional: ["note"] });
+        }
+        if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.statements && SNAP16.statements.companies) {
+          const tpl = Object.values(SNAP16.statements.companies).find((c) => c && c.ok);
+          takeDaily("statements", SNAP16.statements, fa, () => entriesLike(SNAP16.statements.companies, tpl, (c) => c.ok), { optional: ["note"] });
+        }
+        if (typeof SNAP15 !== "undefined" && SNAP15 && SNAP15.reality) takeDaily("reality", SNAP15.reality, rt, () => { const c = SNAP15.reality.checks;      // a file from before v0.58 lacks the correlation now and the crisis block: the snapshot stays
+          return rtOk(SNAP15.reality) && !!c.hedge && fin(c.hedge.now) && !!c.correlation && !!c.correlation.now && typeof c.correlation.now.month === "string" && !!c.crisis && !!c.crisis.series; });
         if (typeof SNAP14 !== "undefined" && SNAP14 && SNAP14.labs) takeDaily("labs", SNAP14.labs, lb, () => labsOk(SNAP14.labs));
         if (typeof SNAP15 !== "undefined" && SNAP15 && SNAP15.ml) takeDaily("ml", SNAP15.ml, ml, () => mlOk(SNAP15.ml));
         if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.rl) takeDaily("rl", SNAP16.rl, rl, () => SNAP16.rl.configs && SNAP16.rl.configs[SNAP16.rl.best] && SNAP16.rl.hold && SNAP16.rl.curve);
@@ -26402,15 +26450,7 @@ Quotes: ${JSON.stringify(cands)}`;
         if (typeof SNAP22 !== "undefined" && SNAP22 && SNAP22.geometry) takeDaily("geometry", SNAP22.geometry, geo, () => geoOk());
       });
     });
-    DAILY.ready = Promise.race([all, new Promise((res) => setTimeout(res, 7000))]).then(() => { DAILY.settled = true; });
-    ["labs", "ml", "portfolio", "geometry", "analysis"].forEach((v) => {     // these desks draw once; they wait for their file (or for the wait to run out). "analysis" holds the RL panel
-      const draw = RENDER[v];
-      if (typeof draw !== "function") return;
-      RENDER[v] = () => {
-        if (DAILY.settled) { draw(); return; }
-        DAILY.ready.then(() => { if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
-      };
-    });
+    Promise.race([all, new Promise((res) => setTimeout(res, 7000))]).then(() => DAILY.done());      // the desks waiting on DAILY.ready (installed before the first show) draw now
   }
   // v0.55: a copy of the page that could not load the day's files shows the snapshot built into it. It said "prices
   // through Nov 5" in the same voice as the live site says today's date; now it says what it is.
@@ -26447,7 +26487,7 @@ Quotes: ${JSON.stringify(cands)}`;
     if (cn && connOk(cn)) {
       LIVE.connections = cn;
       const t = $("#an-tiles"); if (t) t.replaceChildren();
-      if (current === "analysis") guard("Technicals and fundamentals", renderAnalysisDesk, $("#an-tiles"));
+      if (current === "analysis") RENDER.analysis();           // through the wait: never drawn before its daily files are in
     } else if (cn) LIVE.problems.push("connections.json did not match the expected shape; the page keeps the connection snapshot");
     if (current) guard("Snapshot badge", () => snapBadge(current));
   });

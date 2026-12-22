@@ -372,6 +372,11 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.58: `status.CHECKOUT_REFS` is the list of files whose modified time is the checkout's; none may be written by the
+  daily run (README.md was, from v0.55). In boot.js the wait for the daily files (`DAILY`, `DAILY_VIEWS`) is installed
+  before the first `show()`; `takeDaily(..., {optional})` and `entriesLike` let `technicals` and `statements` replace
+  their snapshots; `reality` replaces its snapshot when the file carries `correlation.now`, `crisis` and `hedge.now`,
+  which `cli.reality_inputs` now supplies from research.json and brain.json.
 - v0.57: `cover.traded` reads Cboe's VXTH and PPUT history files (`CBOE`, `parse_cboe`) and the S&P 500 with dividends
   (`sp500_total_return`: ^SP500TR, then SPY), and reports each index less the base (`pair_stats`) beside the model's
   sleeves. `BASE_YEARS` holds the two anchor years the base must match. `cover.build(..., traded_data=False)` skips

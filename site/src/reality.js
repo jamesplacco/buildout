@@ -101,7 +101,9 @@
     fillTable($("#rt-worlds"), ["In resampled 50-year histories", `All months (${W.n})`, `Inflationary months only`],
       [rw("trend_sharpe", "Trend rule beats holding on Sharpe"), rw("trend_dd", "Trend rule has the smaller worst drawdown"), rw("mix_sharpe", "60/40 beats all stocks on Sharpe"), rw("mix_dd", "60/40 has the smaller worst drawdown"),
         ["Median stock-bond correlation", fx(W.all.corr_median, 2), fx(W.inflation.corr_median, 2)]], 1);
-    const CC = C.crisis ? C.crisis.series : {}, CN = { oil: "Oil", cpi: "Inflation", y10: "10-year yield", vix: "VIX", gold: "Gold" };
+    const CC = C.crisis && C.crisis.series ? C.crisis.series : {}, CN = { oil: "Oil", cpi: "Inflation", y10: "10-year yield", vix: "VIX", gold: "Gold" };
+    const cpanel = $("#rt-crisis").closest(".panel");
+    if (cpanel) cpanel.hidden = !Object.keys(CC).length;            // v0.58: a file without the block shows no empty table
     fillTable($("#rt-crisis"), ["Correlation with stocks", "All months", "Worst months for stocks", "Shift"], Object.entries(CC).map(([k, v]) => [CN[k] || k, fx(v.all, 2), fx(v.worst, 2), (v.worst - v.all >= 0 ? "+" : MINUS) + fx(Math.abs(v.worst - v.all), 2)]), 1);
     const D = C.dependence, S = C.stability, R = C.correlation, KL = C.kelly;
     fillTable($("#rt-tests"), ["Assumption", "Test", "Result", "Status"], [

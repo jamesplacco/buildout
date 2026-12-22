@@ -292,6 +292,6 @@ def test_without_the_traded_block_the_page_draws_none_of_it(built):
 # ---------------------------------------------------------------- 5. the notes
 def test_the_release_is_written_down():
     import buildout
-    assert buildout.__version__ == "0.57.0"
+    assert buildout.__version__ >= "0.57.0"
     assert '["v0.57", "Dec 13, 2026"' in (SRC / "reference.js").read_text() and "Version 0.57:" in (ROOT / "CHANGELOG.md").read_text()
     assert "- v0.57:" in (ROOT / "docs" / "REFERENCE.md").read_text()

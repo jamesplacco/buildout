@@ -57,6 +57,28 @@ def research_line(out_dir) -> tuple:
 Y10_ASSUMED = 5.13      # percent; used by the decision engine only when macro.json cannot supply the 10-year yield
 
 
+def reality_inputs(out_dir) -> tuple[dict | None, dict | None]:
+    """The two inputs the reality check takes from earlier steps of the same run (v0.58): the newest stock-bond
+    correlation from research.json and the brain's monthly series from brain.json. Until now the daily command passed
+    neither, so the daily reality.json left out "the correlation now" and the correlations in stocks' worst months,
+    which the release snapshot had. A file that is missing or not in shape gives None, and that block is left out."""
+    from pathlib import Path
+    latest = series = None
+    try:
+        lt = json.loads((Path(out_dir) / "research.json").read_text())["hedge"]["latest"]
+        if isinstance(lt.get("month"), str) and -1.0 <= float(lt["corr"]) <= 1.0:
+            latest = {"month": lt["month"], "corr": float(lt["corr"]), "infl_avg": lt.get("infl_avg")}
+    except (OSError, KeyError, ValueError, TypeError):
+        pass
+    try:
+        sr = json.loads((Path(out_dir) / "brain.json").read_text())["series"]
+        if isinstance(sr.get("cols"), list) and "eq" in sr["cols"] and isinstance(sr.get("z"), list) and len(sr["z"]) == len(sr["cols"]):
+            series = sr
+    except (OSError, KeyError, ValueError, TypeError):
+        pass
+    return latest, series
+
+
 def decide_y10(out_dir) -> tuple[float, dict]:
     """The 10-year Treasury yield (percent) for the decision engine's "today" row, and where it came from (v0.47):
     macro.json's latest DGS10 with its date when the file is there and the value is a plausible yield; otherwise the
@@ -532,7 +554,8 @@ def main(argv: list[str] | None = None) -> None:
             return
         lp = Path(a.out) / "labs.json"
         L = json.loads(lp.read_text()) if lp.exists() else None
-        o = assumptions.build(dl, L, mlo, None, None)
+        latest, series = reality_inputs(a.out)                  # v0.58: from research.json and brain.json, written earlier in the run
+        o = assumptions.build(dl, L, mlo, latest, series)
         o["findings"] = assumptions.summary(o)
         print("wrote", write(o, a.out, "reality.json"))
         for f in o["findings"]:

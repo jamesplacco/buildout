@@ -269,7 +269,9 @@
     try { t = decodeURIComponent(token); } catch (e) { t = ""; }
     const { view } = resolve(t);
     if (scroll && current && view !== current && typeof document.startViewTransition === "function" && !calm() && !document.body.classList.contains("printing")) {
-      try { document.startViewTransition(() => showNow(token, scroll)); return; } catch (e) { /* fall through */ }
+      // v0.58: a second navigation before the first transition has run skips it, and the browser rejects the
+      // skipped transition's promises. The view is still shown; the rejection was left unhandled and reached the console.
+      try { const vt = document.startViewTransition(() => showNow(token, scroll)); [vt && vt.ready, vt && vt.finished, vt && vt.updateCallbackDone].forEach((pr) => { if (pr && typeof pr.catch === "function") pr.catch(() => {}); }); return; } catch (e) { /* fall through */ }
     }
     showNow(token, scroll);
   }
@@ -409,6 +411,25 @@
   document.querySelectorAll("form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
   [["Bond calculator", updateBond], ["Curve trade", updateCurveTrade], ["Option pricer", updateBS], ["Hedge lab", updateHedge], ["Sizing lab", () => labelsSize(sizeState())], ["Futures hedge", updateFutures], ["Payoff builder", updatePayoff]]
     .forEach(([name, fn]) => guard(name, fn));
+  // v0.58: the desks that read a daily file draw once, so they must not draw before the file is in. The wait used to
+  // be installed further down, after this first show(): a page opened straight on one of those desks (a deep link, a
+  // reload) drew the built-in snapshot, and when the file arrived the "Snapshot of" label came off while the old
+  // figures stayed. The wait is installed here, before anything is drawn; the files are fetched below.
+  const DAILY = { settled: CORE, took: {}, ready: Promise.resolve(), done: () => {}, waiting: {} };
+  const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality"];      // "analysis" holds technicals, statements and the RL panel
+  if (!CORE) {
+    DAILY.ready = new Promise((res) => { DAILY.done = () => { DAILY.settled = true; res(); }; });
+    DAILY_VIEWS.forEach((v) => {
+      const draw = RENDER[v];
+      if (typeof draw !== "function") return;
+      RENDER[v] = () => {
+        if (DAILY.settled) { draw(); return; }
+        if (DAILY.waiting[v]) return;
+        DAILY.waiting[v] = true;
+        DAILY.ready.then(() => { DAILY.waiting[v] = false; if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
+      };
+    });
+  }
   show(location.hash.slice(1), false);
   window.addEventListener("hashchange", () => show(location.hash.slice(1), true));
   idle(lazyDrain);
@@ -531,12 +552,23 @@
   // the page never read them (the labs, the machine-learning lab, the RL agent, the portfolio engine, the shape of
   // the market). Each file now replaces its snapshot in place, before the desk is first drawn, if it has every
   // field the snapshot has and the desk's own check accepts it; otherwise the snapshot stays and its badge says so.
-  // Four more files are written daily in a shape their desks no longer read (technicals, statements, bonds,
-  // reality); those desks keep their snapshot and its date until the desks are reworked.
-  const DAILY = { settled: CORE, took: {}, ready: Promise.resolve() };
-  const sameShape = (snap, d) => !!(d && typeof d === "object" && !Array.isArray(d) && Object.keys(snap).every((k) => k in d && (d[k] === null || snap[k] === null || Array.isArray(d[k]) === Array.isArray(snap[k]) && typeof d[k] === typeof snap[k])));
-  function takeDaily(name, snap, d, ok) {
-    if (!snap || !sameShape(snap, d)) { if (d) LIVE.problems.push(`${name}.json is not in the shape its desk reads; the snapshot stays`); return false; }
+  // v0.58: three of the other four (technicals, statements, reality) are read too. Compared field by field, the daily
+  // technicals and statements files hold everything the snapshot's entries hold and more; what differed was which
+  // names they cover (the snapshot's technicals were oil, gas and the VIX, on a desk whose tile says "every holding")
+  // and a top-level note nothing reads. Reality lacked two blocks the daily run now writes (cli.py reality_inputs).
+  // Bonds stays on its snapshot: its daily file carries the day's Treasury curve but fund prices from October, and
+  // a desk that reprices funds from their prices must not mix the two. It needs the run to refresh the prices first.
+  const sameShape = (snap, d, skip) => !!(d && typeof d === "object" && !Array.isArray(d) && Object.keys(snap).filter((k) => !(skip || []).includes(k)).every((k) => k in d && (d[k] === null || snap[k] === null || Array.isArray(d[k]) === Array.isArray(snap[k]) && typeof d[k] === typeof snap[k])));
+  // every entry of a keyed table (assets, companies) is an object holding each field of a snapshot entry, in the same kind
+  const entriesLike = (map, tpl, when) => {
+    if (!map || typeof map !== "object" || Array.isArray(map) || !tpl) return false;
+    const rows = Object.values(map).filter((r) => (when ? r && when(r) : true));
+    return rows.length > 0 && rows.every((r) => r && typeof r === "object" && !Array.isArray(r) && sameShape(tpl, r));
+  };
+  // opt.optional: top-level keys the desk does not read, which the file may leave out
+  function takeDaily(name, snap, d, ok, opt) {
+    const optional = (opt && opt.optional) || [];
+    if (!snap || !sameShape(snap, d, optional)) { if (d) LIVE.problems.push(`${name}.json is not in the shape its desk reads; the snapshot stays`); return false; }
     const old = Object.assign({}, snap);
     Object.keys(snap).forEach((k) => { delete snap[k]; });
     Object.assign(snap, d);
@@ -547,9 +579,19 @@
     return true;
   }
   if (!CORE) {
-    const files = ["labs", "ml", "rl", "portfolio", "geometry"];
-    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo]) => {
+    const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality"];
+    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo, ta, fa, rt]) => {
       guard("Daily desks", () => {
+        if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.technicals && SNAP16.technicals.assets) {
+          const tpl = Object.values(SNAP16.technicals.assets)[0];
+          takeDaily("technicals", SNAP16.technicals, ta, () => typeof SNAP16.technicals.as_of === "string" && entriesLike(SNAP16.technicals.assets, tpl), { optional: ["note"] });
+        }
+        if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.statements && SNAP16.statements.companies) {
+          const tpl = Object.values(SNAP16.statements.companies).find((c) => c && c.ok);
+          takeDaily("statements", SNAP16.statements, fa, () => entriesLike(SNAP16.statements.companies, tpl, (c) => c.ok), { optional: ["note"] });
+        }
+        if (typeof SNAP15 !== "undefined" && SNAP15 && SNAP15.reality) takeDaily("reality", SNAP15.reality, rt, () => { const c = SNAP15.reality.checks;      // a file from before v0.58 lacks the correlation now and the crisis block: the snapshot stays
+          return rtOk(SNAP15.reality) && !!c.hedge && fin(c.hedge.now) && !!c.correlation && !!c.correlation.now && typeof c.correlation.now.month === "string" && !!c.crisis && !!c.crisis.series; });
         if (typeof SNAP14 !== "undefined" && SNAP14 && SNAP14.labs) takeDaily("labs", SNAP14.labs, lb, () => labsOk(SNAP14.labs));
         if (typeof SNAP15 !== "undefined" && SNAP15 && SNAP15.ml) takeDaily("ml", SNAP15.ml, ml, () => mlOk(SNAP15.ml));
         if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.rl) takeDaily("rl", SNAP16.rl, rl, () => SNAP16.rl.configs && SNAP16.rl.configs[SNAP16.rl.best] && SNAP16.rl.hold && SNAP16.rl.curve);
@@ -557,15 +599,7 @@
         if (typeof SNAP22 !== "undefined" && SNAP22 && SNAP22.geometry) takeDaily("geometry", SNAP22.geometry, geo, () => geoOk());
       });
     });
-    DAILY.ready = Promise.race([all, new Promise((res) => setTimeout(res, 7000))]).then(() => { DAILY.settled = true; });
-    ["labs", "ml", "portfolio", "geometry", "analysis"].forEach((v) => {     // these desks draw once; they wait for their file (or for the wait to run out). "analysis" holds the RL panel
-      const draw = RENDER[v];
-      if (typeof draw !== "function") return;
-      RENDER[v] = () => {
-        if (DAILY.settled) { draw(); return; }
-        DAILY.ready.then(() => { if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
-      };
-    });
+    Promise.race([all, new Promise((res) => setTimeout(res, 7000))]).then(() => DAILY.done());      // the desks waiting on DAILY.ready (installed before the first show) draw now
   }
   // v0.55: a copy of the page that could not load the day's files shows the snapshot built into it. It said "prices
   // through Nov 5" in the same voice as the live site says today's date; now it says what it is.
@@ -602,7 +636,7 @@
     if (cn && connOk(cn)) {
       LIVE.connections = cn;
       const t = $("#an-tiles"); if (t) t.replaceChildren();
-      if (current === "analysis") guard("Technicals and fundamentals", renderAnalysisDesk, $("#an-tiles"));
+      if (current === "analysis") RENDER.analysis();           // through the wait: never drawn before its daily files are in
     } else if (cn) LIVE.problems.push("connections.json did not match the expected shape; the page keeps the connection snapshot");
     if (current) guard("Snapshot badge", () => snapBadge(current));
   });
