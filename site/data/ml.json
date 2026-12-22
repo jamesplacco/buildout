@@ -22,14 +22,14 @@
     "source": "research (multpl, secondary)"
    },
    "y10": {
-    "value": 4.99,
+    "value": 4.98,
     "source": "research (Treasury)"
    }
   },
   "features": {
    "log_cape": 3.710152,
-   "ecy": 0.008194,
-   "y10": 0.0499,
+   "ecy": 0.008294,
+   "y10": 0.0498,
    "infl12": 0.04134,
    "mom12_1": 0.13649,
    "trend_gap": 0.00757,
@@ -179,14 +179,14 @@
   },
   "now": {
    "cape_ols": -0.008422,
-   "ridge": 0.007984,
-   "forest": -0.017757,
+   "ridge": 0.008058,
+   "forest": -0.017475,
    "boost": 0.001215,
    "analogs": 0.017747,
-   "combo": 0.046919,
-   "ensemble_v24": 0.011222,
+   "combo": 0.046931,
+   "ensemble_v24": 0.011295,
    "ensemble": 0.065338,
-   "dmspe": 0.011748,
+   "dmspe": 0.011829,
    "benchmark": 0.065338
   },
   "n_oos": 1032,
@@ -2335,13 +2335,13 @@
    }
   },
   "now": {
-   "logit": 0.295209,
-   "forest": 0.286332,
+   "logit": 0.29497,
+   "forest": 0.285607,
    "boost": 0.322774,
    "analogs": 0.305556,
-   "ensemble_v24": 0.302468,
+   "ensemble_v24": 0.302227,
    "ensemble": 0.209101,
-   "dmspe": 0.300964,
+   "dmspe": 0.300683,
    "benchmark": 0.209101
   },
   "n_oos": 1032,
@@ -4624,64 +4624,64 @@
  "analogs": [
   {
    "date": "2000-10",
-   "distance": 0.570481,
+   "distance": 0.574533,
    "next12": -0.231733,
    "crash": true,
    "cape": 42.638665
   },
   {
    "date": "1998-09",
-   "distance": 0.83027,
+   "distance": 0.831169,
    "next12": 0.274958,
    "crash": false,
    "cape": 35.698084
   },
   {
    "date": "2023-12",
-   "distance": 1.009479,
+   "distance": 1.008223,
    "next12": 0.263763,
    "crash": false,
    "cape": 30.3208
   },
   {
    "date": "2018-11",
-   "distance": 1.068936,
+   "distance": 1.065452,
    "next12": 0.139285,
    "crash": false,
    "cape": 31.683112
   },
   {
    "date": "2007-11",
-   "distance": 1.189853,
+   "distance": 1.188789,
    "next12": -0.389157,
    "crash": true,
    "cape": 27.666525
   },
   {
    "date": "1996-09",
-   "distance": 1.381402,
+   "distance": 1.383567,
    "next12": 0.384616,
    "crash": false,
    "cape": 25.755524
   },
   {
    "date": "1966-03",
-   "distance": 1.4397,
+   "distance": 1.439389,
    "next12": 0.012566,
    "crash": true,
    "cape": 23.840049
   },
   {
    "date": "2022-05",
-   "distance": 1.49112,
+   "distance": 1.487824,
    "next12": 0.00293,
    "crash": false,
    "cape": 34.486158
   }
  ],
  "shift": {
-  "novelty": 1.175752,
-  "novelty_pct": 0.306064,
+  "novelty": 1.177882,
+  "novelty_pct": 0.308352,
   "k": 24,
   "features": {
    "log_cape": {
@@ -4691,15 +4691,15 @@
     "outside": false
    },
    "ecy": {
-    "value": 0.008194,
-    "pct": 0.173341,
-    "z": -0.848147,
+    "value": 0.008294,
+    "pct": 0.174485,
+    "z": -0.845845,
     "outside": false
    },
    "y10": {
-    "value": 0.0499,
-    "pct": 0.751716,
-    "z": 0.222985,
+    "value": 0.0498,
+    "pct": 0.751144,
+    "z": 0.218723,
     "outside": false
    },
    "infl12": {

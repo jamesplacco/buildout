@@ -34,11 +34,11 @@
   "date": "2026-12",
   "exposure": 1.0,
   "capped": false,
-  "es_1x": 0.083142,
+  "es_1x": 0.083141,
   "feasible_max": 1.4,
   "var5": 0.060052,
   "es5": 0.083842,
-  "ce_gain_vs_hold_annual": 0.00967,
+  "ce_gain_vs_hold_annual": 0.009666,
   "distribution": {
    "p_below_1": 0.4905,
    "p_above_1": 0.3825,
@@ -3307,9 +3307,9 @@
   "forecasts": {
    "now": {
     "mean": 0.065338,
-    "ridge": 0.007984,
-    "combo": 0.046919,
-    "nn": -0.04553
+    "ridge": 0.008058,
+    "combo": 0.046931,
+    "nn": -0.045579
    },
    "weights": {
     "mean": 0.0,
@@ -3317,15 +3317,15 @@
     "combo": 0.897418,
     "nn": 0.102582
    },
-   "stacked": 0.037436,
-   "nn_sd": 0.200435,
-   "nn_epistemic_sd": 0.104309,
+   "stacked": 0.037441,
+   "nn_sd": 0.200474,
+   "nn_epistemic_sd": 0.104384,
    "nn_members": [
-    -0.125121,
-    0.030993,
-    -0.11871,
-    0.050692,
-    -0.057494
+    -0.125377,
+    0.030986,
+    -0.118719,
+    0.050681,
+    -0.057468
    ],
    "names": {
     "mean": "Historical mean",
@@ -3367,7 +3367,7 @@
    }
   ],
   "flip": {
-   "stacked_now": 0.037436,
+   "stacked_now": 0.037441,
    "raise_if_above": 0.04,
    "cut_if_below": 0.035,
    "curve": {
@@ -3750,8 +3750,8 @@
   "inputs": {
    "features": {
     "log_cape": 3.710152,
-    "ecy": 0.008194,
-    "y10": 0.0499,
+    "ecy": 0.008294,
+    "y10": 0.0498,
     "infl12": 0.04134,
     "mom12_1": 0.13649,
     "trend_gap": 0.00757,
@@ -3770,9 +3770,9 @@
      "note": "a dated reading from the knowledge base, not refreshed by the daily run"
     },
     "y10": {
-     "value": 4.99,
+     "value": 4.98,
      "source": "FRED DGS10 (macro.json)",
-     "date": "2026-12-17",
+     "date": "2026-12-18",
      "assumed": false
     }
    },
@@ -8314,6 +8314,6 @@
   "What moves the engine's own choice most: the forecasts (stacked 12-month view) (without it, 1.00x). The optimum would rise if the stacked 12-month real return forecast topped 4%; it would fall if the stacked 12-month real return forecast dropped below 4%; it would fall if the stressed regime's probability passed 50%.",
   "On the regime model's own numbers, knowing the regime for certain would be worth 896 basis points a year in certainty-equivalent terms, yet the gate is shut: the model's confidence in its regimes has not shown up in results, which is the gap between a model's value and its record."
  ],
- "content_sha256": "674128be7814bd3f",
- "computed_utc": "2026-12-18T22:56:06Z"
+ "content_sha256": "489f796847572a8c",
+ "computed_utc": "2026-12-22T04:07:06Z"
 }
