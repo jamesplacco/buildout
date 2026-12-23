@@ -70,7 +70,42 @@
    "months_high": 736,
    "window_min": -0.770241,
    "window_max": 0.696218,
+   "now": {
+    "corr36": -0.180802,
+    "month": "2026-12",
+    "source": "research (daily run)"
+   },
    "status": "broken"
+  },
+  "crisis": {
+   "series": {
+    "oil": {
+     "all": 0.169216,
+     "worst": 0.470176,
+     "n_worst": 54
+    },
+    "cpi": {
+     "all": 0.032062,
+     "worst": 0.269773,
+     "n_worst": 54
+    },
+    "y10": {
+     "all": 0.102707,
+     "worst": 0.257822,
+     "n_worst": 54
+    },
+    "vix": {
+     "all": -0.718089,
+     "worst": -0.645728,
+     "n_worst": 54
+    },
+    "gold": {
+     "all": -0.050138,
+     "worst": -0.006918,
+     "n_worst": 54
+    }
+   },
+   "status": "strained"
   },
   "trend": {
    "sharpe_gain_by_delay": {
@@ -104,8 +139,8 @@
    "sigma_bond": 0.102903,
    "sigma_book": 0.18,
    "rho_star": -0.085752,
-   "now": null,
-   "status": null
+   "now": -0.180802,
+   "status": "holds"
   },
   "testing": {
    "n": 34,
@@ -135,9 +170,9 @@
      "n_equivalent_30": 75.054566
     },
     "VIX, daily change": {
-     "kappa": 0.094855,
+     "kappa": 0.133079,
      "n": 30,
-     "n_equivalent_30": 35.852492
+     "n_equivalent_30": 38.948934
     },
     "Gaussian (check)": {
      "kappa": 0.0,
@@ -150,7 +185,7 @@
   "ml": {
    "skill": 0.039513,
    "pbo": 0.821429,
-   "novelty_pct": 0.308352,
+   "novelty_pct": 0.302059,
    "status": "holds"
   },
   "fragility": {
@@ -433,8 +468,9 @@
     "hedge",
     "correlation"
    ],
-   "consequence": "A 30% TLT sleeve adds variance once the correlation is above -0.09.",
+   "consequence": "A 30% TLT sleeve adds variance once the correlation is above -0.09; it is -0.18 now.",
    "statuses": [
+    "holds",
     "broken"
    ],
    "verdict": "broken"
@@ -453,6 +489,7 @@
    ],
    "consequence": "Links are learned on 1990 onward and re-estimated monthly; robustness values say how strong a hidden cause must be to erase each one.",
    "statuses": [
+    "strained",
     "strained"
    ],
    "verdict": "strained"
@@ -530,6 +567,7 @@
   "Taleb's kappa for monthly stocks is 0.13: matching what 30 Gaussian months reveal about the mean takes about 39 months.",
   "The trend rule's Sharpe gain disappears at 55 basis points a switch, and by a four-month delay.",
   "Kelly sizing on stocks from a 30-year backtest ranged from 1.4 to 8.0 times capital depending on which 30 years: the edge is not known well enough to bet full Kelly.",
+  "The TLT hedge adds risk above a stock-bond correlation of -0.09; the latest 36-month reading is -0.18.",
   "In 400 bootstrapped histories a 60/40 mix beats all stocks on Sharpe 88% of the time; in histories drawn from inflationary months, 4%."
  ]
 }

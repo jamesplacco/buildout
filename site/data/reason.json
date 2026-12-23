@@ -17,8 +17,8 @@
   "y30": 0.0485,
   "rf": 0.042,
   "borrow_spread": 0.01,
-  "vix": 17.39,
-  "index_vol": 23.53,
+  "vix": 17.0,
+  "index_vol": 22.7,
   "skew_pts": 3.0,
   "horizon": 0.25,
   "max_loss": 0.15,
@@ -260,7 +260,7 @@
   "keep": {
    "port": [
     0.465753,
-    0.471179,
+    0.471176,
     0.0,
     0.0
    ],
@@ -268,7 +268,7 @@
     0.043837,
     0.076524,
     0.102964,
-    -0.089764,
+    -0.089763,
     -0.09105,
     -0.134581,
     -0.157935
@@ -382,19 +382,19 @@
   ]
  },
  "value_of_info": {
-  "evpi_bp": 220.955023,
+  "evpi_bp": 223.354446,
   "signals": [
    {
     "id": "vix",
     "name": "VIX at or above 20",
     "p_on": 0.276856,
-    "evsi_bp": 37.58427,
+    "evsi_bp": 38.941206,
     "observed": false,
     "flip_changes_choice": true,
     "choice_if_on": [
      0.0,
      0.0,
-     0.0075,
+     0.02,
      0.1
     ],
     "choice_if_off": [
@@ -408,13 +408,13 @@
     "id": "hy",
     "name": "High-yield spread at or above 4.5%",
     "p_on": 0.197165,
-    "evsi_bp": 36.613283,
+    "evsi_bp": 37.920934,
     "observed": false,
     "flip_changes_choice": true,
     "choice_if_on": [
      0.0,
      0.0,
-     0.015,
+     0.02,
      0.1
     ],
     "choice_if_off": [
@@ -448,14 +448,14 @@
     "id": "oil",
     "name": "Brent at or above 1.3x its 5-year average",
     "p_on": 0.178268,
-    "evsi_bp": 0.745192,
+    "evsi_bp": 1.98043,
     "observed": null,
     "flip_changes_choice": null,
     "choice_if_on": [
      0.65,
      0.0,
      0.02,
-     0.0
+     0.06
     ],
     "choice_if_off": [
      0.45,
@@ -535,7 +535,7 @@
     -0.018045,
     0.001917
    ],
-   "sigmas": 2.222589,
+   "sigmas": 2.22259,
    "p_normal": 0.013122,
    "port_sd": 0.067489
   },
@@ -547,7 +547,7 @@
     0.040049,
     -0.021267
    ],
-   "sigmas": 2.151916,
+   "sigmas": 2.151917,
    "p_normal": 0.015702,
    "port_sd": 0.069705
   }

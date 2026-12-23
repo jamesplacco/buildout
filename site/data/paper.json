@@ -2,9 +2,9 @@
  "schema": 2,
  "opened": "2026-11-11",
  "start_cash": 100000.0,
- "equity": 99183.7,
+ "equity": 98858.53,
  "cash": 55053.53,
- "marks_asof": "2026-12-21",
+ "marks_asof": "2026-12-22",
  "positions": [
   {
    "symbol": "AMZN",
@@ -135,6 +135,10 @@
   [
    "2026-12-21",
    99183.7
+  ],
+  [
+   "2026-12-22",
+   98858.53
   ]
  ],
  "corrections": [
@@ -336,6 +340,10 @@
   [
    "2026-12-21",
    99183.7
+  ],
+  [
+   "2026-12-22",
+   98858.53
   ]
  ],
  "reconcile": {
@@ -460,20 +468,14 @@
   "ok": true,
   "entries": 8
  },
- "passes": 39,
+ "passes": 40,
  "last": {
   "broker": "paper",
   "event": "pass",
   "outcome": "nothing to trade: holdings are within the drift band",
-  "ts_utc": "2026-12-22T04:10:15Z"
+  "ts_utc": "2026-12-23T00:01:39Z"
  },
  "recent": [
-  {
-   "broker": "paper",
-   "event": "pass",
-   "outcome": "nothing to trade: holdings are within the drift band",
-   "ts_utc": "2026-12-05T19:29:06Z"
-  },
   {
    "broker": "paper",
    "event": "pass",
@@ -588,6 +590,12 @@
    "event": "pass",
    "outcome": "nothing to trade: holdings are within the drift band",
    "ts_utc": "2026-12-22T04:10:15Z"
+  },
+  {
+   "broker": "paper",
+   "event": "pass",
+   "outcome": "nothing to trade: holdings are within the drift band",
+   "ts_utc": "2026-12-23T00:01:39Z"
   }
  ],
  "mode": "paper, autonomous, unhedged, no VIX sleeve (PSQ and VIXY are not in the price mirror)",
