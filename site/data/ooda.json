@@ -67,7 +67,7 @@
    "brain": "brain.json",
    "fundamentals": "TTM through each company's latest report, collected Oct 21, 2026",
    "prices": "Oct 26, 2026 close (StockTitan rankings, data through Oct 26)",
-   "report": "2026-12-21"
+   "report": "2026-12-22"
   }
  },
  "orient": {
@@ -619,52 +619,54 @@
    }
   },
   "hedges": {
-   "equity": 0.465753,
+   "equity": 0.478816,
    "on": [],
    "current": {
-    "ce": 0.042818,
-    "worst": -0.149486,
+    "ce": 0.043688,
+    "worst": -0.153973,
     "cost_bp": 0.0,
     "rets": [
-     0.047062,
-     0.057075,
-     0.116459,
-     -0.065185,
-     -0.114555,
-     -0.102678,
-     -0.149486
+     0.048087,
+     0.058382,
+     0.119431,
+     -0.067308,
+     -0.118062,
+     -0.105852,
+     -0.153973
     ]
    },
    "advisor": {
     "cheapest_meeting_limit": [
      {
-      "on": [],
-      "ce": 0.042818,
-      "worst": -0.149486,
-      "cost_bp": 0.0,
-      "meets": true,
-      "all_in_bp": 0.0
-     },
-     {
       "on": [
        "collar"
       ],
-      "ce": 0.042013,
-      "worst": -0.122369,
-      "cost_bp": 9.207138,
+      "ce": 0.042864,
+      "worst": -0.126095,
+      "cost_bp": 9.465372,
       "meets": true,
-      "all_in_bp": 14.207138
+      "all_in_bp": 14.465372
      },
      {
       "on": [
        "collar",
        "gold"
       ],
-      "ce": 0.042112,
-      "worst": -0.124389,
-      "cost_bp": 8.372743,
+      "ce": 0.042964,
+      "worst": -0.128115,
+      "cost_bp": 8.630976,
       "meets": true,
-      "all_in_bp": 18.372743
+      "all_in_bp": 18.630976
+     },
+     {
+      "on": [
+       "trend"
+      ],
+      "ce": 0.042246,
+      "worst": -0.124671,
+      "cost_bp": 15.806334,
+      "meets": true,
+      "all_in_bp": 20.806334
      }
     ],
     "best_growth": [
@@ -672,18 +674,18 @@
       "on": [
        "gold"
       ],
-      "ce": 0.042918,
-      "worst": -0.151506,
+      "ce": 0.043789,
+      "worst": -0.155993,
       "cost_bp": -0.834396,
       "meets": false,
       "all_in_bp": 4.165604
      },
      {
       "on": [],
-      "ce": 0.042818,
-      "worst": -0.149486,
+      "ce": 0.043688,
+      "worst": -0.153973,
       "cost_bp": 0.0,
-      "meets": true,
+      "meets": false,
       "all_in_bp": 0.0
      },
      {
@@ -691,11 +693,11 @@
        "collar",
        "gold"
       ],
-      "ce": 0.042112,
-      "worst": -0.124389,
-      "cost_bp": 8.372743,
+      "ce": 0.042964,
+      "worst": -0.128115,
+      "cost_bp": 8.630976,
       "meets": true,
-      "all_in_bp": 18.372743
+      "all_in_bp": 18.630976
      }
     ],
     "best_worst_case": [
@@ -707,11 +709,11 @@
        "gold",
        "put_spread"
       ],
-      "ce": 0.007318,
-      "worst": -0.007544,
-      "cost_bp": 366.967404,
+      "ce": 0.007868,
+      "worst": -0.008942,
+      "cost_bp": 370.824614,
       "meets": true,
-      "all_in_bp": 391.967404
+      "all_in_bp": 395.824614
      },
      {
       "on": [
@@ -720,11 +722,11 @@
        "degross",
        "put_spread"
       ],
-      "ce": 0.007233,
-      "worst": -0.008324,
-      "cost_bp": 367.8018,
+      "ce": 0.007783,
+      "worst": -0.009722,
+      "cost_bp": 371.65901,
       "meets": true,
-      "all_in_bp": 387.8018
+      "all_in_bp": 391.65901
      },
      {
       "on": [
@@ -735,15 +737,15 @@
        "gold",
        "put_spread"
       ],
-      "ce": 0.006402,
-      "worst": -0.008372,
-      "cost_bp": 376.174542,
+      "ce": 0.006928,
+      "worst": -0.009793,
+      "cost_bp": 380.289986,
       "meets": true,
-      "all_in_bp": 406.174542
+      "all_in_bp": 410.289986
      }
     ]
    },
-   "meets_limit": 509,
+   "meets_limit": 508,
    "combinations": 512,
    "loss_limit": 0.15
   },
@@ -955,6 +957,14 @@
     "confidence": "medium",
     "kill": "Reverse if revenue growth stays above 21% for four quarters with clean cash conversion.",
     "door": "two-way"
+   },
+   {
+    "type": "hedge",
+    "hedge": "collar",
+    "action": "switch on",
+    "size": 0.5,
+    "door": "two-way",
+    "why": "the cheapest set of switched-on hedges that keeps the worst scenario inside the loss limit"
    }
   ],
   "watch": [
@@ -3564,7 +3574,7 @@
    ],
    "door": "two-way",
    "note": "Pays as the VIX rises past 25, capped at 15 points; decays in calm quarters.",
-   "price": 1.423434
+   "price": 1.517224
   },
   {
    "id": "beta_short",
