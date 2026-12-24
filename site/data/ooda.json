@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "observe": {
   "readings": {
    "oil": 0.185377,
@@ -67,7 +67,7 @@
    "brain": "brain.json",
    "fundamentals": "TTM through each company's latest report, collected Oct 21, 2026",
    "prices": "Oct 26, 2026 close (StockTitan rankings, data through Oct 26)",
-   "report": "2026-12-22"
+   "report": "2026-12-23"
   }
  },
  "orient": {
@@ -619,20 +619,20 @@
    }
   },
   "hedges": {
-   "equity": 0.478816,
+   "equity": 0.491905,
    "on": [],
    "current": {
-    "ce": 0.043688,
-    "worst": -0.153973,
+    "ce": 0.044558,
+    "worst": -0.158469,
     "cost_bp": 0.0,
     "rets": [
-     0.048087,
-     0.058382,
-     0.119431,
-     -0.067308,
-     -0.118062,
-     -0.105852,
-     -0.153973
+     0.049115,
+     0.059691,
+     0.122408,
+     -0.069435,
+     -0.121576,
+     -0.109033,
+     -0.158469
     ]
    },
    "advisor": {
@@ -641,32 +641,32 @@
       "on": [
        "collar"
       ],
-      "ce": 0.042864,
-      "worst": -0.126095,
-      "cost_bp": 9.465372,
+      "ce": 0.043715,
+      "worst": -0.129829,
+      "cost_bp": 9.724119,
       "meets": true,
-      "all_in_bp": 14.465372
+      "all_in_bp": 14.724119
      },
      {
       "on": [
        "collar",
        "gold"
       ],
-      "ce": 0.042964,
-      "worst": -0.128115,
-      "cost_bp": 8.630976,
+      "ce": 0.043815,
+      "worst": -0.131849,
+      "cost_bp": 8.889723,
       "meets": true,
-      "all_in_bp": 18.630976
+      "all_in_bp": 18.889723
      },
      {
       "on": [
        "trend"
       ],
-      "ce": 0.042246,
-      "worst": -0.124671,
-      "cost_bp": 15.806334,
+      "ce": 0.04308,
+      "worst": -0.128366,
+      "cost_bp": 16.238419,
       "meets": true,
-      "all_in_bp": 20.806334
+      "all_in_bp": 21.238419
      }
     ],
     "best_growth": [
@@ -674,16 +674,16 @@
       "on": [
        "gold"
       ],
-      "ce": 0.043789,
-      "worst": -0.155993,
+      "ce": 0.044659,
+      "worst": -0.160489,
       "cost_bp": -0.834396,
       "meets": false,
       "all_in_bp": 4.165604
      },
      {
       "on": [],
-      "ce": 0.043688,
-      "worst": -0.153973,
+      "ce": 0.044558,
+      "worst": -0.158469,
       "cost_bp": 0.0,
       "meets": false,
       "all_in_bp": 0.0
@@ -693,11 +693,11 @@
        "collar",
        "gold"
       ],
-      "ce": 0.042964,
-      "worst": -0.128115,
-      "cost_bp": 8.630976,
+      "ce": 0.043815,
+      "worst": -0.131849,
+      "cost_bp": 8.889723,
       "meets": true,
-      "all_in_bp": 18.630976
+      "all_in_bp": 18.889723
      }
     ],
     "best_worst_case": [
@@ -709,11 +709,11 @@
        "gold",
        "put_spread"
       ],
-      "ce": 0.007868,
-      "worst": -0.008942,
-      "cost_bp": 370.824614,
+      "ce": 0.008419,
+      "worst": -0.010343,
+      "cost_bp": 374.689502,
       "meets": true,
-      "all_in_bp": 395.824614
+      "all_in_bp": 399.689502
      },
      {
       "on": [
@@ -722,11 +722,11 @@
        "degross",
        "put_spread"
       ],
-      "ce": 0.007783,
-      "worst": -0.009722,
-      "cost_bp": 371.65901,
+      "ce": 0.008333,
+      "worst": -0.011123,
+      "cost_bp": 375.523898,
       "meets": true,
-      "all_in_bp": 391.65901
+      "all_in_bp": 395.523898
      },
      {
       "on": [
@@ -737,11 +737,11 @@
        "gold",
        "put_spread"
       ],
-      "ce": 0.006928,
-      "worst": -0.009793,
-      "cost_bp": 380.289986,
+      "ce": 0.007455,
+      "worst": -0.011217,
+      "cost_bp": 384.413621,
       "meets": true,
-      "all_in_bp": 410.289986
+      "all_in_bp": 414.413621
      }
     ]
    },
@@ -984,7 +984,7 @@
     "information_nats": 0.013049
    }
   ],
-  "review_by": "2027-01-06",
+  "review_by": "2027-01-07",
   "note": "Proposals for a person to review; the engine places no orders."
  },
  "valuation": {
@@ -3574,7 +3574,7 @@
    ],
    "door": "two-way",
    "note": "Pays as the VIX rises past 25, capped at 15 points; decays in calm quarters.",
-   "price": 1.517224
+   "price": 1.094526
   },
   {
    "id": "beta_short",
