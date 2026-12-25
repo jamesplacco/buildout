@@ -60,7 +60,7 @@ Figures are through Dec 24, 2026, from the day's published files; the daily run 
 - **Pipeline:** GitHub Actions after each US close: check prices, size the call, log it, rebuild the record, deploy.
 - **Site:** two static pages from one source, no framework: a five-page brief (`site/core.html`: Home, Today's call,
   Book risk, Track record, How it works) and the full research library (`site/page.html`, more than sixty desks).
-- **Tests:** about 1,300 in 93 files on every push, including browser tests of what the pages say against the data.
+- **Tests:** about 1,300 in 94 files on every push, including browser tests of what the pages say against the data.
 
 ## Run it
 

@@ -62,6 +62,7 @@ EPISODES = [("2008: Lehman to the November low", "2008-09-12", "2008-11-20"), ("
             ("2011: the US downgrade", "2011-07-22", "2011-10-03"), ("2015: the August devaluation", "2015-08-17", "2015-08-25"),
             ("2018: Volmageddon", "2018-01-26", "2018-02-08"), ("2018: the fourth quarter", "2018-10-03", "2018-12-24"),
             ("2020: COVID", "2020-02-19", "2020-03-23"), ("2022: the whole year", "2021-12-31", "2022-12-30"),
+            ("2024: the August unwind", "2024-07-10", "2024-08-07"),      # v0.60: the Nasdaq-100 fund's closing high to its closing low
             ("2025: the tariff week", "2025-04-02", "2025-04-08")]
 
 
@@ -82,9 +83,129 @@ def _fetch(url: str, path: Path, max_age_days: float, user_agent: str | None = N
     return text
 
 
-def vix_futures(cache: str | Path | None = None) -> pd.DataFrame:
+def vix_futures(cache: str | Path | None = None, extend: bool = True, today=None) -> pd.DataFrame:
+    """The VIX futures record. pysystemtrade's file ends in March 2024; from there the record is continued from Cboe's
+    own settlement files (v0.60). If that fails for any reason the record stops where pysystemtrade's does and
+    attrs["extension_error"] says why: a hedge test on a shorter history, never on a guessed one."""
     from . import futures as fu
-    return fu.parse_carver(_fetch(CARVER_VIX, Path(cache or ROOT / ".cache" / "vix") / "VIX.csv", 7))
+    cache = Path(cache or ROOT / ".cache" / "vix")
+    f = fu.parse_carver(_fetch(CARVER_VIX, cache / "VIX.csv", 7))
+    if not extend:
+        return f
+    try:
+        return extend_vix_futures(f, cache=cache, today=today)
+    except Exception as exc:                                    # noqa: BLE001 - the extension never costs the record it extends
+        f.attrs["extension_error"] = f"{type(exc).__name__}: {exc}"[:240]
+        return f
+
+
+# ---------------------------------------------------------------- v0.60: the record after March 2024, from Cboe
+CBOE_VX = "https://cdn.cboe.com/data/us/futures/market_statistics/historical_data/VX/VX_{}.csv"
+VX_CODES = "FGHJKMNQUVXZ"            # the futures month letters, January to December
+VX_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+VX_AHEAD = {"carry": 2, "price": 3, "forward": 4}     # calendar months ahead of the day: the record's own usual spacing
+VX_OVERLAP = {"min_days": 20, "median": 0.20, "p90": 0.75}   # VIX points between Cboe's settle and the record, where both exist
+VX_STALE_DAYS = 10                   # calendar days the newest Cboe settle may lag today before the extension is refused
+
+
+def _add_months(yyyymm: int, k: int) -> int:
+    y, m = divmod(int(yyyymm), 100)
+    n = y * 12 + (m - 1) + k
+    return (n // 12) * 100 + n % 12 + 1
+
+
+def parse_vx(text: str, yyyymm: int) -> pd.Series:
+    """One VIX future's daily settlement prices from Cboe's file for that contract (Trade Date, Futures, ..., Settle).
+    Refuses a file that is not that contract's: every row must carry the contract's own label, such as "N (Jul 2024)"."""
+    import io
+    d = pd.read_csv(io.StringIO(text))
+    if any(c not in d.columns for c in ("Trade Date", "Futures", "Settle")):
+        raise ValueError(f"VX {yyyymm}: not Cboe's settlement layout ({list(d.columns)[:4]})")
+    y, m = divmod(int(yyyymm), 100)
+    label = f"{VX_CODES[m - 1]} ({VX_MONTHS[m - 1]} {y})"
+    seen = set(d["Futures"].astype(str).str.strip())
+    if seen != {label}:
+        raise ValueError(f"VX {yyyymm}: expected rows labelled {label!r}, found {sorted(seen)[:3]}")
+    s = pd.Series(pd.to_numeric(d["Settle"], errors="coerce").to_numpy(), index=pd.to_datetime(d["Trade Date"], format="%Y-%m-%d"))
+    s = s[s > 0].sort_index()
+    if s.index.has_duplicates or len(s) < 20 or not (5 < float(s.min()) and float(s.max()) < 150):
+        raise ValueError(f"VX {yyyymm}: {len(s)} settles between {s.min() if len(s) else None} and {s.max() if len(s) else None} do not read as a VIX future")
+    return s
+
+
+def vx_contract(yyyymm: int, cache: Path, today: pd.Timestamp, get=None) -> tuple[pd.Series, pd.Timestamp]:
+    """A contract's settles and its last trading day. Cboe names the file by that day: the Wednesday 30 days before the
+    third Friday of the next month, or the Tuesday before it when a holiday moves either date (June 2024, March 2025,
+    May 2026). A finished contract's file never changes and is cached for good; a live one is read again each day."""
+    usual = vix_expiry(yyyymm)
+    days = [usual, usual - pd.Timedelta(days=1)]
+    days.sort(key=lambda d: not (cache / f"VX_{d.date()}.csv").exists())          # the name that worked before, first
+    err = None
+    for d in days:
+        path, url = cache / f"VX_{d.date()}.csv", CBOE_VX.format(d.date())
+        try:
+            text = get(url) if get else _fetch(url, path, 3650 if d < today - pd.Timedelta(days=5) else 0.5, UA)
+        except Exception as exc:                                # noqa: BLE001 - no file under this name: the other day is tried
+            err = exc
+            continue
+        return parse_vx(text, yyyymm), d                        # a file that is there and is not this contract's stops the extension
+    raise RuntimeError(f"VX {yyyymm}: no settlement file at {days[0].date()} or {days[1].date()} ({type(err).__name__}: {err})"[:200])
+
+
+def extend_vix_futures(f: pd.DataFrame, cache: Path | None = None, today=None, get=None) -> pd.DataFrame:
+    """pysystemtrade's record continued to the present from Cboe's per-contract settlement files.
+
+    After the record's last day each day follows the contracts two, three and four calendar months ahead (carry, held,
+    forward), the spacing the record itself usually keeps, so a tranche is still bought about four months out. Every
+    contract's own settles are kept (attrs["cboe"]) so an option is marked on its own future until it is sold.
+
+    All or nothing. Every contract month from the record's end to four months past today must be read, each file must
+    be its own contract's, the newest settle must be recent, and where Cboe and the record both price a contract on the
+    same day they must agree (VX_OVERLAP). Otherwise this raises and the caller keeps the shorter record."""
+    cache = Path(cache or ROOT / ".cache" / "vix")
+    today = pd.Timestamp(today).normalize() if today is not None else pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    seam = f.index[-1]
+    first = int(seam.year * 100 + seam.month)
+    months = [_add_months(first, k) for k in range(1, 400)]
+    months = [c for c in months if c <= _add_months(today.year * 100 + today.month, VX_AHEAD["forward"])]
+    if not months:
+        raise ValueError("the record already reaches today")
+    series, expiry = {}, {}
+    for c in months:
+        series[c], expiry[c] = vx_contract(c, cache, today, get)
+    wide = pd.DataFrame(series).sort_index()
+    # where both price the same contract on the same day, they must be the same market
+    rec = contracts(f)
+    both = [(wide[c].reindex(rec.index) - rec[c]).abs().dropna() for c in wide.columns if c in rec.columns]
+    gap = pd.concat(both) if both else pd.Series(dtype=float)
+    if len(gap) < VX_OVERLAP["min_days"]:
+        raise ValueError(f"only {len(gap)} days where Cboe and the record price the same contract; {VX_OVERLAP['min_days']} are needed to check one against the other")
+    med, p90 = float(gap.median()), float(gap.quantile(0.9))
+    if med > VX_OVERLAP["median"] or p90 > VX_OVERLAP["p90"]:
+        raise ValueError(f"Cboe's settles and the record disagree where they overlap: median gap {med:.2f}, 90th percentile {p90:.2f} VIX points over {len(gap)} days")
+    new = wide.loc[wide.index > seam]
+    if not len(new) or (today - new.index[-1]).days > VX_STALE_DAYS:
+        raise ValueError(f"Cboe's newest settle is {new.index[-1].date() if len(new) else None}, too old for {today.date()}")
+    rows = {}
+    for t in new.index:
+        here = int(t.year * 100 + t.month)
+        r = {}
+        for role, k in VX_AHEAD.items():
+            c = _add_months(here, k)
+            px = new.at[t, c] if c in new.columns else np.nan
+            r[role], r["m_" + role] = (float(px), float(c)) if np.isfinite(px) else (np.nan, float(c))
+        rows[t] = r
+    ext = pd.DataFrame.from_dict(rows, orient="index")[list(f.columns)]
+    ext = ext[ext["price"].notna() & ext["forward"].notna()]
+    if len(ext) < 0.95 * len(new):
+        raise ValueError(f"only {len(ext)} of {len(new)} days after {seam.date()} have both the held and the forward contract")
+    out = pd.concat([f, ext]).sort_index()
+    out.attrs.update({"cboe": new, "expiry": expiry, "extended": {
+        "from": str(ext.index[0].date()), "to": str(ext.index[-1].date()), "record_to": str(seam.date()), "contracts": len(months),
+        "source": "Cboe per-contract settlement files (cdn.cboe.com, historical_data/VX)",
+        "rule": "after the record's last day, the contracts two, three and four calendar months ahead",
+        "overlap": {"days": int(len(gap)), "median_gap": med, "p90_gap": p90, "allowed": dict(VX_OVERLAP)}}})
+    return out
 
 
 def vix_index(cache: str | Path | None = None) -> pd.Series:
@@ -110,7 +231,11 @@ def contracts(f: pd.DataFrame) -> pd.DataFrame:
         x = f[[px, mm]].dropna()
         parts.append(pd.DataFrame({"day": x.index, "contract": x[mm].astype(int).to_numpy(), "px": x[px].astype(float).to_numpy()}))
     long = pd.concat(parts).drop_duplicates(["day", "contract"], keep="last")
-    return long.pivot(index="day", columns="contract", values="px").sort_index()
+    wide = long.pivot(index="day", columns="contract", values="px").sort_index()
+    extra = f.attrs.get("cboe")                                 # v0.60: after the record's end, every contract's own settles
+    if extra is not None and len(extra):
+        wide = wide.combine_first(extra.reindex(wide.index))
+    return wide
 
 
 def month_ends(idx: pd.DatetimeIndex) -> list[pd.Timestamp]:
@@ -187,7 +312,7 @@ def vix_call_sleeve(f: pd.DataFrame, budget: float = BUDGET, vov: float = BASE["
         if not (np.isfinite(c) and np.isfinite(F0)) or F0 <= 0:
             return None
         c = int(c)
-        exp = vix_expiry(c)
+        exp = (f.attrs.get("expiry") or {}).get(c) or vix_expiry(c)    # v0.60: Cboe's own last trading day where it is known
         T0 = (exp - t).days / 365
         if T0 < 60 / 365 or c not in wide.columns:              # the record sometimes follows a nearer contract: not this month's trade
             return None
@@ -460,6 +585,11 @@ def build(records: dict[str, pd.Series], qqq_ret: pd.Series, vxf: pd.DataFrame |
                            "base": BASE, "ndx_over_vix": NDX_OVER_VIX},
            "sources": {"vix_futures": "pysystemtrade (R. Carver), multiple_prices_csv/VIX.csv", "vix": "Cboe VIX daily close (datasets/finance-vix)",
                        "index": "QQQ total return, the book's price files"}}
+    # v0.60: where the futures record runs to, and whether it was continued past pysystemtrade's last day
+    out["futures"] = {"from": str(vxf.index[0].date()), "to": str(vxf.index[-1].date()), "extended": vxf.attrs.get("extended"),
+                      **({"extension_error": vxf.attrs["extension_error"]} if vxf.attrs.get("extension_error") else {})}
+    if vxf.attrs.get("extended"):
+        out["sources"]["vix_futures"] += f"; from {vxf.attrs['extended']['from']}, Cboe's per-contract settlement files"
     out["vix_call"] = {"label": "VIX calls, two to four months, struck 50% over the future",
                        "sleeve": sleeve_stats(vix_call_sleeve(vxf), q, vix),
                        "book": on_book(records, lambda b: vix_call_sleeve(vxf, budget=b)),

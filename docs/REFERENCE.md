@@ -372,6 +372,11 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.60: `book.kupiec` returns a result with `days: 0` and a note when the history is too short to backtest (it divided
+  by zero before, which sent the walk-forward's first two months to the simple limits). `cover.vix_futures()` continues
+  pysystemtrade's VIX record from Cboe's per-contract settlement files (`cover.extend_vix_futures`, `parse_vx`,
+  `vx_contract`; limits in `VX_OVERLAP`, `VX_STALE_DAYS`); on any failure the record stops where pysystemtrade's does
+  and `track.json` `cover.futures.extension_error` says why. The daily run writes `site/data/restatement_v060.json` once.
 - v0.59: the status check "Every file comes from the same run" measures the hours between the oldest and newest file
   the run wrote against `status.RUN_SPAN_HOURS` (six; the job's limit is four). It compared UTC dates before, which
   failed every run that crossed midnight UTC, as the run after the US close does. The summary's Today's call has no

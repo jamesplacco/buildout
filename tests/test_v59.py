@@ -178,7 +178,7 @@ def test_nothing_a_visitor_reads_names_a_private_contact():
 # ---------------------------------------------------------------- the notes
 def test_the_release_is_written_down():
     import buildout
-    assert buildout.__version__ == "0.59.0"
+    assert buildout.__version__ >= "0.59.0"
     assert '["v0.59", "Dec 24, 2026"' in (SRC / "reference.js").read_text() and "Version 0.59:" in (ROOT / "CHANGELOG.md").read_text()
     assert "- v0.59:" in (ROOT / "docs" / "REFERENCE.md").read_text()
     fails = (SRC / "memos.js").read_text()

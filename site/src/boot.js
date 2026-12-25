@@ -486,7 +486,8 @@
     // the record is asked for only when this deployment lists it (data/manifest.json, written by scripts/build_site.py), so a site built before the first daily record logs no failed request
     loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["track.json"] ? loadJSON("data/track.json") : null)),
     loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement.json"] ? loadJSON("data/restatement.json") : null)),
-    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement_v051.json"] ? loadJSON("data/restatement_v051.json") : null))]).then(([bkj, cl, lv, pp, dj, tk, rs, rs3]) => {
+    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement_v051.json"] ? loadJSON("data/restatement_v051.json") : null)),
+    loadJSON("data/manifest.json").then((mf) => (mf && mf.data && mf.data["restatement_v060.json"] ? loadJSON("data/restatement_v060.json") : null))]).then(([bkj, cl, lv, pp, dj, tk, rs, rs3, rs4]) => {
     let changed = false;
     const PK = LIVE.pkg = {};
     if (typeof DX19 !== "undefined" && DX19) {
@@ -524,6 +525,8 @@
     if (rs && T && T.restated && rs.policies && rs.policies.call && Array.isArray(rs.policies.call.sharpe)) { T.restated.revised2 = rs; changed = true; }
     // v0.51: the same, for the change of the cash series
     if (rs3 && T && T.restated && rs3.policies && rs3.policies.call && Array.isArray(rs3.policies.call.sharpe)) { T.restated.revised3 = rs3; changed = true; }
+    // v0.60: the same, for the two early months that had fallen back to the simple limits
+    if (rs4 && T && T.restated && rs4.policies && rs4.policies.call && Array.isArray(rs4.policies.call.sharpe)) { T.restated.revised4 = rs4; changed = true; }
     if (cl && T && cl.verify && cl.verify.ok && Array.isArray(cl.entries) && cl.entries.length > ((T.ledger && T.ledger.entries) || []).length) {
       T.ledger = { verify: cl.verify, entries: cl.entries };
       T.live = { ...(T.live || {}), calls: cl.entries.length, first_effective: governsFrom(cl.entries[0]) || cl.entries[0].effective_from };

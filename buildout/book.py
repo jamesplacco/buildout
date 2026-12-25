@@ -330,6 +330,15 @@ def kupiec(r: pd.Series, q: float = 0.01, model: str = "normal") -> dict:
     d = pd.concat([r.rename("r"), s.rename("s"), (mult if isinstance(mult, pd.Series) else pd.Series(mult, index=s.index)).rename("m")], axis=1).dropna().iloc[60:]
     hit = d["r"] < -d["m"] * d["s"]
     n, x = len(d), int(hit.sum())
+    label = {"normal": "normal quantile at the RiskMetrics volatility (lambda 0.94)",
+             "filtered": "walked-forward 1% quantile of standardized returns at the RiskMetrics volatility"}[model]
+    if n == 0:
+        # v0.60: a book with too short a history to test has no backtest yet, and says so. Before, this divided by zero.
+        # The filtered model needs 250 days for its first quantile and skips 60 more, so a history under about 310 days
+        # (the walk-forward's first two months, January and February 2018) raised inside build(), and a report that sizes
+        # nothing took the month's sizing down with it: those two months fell back to the simple limits.
+        return {"days": 0, "breaches": 0, "expected": 0.0, "rate": None, "p": None, "avg_loss_given_breach": None,
+                "avg_var_on_breach": None, "from": None, "model": label, "note": "not enough history to backtest this model yet"}
     p_hat = x / n
     ll0 = (n - x) * math.log(1 - q) + x * math.log(q)
     ll1 = (n - x) * math.log(1 - p_hat) + (x * math.log(p_hat) if x else 0.0) if 0 < p_hat < 1 else 0.0
@@ -337,9 +346,7 @@ def kupiec(r: pd.Series, q: float = 0.01, model: str = "normal") -> dict:
     t = d[hit]
     return {"days": n, "breaches": x, "expected": n * q, "rate": p_hat, "p": float(stats.chi2.sf(lr, 1)),
             "avg_loss_given_breach": float(-t["r"].mean()) if x else None,
-            "avg_var_on_breach": float((t["m"] * t["s"]).mean()) if x else None, "from": str(d.index[0].date()),
-            "model": {"normal": "normal quantile at the RiskMetrics volatility (lambda 0.94)",
-                      "filtered": "walked-forward 1% quantile of standardized returns at the RiskMetrics volatility"}[model]}
+            "avg_var_on_breach": float((t["m"] * t["s"]).mean()) if x else None, "from": str(d.index[0].date()), "model": label}
 
 
 # ---------------------------------------------------------------- factor model
@@ -1255,7 +1262,8 @@ def summary(o: dict) -> list[str]:
         f"(2022 {H['bond_when_it_hedges']['y2022']:.0%}), and a standing 30% long bond {H['bond_static_30']['variance_cut']:.0%} (2022 {H['bond_static_30']['y2022']:.0%}).",
         f"Stock-bond correlation (63-day, book against the 20-year bond): {c['book_63d']:+.2f}, state {c['state']}. On the book's worst 5% of days since 2022 the bond "
         f"rose {next((g['bond_up_share'] for g in c['shock'] if g['group'] == '2022 on'), float('nan')):.0%} of the time.",
-        f"The one-day 99% VaR, backtested on the book: a normal model at today's volatility was breached {v['normal']['breaches']} times against "
-        f"{v['normal']['expected']:.0f} expected (p {v['normal']['p']:.3f}); filtered historical simulation {v['filtered']['breaches']} against {v['filtered']['expected']:.0f} (p {v['filtered']['p']:.2f}).",
+        "The one-day 99% VaR, backtested on the book: " + "; ".join(
+            (f"{name} {v[k]['breaches']} breaches against {v[k]['expected']:.0f} expected (p {v[k]['p']:.3f})" if v[k].get("days") else
+             f"{name} has too little history to test yet") for k, name in (("normal", "a normal model at today's volatility"), ("filtered", "filtered historical simulation"))) + ".",
     ]
     return out

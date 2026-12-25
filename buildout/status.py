@@ -292,6 +292,17 @@ def build_status(out_dir: str | Path, now: datetime | None = None, ledger_path: 
         call = (((track.get("pit") or {}).get("policies") or {}).get("call") or {}).get("net") or {}
         check("The walk-forward record ranks nine names and carries the call's row", isinstance(newest, list) and len(newest) == 9
               and isinstance(call.get("sharpe"), (int, float)), f"{len(newest) if isinstance(newest, list) else 'no'} names; Sharpe {call.get('sharpe')}")
+        # v0.60: two things the record used to say only inside its own file. A month the live rule could not size falls
+        # back to the simple limits (two did, for a year, from a fault in a report); and the crash-cover test runs on
+        # VIX futures that are continued past the public record's end only if Cboe's files pass their checks.
+        lr = track.get("live_rule") if isinstance(track.get("live_rule"), dict) else None
+        if lr is not None and isinstance(lr.get("fallbacks"), int):
+            check("Every month of the walk-forward was sized by the live rule", lr["fallbacks"] == 0,
+                  f"{lr['fallbacks']} of {lr.get('months')} months fell back to the simple limits: {'; '.join(map(str, lr.get('errors') or []))}"[:300] if lr["fallbacks"] else "", WARN)
+        fut = (track.get("cover") or {}).get("futures") if isinstance(track.get("cover"), dict) else None
+        if isinstance(fut, dict):
+            check("The VIX futures behind the crash-cover test reach the present", bool(fut.get("extended")) and not fut.get("extension_error"),
+                  "" if fut.get("extended") and not fut.get("extension_error") else f"the record ends {fut.get('to')}: {fut.get('extension_error') or 'not extended'}"[:300], WARN)
     dec = load("decision.json", "end")
     if dec is not None:
         files["decision.json"]["cadence"] = "monthly"

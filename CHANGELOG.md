@@ -3,6 +3,34 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.60: the two months that fell back, and a VIX futures record that reaches the present.
+
+Two items from the list v0.59 left open. Both change published figures on the next daily run, and both say so.
+
+- **January and February 2018 are sized by the live rule.** Since v0.40 the page has said that two early months
+  "fell back to the simple limits". The cause was never found until now: the one-day VaR backtest, a report that
+  sizes nothing, divided by zero when the book had under about 310 days of history (its filtered model needs 250
+  days for a first quantile and skips 60 more), and the error took the month's sizing down with it. The report now
+  says there is too little history to test. The record's first two months move, so the daily run computes the
+  record before and after once, on the same prices and yields (`site/data/restatement_v060.json`), and the Track
+  record states the revision from that file. Nothing is restated by hand, and no figure here was computed on
+  stand-in data: the fault was located on the mirror's real prices with stand-in yields, and the numbers come from
+  the run.
+- **The crash-cover test no longer stops in March 2024.** The public futures record (pysystemtrade) ends there.
+  From its last day the record is continued from Cboe's own per-contract settlement files, following the contracts
+  two, three and four calendar months ahead, with every contract's own settles kept so an open option is marked on
+  its own future. It is all or nothing: every contract month must be read, each file must carry its own contract's
+  label, the newest settle must be recent, and where Cboe and the record price the same contract on the same day
+  they must agree (median gap 0.20 VIX points, 90th percentile 0.75). Otherwise the test runs on the shorter record
+  and the page says where it ends. File names follow Cboe's holiday rule (the Tuesday when the usual Wednesday or
+  the options' Friday is a holiday: June 2024, March 2025, May 2026). The file layout and that rule were checked
+  against Cboe's live files before release; the continuation itself first runs on GitHub, where the host is
+  reachable, and its first figures will be read there.
+- **One more tested fall.** "2024: the August unwind" (July 10 to August 7, 2024, the Nasdaq-100 fund's closing high
+  to its closing low) joins the list, now that the futures reach it.
+- **Status report.** Two new warnings: a month of the walk-forward that fell back, with its error, and a futures
+  record that could not be continued, with the reason.
+
 Version 0.59: the second false failure, and the pages brought in line with the hedge order.
 
 A read of the repository and the site as a visitor would meet them: the README, the Actions tab, the first screen.

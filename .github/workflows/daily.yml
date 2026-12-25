@@ -290,6 +290,20 @@ jobs:
           git fetch --depth=1 origin 55fc344fa9c047ddbc75f6473c375fadbcfa72ef
           python scripts/restate.py --base 55fc344fa9c047ddbc75f6473c375fadbcfa72ef --version v0.51 --out site/data/restatement_v051.json --reason "Cash is now the 3-month Treasury bill; the 2-year yield stood in for it before."
 
+      - name: Restatement of the record for v0.60 (once; the first two months sized by the live rule)
+        id: restate60
+        # v0.60: January and February 2018 fell back to the simple limits because a VaR backtest report divided by
+        # zero on a history too short to test. They are now sized by the live rule, so the record's first months
+        # move. The run computes the record before and after once, on the same prices and yields, and commits
+        # site/data/restatement_v060.json; the page states the revision from it. The base is the last commit
+        # before v0.59; v0.59 changed nothing the record is built from.
+        if: always() && steps.record.outcome == 'success' && hashFiles('site/data/restatement_v060.json') == ''
+        timeout-minutes: 20
+        continue-on-error: true
+        run: |
+          git fetch --depth=1 origin 6e30d5064ea6158b9a0ed3988a174cea26990c8a
+          python scripts/restate.py --base 6e30d5064ea6158b9a0ed3988a174cea26990c8a --version v0.60 --out site/data/restatement_v060.json --reason "January and February 2018 are now sized by the live rule; a division by zero in a report had sent those two months to the simple limits."
+
       - name: Investment memo and the README's record table (from the day's published files)
         id: memo
         # v0.52: after the call, whether or not the record step succeeded. The memo is written from whatever the day
