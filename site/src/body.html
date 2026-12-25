@@ -2458,14 +2458,14 @@
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 41,000 lines of engine code and 92 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 43,000 lines of engine code and 93 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">
     <li><h3>Data</h3><p>99 sources: FRED curve, credit, volatility, oil, inflation, jobs, sentiment and financial conditions daily; feeds from Substack, Telegram, X, Reddit and the wires; SEC 10-K and 10-Q facts; 156 years of public data monthly; daily closes for the nine names from a public mirror, validated, for the run that sets the call; Databento bars for a cross-check run (splits from a public table when the vendor's factors are not licensed); Kalshi odds.</p></li>
     <li><h3>Exposures</h3><p>Daily betas to market, AI and rates factors. SPCX leans on TSLA's betas until it has its own history.</p></li>
     <li><h3>Regime</h3><p>Stock-bond correlation, exponentially weighted with a 63-day half-life, read with hysteresis: hedging, neutral or amplifying.</p></li>
-    <li><h3>Hedge &amp; size</h3><p>Min-variance TLT ratio when the regime allows it. Vol target and drawdown cap set gross; Kelly checks the edge.</p></li>
+    <li><h3>Hedge &amp; size</h3><p>Vol target and drawdown cap set gross; the Nasdaq-100 short is the hedge in the call. A Treasury ratio and crash cover are measured beside it and kept out of the call. Kelly checks the edge.</p></li>
     <li><h3>Prove</h3><p>Dollar-exact backtest with costs and financing, deflated Sharpe, and walk-forward forecasts judged on calibration.</p></li>
   </ol>
   <section class="section" id="policies" aria-labelledby="pol-title">

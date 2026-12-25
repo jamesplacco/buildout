@@ -289,7 +289,7 @@ def test_a_skipped_view_transition_is_not_an_error(built):
 # ---------------------------------------------------------------- 5. the notes
 def test_the_release_is_written_down():
     import buildout
-    assert buildout.__version__ == "0.58.0"
+    assert buildout.__version__ >= "0.58.0"
     assert '["v0.58", "Dec 22, 2026"' in (SRC / "reference.js").read_text() and "Version 0.58:" in (ROOT / "CHANGELOG.md").read_text()
     assert "- v0.58:" in (ROOT / "docs" / "REFERENCE.md").read_text()
     fails = (SRC / "memos.js").read_text()

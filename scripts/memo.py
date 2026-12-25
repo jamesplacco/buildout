@@ -171,7 +171,7 @@ def render(B: dict, T: dict, call_row: dict | None) -> str:
     add("1. **Measure** the risk of the book held in full, each day, on the nine stocks' own prices.")
     add("2. **Apply three limits.** The call is the smallest share any of them allows.")
     add("3. **Offer the hedged alternative:** all of the book, with the smallest Nasdaq-100 short that meets the same limits.")
-    add("4. **Bonds only when they hedge:** Treasuries are added only while they move opposite to stocks.")
+    add("4. **Test the other hedges beside the call:** crash cover and Treasuries are measured every day and stay out of the call until their own tests earn them a place.")
     add("5. **Record first.** Each call is written to a hash-chained ledger before the session it applies to.")
     add("")
     add(table(["Measure", "Limit", "Fully invested today", "Share it allows"], [

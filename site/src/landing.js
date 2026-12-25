@@ -5,8 +5,8 @@
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 92;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1280;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 93;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1290;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -75,7 +75,9 @@
     const eb = $("#t7-eyebrow");
     // v0.43: the date that governs the call is the date of the prices it was sized on, not the newest market file
     const Bk = typeof B30 === "function" ? B30() : null;
-    if (eb) eb.textContent = `${BUILD_CORE ? "Model book" : "The engine's call · model book"} · ${Bk && Bk.asof ? `prices through ${isoNice(Bk.asof)}` : `data to ${isoNice(latestDataDate())}`}`;
+    // v0.59: the summary's top line carries no date (asked for on Dec 13; Home and the status line lost theirs then and
+    // this one was missed). The page is rebuilt daily and the notice across the top speaks when it is not current.
+    if (eb) eb.textContent = BUILD_CORE ? "Model book" : `The engine's call · model book · ${Bk && Bk.asof ? `prices through ${isoNice(Bk.asof)}` : `data to ${isoNice(latestDataDate())}`}`;
   }
 
   function renderCallBoard(N, O) {

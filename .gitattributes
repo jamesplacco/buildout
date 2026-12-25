@@ -1,0 +1,7 @@
+# What GitHub counts toward the repository's language bar. The two pages are assembled from site/src by
+# scripts/assemble_page.py, the snap*.js files are data snapshots written by scripts, and fonts.css is an embedded
+# open-licensed typeface; none is hand-written source. Without these lines the 43,000-line Python engine is labelled an HTML project.
+site/core.html        linguist-generated=true
+site/page.html        linguist-generated=true
+site/src/snap*.js     linguist-generated=true
+site/src/fonts.css    linguist-vendored=true

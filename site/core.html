@@ -5336,6 +5336,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   ];
 
   const CHANGELOG = [
+    ["v0.59", "Dec 24, 2026", "The second false failure, and the pages brought in line with the hedge order. The daily run was still marked failed on Dec 23 and Dec 24 after v0.58 said the alert would close: a second status check compared calendar dates in UTC, and the run that sets the call starts about 23:45 UTC and ends after midnight. The check now measures the hours between the oldest and newest file. Today's call no longer says bonds return as the hedge, the engine desk no longer lists a Treasury ratio in sizing, the summary's Today's call carries no date at its top, and the notice for an old copy no longer points at a run log no page shows. The README gained status badges and a section on how the project is built."],
     ["v0.58", "Dec 22, 2026", "Two faults from v0.55 corrected, and three more desks on daily data. The daily run had been marked failed since Dec 15 by a status check that read the checkout's time from the README, a file the run itself rewrites; the calls and the published figures were right throughout. A library page opened straight on a daily desk drew the built-in snapshot and then lost its \"Snapshot of\" label when the file arrived; the wait is now in place before anything is drawn. Technicals and Statements read their daily files (every holding, where the snapshot showed oil, gas and the VIX from October). The daily Reality check is passed the newest stock-bond correlation and the series for the worst-months table, so its file is whole from the next run. Bonds stays on its labelled snapshot until its fund prices are refreshed with the curve."],
     ["v0.57", "Dec 13, 2026", "The crash cover, beside traded prices. Cboe publishes two indices that hold the S&P 500 with this kind of cover and price it from the options that traded: VXTH (one-month VIX calls, bought at the ask) and PPUT (a one-month put struck 5% under the index, bought at its traded average price). The daily run reads both, takes the S&P 500 with dividends off each, and Book risk shows the result under the model: each named fall, the cost of a typical year, and how many typical years of cost the 2020 crash paid back, beside the model's figure. They are a one-month form of the idea on the S&P 500 with a larger budget, so they test the pattern, not this sleeve's numbers. A file or a base that is not exactly as expected publishes nothing."],
     ["v0.56", "Dec 13, 2026", "The hedge, restated in the order the book relies on it. The Nasdaq-100 short is the hedge in the call, and the only one. Crash cover is new: a fixed 1% of NAV a year on two-to-four-month VIX calls or Nasdaq-100 puts, tested every day beside the rule's record; its option prices are modelled at three assumptions, so it is published and kept out of the sized call. Treasuries left the call's words: on the book's own days the bond leg removed 3% of the variance and deepened the worst loss, and it was never counted in the record. Its reading is still logged with every entry. Book risk carries the three in order with what each test found; the memo and the tear sheet say the same."],
@@ -17176,8 +17177,8 @@ The reader's question: ${q}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 92;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1280;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 93;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1290;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -17246,7 +17247,9 @@ The reader's question: ${q}`;
     const eb = $("#t7-eyebrow");
     // v0.43: the date that governs the call is the date of the prices it was sized on, not the newest market file
     const Bk = typeof B30 === "function" ? B30() : null;
-    if (eb) eb.textContent = `${BUILD_CORE ? "Model book" : "The engine's call · model book"} · ${Bk && Bk.asof ? `prices through ${isoNice(Bk.asof)}` : `data to ${isoNice(latestDataDate())}`}`;
+    // v0.59: the summary's top line carries no date (asked for on Dec 13; Home and the status line lost theirs then and
+    // this one was missed). The page is rebuilt daily and the notice across the top speaks when it is not current.
+    if (eb) eb.textContent = BUILD_CORE ? "Model book" : `The engine's call · model book · ${Bk && Bk.asof ? `prices through ${isoNice(Bk.asof)}` : `data to ${isoNice(latestDataDate())}`}`;
   }
 
   function renderCallBoard(N, O) {
@@ -18063,8 +18066,8 @@ The reader's question: ${q}`;
       else hp.append(h("strong", null, "Why not bonds. "), document.createTextNode(`${st === "amplifying" ? "Bonds have not been hedging: stocks and bonds have moved together" : st === "hedging" ? "Bonds are hedging stocks at the moment, but" : "Whether bonds hedge is unproven"} (${I.corr.what}: ${sgn2(I.corr.v)})${P ? `, and on the book's own days since ${B.hedges.from.slice(0, 4)} a bond hedge cut its variance ${pct0(P.bond_when_it_hedges.variance_cut)} against ${pct0(P.nasdaq_beta.variance_cut)} for a Nasdaq-100 short` : ""}. `), evTag("obs"));
       ans.append(hp);
       const cp = h("p", "t7-change");
-      if (BUILD_CORE) cp.append(h("strong", null, "What would change the call. "), document.createTextNode("The size goes up when the book's risk falls back inside its limits. Bonds return as the hedge when they move opposite to stocks again and inflation cools."));
-      else cp.append(h("strong", null, "What would change it. "), document.createTextNode(`The size rises if the book's volatility or tail falls back inside its limits at full size, or if the engine's evidence gate opens; it falls if a limit tightens. Bonds come back as the hedge if the stock-bond correlation turns negative (below ${sgn2(-0.10)}) with inflation easing.`));
+      if (BUILD_CORE) cp.append(h("strong", null, "What would change the call. "), document.createTextNode("The size goes up when the book's risk falls back inside its limits. Treasuries or crash cover enter the call only when their own tests, under Book risk, show them removing risk on this book."));
+      else cp.append(h("strong", null, "What would change it. "), document.createTextNode(`The size rises if the book's volatility or tail falls back inside its limits at full size, or if the engine's evidence gate opens; it falls if a limit tightens. Treasuries or crash cover enter the call only when their own tests, in the hedge order under Book risk, show them removing risk on this book.`));
       ans.append(cp);
     } else {
       const lead = TD.status !== "ok" ? "Would bonds hedge the book? Unknown today." : TD.on ? "Would bonds hedge the book? Reliable enough to hold." : st === "amplifying" ? "Would bonds hedge the book? Not in this regime." : "Would bonds hedge the book? Unproven.";
@@ -18818,7 +18821,7 @@ The reader's question: ${q}`;
     // loaded are old (the daily run has not published, or this is an old copy with its files). Each says which.
     b.textContent = on
       ? `This copy could not load the day's files, so it shows the snapshot built into the page${asof ? `: prices through ${isoNice(asof)}` : ""}. It is not today's call. The published site carries the current one.`
-      : `The newest prices here are through ${isoNice(asof)}, ${age} business days ago. Either the daily run has not published since, or this is an old copy of the page. Check the run log before acting on this call.`;
+      : `The newest prices here are through ${isoNice(asof)}, ${age} business days ago. Either the daily run has not published since, or this is an old copy of the page. Treat this call as out of date.`;
     b.hidden = false;
   }
   // v0.47: two library desks said things the daily files contradict (the filings engine "awaiting first run", one of

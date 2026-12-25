@@ -114,14 +114,14 @@ def tearsheet_pdf(T: dict, out: Path, generated: str | None = None) -> bytes:
         fig = plt.figure(figsize=(8.5, 11))
         fig.text(L, 0.955, "Buildout", fontsize=20, weight="bold", color=ink)
         fig.text(L + 0.165, 0.9565, "track record and tear sheet", fontsize=12, color=accent)
-        fig.text(L, 0.938, f"A risk, sizing and hedge call for a nine-name AI-infrastructure model book. Prices through {_nice(T['asof'])}."
+        fig.text(L, 0.938, f"A risk, sizing and hedge call for a model portfolio of nine AI stocks. Prices through {_nice(T['asof'])}."
                  + (f" Generated {generated} (UTC)." if generated else ""), fontsize=7.6, color=muted)
         fig.lines.append(plt.Line2D([L, R_], [0.927, 0.927], color=ink, lw=1.0, transform=fig.transFigure))
         # the headline strip: the walk-forward record of the call, each number against holding the same names
         tiles = [(f"{call['sharpe']:.2f}", "Sharpe ratio, the call", f"holding the names {hold['sharpe']:.2f}; Nasdaq-100 {bench['sharpe']:.2f}"),
                  (pct(call["maxdd"], 0), "Worst drawdown", f"holding {pct(hold['maxdd'], 0)}; Nasdaq-100 {pct(bench['maxdd'], 0)}"),
                  (_signed(call.get("y2022"), 0), "In 2022", f"holding {_signed(hold.get('y2022'), 0)}; Nasdaq-100 {_signed(bench.get('y2022'), 0)}"),
-                 (_signed(call["cagr"], 1), "A year, compounded", f"at {P['call']['meta']['avg_gross']:.2f}x average exposure; holding {_signed(hold['cagr'], 1)}"),
+                 (_signed(call["cagr"], 1), "A year, compounded", f"holding {P['call']['meta']['avg_gross']:.0%} of full size on average; held in full {_signed(hold['cagr'], 1)}"),
                  (str(live.get("calls", 0)), "Live calls logged", (f"{live['marked_days']} sessions marked: {_signed(live.get('total'), 1)}" if live.get("marked_days") else "none marked yet"))]
         tw = (R_ - L) / len(tiles)
         for i, (big, lab, sub) in enumerate(tiles):

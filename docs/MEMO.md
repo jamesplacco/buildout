@@ -37,7 +37,7 @@ Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, 
 1. **Measure** the risk of the book held in full, each day, on the nine stocks' own prices.
 2. **Apply three limits.** The call is the smallest share any of them allows.
 3. **Offer the hedged alternative:** all of the book, with the smallest Nasdaq-100 short that meets the same limits.
-4. **Bonds only when they hedge:** Treasuries are added only while they move opposite to stocks.
+4. **Test the other hedges beside the call:** crash cover and Treasuries are measured every day and stay out of the call until their own tests earn them a place.
 5. **Record first.** Each call is written to a hash-chained ledger before the session it applies to.
 
 | Measure | Limit | Fully invested today | Share it allows |

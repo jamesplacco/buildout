@@ -29,6 +29,7 @@ POSTERIOR_TOL = 1e-4
 
 
 # Files whose modified time is the checkout's: nothing the daily run does may write them (see build(), v0.58).
+RUN_SPAN_HOURS = 6        # the daily job may run four hours; files further apart than this are not one run's
 CHECKOUT_REFS = ("pyproject.toml", "site/page.html", "site/core.html", "site/src/body.html", "buildout/__init__.py")
 
 def weekdays_since(as_of: str | None, now: datetime) -> int | None:
@@ -312,10 +313,20 @@ def build_status(out_dir: str | Path, now: datetime | None = None, ledger_path: 
         check("Technical analysis used the configured price source", not tech.get("fallback"),
               (f"configured {tech.get('configured_source')}; from another source: {', '.join(names)}" + (f"; {tech.get('batch_error')}" if tech.get("batch_error") else ""))[:400] if names else "")
         check("Every name has price data for technical analysis", not tech.get("missing"), ", ".join(tech.get("missing") or []))
-    # files written on different days must not silently form one decision: flag the spread of their dates
-    stamps = sorted(v["written_utc"][:10] for v in files.values() if v.get("written_utc"))
+    # files written at different times must not silently form one decision: flag the spread between them.
+    # v0.59: this compared calendar dates in UTC. The run that sets the call starts after the US close, about 23:45
+    # UTC, and takes an hour: it began on one date and ended on the next, and the check failed it on Dec 23 and Dec 24
+    # with every file written inside the same hour. The spread is now measured in hours against the longest a run may
+    # take (the job's own limit is four hours).
+    stamps = sorted(v["written_utc"] for v in files.values() if v.get("written_utc"))
     if stamps:
-        check("Every file comes from the same run day", stamps[0] == stamps[-1], f"{stamps[0]} to {stamps[-1]}")
+        try:
+            first, last = (datetime.strptime(s, "%Y-%m-%dT%H:%MZ") for s in (stamps[0], stamps[-1]))
+            hours = (last - first).total_seconds() / 3600
+            check("Every file comes from the same run", hours <= RUN_SPAN_HOURS,
+                  "" if hours <= RUN_SPAN_HOURS else f"{stamps[0]} to {stamps[-1]}: {hours:.0f} hours apart, more than one run takes")
+        except ValueError:
+            check("Every file comes from the same run", False, f"unreadable write times: {stamps[0]!r} to {stamps[-1]!r}")
     # v0.44.1: in CI every file carries the checkout's time, so the dates above always agree. A file this run did not
     # rewrite still has that time; the checkout's time is read from a file no step writes.
     # v0.58: README.md was on this list. From v0.55 the memo step rewrites its record table, so on any day the table

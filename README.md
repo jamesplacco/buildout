@@ -1,5 +1,7 @@
 # Buildout
 
+[![tests](https://github.com/jamesplacco/buildout/actions/workflows/ci.yml/badge.svg)](https://github.com/jamesplacco/buildout/actions/workflows/ci.yml) [![daily-run](https://github.com/jamesplacco/buildout/actions/workflows/daily.yml/badge.svg)](https://github.com/jamesplacco/buildout/actions/workflows/daily.yml)
+
 **A daily rule for how much of a nine-stock AI portfolio to hold, and how to hedge it, so that a bad year stays
 inside a 25% loss limit.** The stocks: Microsoft, Amazon, Alphabet, Meta, Nvidia, Broadcom, Tesla, Oracle and SpaceX
 (SPCX, listed June 2026). A model book, not personal positions, and not investment advice.
@@ -14,7 +16,7 @@ After each US trading day it makes one call, in three steps:
 2. **Apply three limits**: volatility under 20%, the loss in a bad month under 12%, the loss in a bad year under
    25%. The tightest one sets the share of the book to hold.
 3. **Offer a hedged alternative**: hold all of it with a Nasdaq-100 futures short big enough to meet the same
-   limits. Treasuries are added only while they move opposite to stocks, which they have not since 2021.
+   limits. Crash cover and Treasuries are tested daily and stay out of the call until their tests earn a place.
 
 No price forecast is involved. A forecasting model exists and is tested every month; it has not beaten simply
 holding, so it gets no say. Each call is written to a tamper-evident ledger (`ledger/calls.jsonl`) before it takes
@@ -52,25 +54,26 @@ Figures are through Dec 24, 2026, from the day's published files; the daily run 
 - **Mistakes are published.** Restated in v0.42.5 and again since, after outside audits: every wrong number, what
   it cost and what changed are in the failure log (the Memos desk) and in the changelog.
 
-## The site
+## How it is built
 
-Two pages from one source. The front page (`site/core.html`) is a five-page brief: Home, Today's call, Book risk,
-Track record, How it works. The library (`site/page.html`) is the full research: sixty-five desks, every table, test
-and formula.
+- **Engine:** about 43,000 lines of Python in `buildout/` on numpy, pandas and scipy.
+- **Pipeline:** GitHub Actions after each US close: check prices, size the call, log it, rebuild the record, deploy.
+- **Site:** two static pages from one source, no framework: a five-page brief (`site/core.html`: Home, Today's call,
+  Book risk, Track record, How it works) and the full research library (`site/page.html`, more than sixty desks).
+- **Tests:** about 1,300 in 93 files on every push, including browser tests of what the pages say against the data.
 
 ## Run it
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                                  # about 1,200 tests, no data or keys needed
+pytest -q                                  # about 1,300 tests, no data or keys needed
 python -m buildout book --out out          # the run that sets the call: no key, public daily closes
 python -m buildout ledger verify           # recompute the ledger's hash chain
 python scripts/build_site.py site _site    # the site, standard library only; open _site/index.html
 ```
 
-Every command, the daily run step by step, the data sources, the modules and the limits of the method are in
-[docs/REFERENCE.md](docs/REFERENCE.md). Live trading is off by default and gated in code
-([docs/TRADING.md](docs/TRADING.md)); no live order has been placed.
+Every command, the daily run, the data sources and the method's limits are in [docs/REFERENCE.md](docs/REFERENCE.md).
+Live trading is off by default and gated in code ([docs/TRADING.md](docs/TRADING.md)); no live order has been placed.
 
 ## License
 

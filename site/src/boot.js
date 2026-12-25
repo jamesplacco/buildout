@@ -620,7 +620,7 @@
     // loaded are old (the daily run has not published, or this is an old copy with its files). Each says which.
     b.textContent = on
       ? `This copy could not load the day's files, so it shows the snapshot built into the page${asof ? `: prices through ${isoNice(asof)}` : ""}. It is not today's call. The published site carries the current one.`
-      : `The newest prices here are through ${isoNice(asof)}, ${age} business days ago. Either the daily run has not published since, or this is an old copy of the page. Check the run log before acting on this call.`;
+      : `The newest prices here are through ${isoNice(asof)}, ${age} business days ago. Either the daily run has not published since, or this is an old copy of the page. Treat this call as out of date.`;
     b.hidden = false;
   }
   // v0.47: two library desks said things the daily files contradict (the filings engine "awaiting first run", one of

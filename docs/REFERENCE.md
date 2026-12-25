@@ -372,6 +372,10 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.59: the status check "Every file comes from the same run" measures the hours between the oldest and newest file
+  the run wrote against `status.RUN_SPAN_HOURS` (six; the job's limit is four). It compared UTC dates before, which
+  failed every run that crossed midnight UTC, as the run after the US close does. The summary's Today's call has no
+  date at its top; the notice for an old copy no longer names a run log.
 - v0.58: `status.CHECKOUT_REFS` is the list of files whose modified time is the checkout's; none may be written by the
   daily run (README.md was, from v0.55). In boot.js the wait for the daily files (`DAILY`, `DAILY_VIEWS`) is installed
   before the first `show()`; `takeDaily(..., {optional})` and `entriesLike` let `technicals` and `statements` replace

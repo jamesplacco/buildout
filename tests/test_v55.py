@@ -188,7 +188,7 @@ def test_a_page_with_old_files_says_how_old(built):
     assert three["note"] is None and three["errs"] == []            # three business days is the mandate's limit, and inside it
     for page in ("index.html", "library.html"):
         g = _open(f"{built}/{page}", at=_bdays_after(asof, 4), wait=None)
-        assert g["errs"] == [] and g["note"] and "4 business days ago" in g["note"] and "Check the run log" in g["note"], (page, g)
+        assert g["errs"] == [] and g["note"] and "4 business days ago" in g["note"] and "Treat this call as out of date." in g["note"], (page, g)
         assert "could not load" not in g["note"]
 
 

@@ -3,6 +3,35 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.59: the second false failure, and the pages brought in line with the hedge order.
+
+A read of the repository and the site as a visitor would meet them: the README, the Actions tab, the first screen.
+
+- **The daily run was still marked failed, falsely, on Dec 23 and Dec 24.** v0.58 removed one false failure and
+  its notes said the alert would close. It did not. A second status check, "Every file comes from the same run
+  day", compared calendar dates in UTC. The run that sets the call starts after the US close, about 23:45 UTC, and
+  takes an hour, so it began on one date and ended on the next; the check failed it with every file written
+  inside the same hour. The check now measures the hours between the oldest and newest file against the longest a
+  run may take (`status.RUN_SPAN_HOURS`, six; the job's own limit is four) and is named "Every file comes from the
+  same run". The calls and published figures were right throughout; the run's red mark, the open "Daily run
+  failed" issue and the line "1 failing" on Today's call were not. The run of Dec 24 started early, finished at
+  23:54 UTC and passed; that was the clock, not a fix.
+- **Today's call said bonds return as the hedge when they move opposite to stocks.** v0.56 took Treasuries out of
+  the call and that sentence stayed, on the summary and in the library, as did the engine desk's "Min-variance TLT
+  ratio when the regime allows it", the memo's fourth step and the README's third. All five now say what the engine
+  does: crash cover and Treasuries are tested beside the call and stay out of it until their own tests earn them a
+  place.
+- **The summary's Today's call still printed "prices through" at its top.** Home and the status line lost the date
+  on Dec 13 and this line was missed. The library keeps its fuller line, and each decision still names the session
+  it was sized on.
+- **The notice for an old copy said "Check the run log".** No page shows a run log. It now says to treat the call
+  as out of date.
+- **README.** Status badges for the tests and the daily run, a short section on how the engine, the pipeline, the
+  site and the tests are built, and counts brought up to date, still inside one page. A `.gitattributes` file marks
+  the two assembled pages and the data snapshots as generated, so GitHub labels the repository by its hand-written
+  code (Python) and not by 16 MB of assembled HTML.
+- **Tear sheet.** "Nine-name" and "0.49x average exposure" replaced by the summary's plain words.
+
 Version 0.58: a run that failed with nothing wrong, and desks that did not show what they said.
 
 A pass over everything the daily run has published since v0.55, looking for recorded errors. It found two faults
