@@ -372,6 +372,10 @@ checks the Emacs file's parentheses and names; `editors/buildout-test.el` holds 
 
 ## What the tests prove
 
+- v0.61: `python -m buildout bonds --live` also takes each fund's newest close (`bondlab.live_prices`) and writes the
+  curve's date as an ISO date; `bonds.json` `curve_meta.fund_prices` says what was asked and what answered. The library
+  loads `bonds.json` and `futures.json` with the other daily desks (boot.js `DAILY_VIEWS`); `SNAP_NOTE` (guide.js,
+  badges.js) labels a desk that is part published file and part snapshot.
 - v0.60: `book.kupiec` returns a result with `days: 0` and a note when the history is too short to backtest (it divided
   by zero before, which sent the walk-forward's first two months to the simple limits). `cover.vix_futures()` continues
   pysystemtrade's VIX record from Cboe's per-contract settlement files (`cover.extend_vix_futures`, `parse_vx`,

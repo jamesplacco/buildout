@@ -3,6 +3,26 @@
 Release notes, newest first. The page's Appendix desk carries the same history with dates; the failure log
 (Memos desk) carries every number that turned out wrong.
 
+Version 0.61: two desks the runs already write for, and showed old snapshots.
+
+- **Futures.** The weekly run on GitHub writes the Databento record (2010 to now, with hedgers' positions). The desk
+  was built to show it beside the long record and never received it, so a public page said "Pending: needs your
+  DATABENTO_API_KEY, on your computer or in GitHub". The library now loads the weekly file, checks its shape against
+  the long record's, and shows it: the live table, the book as of its last month, and the date of the run. A file
+  it cannot read leaves the long record alone.
+- **Bonds.** The daily file carried the day's Treasury curve and fund prices collected by hand in October. The desk
+  could not use it, because it reprices each fund from its price today and would have answered "TLT goes from $81
+  to ..." about a fund no longer at $81; it stayed on an October snapshot. The run now takes each fund's newest
+  close (`bondlab.live_prices`, Yahoo then Stooq; a quote half or double the reported price is refused), and the
+  desk takes the file only when every priced fund's close is within a week of the curve. Fund durations are still
+  the sponsors' reported figures and the label says from when. The desk changes on the first daily run after this
+  release; until then it keeps its snapshot.
+- **Labels for a desk that is part file, part snapshot.** "Long record: snapshot of Oct 27, 2026 · Databento
+  record: run of Dec 19, 2026, refreshed weekly" on Futures; "Curve and fund prices of <day> · fund durations as
+  their sponsors reported them, <from> to <to>" on Bonds.
+- **Folding.** A desk in the daily group opened by its own link was folded while still empty and marked done, so it
+  stayed fully open where the same desk reached from another was folded. It is folded once it is drawn.
+
 Version 0.60: the two months that fell back, and a VIX futures record that reaches the present.
 
 Two items from the list v0.59 left open. Both change published figures on the next daily run, and both say so.

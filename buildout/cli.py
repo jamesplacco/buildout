@@ -644,9 +644,12 @@ def main(argv: list[str] | None = None) -> None:
             from . import datahub
             try:
                 d = datahub.treasury_curve()
-                curve, meta = {**curve, **bondlab.from_treasury(d)}, {"as_of": d.get("date"), "source": "US Treasury (live)"}
+                curve, meta = {**curve, **bondlab.from_treasury(d)}, {"as_of": bondlab.iso_date(d.get("date")) or d.get("date"), "source": "US Treasury (live)"}
             except Exception as e:  # noqa: BLE001
                 print("live curve unavailable:", e)
+            # v0.61: the day's fund closes beside the day's curve, so a fund is repriced from where it is, not from October
+            meta["fund_prices"] = bondlab.live_prices(facts)
+            print(f"fund closes: {meta['fund_prices']['answered']} of {meta['fund_prices']['asked']} ({meta['fund_prices']['sources']}), newest {meta['fund_prices']['as_of']}")
         if a.y10 is None and a.y30 is None:
             cases = [("both 4%", 0.04, 0.04), ("both 5%", 0.05, 0.05), ("both 6%", 0.06, 0.06)]
         else:

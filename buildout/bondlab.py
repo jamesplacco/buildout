@@ -329,6 +329,46 @@ def from_knowledge(know: list[dict]) -> tuple[dict, dict, dict]:
     return curve, facts, {"as_of": sorted(d for d in dates if d)[-1] if dates else None, "source": "US Treasury daily par yield curve"}
 
 
+def live_prices(facts: dict, fetch=None) -> dict:
+    """The funds' newest closes from a second source (v0.61), written over the reported prices in `facts` in place.
+
+    The lab reprices each fund from its price today, and the facts file holds prices collected by hand on one day in
+    October. With the day's curve and an October price the lab answered "TLT goes from $81 to ..." about a fund that
+    was no longer at $81. A fund no source answers for keeps its reported price and date, and the page keeps its
+    snapshot unless every priced fund is current. Returns what was asked and what answered; never raises."""
+    if fetch is None:
+        from . import datahub
+        fetch = datahub.recent_closes
+    out = {"asked": 0, "answered": 0, "sources": {}, "failed": {}}
+    for t, f in facts.items():
+        if f.get("price") is None:
+            continue
+        out["asked"] += 1
+        try:
+            closes, src, errs = fetch(t)
+            closes = closes.dropna()
+            px = float(closes.iloc[-1]) if len(closes) else None
+            if px is None or not px > 0 or not 0.5 < px / float(f["price"]) < 2.0:       # a quote half or double the reported price is not this fund's close
+                out["failed"][t] = (f"{src}: implausible close {px}" if px else "; ".join(f"{k}: {v}" for k, v in (errs or {}).items()) or "no source answered")[:160]
+                continue
+            f["price"], f["as_of"], f["price_src"] = px, str(closes.index[-1])[:10], f"{src} close"
+            out["answered"] += 1
+            out["sources"][src] = out["sources"].get(src, 0) + 1
+        except Exception as exc:                               # noqa: BLE001 - one fund's quote never costs the lab
+            out["failed"][t] = f"{type(exc).__name__}: {exc}"[:160]
+    dates = [f["as_of"] for f in facts.values() if str(f.get("price_src", "")).endswith(" close")]
+    out["as_of"] = max(dates) if dates else None
+    return out
+
+
+def iso_date(s) -> str | None:
+    """The Treasury's "12/24/2026" as 2026-12-24; an ISO date is returned as it is."""
+    import re
+    s = str(s or "").strip()
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else (s[:10] if re.match(r"\d{4}-\d\d-\d\d", s) else None)
+
+
 TREASURY_KEYS = {"1 Mo": "1m", "2 Mo": "2m", "3 Mo": "3m", "4 Mo": "4m", "6 Mo": "6m", "1 Yr": "1y", "2 Yr": "2y", "3 Yr": "3y", "5 Yr": "5y", "7 Yr": "7y",
                  "10 Yr": "10y", "20 Yr": "20y", "30 Yr": "30y"}
 

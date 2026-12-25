@@ -136,19 +136,27 @@
      file has loaded shows no badge. Which snapshot each desk draws from is listed in badges.js, a module only the
      library carries; this file holds the registry and draws the badge. */
   const snapStr = (f) => { try { const v = f(); return typeof v === "string" && /^\d{4}-\d{2}/.test(v) ? v : null; } catch (e) { return null; } };
+  const SNAP_NOTE = {};        // v0.61: desk -> a function returning a label for a desk that is part daily file and part snapshot, or null
   const SNAP_OF = {};          // desk -> a function returning its snapshot's date, or null when a daily file is on screen (filled by badges.js)
   function snapBadge(v) {
     const view = $("#view-" + v);
     if (!view) return;
     let b = view.querySelector(":scope > .vhead > .snap-badge, :scope > .snap-badge");
-    const d = SNAP_OF[v] ? snapStr(SNAP_OF[v]) : null;
-    if (!d) { if (b) b.remove(); return; }
-    const when = d.length >= 10 ? isoNice(d.slice(0, 10)) : monthNice(d.slice(0, 7) + "-01");
+    let note = null;
+    try { note = SNAP_NOTE[v] ? SNAP_NOTE[v]() : null; } catch (e) { note = null; }
+    const d = !note && SNAP_OF[v] ? snapStr(SNAP_OF[v]) : null;
+    if (!d && !note) { if (b) b.remove(); return; }
     if (!b) {
       b = h("p", "snap-badge");
       const h1 = view.querySelector("h1");
       if (h1) h1.after(b); else view.prepend(b);
     }
+    if (note) {                                    // part of the desk is a published file, part a snapshot: say which
+      b.textContent = note;
+      b.title = "Part of this desk is drawn from a file the run publishes and part from a snapshot built into the page.";
+      return;
+    }
+    const when = d.length >= 10 ? isoNice(d.slice(0, 10)) : monthNice(d.slice(0, 7) + "-01");
     b.textContent = `Snapshot of ${when} · not refreshed daily`;
     b.title = "This desk is drawn from a snapshot built into the page, not from a file the daily run publishes.";
   }

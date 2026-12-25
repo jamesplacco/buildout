@@ -4977,7 +4977,7 @@ svg.lotus, .vmark, .hero-mark, .mark-end, .rosette, .rosette-end { display: none
   <div class="vhead">
     <p class="eyebrow">System</p>
     <h1 id="eng-title">Engine architecture, conventions and status</h1>
-    <p class="lede">Python, about 43,000 lines of engine code and 94 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
+    <p class="lede">Python, about 43,000 lines of engine code and 95 test files, run by GitHub Actions. Started four times a day; each start checks whether the newest closed session has a call in the ledger, and the full run happens once per session, on that close. The ledger's timestamp is the record. A call governs from the first session whose prior close came after it was written. Throughout, a value at date t uses data through the close of t; in the walk-forward a decision made at a month-end close is held from the next session.</p>
   </div>
   <h2 class="sr-only" id="pipe-title">The five stages of the daily run</h2>
   <ol class="pipeline" aria-labelledby="pipe-title">
@@ -9148,6 +9148,7 @@ create_order_proposal({"rationale": "...", "kill": "...", ...})   // hashed, lim
   ];
 
   const CHANGELOG = [
+    ["v0.61", "Dec 25, 2026", "Two desks the runs already write for, and showed old snapshots. The Futures desk now shows the weekly Databento record beside the long one; it had said \"Pending: needs your DATABENTO_API_KEY\" on a public page while the weekly run wrote the file it was waiting for. The Bonds lab's daily run now takes each fund's newest close beside the day's curve, and the desk takes that file only when every priced fund's close is within a week of the curve, so a fund is never repriced from an old price on a new curve. A desk that is part published file and part snapshot says which part is which, and a desk opened by its own link folds like one reached from another."],
     ["v0.60", "Dec 24, 2026", "The two months that fell back, and a VIX futures record that reaches the present. January and February 2018 had fallen back to the simple limits since v0.40 because the one-day VaR backtest, a report that sizes nothing, divided by zero on a history under about 310 days. It now reports too little history, the two months are sized by the live rule, and the daily run restates the record once on the same prices. The crash-cover test, which stopped in March 2024 where the public futures record ends, is continued from Cboe's own per-contract settlement files, all or nothing: a missing or mislabelled file, stale prices, or prices that disagree with the record where both exist leave the shorter record in place and say so. August 2024 joins the tested falls, and the status report warns on a fallback month or a futures record that could not be continued."],
     ["v0.59", "Dec 24, 2026", "The second false failure, and the pages brought in line with the hedge order. The daily run was still marked failed on Dec 23 and Dec 24 after v0.58 said the alert would close: a second status check compared calendar dates in UTC, and the run that sets the call starts about 23:45 UTC and ends after midnight. The check now measures the hours between the oldest and newest file. Today's call no longer says bonds return as the hedge, the engine desk no longer lists a Treasury ratio in sizing, the summary's Today's call carries no date at its top, and the notice for an old copy no longer points at a run log no page shows. The README gained status badges and a section on how the project is built."],
     ["v0.58", "Dec 22, 2026", "Two faults from v0.55 corrected, and three more desks on daily data. The daily run had been marked failed since Dec 15 by a status check that read the checkout's time from the README, a file the run itself rewrites; the calls and the published figures were right throughout. A library page opened straight on a daily desk drew the built-in snapshot and then lost its \"Snapshot of\" label when the file arrived; the wait is now in place before anything is drawn. Technicals and Statements read their daily files (every holding, where the snapshot showed oil, gas and the VIX from October). The daily Reality check is passed the newest stock-bond correlation and the series for the worst-months table, so its file is whole from the next run. Bonds stays on its labelled snapshot until its fund prices are refreshed with the curve."],
@@ -20857,7 +20858,7 @@ Quotes: ${JSON.stringify(cands)}`;
     BD.ready = true;
     const C = BONDS17.curve, cs = BONDS17.cases, T = (k) => cs[k].funds.TLT, tlt = BONDS17.funds.TLT, fa = (BONDS17.facts || {}).TLT || {};
     $("#bd-lede").textContent = `If the 10-year and 30-year both go to 4%, TLT is worth about ${bdUsd(T("both_4").price)} (${pct(T("both_4").change)}) from ${bdUsd(tlt.price)}; at 6%, about ${bdUsd(T("both_6").price)} (${pct(T("both_6").change)}). `
-      + `The latest closing curve (${BONDS17.curve_meta ? BONDS17.curve_meta.as_of : ""}) has the 10-year at ${bdP(C["10y"])} and the 30-year at ${bdP(C["30y"])}. A Treasury ETF never matures, so it trades like a stock whose price is the yield moves times its duration, with convexity on top; set the yields below and every fund reprices bond by bond.`;
+      + `The latest closing curve (${BONDS17.curve_meta ? (/^\d{4}-\d\d-\d\d$/.test(String(BONDS17.curve_meta.as_of)) ? isoNice(BONDS17.curve_meta.as_of) : BONDS17.curve_meta.as_of) : ""}) has the 10-year at ${bdP(C["10y"])} and the 30-year at ${bdP(C["30y"])}. A Treasury ETF never matures, so it trades like a stock whose price is the yield moves times its duration, with convexity on top; set the yields below and every fund reprices bond by bond.`;
     [[bdUsd(T("both_4").price), "TLT if both go to 4%", pct(T("both_4").change) + " now, " + pct(T("both_4").total) + " over 12 months with income"],
       [bdUsd(T("both_6").price), "TLT if both go to 6%", pct(T("both_6").change) + " now, " + pct(T("both_6").total) + " over 12 months with income"],
       [fx((fa.duration || tlt.duration), 2) + " yrs", "TLT duration", `reported by iShares (${fa.duration_as_of || "model"}); 1bp is about ${fx((fa.duration || tlt.duration) * (tlt.price || 0) / 1e4, 3)} dollars a share`],
@@ -24357,6 +24358,7 @@ Quotes: ${JSON.stringify(cands)}`;
   ];
 
   const FAILURES = [
+    { d: "2026-12-25", v: "v0.61", what: "The Futures desk said \"Pending: needs your DATABENTO_API_KEY, on your computer or in GitHub\" on the public page while the weekly run on GitHub wrote the Databento record it was waiting for. The desk read the run from a snapshot built into the page, the snapshot was made before the first weekly run, and nothing loaded the weekly file. The audit of Dec 24 listed the file as written and never shown and I left it for later.", cost: "A visitor read an instruction addressed to the owner, and the desk's book of positions stopped at the long record's last month, March 2024, when a record to the present existed.", fix: "The library loads the weekly file, checks it against the long record's shape and shows it, with a label that dates each of the two records. A test opens the desk and fails if the words \"needs your DATABENTO_API_KEY\" appear while the file is published." },
     { d: "2026-12-24", v: "v0.60", what: "Since v0.40 two early months of the track record, January and February 2018, were sized by the simple limits and not by the live rule. The page disclosed the count and I never looked for the cause. A report inside the book's build, the one-day VaR backtest, divided by zero when the history was under about 310 days, and because the report ran inside the same step as the sizing, its error discarded a size that had already been computed.", cost: "Two of 107 months of the record tested a stand-in for the rule. The size of the effect is not known until the daily run restates the record on the same prices; it is published beside the record when it does.", fix: "The backtest reports too little history. The two months are sized by the live rule, the record is restated once by the daily run, and the status report now warns, with the error, whenever a month falls back." },
     { d: "2026-12-24", v: "v0.59", what: "The daily run was marked failed again on Dec 23 and Dec 24 with nothing wrong, after the v0.58 notes said the alert would close. A second status check, \"Every file comes from the same run day\", compared calendar dates in UTC. The run that sets the call starts after the US close, about 23:45 UTC, and takes an hour, so it began on one date and ended on the next. I fixed the first false failure on Dec 22 without running the status report against a run that crossed midnight, which is every run that sets a call. Separately, three sentences still described the Treasury hedge as part of the call ten days after v0.56 removed it: Today's call, the engine desk and the README.", cost: "No call and no published figure was wrong. For two more days the run carried a red mark, the alert issue stayed open, and Today's call read \"1 failing\" beside correct numbers. A reader of Today's call was told bonds would return as the hedge on a test the engine no longer applies.", fix: "The check measures the hours between the oldest and newest file against the longest a run may take, and a test builds the status report for a run that starts at 23:44 UTC and ends at 00:43. A test now reads the summary, the engine desk, the memo and the README for the retired bond sentences." },
     { d: "2026-12-22", v: "v0.58", what: "Two faults from v0.55, both mine, found on Dec 22. First, every daily run from Dec 15 to Dec 22 was marked failed by one status check, \"Every file was rewritten by this run\", with nothing wrong. The check reads the time of the checkout from files no step writes; README.md was on that list, and v0.55 made the memo step rewrite the README's results table. On any day the table moved, the README became the newest file in the run and all fourteen tracked files read as kept from an earlier run. Second, a library page opened straight on a desk that reads a daily file (a link to it, or a reload) drew the snapshot built into the page; when the file arrived, the \"Snapshot of\" label came off and the old figures stayed. The wait for the file was installed after the first view had already been drawn.", cost: "The calls, the ledger and every published figure were right; the files were written and committed each day. The run reported failure on six runs in a row, so a real failure in that week would have looked the same as the false one. On Labs, Machine learning, Portfolio and Geometry, a reader who arrived by a direct link saw figures from August or September with no label saying so; arriving from another page showed the day's figures.", fix: "The checkout's time is read only from files the run never writes, and a test reads the workflow's own commit step to keep it so. The wait for the daily files is installed before anything is drawn, and tests open each desk by direct link with its file arriving late and check the figures, not only the label. Technicals and Statements now read their daily files too (every holding, where the snapshot showed oil, gas and the VIX from October), and the daily Reality check is passed the two inputs it was missing. Bonds stays on its labelled snapshot: its daily file has the day's Treasury curve but fund prices from October." },
@@ -24796,8 +24798,8 @@ Quotes: ${JSON.stringify(cands)}`;
      CODE_SNAP, ENGINES_SNAP, SNAP14.stats) so the landing page cannot disagree with the desks behind it.
      ===================================================================================== */
   const MCP_TOOLS = 51;          // buildout/mcp_server.py TOOLS (test_v23 checks this against the server)
-  const TEST_FILES = 94;      // tests/test_*.py, pinned by tests/test_v39_1.py
-  const TESTS_PASSING = 1305;     // the shipped test count (the chip and the hood tile read it)
+  const TEST_FILES = 95;      // tests/test_*.py, pinned by tests/test_v39_1.py
+  const TESTS_PASSING = 1311;     // the shipped test count (the chip and the hood tile read it)
   const dxEngine = () => (typeof DX19 !== "undefined" && DX19 && DX19.now ? DX19 : null);
   const theta = () => (typeof THETA23 !== "undefined" && THETA23 && Array.isArray(THETA23.entries) ? THETA23 : null);
   const kcount = (n) => (!fin(n) ? "n/a" : n >= 1e6 ? fx(n / 1e6, 2) + "M" : n >= 1e4 ? fx(n / 1e3, 0) + "k" : n.toLocaleString());
@@ -25247,19 +25249,27 @@ Quotes: ${JSON.stringify(cands)}`;
      file has loaded shows no badge. Which snapshot each desk draws from is listed in badges.js, a module only the
      library carries; this file holds the registry and draws the badge. */
   const snapStr = (f) => { try { const v = f(); return typeof v === "string" && /^\d{4}-\d{2}/.test(v) ? v : null; } catch (e) { return null; } };
+  const SNAP_NOTE = {};        // v0.61: desk -> a function returning a label for a desk that is part daily file and part snapshot, or null
   const SNAP_OF = {};          // desk -> a function returning its snapshot's date, or null when a daily file is on screen (filled by badges.js)
   function snapBadge(v) {
     const view = $("#view-" + v);
     if (!view) return;
     let b = view.querySelector(":scope > .vhead > .snap-badge, :scope > .snap-badge");
-    const d = SNAP_OF[v] ? snapStr(SNAP_OF[v]) : null;
-    if (!d) { if (b) b.remove(); return; }
-    const when = d.length >= 10 ? isoNice(d.slice(0, 10)) : monthNice(d.slice(0, 7) + "-01");
+    let note = null;
+    try { note = SNAP_NOTE[v] ? SNAP_NOTE[v]() : null; } catch (e) { note = null; }
+    const d = !note && SNAP_OF[v] ? snapStr(SNAP_OF[v]) : null;
+    if (!d && !note) { if (b) b.remove(); return; }
     if (!b) {
       b = h("p", "snap-badge");
       const h1 = view.querySelector("h1");
       if (h1) h1.after(b); else view.prepend(b);
     }
+    if (note) {                                    // part of the desk is a published file, part a snapshot: say which
+      b.textContent = note;
+      b.title = "Part of this desk is drawn from a file the run publishes and part from a snapshot built into the page.";
+      return;
+    }
+    const when = d.length >= 10 ? isoNice(d.slice(0, 10)) : monthNice(d.slice(0, 7) + "-01");
     b.textContent = `Snapshot of ${when} · not refreshed daily`;
     b.title = "This desk is drawn from a snapshot built into the page, not from a file the daily run publishes.";
   }
@@ -25446,7 +25456,7 @@ Quotes: ${JSON.stringify(cands)}`;
       positions: () => (LIVE.ooda ? null : OODA_SNAP.as_of),
       findings: () => (LIVE.research ? null : FINDINGS.panel.end),
       filings: () => (LIVE.filings ? null : BUILT.snap28),
-      bonds: () => SNAP17.bonds.curve_meta.as_of,
+      bonds: () => (LIVE.bonds ? null : SNAP17.bonds.curve_meta.as_of),
       credit: () => SNAPPC.credit.asof,
       digest: () => SNAP24.digest.built,
       nowcast: () => SNAP27.nowcast.data_through,
@@ -25467,6 +25477,19 @@ Quotes: ${JSON.stringify(cands)}`;
       reasoning: () => SNAP25.reason.panel.to,
       methods: () => SNAP25.crossfield.end,
       crossfield: () => SNAP25.crossfield.end,
+    });
+    // v0.61: two desks are part published file and part snapshot, and say which part is which
+    const day = (s) => isoNice(String(s).slice(0, 10));
+    Object.assign(SNAP_NOTE, {
+      bonds: () => {
+        if (!LIVE.bonds) return null;
+        const b = SNAP17.bonds, ds = Object.values(b.facts || {}).map((f) => f && f.duration_as_of).filter((s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s)).sort();
+        return `Curve and fund prices of ${day(b.curve_meta.as_of)}${ds.length ? ` · fund durations as their sponsors reported them, ${day(ds[0])} to ${day(ds[ds.length - 1])}` : ""}`;
+      },
+      futures: () => {
+        const r = SNAP29.futures.runs;
+        return LIVE.futures && r.databento && r.pysystemtrade ? `Long record: snapshot of ${day(r.pysystemtrade.built)} · Databento record: run of ${day(r.databento.built)}, refreshed weekly` : null;
+      },
     });
   })();
 
@@ -26275,7 +26298,7 @@ Quotes: ${JSON.stringify(cands)}`;
   // reload) drew the built-in snapshot, and when the file arrived the "Snapshot of" label came off while the old
   // figures stayed. The wait is installed here, before anything is drawn; the files are fetched below.
   const DAILY = { settled: CORE, took: {}, ready: Promise.resolve(), done: () => {}, waiting: {} };
-  const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality"];      // "analysis" holds technicals, statements and the RL panel
+  const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality", "bonds", "futures"];      // "analysis" holds technicals, statements and the RL panel
   if (!CORE) {
     DAILY.ready = new Promise((res) => { DAILY.done = () => { DAILY.settled = true; res(); }; });
     DAILY_VIEWS.forEach((v) => {
@@ -26285,7 +26308,11 @@ Quotes: ${JSON.stringify(cands)}`;
         if (DAILY.settled) { draw(); return; }
         if (DAILY.waiting[v]) return;
         DAILY.waiting[v] = true;
-        DAILY.ready.then(() => { DAILY.waiting[v] = false; if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
+        DAILY.ready.then(() => { DAILY.waiting[v] = false; if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v));
+          // v0.61: the first show folded the desk while it was still empty and marked it done, so a desk opened by its own
+          // link stayed unfolded where the same desk reached from another was folded. Fold it now that it is drawn.
+          const root = $("#view-" + v); if (root && !root.querySelector(":scope > details.desk-more")) delete root.dataset.folded;
+          guard("Fold", () => foldDesk(v)); } });
       };
     });
   }
@@ -26441,9 +26468,33 @@ Quotes: ${JSON.stringify(cands)}`;
     return true;
   }
   if (!CORE) {
-    const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality"];
-    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo, ta, fa, rt]) => {
+    const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality", "bonds", "futures"];
+    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo, ta, fa, rt, bd, fu]) => {
       guard("Daily desks", () => {
+        // v0.61: the Bonds lab. The daily file carries the day's curve and, since v0.61, the day's fund closes; it is
+        // taken only when every priced fund's close is within a week of the curve, so a fund is never repriced from
+        // an old price on a new curve (the reason this desk stayed on its October snapshot). The one-day tape is a
+        // dated study and stays as it was.
+        if (typeof SNAP17 !== "undefined" && SNAP17 && SNAP17.bonds && bd) {
+          const iso = (s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s);
+          const m = bd.curve_meta || {}, priced = Object.values(bd.funds || {}).filter((f) => f && fin(f.price));
+          // a file with the day's curve and old fund prices (every file before v0.61, or a day no quote source answered) is
+          // not a fault: the desk keeps its snapshot and its label says so
+          const current = iso(m.as_of) && /live/i.test(String(m.source)) && priced.length >= 5 && priced.every((f) => iso(f.price_as_of) && Math.abs(Date.parse(m.as_of) - Date.parse(f.price_as_of)) <= 7 * 864e5);
+          if (current) takeDaily("bonds", SNAP17.bonds, Object.assign({}, bd, { today: SNAP17.bonds.today }), () => {
+            const b = SNAP17.bonds;
+            return fin(b.curve["10y"]) && fin(b.curve["30y"]) && !!b.funds.TLT && fin(b.funds.TLT.price) && !!b.cases && !!b.cases.both_4 && !!b.cases.both_6;
+          });
+        }
+        // v0.61: the Futures desk. The weekly run on GitHub writes the Databento record (2010 to now); the desk was
+        // built to show it beside the long record and never received it, so it said "Pending: needs your key".
+        if (typeof SNAP29 !== "undefined" && SNAP29 && SNAP29.futures && SNAP29.futures.runs && SNAP29.futures.runs.pysystemtrade && fu) {
+          const L = SNAP29.futures.runs.pysystemtrade;
+          const fits = sameShape(L, fu, ["meta"]) && typeof fu.built === "string" && !!fu.meta && fu.meta.source === "databento" && fu.tests.length > 0 && sameShape(L.tests[0], fu.tests[0])
+            && fin(fu.universe.markets) && fin(fu.universe.with_positioning) && typeof fu.universe.from === "string" && typeof fu.universe.to === "string" && typeof fu.book.as_of === "string" && fin(fu.fakes.share_p_below_05) && fin(fu.n_hypotheses);
+          if (fits) { SNAP29.futures.runs.databento = fu; LIVE.futures = fu; DAILY.took.futures = true; }
+          else LIVE.problems.push("futures.json is not in the shape its desk reads; the desk shows the long record only");
+        }
         if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.technicals && SNAP16.technicals.assets) {
           const tpl = Object.values(SNAP16.technicals.assets)[0];
           takeDaily("technicals", SNAP16.technicals, ta, () => typeof SNAP16.technicals.as_of === "string" && entriesLike(SNAP16.technicals.assets, tpl), { optional: ["note"] });

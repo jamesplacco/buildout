@@ -15,7 +15,7 @@
       positions: () => (LIVE.ooda ? null : OODA_SNAP.as_of),
       findings: () => (LIVE.research ? null : FINDINGS.panel.end),
       filings: () => (LIVE.filings ? null : BUILT.snap28),
-      bonds: () => SNAP17.bonds.curve_meta.as_of,
+      bonds: () => (LIVE.bonds ? null : SNAP17.bonds.curve_meta.as_of),
       credit: () => SNAPPC.credit.asof,
       digest: () => SNAP24.digest.built,
       nowcast: () => SNAP27.nowcast.data_through,
@@ -36,5 +36,18 @@
       reasoning: () => SNAP25.reason.panel.to,
       methods: () => SNAP25.crossfield.end,
       crossfield: () => SNAP25.crossfield.end,
+    });
+    // v0.61: two desks are part published file and part snapshot, and say which part is which
+    const day = (s) => isoNice(String(s).slice(0, 10));
+    Object.assign(SNAP_NOTE, {
+      bonds: () => {
+        if (!LIVE.bonds) return null;
+        const b = SNAP17.bonds, ds = Object.values(b.facts || {}).map((f) => f && f.duration_as_of).filter((s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s)).sort();
+        return `Curve and fund prices of ${day(b.curve_meta.as_of)}${ds.length ? ` · fund durations as their sponsors reported them, ${day(ds[0])} to ${day(ds[ds.length - 1])}` : ""}`;
+      },
+      futures: () => {
+        const r = SNAP29.futures.runs;
+        return LIVE.futures && r.databento && r.pysystemtrade ? `Long record: snapshot of ${day(r.pysystemtrade.built)} · Databento record: run of ${day(r.databento.built)}, refreshed weekly` : null;
+      },
     });
   })();

@@ -125,15 +125,15 @@ def test_the_wait_for_the_daily_files_is_installed_before_anything_is_drawn():
     boot = (SRC / "boot.js").read_text()
     wait, first = boot.index("DAILY.ready = new Promise("), boot.index("show(location.hash.slice(1), false);")
     assert wait < first and boot.count("show(location.hash.slice(1), false);") == 1
-    assert 'const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality"];' in boot
+    assert 'const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality", "bonds", "futures"];' in boot      # v0.61 added the last two
     assert boot.index("const DAILY_VIEWS") < first
     assert "if (current === \"analysis\") RENDER.analysis();" in boot      # the later redraw goes through the wait too
     assert 'guard("Technicals and fundamentals", renderAnalysisDesk, $("#an-tiles"));\n    } else if (cn)' not in boot
-    assert 'const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality"];' in boot
+    assert 'const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality", "bonds", "futures"];' in boot
     badges = (SRC / "badges.js").read_text()
     assert "analysis: () => (LIVE.technicals && LIVE.statements ? null : SNAP16.technicals.as_of)," in badges
     assert "reality: () => (LIVE.reality ? null : SNAP15.reality.checks.correlation.now.month)," in badges
-    assert "bonds: () => SNAP17.bonds.curve_meta.as_of," in badges         # Bonds stays on its labelled snapshot (see boot.js)
+    assert "bonds: () => (LIVE.bonds ? null : SNAP17.bonds.curve_meta.as_of)," in badges      # v0.61: Bonds keeps its label until its fund prices are the curve's day
 
 
 def test_the_bonds_desk_no_longer_calls_october_22_today():

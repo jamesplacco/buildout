@@ -101,8 +101,8 @@ def test_the_five_desks_read_their_files_and_drop_the_snapshot_label_only_then()
         assert f'takeDaily("{name}", {snap}, ' in boot
     for name in ("labs", "ml", "portfolio", "geometry"):
         assert f"{name}: () => (LIVE.{name} ? null : " in badges
-    # v0.58: technicals, statements and reality read their files too; Bonds still keeps its label (test_v58.py)
-    assert "bonds: () => SNAP17.bonds.curve_meta.as_of" in badges
+    # v0.58: technicals, statements and reality read their files too; v0.61: Bonds once its fund prices are current
+    assert "bonds: () => (LIVE.bonds ? null : SNAP17.bonds.curve_meta.as_of)" in badges      # v0.61: the desk takes the daily file once its fund prices are current
     assert "is not in the shape its desk reads; the snapshot stays" in boot
 
 

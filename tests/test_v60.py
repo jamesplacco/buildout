@@ -207,7 +207,7 @@ def test_the_status_report_warns_on_a_fallback_month_and_a_short_futures_record(
 # ---------------------------------------------------------------- the notes
 def test_the_release_is_written_down():
     import buildout
-    assert buildout.__version__ == "0.60.0"
+    assert buildout.__version__ >= "0.60.0"
     assert '["v0.60", "Dec 24, 2026"' in (SRC / "reference.js").read_text() and "Version 0.60:" in (ROOT / "CHANGELOG.md").read_text()
     assert "- v0.60:" in (ROOT / "docs" / "REFERENCE.md").read_text()
     fails = (SRC / "memos.js").read_text()

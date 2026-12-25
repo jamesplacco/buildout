@@ -416,7 +416,7 @@
   // reload) drew the built-in snapshot, and when the file arrived the "Snapshot of" label came off while the old
   // figures stayed. The wait is installed here, before anything is drawn; the files are fetched below.
   const DAILY = { settled: CORE, took: {}, ready: Promise.resolve(), done: () => {}, waiting: {} };
-  const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality"];      // "analysis" holds technicals, statements and the RL panel
+  const DAILY_VIEWS = ["labs", "ml", "portfolio", "geometry", "analysis", "reality", "bonds", "futures"];      // "analysis" holds technicals, statements and the RL panel
   if (!CORE) {
     DAILY.ready = new Promise((res) => { DAILY.done = () => { DAILY.settled = true; res(); }; });
     DAILY_VIEWS.forEach((v) => {
@@ -426,7 +426,11 @@
         if (DAILY.settled) { draw(); return; }
         if (DAILY.waiting[v]) return;
         DAILY.waiting[v] = true;
-        DAILY.ready.then(() => { DAILY.waiting[v] = false; if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v)); guard("Fold", () => foldDesk(v)); } });
+        DAILY.ready.then(() => { DAILY.waiting[v] = false; if (current === v) { guard(TAB_NAME[v], draw); guard("Snapshot badge", () => snapBadge(v));
+          // v0.61: the first show folded the desk while it was still empty and marked it done, so a desk opened by its own
+          // link stayed unfolded where the same desk reached from another was folded. Fold it now that it is drawn.
+          const root = $("#view-" + v); if (root && !root.querySelector(":scope > details.desk-more")) delete root.dataset.folded;
+          guard("Fold", () => foldDesk(v)); } });
       };
     });
   }
@@ -582,9 +586,33 @@
     return true;
   }
   if (!CORE) {
-    const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality"];
-    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo, ta, fa, rt]) => {
+    const files = ["labs", "ml", "rl", "portfolio", "geometry", "technicals", "statements", "reality", "bonds", "futures"];
+    const all = Promise.all(files.map((n) => loadJSON(`data/${n}.json`, 6000))).then(([lb, ml, rl, pf, geo, ta, fa, rt, bd, fu]) => {
       guard("Daily desks", () => {
+        // v0.61: the Bonds lab. The daily file carries the day's curve and, since v0.61, the day's fund closes; it is
+        // taken only when every priced fund's close is within a week of the curve, so a fund is never repriced from
+        // an old price on a new curve (the reason this desk stayed on its October snapshot). The one-day tape is a
+        // dated study and stays as it was.
+        if (typeof SNAP17 !== "undefined" && SNAP17 && SNAP17.bonds && bd) {
+          const iso = (s) => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s);
+          const m = bd.curve_meta || {}, priced = Object.values(bd.funds || {}).filter((f) => f && fin(f.price));
+          // a file with the day's curve and old fund prices (every file before v0.61, or a day no quote source answered) is
+          // not a fault: the desk keeps its snapshot and its label says so
+          const current = iso(m.as_of) && /live/i.test(String(m.source)) && priced.length >= 5 && priced.every((f) => iso(f.price_as_of) && Math.abs(Date.parse(m.as_of) - Date.parse(f.price_as_of)) <= 7 * 864e5);
+          if (current) takeDaily("bonds", SNAP17.bonds, Object.assign({}, bd, { today: SNAP17.bonds.today }), () => {
+            const b = SNAP17.bonds;
+            return fin(b.curve["10y"]) && fin(b.curve["30y"]) && !!b.funds.TLT && fin(b.funds.TLT.price) && !!b.cases && !!b.cases.both_4 && !!b.cases.both_6;
+          });
+        }
+        // v0.61: the Futures desk. The weekly run on GitHub writes the Databento record (2010 to now); the desk was
+        // built to show it beside the long record and never received it, so it said "Pending: needs your key".
+        if (typeof SNAP29 !== "undefined" && SNAP29 && SNAP29.futures && SNAP29.futures.runs && SNAP29.futures.runs.pysystemtrade && fu) {
+          const L = SNAP29.futures.runs.pysystemtrade;
+          const fits = sameShape(L, fu, ["meta"]) && typeof fu.built === "string" && !!fu.meta && fu.meta.source === "databento" && fu.tests.length > 0 && sameShape(L.tests[0], fu.tests[0])
+            && fin(fu.universe.markets) && fin(fu.universe.with_positioning) && typeof fu.universe.from === "string" && typeof fu.universe.to === "string" && typeof fu.book.as_of === "string" && fin(fu.fakes.share_p_below_05) && fin(fu.n_hypotheses);
+          if (fits) { SNAP29.futures.runs.databento = fu; LIVE.futures = fu; DAILY.took.futures = true; }
+          else LIVE.problems.push("futures.json is not in the shape its desk reads; the desk shows the long record only");
+        }
         if (typeof SNAP16 !== "undefined" && SNAP16 && SNAP16.technicals && SNAP16.technicals.assets) {
           const tpl = Object.values(SNAP16.technicals.assets)[0];
           takeDaily("technicals", SNAP16.technicals, ta, () => typeof SNAP16.technicals.as_of === "string" && entriesLike(SNAP16.technicals.assets, tpl), { optional: ["note"] });
