@@ -1,0 +1,177 @@
+{
+ "schema": 1,
+ "version": "v0.60",
+ "date": "2026-12-29",
+ "base": "6e30d5064ea6158b9a0ed3988a174cea26990c8a",
+ "asof": "2026-12-28",
+ "computed_utc": "2026-12-29T05:13:40Z",
+ "same_inputs": "one pull of every candidate's prices and one Treasury file, both runs",
+ "reason": "January and February 2018 are now sized by the live rule; a division by zero in a report had sent those two months to the simple limits.",
+ "policies": {
+  "hold": {
+   "sharpe": [
+    0.893233,
+    0.893233
+   ],
+   "cagr": [
+    0.30601,
+    0.30601
+   ],
+   "maxdd": [
+    0.515011,
+    0.515011
+   ],
+   "turnover": [
+    3.612383,
+    3.612383
+   ],
+   "gross_maxdd": [
+    0.514205,
+    0.514205
+   ]
+  },
+  "call": {
+   "sharpe": [
+    0.792917,
+    0.784872
+   ],
+   "cagr": [
+    0.154044,
+    0.152931
+   ],
+   "maxdd": [
+    0.23207,
+    0.23207
+   ],
+   "turnover": [
+    2.325841,
+    2.320958
+   ],
+   "gross_maxdd": [
+    0.231305,
+    0.231305
+   ]
+  },
+  "call_short": {
+   "sharpe": [
+    0.925655,
+    0.948007
+   ],
+   "cagr": [
+    0.162895,
+    0.164766
+   ],
+   "maxdd": [
+    0.241609,
+    0.241609
+   ],
+   "turnover": [
+    4.395312,
+    4.403297
+   ],
+   "gross_maxdd": [
+    0.239022,
+    0.239022
+   ]
+  },
+  "call_simple": {
+   "sharpe": [
+    0.873506,
+    0.873506
+   ],
+   "cagr": [
+    0.167185,
+    0.167185
+   ],
+   "maxdd": [
+    0.20163,
+    0.20163
+   ],
+   "turnover": [
+    3.007001,
+    3.007001
+   ],
+   "gross_maxdd": [
+    0.200798,
+    0.200798
+   ]
+  },
+  "bond30": {
+   "sharpe": [
+    0.864611,
+    0.864611
+   ],
+   "cagr": [
+    0.292998,
+    0.292998
+   ],
+   "maxdd": [
+    0.558656,
+    0.558656
+   ],
+   "turnover": [
+    3.644131,
+    3.644131
+   ],
+   "gross_maxdd": [
+    0.557896,
+    0.557896
+   ]
+  },
+  "product": {
+   "sharpe": [
+    0.811372,
+    0.811372
+   ],
+   "cagr": [
+    0.084336,
+    0.084336
+   ],
+   "maxdd": [
+    0.093789,
+    0.093789
+   ],
+   "turnover": [
+    1.675305,
+    1.675305
+   ],
+   "gross_maxdd": [
+    0.093584,
+    0.093584
+   ]
+  },
+  "vm_rule": {
+   "sharpe": [
+    0.823036,
+    0.823036
+   ],
+   "cagr": [
+    0.190582,
+    0.190582
+   ],
+   "maxdd": [
+    0.302575,
+    0.302575
+   ],
+   "turnover": [
+    6.22108,
+    6.22108
+   ],
+   "gross_maxdd": [
+    0.300782,
+    0.300782
+   ]
+  }
+ },
+ "max_sharpe_move": 0.02235200000000004,
+ "max_sharpe_move_unhedged": 0.008044999999999969,
+ "max_maxdd_move": 0.0,
+ "max_gross_maxdd_move": 0.0,
+ "live_rule": {
+  "months": 107,
+  "fallbacks": 0,
+  "high_end_below_full_size": 13,
+  "high_end_max_total_gross": 2.0,
+  "total_gross_limit": 2.0
+ }
+}

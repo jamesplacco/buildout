@@ -18,17 +18,17 @@
   },
   "tails_day": {
    "series": "Brent, daily since 1987",
-   "n": 9156,
-   "kurtosis": 55.220082,
+   "n": 10046,
+   "kurtosis": 61.215482,
    "jb_p": 0.0,
-   "hill_alpha": 2.632852,
+   "hill_alpha": 2.830437,
    "threshold_sd": 5.0,
-   "observed_beyond": 24,
-   "gaussian_expects": 0.005249,
-   "ratio": 4572.156995,
-   "var99_empirical": -0.071441,
-   "var99_normal": -0.062921,
-   "var_understatement": 0.135414,
+   "observed_beyond": 29,
+   "gaussian_expects": 0.005759,
+   "ratio": 5035.24377,
+   "var99_empirical": -0.064634,
+   "var99_normal": -0.059723,
+   "var_understatement": 0.082234,
    "status": "broken"
   },
   "dependence": {
@@ -80,8 +80,8 @@
   "crisis": {
    "series": {
     "oil": {
-     "all": 0.169216,
-     "worst": 0.470176,
+     "all": 0.163407,
+     "worst": 0.461427,
      "n_worst": 54
     },
     "cpi": {
@@ -149,7 +149,7 @@
    "holm": 8
   },
   "garch": {
-   "persistence": 0.996583,
+   "persistence": 0.994432,
    "status": "strained"
   },
   "kappa": {
@@ -160,9 +160,9 @@
      "n_equivalent_30": 38.874993
     },
     "Brent, daily": {
-     "kappa": 0.191727,
+     "kappa": 0.214732,
      "n": 30,
-     "n_equivalent_30": 44.906823
+     "n_equivalent_30": 47.761828
     },
     "Henry Hub gas, daily": {
      "kappa": 0.299416,
@@ -170,9 +170,9 @@
      "n_equivalent_30": 62.053808
     },
     "VIX, daily change": {
-     "kappa": 0.141632,
+     "kappa": 0.161206,
      "n": 30,
-     "n_equivalent_30": 39.717744
+     "n_equivalent_30": 41.59712
     },
     "Gaussian (check)": {
      "kappa": 0.0,
@@ -185,7 +185,7 @@
   "ml": {
    "skill": 0.039513,
    "pbo": 0.821429,
-   "novelty_pct": 0.302059,
+   "novelty_pct": 0.293478,
    "status": "holds"
   },
   "fragility": {
@@ -563,7 +563,7 @@
  ],
  "findings": [
   "Normal returns: monthly stocks show 23 moves beyond 3 standard deviations where a bell curve expects 5.1; the normal 1-in-100 month understates the real one by 30%.",
-  "Brent has 24 daily moves beyond 5 standard deviations where a bell curve expects 0.01.",
+  "Brent has 29 daily moves beyond 5 standard deviations where a bell curve expects 0.01.",
   "Taleb's kappa for monthly stocks is 0.13: matching what 30 Gaussian months reveal about the mean takes about 39 months.",
   "The trend rule's Sharpe gain disappears at 55 basis points a switch, and by a four-month delay.",
   "Kelly sizing on stocks from a 30-year backtest ranged from 1.4 to 8.0 times capital depending on which 30 years: the edge is not known well enough to bet full Kelly.",
