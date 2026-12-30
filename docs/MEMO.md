@@ -1,6 +1,6 @@
 # Buildout: investment memo
 
-*Prices through Dec 29, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
+*Prices through Dec 30, 2026. Written by `scripts/memo.py` from the day's published files and rewritten by each daily run, so it carries the same numbers as the [live site](https://jamesplacco.github.io/buildout/). A model portfolio: not personal positions, not investment advice.*
 
 ## Recommendation
 
@@ -8,7 +8,7 @@ Hold **45% of full size** in the nine-stock AI book and the rest in cash, or hol
 
 The size is set by the limit on the loss in a bad year. Fully invested, the book would lose about 50% in a one-in-twenty year, against a limit of 25%. Volatility (34% against 20%) and the loss in a bad month (22% against 12%) are over their limits as well.
 
-Ledger entry 35, made on the Dec 29, 2026 close, in force from Dec 31, 2026.
+Ledger entry 36, made on the Dec 30, 2026 close, in force from Jan 4, 2027.
 
 ## What this is
 
@@ -20,12 +20,12 @@ Ledger entry 35, made on the Dec 29, 2026 close, in force from Dec 31, 2026.
 
 | Stock | Weight | Share of risk | Beta to Nasdaq-100 |
 |---|---:|---:|---:|
-| Nvidia (NVDA) | 14% | 21% | 1.78 |
+| Nvidia (NVDA) | 14% | 21% | 1.79 |
 | Amazon (AMZN) | 14% | 10% | 0.84 |
 | Alphabet (GOOGL) | 14% | 10% | 0.82 |
 | Microsoft (MSFT) | 14% | 9% | 0.67 |
-| Meta (META) | 12% | 10% | 0.90 |
-| Tesla (TSLA) | 10% | 12% | 1.47 |
+| Meta (META) | 12% | 10% | 0.91 |
+| Tesla (TSLA) | 10% | 12% | 1.46 |
 | SpaceX (SPCX) | 8% | 10% | 1.37 |
 | Broadcom (AVGO) | 8% | 9% | 1.42 |
 | Oracle (ORCL) | 6% | 7% | 1.48 |
@@ -46,18 +46,18 @@ Nine names, but close to one bet: 86% of the book's variance is the Nasdaq-100, 
 | Volatility (a year) | 20% | 34% | 59% |
 | Loss in a bad month (average of the worst 5%) | 12% | 22% | 55% |
 
-The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.47%).
+The limits are set by hand (`config.toml`). Cash earns the 3-month Treasury bill yield (4.46%).
 
 ## Evidence
 
-A simulation, not an account: Feb 1, 2018 to Dec 29, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
+A simulation, not an account: Feb 1, 2018 to Dec 30, 2026, each month sized only on what was known then, trading costs charged. Each January the nine stocks are the most traded of sixteen AI candidates, chosen on earlier data.
 
 |  | Return a year | Volatility | Sharpe ratio | Worst loss | 2022 |
 |---|---:|---:|---:|---:|---:|
 | The rule | +15.2% | 16% | 0.78 | 23% | −21% |
-| The rule with the index short | +16.4% | 14% | 0.95 | 24% | −21% |
-| Held in full | +30.5% | 33% | 0.89 | 52% | −48% |
-| Nasdaq-100 | +17.6% | 24% | 0.67 | 35% | −33% |
+| The rule with the index short | +16.5% | 14% | 0.95 | 24% | −21% |
+| Held in full | +30.4% | 33% | 0.89 | 52% | −48% |
+| Nasdaq-100 | +17.5% | 24% | 0.67 | 35% | −33% |
 
 ### What the rule adds
 
@@ -66,11 +66,11 @@ Most of the gap to holding in full is that the rule held less. The fair benchmar
 |  | Return a year | Sharpe ratio | Worst loss |
 |---|---:|---:|---:|
 | The rule | +15.2% | 0.78 | 23% |
-| A constant 49% of the book | +17.3% | 0.89 | 28% |
+| A constant 49% of the book | +17.2% | 0.89 | 28% |
 | Difference | −2.0 pts | −0.11 | −4.5 pts |
-| 95% interval | −5.1 pts to +0.6 pts | −0.25 to +0.04 | one history |
+| 95% interval | −4.9 pts to +0.7 pts | −0.25 to +0.05 | one history |
 
-The Sharpe difference is not distinguishable from zero. The timing gave up 2.0 points of return a year. The worst loss was 4.5 points shallower in this history, but when the same days are resampled in a different order the two come out about the same (median difference +1.5 pts), so that advantage depends on how the sell-offs unfolded. **The rule is risk control, not a source of return.**
+The Sharpe difference is not distinguishable from zero. The timing gave up 2.0 points of return a year. The worst loss was 4.5 points shallower in this history, but when the same days are resampled in a different order the two come out about the same (median difference +1.6 pts), so that advantage depends on how the sell-offs unfolded. **The rule is risk control, not a source of return.**
 
 ### Did the limits hold
 
@@ -91,13 +91,13 @@ The record above sets the size once a month and holds it; the live call sets it 
 | Sized | Volatility, worst year | Windows over 20% | Bad month (worst 5%) | Worst fall in a year | Return a year | Sharpe | Trading a year |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Once a month (the record) | 21.4% | 11% | 8.3% | 23.2% | +15.2% | 0.78 | 2.3x NAV |
-| Every day (the live call) | 19.0% | none | 8.1% | 23.7% | +14.9% | 0.80 | 2.1x NAV |
+| Every day (the live call) | 19.0% | none | 8.0% | 23.7% | +14.9% | 0.80 | 2.1x NAV |
 
 Daily sizing changed the return by −0.3 pts a year after costs (95% interval −1.3 pts to +0.6 pts) and the Sharpe ratio by +0.02 (−0.04 to +0.08), not distinguishable from zero. The headline record stays the monthly one for now; they are the same rule.
 
-**Live record.** 35 calls logged since Nov 4, 2026; −0.7% over 38 trading days. Too short to judge, and the only part of the record that cannot be flattered.
+**Live record.** 36 calls logged since Nov 4, 2026; −1.2% over 39 trading days. Too short to judge, and the only part of the record that cannot be flattered.
 
-**Reliability.** A call was logged on 34 of the 39 closes since Nov 3, 2026; none on Nov 30, Dec 1, Dec 2, Dec 7, Dec 8. On a missed close the call before it stayed in force; the cause of each is in the failure log.
+**Reliability.** A call was logged on 35 of the 40 closes since Nov 3, 2026; none on Nov 30, Dec 1, Dec 2, Dec 7, Dec 8. On a missed close the call before it stayed in force; the cause of each is in the failure log.
 
 ## What would hurt
 

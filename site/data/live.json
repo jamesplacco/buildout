@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "calls": 35,
+ "calls": 36,
  "first_call": "2026-11-03T15:38:15Z",
  "first_effective": "2026-11-04",
  "restated": [
@@ -22,13 +22,13 @@
   }
  ],
  "convention": "a call governs from the session after the first close that follows its writing (ledger.governs_from)",
- "marked_days": 38,
- "last_mark": "2026-12-29",
+ "marked_days": 39,
+ "last_mark": "2026-12-30",
  "coverage": {
   "from": "2026-11-03",
-  "through": "2026-12-29",
-  "sessions": 39,
-  "called": 34,
+  "through": "2026-12-30",
+  "sessions": 40,
+  "called": 35,
   "missed": [
    "2026-11-30",
    "2026-12-01",
@@ -36,12 +36,12 @@
    "2026-12-07",
    "2026-12-08"
   ],
-  "share": 0.871795
+  "share": 0.875
  },
- "total": -0.006526,
- "total_hedged": 0.002934,
- "book_total": -0.011426,
- "qqq_total": -0.013695,
+ "total": -0.01168,
+ "total_hedged": -0.001484,
+ "book_total": -0.022976,
+ "qqq_total": -0.021135,
  "series": [
   [
    "2026-11-04",
@@ -308,19 +308,26 @@
    1.002934,
    0.988574,
    0.4472
+  ],
+  [
+   "2026-12-30",
+   0.98832,
+   0.998516,
+   0.977024,
+   0.4496
   ]
  ],
  "stats": {
   "from": "2026-11-04",
-  "to": "2026-12-29",
-  "days": 38,
-  "cagr": -0.04249,
-  "vol": 0.229516,
-  "sharpe": -0.270481,
+  "to": "2026-12-30",
+  "days": 39,
+  "cagr": -0.073106,
+  "vol": 0.226849,
+  "sharpe": -0.417909,
   "maxdd": 0.076782,
   "hit_month": 0.5,
   "months": 2,
-  "best_month": 0.014566,
+  "best_month": 0.009302,
   "worst_month": -0.020789,
   "y2022": null,
   "turnover_yr": null
@@ -350,9 +357,9 @@
  ],
  "ledger": {
   "ok": true,
-  "entries": 35,
-  "head": "7cfae43d71aece5fd25ba94f92c2ccd62f85f5830aee1643d86e24e6e18f9163"
+  "entries": 36,
+  "head": "7b11aa004f18c529be140a0c3b09c9b9d2d4ebf8a31f0c9c5ebdb6c2670e7c41"
  },
- "ledger_head": "7cfae43d71aece5fd25ba94f92c2ccd62f85f5830aee1643d86e24e6e18f9163",
- "ledger_entries": 35
+ "ledger_head": "7b11aa004f18c529be140a0c3b09c9b9d2d4ebf8a31f0c9c5ebdb6c2670e7c41",
+ "ledger_entries": 36
 }
