@@ -25,14 +25,14 @@ effect, and a paper account follows it.
 ## What the record says
 
 <!-- record:start (written by scripts/memo.py from site/data; the daily run rewrites this block) -->
-Figures are through Dec 30, 2026, from the day's published files; the daily run rewrites this table.
+Figures are through Dec 31, 2026, from the day's published files; the daily run rewrites this table.
 
 | Feb 2018 to Dec 2026, after costs | Return a year | Worst loss | Sharpe ratio |
 |---|---:|---:|---:|
 | The rule: hold what the limits allow | +15.2% | 23% | 0.78 |
 | The rule with the index short | +16.5% | 24% | 0.95 |
-| The nine stocks held in full | +30.4% | 52% | 0.89 |
-| Nasdaq-100 | +17.5% | 35% | 0.67 |
+| The nine stocks held in full | +30.2% | 52% | 0.88 |
+| Nasdaq-100 | +17.3% | 35% | 0.67 |
 <!-- record:end -->
 
 - **This is a simulation, not an account.** Each month is sized from what was known at the time and trading costs

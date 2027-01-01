@@ -18,17 +18,17 @@
   },
   "tails_day": {
    "series": "Brent, daily since 1987",
-   "n": 10046,
-   "kurtosis": 61.215482,
+   "n": 10049,
+   "kurtosis": 61.205456,
    "jb_p": 0.0,
    "hill_alpha": 2.830437,
    "threshold_sd": 5.0,
    "observed_beyond": 29,
-   "gaussian_expects": 0.005759,
-   "ratio": 5035.24377,
-   "var99_empirical": -0.064634,
-   "var99_normal": -0.059723,
-   "var_understatement": 0.082234,
+   "gaussian_expects": 0.005761,
+   "ratio": 5033.740563,
+   "var99_empirical": -0.064626,
+   "var99_normal": -0.059726,
+   "var_understatement": 0.082045,
    "status": "broken"
   },
   "dependence": {
@@ -149,7 +149,7 @@
    "holm": 8
   },
   "garch": {
-   "persistence": 0.994432,
+   "persistence": 0.994336,
    "status": "strained"
   },
   "kappa": {
@@ -160,19 +160,19 @@
      "n_equivalent_30": 38.874993
     },
     "Brent, daily": {
-     "kappa": 0.214732,
+     "kappa": 0.212448,
      "n": 30,
-     "n_equivalent_30": 47.761828
+     "n_equivalent_30": 47.462847
     },
     "Henry Hub gas, daily": {
-     "kappa": 0.299416,
+     "kappa": 0.306381,
      "n": 30,
-     "n_equivalent_30": 62.053808
+     "n_equivalent_30": 63.584861
     },
     "VIX, daily change": {
-     "kappa": 0.138149,
+     "kappa": 0.126266,
      "n": 30,
-     "n_equivalent_30": 39.401006
+     "n_equivalent_30": 38.357709
     },
     "Gaussian (check)": {
      "kappa": 0.0,
@@ -185,7 +185,7 @@
   "ml": {
    "skill": 0.039513,
    "pbo": 0.821429,
-   "novelty_pct": 0.284897,
+   "novelty_pct": 0.28833,
    "status": "holds"
   },
   "fragility": {

@@ -22,14 +22,14 @@
     "source": "research (multpl, secondary)"
    },
    "y10": {
-    "value": 5.07,
+    "value": 5.06,
     "source": "research (Treasury)"
    }
   },
   "features": {
    "log_cape": 3.710152,
-   "ecy": 0.007394,
-   "y10": 0.0507,
+   "ecy": 0.007494,
+   "y10": 0.0506,
    "infl12": 0.04134,
    "mom12_1": 0.13649,
    "trend_gap": 0.00757,
@@ -179,14 +179,14 @@
   },
   "now": {
    "cape_ols": -0.008422,
-   "ridge": 0.007395,
+   "ridge": 0.007469,
    "forest": -0.017757,
    "boost": 0.011203,
    "analogs": 0.003067,
-   "combo": 0.046824,
-   "ensemble_v24": 0.010146,
+   "combo": 0.046836,
+   "ensemble_v24": 0.010164,
    "ensemble": 0.065338,
-   "dmspe": 0.011188,
+   "dmspe": 0.011206,
    "benchmark": 0.065338
   },
   "n_oos": 1032,
@@ -2335,13 +2335,13 @@
    }
   },
   "now": {
-   "logit": 0.297128,
+   "logit": 0.296888,
    "forest": 0.292696,
    "boost": 0.431476,
    "analogs": 0.333333,
-   "ensemble_v24": 0.338658,
+   "ensemble_v24": 0.338598,
    "ensemble": 0.209101,
-   "dmspe": 0.333855,
+   "dmspe": 0.333789,
    "benchmark": 0.209101
   },
   "n_oos": 1032,
@@ -4624,64 +4624,64 @@
  "analogs": [
   {
    "date": "2000-10",
-   "distance": 0.538534,
+   "distance": 0.542479,
    "next12": -0.231733,
    "crash": true,
    "cape": 42.638665
   },
   {
    "date": "1998-09",
-   "distance": 0.824072,
+   "distance": 0.82475,
    "next12": 0.274958,
    "crash": false,
    "cape": 35.698084
   },
   {
    "date": "2023-12",
-   "distance": 1.0203,
+   "distance": 1.018873,
    "next12": 0.263763,
    "crash": false,
    "cape": 30.3208
   },
   {
    "date": "2018-11",
-   "distance": 1.097186,
+   "distance": 1.09362,
    "next12": 0.139285,
    "crash": false,
    "cape": 31.683112
   },
   {
    "date": "2007-11",
-   "distance": 1.199033,
+   "distance": 1.197821,
    "next12": -0.389157,
    "crash": true,
    "cape": 27.666525
   },
   {
    "date": "1996-09",
-   "distance": 1.364578,
+   "distance": 1.366632,
    "next12": 0.384616,
    "crash": false,
    "cape": 25.755524
   },
   {
    "date": "1966-03",
-   "distance": 1.442769,
+   "distance": 1.442329,
    "next12": 0.012566,
    "crash": true,
    "cape": 23.840049
   },
   {
    "date": "2022-05",
-   "distance": 1.517788,
+   "distance": 1.514426,
    "next12": 0.00293,
    "crash": false,
    "cape": 34.486158
   }
  ],
  "shift": {
-  "novelty": 1.159302,
-  "novelty_pct": 0.284897,
+  "novelty": 1.1613,
+  "novelty_pct": 0.28833,
   "k": 24,
   "features": {
    "log_cape": {
@@ -4691,15 +4691,15 @@
     "outside": false
    },
    "ecy": {
-    "value": 0.007394,
-    "pct": 0.163043,
-    "z": -0.866561,
+    "value": 0.007494,
+    "pct": 0.16476,
+    "z": -0.86426,
     "outside": false
    },
    "y10": {
-    "value": 0.0507,
-    "pct": 0.761442,
-    "z": 0.257082,
+    "value": 0.0506,
+    "pct": 0.76087,
+    "z": 0.25282,
     "outside": false
    },
    "infl12": {
@@ -4740,6 +4740,6 @@
   "Since v0.25 the ensemble truncates each member's forecast at zero and shrinks the average toward the historical mean with a weight learned only from forecasts whose outcome was known (today 0.00, average 0.45); the equal-weight v0.24 ensemble scored -6.4%. The crash ensemble is shrunk toward the base rate the same way (Brier skill -2.7% against -11.6%). Each was chosen from the variants tried (11 for returns, 7 for crashes), so the margins are smaller than their t statistics suggest.",
   "Today the ensemble expects +6.8% real over the next year against a historical +6.8%, with an 80% conformal interval of plus or minus 19% in log terms (past intervals covered 83%).",
   "A fall of 15% or more within a year: the ensemble puts it at 21% against a base rate of 21%; its Brier skill out of sample is -2.7% and AUC 0.53.",
-  "Is today familiar? Its 24 nearest historical months are further away than they are for 28% of months in the record."
+  "Is today familiar? Its 24 nearest historical months are further away than they are for 29% of months in the record."
  ]
 }
